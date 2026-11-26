@@ -8,7 +8,7 @@ const body = `# Laydown
 > sheets — n-up, booklets, signatures, printer marks — on Windows, macOS and Linux.
 > Runs locally; nothing is uploaded.
 
-- Site: https://danielmevit.github.io/laydown/
+- Site: https://laydown.damt.xyz/
 - Get it (Windows): Microsoft Store, ${STORE_URL}
 - Price: a one-time purchase after a 15-day free trial. No subscription, no ads.
 - macOS and Linux builds: ${RELEASES_URL}
