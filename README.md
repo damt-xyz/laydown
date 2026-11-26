@@ -154,7 +154,7 @@ The headless CLI never loads Qt: exit 0 ok / 1 error / 2 blocked by a preflight 
 
 ## Development & AI disclosure
 
-Laydown is designed, directed and maintained by [damt.xyz](https://damt.xyz) with extensive use of generative AI tools, from start to finish: most of the application code and tests, the documentation, packaging and build automation, the website, the artwork, the store listing and other promotional materials, and ongoing maintenance.
+Laydown is designed, directed and maintained by [damt.xyz](https://damt.xyz) with extensive use of generative AI tools, from start to finish: most of the application code and tests, the documentation, packaging and build automation, design and visuals, the website, the store listing and other promotional materials, and ongoing maintenance.
 
 This applies only to how Laydown is made and marketed. At runtime Laydown uses no AI model: it arranges your pages with fixed, deterministic rules on your own computer, and nothing is sent anywhere.
 
