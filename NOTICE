@@ -1,12 +1,19 @@
-Laydown — PDF imposition application
-Copyright (C) 2026 Daniel Mitev
+Laydown (Print Layouts)
+Copyright 2026 Daniel Mitev
 Public attribution: Daniel Mevit (@danielmevit)
+Original project: https://github.com/damt-xyz/laydown
 
-This product is licensed under the GNU Affero General Public License v3.0.
-See the LICENSE file for the full license text.
+Laydown's original source code and documentation are licensed under the
+Apache License, Version 2.0 (SPDX: Apache-2.0). See the LICENSE file for
+the full license text.
 
-Third-party libraries (for example PyQt6, PyMuPDF) retain their respective licenses;
-see package metadata and upstream notices.
+IMPORTANT NOTICE FOR PREBUILT BINARIES AND BUNDLES
+
+Laydown depends at runtime on PyMuPDF (GNU AGPL-3.0) and PyQt6 (GNU GPL-3.0).
+Prebuilt distributions and installer bundles that package PyMuPDF and PyQt6
+with Laydown remain subject to the GNU AGPL-3.0 and GNU GPL-3.0 terms of
+those bundled libraries. See LICENSING.md and upstream package notices for
+details.
 
 The user-interface icons are from the Lucide icon set (https://lucide.dev),
 used under the ISC License:
