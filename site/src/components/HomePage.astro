@@ -1,0 +1,257 @@
+---
+import Shot from './Shot.astro';
+import ImposeDemo from './ImposeDemo.astro';
+import PrintMarks from './PrintMarks.astro';
+// Phosphor Icons (Regular, MIT, unmodified SVGs; licence in public/licenses/phosphor-icons.txt).
+import icPdf from '../icons/file-pdf.svg?raw';
+import icCrop from '../icons/crop.svg?raw';
+import icEye from '../icons/eye.svg?raw';
+import icChat from '../icons/chat-circle-dots.svg?raw';
+import icBook from '../icons/book-open.svg?raw';
+import icCross from '../icons/crosshair.svg?raw';
+const ico = (svg: string) => svg.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+import { RELEASES_URL, REPO_URL, STORE_URL, VERSION } from '../lib/site';
+import { pagePath, t, tSplit } from '../lib/i18n';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+
+// "Ctrl + O" in the copy is shown as keys; the text itself stays in en.json.
+const SHORTCUT = 'Ctrl + O';
+function keyParts(s: string): { text: string; key: boolean }[] {
+  const out: { text: string; key: boolean }[] = [];
+  s.split(SHORTCUT).forEach((part, i) => {
+    if (i > 0) out.push({ text: SHORTCUT, key: true });
+    if (part) out.push({ text: part, key: false });
+  });
+  return out;
+}
+
+// i18n-keys: diff.d1.title diff.d1.body diff.d2.title diff.d2.body diff.d3.title diff.d3.body
+// i18n-keys: diff.d4.title diff.d4.body diff.d5.title diff.d5.body diff.d6.title diff.d6.body
+const diffs = [1, 2, 3, 4, 5, 6].map((n) => ({
+  icon: ico([icPdf, icCrop, icEye, icChat, icBook, icCross][n - 1]),
+  title: t(lang, `diff.d${n}.title`), body: t(lang, `diff.d${n}.body`),
+}));
+// i18n-keys: how.s1.title how.s1.body how.s2.title how.s2.body how.s3.title how.s3.body how.s4.title how.s4.body
+const steps = [1, 2, 3, 4].map((n) => ({ n, title: t(lang, `how.s${n}.title`), body: t(lang, `how.s${n}.body`) }));
+
+// i18n-keys: faq.q1 faq.a1 faq.q2 faq.a2 faq.q3 faq.a3 faq.q4 faq.a4 faq.q5 faq.a5 faq.q6 faq.a6 faq.q7 faq.a7 faq.q8 faq.a8
+const faq = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => {
+  const [a, b] = tSplit(lang, `faq.a${n}`);
+  const link = n === 7 ? { text: t(lang, 'faq.a7Link'), href: RELEASES_URL } : null;
+  return { q: t(lang, `faq.q${n}`), a, b, link, plain: t(lang, `faq.a${n}`, { link: link?.text ?? '' }) };
+});
+const [otherA, otherB] = tSplit(lang, 'start.other');
+
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Laydown',
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Windows 10, Windows 11, macOS, Linux',
+  description: t(lang, 'meta.description'),
+  url: `https://laydown.damt.xyz${pagePath(lang)}`,
+  downloadUrl: STORE_URL,
+  installUrl: STORE_URL,
+  screenshot: 'https://laydown.damt.xyz/assets/screenshot.png',
+  softwareVersion: VERSION,
+  author: { '@type': 'Person', name: 'Daniel Mevit', url: 'https://github.com/danielmevit' },
+  publisher: { '@type': 'Organization', name: 'damt.xyz', url: 'https://damt.xyz' },
+  license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  codeRepository: REPO_URL,
+  keywords: 'PDF imposition, booklet imposition, saddle stitch, n-up, crop marks, bleed, printer marks, signatures, creep',
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.plain } })),
+};
+const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+---
+
+<script type="application/ld+json" set:html={ld(appLd)} />
+<script type="application/ld+json" set:html={ld(faqLd)} />
+
+<!-- 1. Hero -->
+<section class="band hero" data-pm="active">
+  <PrintMarks />
+  <div class="hero-text">
+    <h1>{t(lang, 'hero.title1')}<br /><span class="accent">{t(lang, 'hero.title2')}</span></h1>
+    <p class="lede">{t(lang, 'hero.lede')}</p>
+    <div class="cta-row">
+      <a class="btn btn-fill store-btn" href={STORE_URL} aria-label={t(lang, 'nav.storeAria')}><img class="ms-logo" src="/ms-store.svg" alt="" width="18" height="18" />{t(lang, 'hero.cta')}</a>
+      <a class="btn btn-line" href="#how">{t(lang, 'hero.ctaSecondary')}</a>
+    </div>
+    <p class="trial">{t(lang, 'hero.trial')}</p>
+    <p class="meta">{t(lang, 'hero.meta', { version: VERSION })}</p>
+  </div>
+  <ImposeDemo lang={lang} />
+</section>
+
+<!-- 2. Why Laydown -->
+<section class="band" id="features" aria-labelledby="diff-h">
+  <div class="head">
+    <span class="label">{t(lang, 'diff.label')}</span>
+    <h2 id="diff-h">{t(lang, 'diff.title')}</h2>
+    <p class="sub">{t(lang, 'diff.lede')}</p>
+  </div>
+  <ul class="grid3">
+    {diffs.map((d) => (
+      <li>
+        <span class="ic" set:html={d.icon} />
+        <h3>{d.title}</h3>
+        <p class="muted">{d.body}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<!-- 3. The app -->
+<section class="band alt split" aria-labelledby="app-h">
+  <div class="split-text">
+    <span class="label">{t(lang, 'app.label')}</span>
+    <h2 id="app-h">{t(lang, 'app.title')}</h2>
+    <p class="sub">{t(lang, 'app.body')}</p>
+  </div>
+  <Shot alt={t(lang, 'app.shotAlt')} />
+</section>
+
+<!-- 4. How it works -->
+<section class="band" id="how" aria-labelledby="how-h">
+  <div class="head">
+    <span class="label">{t(lang, 'how.label')}</span>
+    <h2 id="how-h">{t(lang, 'how.title')}</h2>
+  </div>
+  <ol class="steps">
+    {steps.map((s) => (
+      <li>
+        <span class="num" aria-hidden="true">{s.n}</span>
+        <h3>{s.title}</h3>
+        <p class="muted">{keyParts(s.body).map((p) => (p.key ? <kbd>{p.text}</kbd> : p.text))}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<!-- 5. Get Laydown -->
+<section class="band get two" id="get" aria-labelledby="get-h" data-pm="calm">
+  <PrintMarks />
+  <div class="get-head">
+    <span class="label">{t(lang, 'start.label')}</span>
+    <h2 id="get-h">{t(lang, 'start.title')}</h2>
+  </div>
+  <div class="get-body">
+    <p class="sub">{t(lang, 'start.body')}</p>
+    <div class="cta-row store-btn">
+      <a class="btn btn-fill" href={STORE_URL} aria-label={t(lang, 'nav.storeAria')}><img class="ms-logo" src="/ms-store.svg" alt="" width="18" height="18" />{t(lang, 'start.cta')}</a>
+    </div>
+    <p class="req">{t(lang, 'start.req')}</p>
+    <p class="req">{otherA}<a href={RELEASES_URL}>{t(lang, 'start.otherLink')}</a>{otherB}</p>
+  </div>
+</section>
+
+<!-- 6. FAQ -->
+<section class="band faq two" id="faq" aria-labelledby="faq-h">
+  <div class="head">
+    <span class="label">{t(lang, 'faq.label')}</span>
+    <h2 id="faq-h">{t(lang, 'faq.title')}</h2>
+  </div>
+  <div class="faq-list">
+    {faq.map((f) => (
+      <details>
+        <summary><span>{f.q}</span><span class="pm" aria-hidden="true"></span></summary>
+        <p>{f.a}{f.link && <a href={f.link.href}>{f.link.text}</a>}{f.b}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .band {
+    padding-block: var(--pad-y); padding-inline: var(--pad-x);
+    background: var(--canvas); border-block-start: 1px solid var(--line); overflow-x: clip;
+  }
+  .band.alt { background: var(--surface); }
+  .accent { color: var(--accent); }
+  .head { max-width: 68ch; margin-block-end: clamp(28px, 4vw, 48px); }
+  h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+  .sub { margin-block-start: 12px; color: var(--muted); font-size: 1.0625rem; max-width: 64ch; }
+  h3 { font-size: 1.125rem; letter-spacing: -0.01em; line-height: 1.35; }
+
+  /* Hero */
+  .hero {
+    border-block-start: 0;
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(48px, 6vw, 88px); align-items: center;
+    padding-block: clamp(40px, 6vw, 88px) clamp(48px, 6vw, 96px);
+  }
+  @media (min-width: 1024px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } }
+  .hero h1 { text-wrap: wrap; font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 640; letter-spacing: -0.035em; line-height: 1.04; }
+  .hero .lede { margin-block-start: 24px; font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); color: var(--muted); max-width: 52ch; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 28px; }
+  @media (max-width: 479px) { .cta-row .btn { inline-size: 100%; } }
+  .trial { margin-block-start: 14px; font-size: 0.9375rem; color: var(--text); }
+  .meta { margin-block-start: 6px; font-size: 0.875rem; color: var(--muted); }
+
+  /* Phosphor icon squares */
+  .ic {
+    display: grid; place-items: center; inline-size: 38px; block-size: 38px; margin-block-end: 14px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 9px; color: var(--accent);
+  }
+  .ic :global(svg) { inline-size: 21px; block-size: 21px; display: block; }
+
+  /* Why Vecto: hairline grid 3 / 2 / 1 */
+  .grid3 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 clamp(24px, 3vw, 48px); }
+  @media (min-width: 640px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .grid3 li { border-block-start: 1px solid var(--line); padding-block: 20px 28px; }
+  .grid3 p { margin-block-start: 8px; max-width: 52ch; }
+
+  /* Split rows */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(36px, 5vw, 80px); align-items: center; }
+  @media (min-width: 1024px) { .split { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); } }
+  .split :global(.shot) { justify-self: center; }
+
+  /* Steps */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  @media (min-width: 640px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); } }
+  .steps li { border-block-start: 1px solid var(--line); padding-block-start: 24px; }
+  .num {
+    display: block; font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 250; line-height: 1;
+    letter-spacing: -0.04em; color: var(--accent); margin-block-end: 24px; font-variant-numeric: tabular-nums;
+  }
+  .steps p { margin-block-start: 10px; max-width: 46ch; }
+
+  /* Get */
+  .get h2 { font-size: clamp(2.2rem, 5vw, 4rem); max-width: 22ch; letter-spacing: -0.03em; }
+  .req { margin-block-start: 12px; font-size: 0.9375rem; color: var(--muted); max-width: 72ch; }
+  .get .cta-row + .req { margin-block-start: 20px; }
+  .get .get-body > .sub:first-child { margin-block-start: 12px; }
+
+  /* Two-column bands (get, FAQ) */
+  @media (min-width: 1024px) {
+    .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+    .two > .head { margin-block-end: 0; }
+    .get .get-body > .sub:first-child { margin-block-start: 0; }
+    .get-body .cta-row { margin-block-start: 24px; }
+    .faq.two { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    .faq.two > .head { position: sticky; inset-block-start: 88px; }
+  }
+
+  /* FAQ */
+  .faq-list { max-width: 72ch; border-block-end: 1px solid var(--line); }
+  .faq-list details { border-block-start: 1px solid var(--line); }
+  .faq-list summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding-block: 20px; cursor: pointer; list-style: none; font-size: 1.0625rem; font-weight: 600;
+    transition: color var(--ease);
+  }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary:hover { color: var(--accent); transition-duration: 0s; }
+  .pm { position: relative; flex: none; inline-size: 14px; block-size: 14px; color: var(--muted); }
+  .pm::before, .pm::after { content: ''; position: absolute; inset-inline-start: 0; inset-block-start: 6px; inline-size: 14px; block-size: 2px; background: currentColor; border-radius: 1px; }
+  .pm::after { transform: rotate(90deg); transition: transform var(--ease); }
+  details[open] .pm::after { transform: rotate(0deg); }
+  .faq-list details p { padding-block-end: 22px; color: var(--muted); max-width: 66ch; }
+</style>

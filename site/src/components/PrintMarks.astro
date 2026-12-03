@@ -1,0 +1,15 @@
+---
+// Background motif: printer's marks drifting slowly (see src/scripts/printmarks.ts).
+// Put it inside an element with data-pm="active|calm"; an optional [data-pm-anchor] child is the focus.
+---
+<canvas class="pm-field" aria-hidden="true"></canvas>
+<script>import '../scripts/printmarks.ts';</script>
+
+<style>
+  :global([data-pm]) { position: relative; isolation: isolate; }
+  :global([data-pm] > :not(.pm-field)) { position: relative; z-index: 1; }
+  .pm-field {
+    position: absolute; inset: 0; z-index: 0; inline-size: 100%; block-size: 100%;
+    pointer-events: none; display: block;
+  }
+</style>

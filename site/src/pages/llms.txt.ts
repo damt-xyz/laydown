@@ -4,9 +4,10 @@ import { STORE_URL, REPO_URL, RELEASES_URL } from '../lib/site';
 // Generated so the Store link comes from the single STORE_URL constant.
 const body = `# Laydown
 
-> Open-source PDF imposition for commercial printing. Lays PDF pages out on press
-> sheets — n-up, booklets, signatures, printer marks — on Windows, macOS and Linux.
-> Runs locally; nothing is uploaded.
+> Laydown lays PDF pages out for printing: two-up on A3, saddle-stitched booklets,
+> labels, with marks and bleed. Open-source PDF imposition for Windows (Microsoft Store,
+> 15-day free trial, then a one-time purchase), also for macOS and Linux.
+> Runs on your PC; nothing is uploaded.
 
 - Site: https://laydown.damt.xyz/
 - Get it (Windows): Microsoft Store, ${STORE_URL}
