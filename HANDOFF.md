@@ -19,7 +19,7 @@ _Last updated: 2026-10-15, at version 0.4.7._
 | **GitHub releases** | **0.4.7**, all platforms — Windows (MSIX + portable), macOS (arm64 + Intel), Linux x86_64 |
 | **Microsoft Store** | **Submitted 2026-07-18, outcome UNVERIFIED as of 2026-10-12 (no public listing found).** Package version 0.4.1. See §3. |
 | **Tests** | the full suite, run headless anywhere (`pytest`). CI gates every release on them. |
-| **License** | AGPL-3.0-only |
+| **License** | Apache-2.0 source; prebuilt bundles include PyMuPDF (AGPL-3.0) and PyQt6 (GPL-3.0), see `NOTICE` and `LICENSING.md` |
 
 The name was **PressReady** through 0.3.0; renamed to **Laydown** at 0.4.0 to avoid Fujifilm's
 "Revoria XMF PressReady" (same field). Releases 0.2.0/0.3.0 keep their PressReady-named files —
