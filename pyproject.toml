@@ -10,8 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}
 authors = [
-    # Public attribution: Daniel Mevit (@danielmevit)
-    {name = "Daniel Mitev"}
+    {name = "damt.xyz", email = "support@damt.xyz"}
 ]
 classifiers = [
     "License :: OSI Approved :: Apache Software License",

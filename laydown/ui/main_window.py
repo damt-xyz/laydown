@@ -912,13 +912,12 @@ class MainWindow(QMainWindow):
             "always follows the source. Everything runs on your machine — nothing is uploaded, "
             "no account, no telemetry.</p>"
             "<p>Built with Python, PyQt6 and PyMuPDF.</p>"
-            "<p><b>Created by Daniel Mevit</b> — "
-            "<a href='https://damt.xyz'>damt.xyz</a><br>"
+            "<p><b>Made by <a href='https://damt.xyz'>damt.xyz</a></b><br>"
             "Free and open source under the "
             "<a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache License 2.0</a> "
             "(bundled PyMuPDF/PyQt6 remain under AGPL-3.0/GPL-3.0) · "
             "<a href='https://github.com/damt-xyz/laydown'>source on GitHub</a></p>"
-            f"<p style='color:{t.FG_FAINT}'>&copy; 2026 Daniel Mevit</p>"
+            f"<p style='color:{t.FG_FAINT}'>&copy; 2026 damt.xyz and contributors</p>"
         )
         box = QMessageBox(self)
         box.setWindowTitle("About Laydown")

@@ -8,7 +8,7 @@ name: Store package
 # Run it from the Actions tab, or:
 #   gh workflow run "Store package" --ref main \
 #     -f identity_name="Mevit.Laydown" \
-#     -f publisher="CN=..." -f publisher_display="Mevit" -f display_name="Laydown - Print Layouts"
+#     -f publisher="CN=..." -f publisher_display="damt.xyz" -f display_name="Laydown - Print Layouts"
 # The finished Laydown-<version>-store.msix is a build artifact you upload on the
 # Partner Center Packages tab.
 
@@ -24,7 +24,7 @@ on:
       publisher_display:
         description: "PublisherDisplayName"
         required: true
-        default: "Mevit"
+        default: "damt.xyz"
       display_name:
         description: "Store product name = Properties/DisplayName (must match a name reserved in Partner Center; empty keeps 'Laydown')"
         required: false

@@ -15,7 +15,7 @@ const body = `# Laydown
 - macOS and Linux builds: ${RELEASES_URL}
 - Source code: ${REPO_URL} (Apache-2.0; prebuilt bundles including PyMuPDF/PyQt6 remain subject to AGPL-3.0/GPL-3.0)
 - Support: support@damt.xyz
-- Author: Daniel Mevit (https://damt.xyz)
+- Author: damt.xyz (https://damt.xyz)
 - Development: built by damt.xyz with extensive use of generative AI tools (code, tests, documentation, packaging, website, store listing and marketing materials, maintenance),
   steered by a real person who decides what is released. Laydown itself runs no AI model.
 
