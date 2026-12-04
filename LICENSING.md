@@ -1,34 +1,30 @@
 # Licensing
 
-## Project license
+## Project source license
 
-**Laydown** is released under the [**GNU Affero General Public License v3.0 (AGPL-3.0)**](https://www.gnu.org/licenses/agpl-3.0.html). The full legal text is in [`LICENSE`](LICENSE). A short attribution file is in [`NOTICE`](NOTICE).
+**Laydown**'s original source code and documentation are released under the [**Apache License, Version 2.0 (Apache-2.0)**](https://www.apache.org/licenses/LICENSE-2.0). The full legal text is in [`LICENSE`](LICENSE). Attribution and third-party notices are in [`NOTICE`](NOTICE).
 
-SPDX identifier: **AGPL-3.0-only** (see `pyproject.toml`).
+SPDX identifier: **Apache-2.0** (see `pyproject.toml`).
 
 ## Copyright
 
 ```
-Copyright (C) 2026 Daniel Mitev
+Copyright 2026 Daniel Mitev
 Public attribution: Daniel Mevit (@danielmevit)
 ```
 
-## What this means (plain language)
+## Prebuilt binaries & third-party runtime dependencies
 
-- **Copyleft:** If you distribute modified versions of this program, you must offer recipients the corresponding source under the same license (see the license text for exact conditions).
-- **AGPL and networks:** If you run a **modified** version so that users interact with it over a network, AGPL-3.0 requires you to offer those users access to the modified source (see section 13 of the license).
-- **No extra warranties:** The license disclaims warranties; read `LICENSE` for the full terms.
+Runtime dependencies (**PyQt6**, **PyMuPDF**, Qt, and others) remain under **their own** licenses:
+- **PyMuPDF** is licensed under **GNU AGPL-3.0** (unless used under a commercial Artifex license).
+- **PyQt6** is licensed under **GNU GPL-3.0** (unless used under a commercial Riverbank license).
 
-This is a summary only; **the `LICENSE` file is authoritative.** It is not legal advice.
+Because prebuilt Laydown executables and installer bundles package **PyMuPDF** and **PyQt6**, those distributed bundles remain subject to **GNU AGPL-3.0** and **GNU GPL-3.0** compliance obligations for the bundled libraries. When installing from source via `pip`, refer to each dependency's package metadata and upstream license text.
 
 ## No warranty; use at your own risk
 
-The software is provided **“as is”**, without warranty of any kind (express or implied), to the extent permitted by applicable law. **You use Laydown at your own risk.** The authors and contributors are not liable for any damage or loss arising from use—including incorrect imposition, misprinted jobs, or corrupted files. The complete disclaimer of warranty and limitation of liability is in the [`LICENSE`](LICENSE) file (GNU AGPL sections 15–17).
-
-## Third-party components
-
-Runtime dependencies (**PyQt6**, **PyMuPDF**, Qt, and others pulled in by your environment) remain under **their** licenses. Install with `pip` and refer to each package’s license information.
+The software is provided **"as is"**, without warranty of any kind (express or implied), to the extent permitted by applicable law. **You use Laydown at your own risk.** The authors and contributors are not liable for any damage or loss arising from use, including incorrect imposition, misprinted jobs, or corrupted files. The complete disclaimer of warranty and limitation of liability is in the [`LICENSE`](LICENSE) file (Apache License 2.0 sections 7 and 8).
 
 ## Legacy code
 
-The `_legacy/v1/` tree is archived historical code; unless otherwise marked in a file, it is under the same **AGPL-3.0-only** license as the rest of this repository.
+The `_legacy/v1/` tree is archived historical code; unless otherwise marked in a file, it is under the same **Apache-2.0** license as the rest of this repository.

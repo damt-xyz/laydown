@@ -4,15 +4,16 @@ import { STORE_URL, REPO_URL, RELEASES_URL } from '../lib/site';
 // Generated so the Store link comes from the single STORE_URL constant.
 const body = `# Laydown
 
-> Open-source PDF imposition for commercial printing. Lays PDF pages out on press
-> sheets — n-up, booklets, signatures, printer marks — on Windows, macOS and Linux.
-> Runs locally; nothing is uploaded.
+> Laydown lays PDF pages out for printing: two-up on A3, saddle-stitched booklets,
+> labels, with marks and bleed. Open-source PDF imposition for Windows (Microsoft Store,
+> 15-day free trial, then a one-time purchase), also for macOS and Linux.
+> Runs on your PC; nothing is uploaded.
 
 - Site: https://laydown.damt.xyz/
 - Get it (Windows): Microsoft Store, ${STORE_URL}
 - Price: a one-time purchase after a 15-day free trial. No subscription, no ads.
 - macOS and Linux builds: ${RELEASES_URL}
-- Source code: ${REPO_URL} (AGPL-3.0-only)
+- Source code: ${REPO_URL} (Apache-2.0; prebuilt bundles including PyMuPDF/PyQt6 remain subject to AGPL-3.0/GPL-3.0)
 - Support: support@damt.xyz
 - Author: Daniel Mevit (https://damt.xyz)
 - Development: built by damt.xyz with extensive use of generative AI tools (code, tests, documentation, packaging, website, store listing and marketing materials, maintenance),

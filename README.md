@@ -12,9 +12,9 @@ It runs on your own machine — nothing is uploaded anywhere. **[Get it on the M
 signed, auto-updating install that supports development, or build the same open-source app yourself from the source below.
 
 [![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Laydown-D07B24)](https://apps.microsoft.com/search?query=Laydown%20Print%20Layouts)
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-informational)](#install)
-[![Release](https://img.shields.io/github/v/release/danielmevit/laydown?display_name=tag&sort=semver)](https://github.com/danielmevit/laydown/releases)
+[![Release](https://img.shields.io/github/v/release/damt-xyz/laydown?display_name=tag&sort=semver)](https://github.com/damt-xyz/laydown/releases)
 
 ![Laydown in a 24-second loop: booklets in the right order, business cards on one sheet, the Source, Layout, Sheet and Marks tabs, preflight warnings and the step-by-step workflow](assets/readme/slideshow.webp)
 
@@ -109,7 +109,7 @@ time. On Windows that's **More info → Run anyway**. Signing costs money and is
 writes a new one, and that's the whole story.
 
 **Does it cost anything?** On the Microsoft Store it's a one-time purchase, with no subscription, and buying it
-supports development. The source code is AGPL, so you can also build it yourself for free.
+supports development. The source code is open source under Apache-2.0, so you can also build it yourself for free.
 
 **Will my pages lose quality?** No. They're embedded as vectors, not re-rendered. Text stays
 text.
@@ -162,11 +162,10 @@ Throughout, a real person steers the work and decides what is released.
 
 ## License
 
-[GNU AGPL-3.0](LICENSE) — free to use, study and modify. If you pass it on, or run a modified
-version as a network service, your version has to stay open under the same license and keep the
-attribution. © [Daniel Mevit](https://github.com/danielmevit).
+Laydown's source code is licensed under the [Apache License, Version 2.0](LICENSE) (see [NOTICE](NOTICE) and [LICENSING.md](LICENSING.md)).
+Prebuilt bundles that package PyMuPDF (GNU AGPL-3.0) and PyQt6 (GNU GPL-3.0) remain subject to those libraries' licenses. © [Daniel Mevit](https://github.com/danielmevit).
 
-Made by **[damt.xyz](https://damt.xyz)** — freelance design & development.
+Made by **[damt.xyz](https://damt.xyz)** (freelance design & development).
 
 Provided "as is", without warranty. **Check your output before you commit a job to press.**
 

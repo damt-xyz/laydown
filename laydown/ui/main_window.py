@@ -915,8 +915,9 @@ class MainWindow(QMainWindow):
             "<p><b>Created by Daniel Mevit</b> — "
             "<a href='https://damt.xyz'>damt.xyz</a><br>"
             "Free and open source under the "
-            "<a href='https://www.gnu.org/licenses/agpl-3.0.html'>GNU AGPL v3.0</a> · "
-            "<a href='https://github.com/danielmevit/laydown'>source on GitHub</a></p>"
+            "<a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache License 2.0</a> "
+            "(bundled PyMuPDF/PyQt6 remain under AGPL-3.0/GPL-3.0) · "
+            "<a href='https://github.com/damt-xyz/laydown'>source on GitHub</a></p>"
             f"<p style='color:{t.FG_FAINT}'>&copy; 2026 Daniel Mevit</p>"
         )
         box = QMessageBox(self)
