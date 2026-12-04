@@ -24,7 +24,7 @@ param(
     [switch]$SkipMsix,
     # -Store builds the Microsoft Store package: UNSIGNED (the Store signs it) and
     # stamped with the identity Partner Center assigns, taken from the environment:
-    #   LAYDOWN_STORE_IDENTITY_NAME       e.g. 12345DanielMevit.Laydown
+    #   LAYDOWN_STORE_IDENTITY_NAME       e.g. 12345Publisher.Laydown
     #   LAYDOWN_STORE_PUBLISHER           e.g. CN=A1B2C3D4-....  (a GUID subject)
     #   LAYDOWN_STORE_PUBLISHER_DISPLAY   the Partner Center publisher display name
     # Find all three in Partner Center: your app -> Product management -> Product identity.

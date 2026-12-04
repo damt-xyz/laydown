@@ -65,10 +65,10 @@ saddle stitch
 crop marks
 
 ## Copyright and trademark info (optional)
-© 2026 Daniel Mevit
+© 2026 damt.xyz
 
 ## Developed by (optional)
-Daniel Mevit — damt.xyz
+damt.xyz
 
 ## Category
 Productivity (or: Photo & video → Utility; Productivity fits better)

@@ -25,7 +25,7 @@ selling point.
 | Secondary category | (optional; leave blank) |
 | Privacy policy URL | See note ▼ — likely required for a full-trust app; use `https://laydown.damt.xyz/privacy/` once the page exists |
 | Website | `https://laydown.damt.xyz/` |
-| Support contact info | `https://github.com/danielmevit/laydown/issues` (or a support email if you prefer) |
+| Support contact info | `https://github.com/damt-xyz/laydown/issues` (or a support email if you prefer) |
 
 **Product declarations** (checkboxes — all of these are **No / unchecked** for Laydown):
 - Uses the Microsoft commerce platform for purchases — no (it's free)
@@ -133,7 +133,7 @@ All the wording — description, short description, the 7 search terms, "what's 
 
 ## What I still need from you
 Three values from **Partner Center → your product → Product management → Product identity**:
-1. `LAYDOWN_STORE_IDENTITY_NAME` — e.g. `12345DanielMevit.Laydown`
+1. `LAYDOWN_STORE_IDENTITY_NAME` — e.g. `12345Publisher.Laydown`
 2. `LAYDOWN_STORE_PUBLISHER` — e.g. `CN=A1B2C3D4-1234-...`
 3. `LAYDOWN_STORE_PUBLISHER_DISPLAY` — your publisher display name
 

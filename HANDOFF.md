@@ -14,7 +14,7 @@ _Last updated: 2026-10-15, at version 0.4.7._
 |-------|-------|
 | **What it is** | Laydown — a desktop app for **PDF imposition** (laying source pages onto press sheets). Python + PyQt6 UI + PyMuPDF engine. |
 | **Current version** | **0.4.7** (`laydown/__init__.py` is the single source of truth) |
-| **Repo** | <https://github.com/danielmevit/laydown> (default branch `main`; work on `dev`, merge to `main` on release) |
+| **Repo** | <https://github.com/damt-xyz/laydown> (default branch `main`; work on `dev`, merge to `main` on release) |
 | **Website** | <https://laydown.damt.xyz/> — Astro, in `site/`, deploys from `main` |
 | **GitHub releases** | **0.4.7**, all platforms — Windows (MSIX + portable), macOS (arm64 + Intel), Linux x86_64 |
 | **Microsoft Store** | **Submitted 2026-07-18, outcome UNVERIFIED as of 2026-10-12 (no public listing found).** Package version 0.4.1. See §3. |
@@ -48,10 +48,10 @@ The tag fires `.github/workflows/release.yml`:
   PyMuPDF floor is 1.28.0. A tag build without the `LAYDOWN_CERT_PFX_B64` secret now fails instead
   of minting a throwaway certificate. The Windows job fails if no MSIX was produced.
 - **Before the next tag, dry-run the pipeline** (the pins and action majors changed on 2026-10-12):
-  `gh workflow run release.yml --repo danielmevit/laydown --ref dev -f windows_only=true`, then a
+  `gh workflow run release.yml --repo damt-xyz/laydown --ref dev -f windows_only=true`, then a
   full dispatch, and check every platform built before tagging.
 
-**Watch a run:** `gh run list --repo danielmevit/laydown` / `gh run view <id>`.
+**Watch a run:** `gh run list --repo damt-xyz/laydown` / `gh run view <id>`.
 
 **Known:** there is no 32-bit Windows build — PyQt6 ships no `win32` wheel (see `docs/ai/GOTCHAS.md`).
 
@@ -68,7 +68,7 @@ than the usual 1–3 days because a human reviews the `runFullTrust` justificati
 - **Package identity** (from Partner Center → Product management → Product identity):
   - `Package/Identity/Name` = **`Mevit.Laydown`**
   - `Package/Identity/Publisher` = **`CN=FC84DC20-8F99-4304-B4A8-3C0DA3D25EF4`**
-  - `PublisherDisplayName` = **`Mevit`**
+  - `PublisherDisplayName` = **`damt.xyz`** (the Partner Center account name since November 2026)
   - Package Family Name = `Mevit.Laydown_mgh9atdt90ne4` (a *derived* value; the suffix is the
     hash of the Publisher — verified it matches the package we built)
 - **Package uploaded:** `Laydown-0.4.1-store.msix` — **unsigned** (the Store signs it), version
@@ -93,10 +93,10 @@ than the usual 1–3 days because a human reviews the `runFullTrust` justificati
 Run the on-demand workflow with the three identity values (they're public, passed as inputs):
 
 ```bash
-gh workflow run "Store package" --repo DanielMevit/laydown --ref main \
+gh workflow run "Store package" --repo damt-xyz/laydown --ref main \
   -f identity_name="Mevit.Laydown" \
   -f publisher="CN=FC84DC20-8F99-4304-B4A8-3C0DA3D25EF4" \
-  -f publisher_display="Mevit"
+  -f publisher_display="damt.xyz"
 ```
 
 It builds `Laydown-<version>-store.msix` as a workflow artifact. Download it, verify identity +

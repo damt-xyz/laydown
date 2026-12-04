@@ -245,7 +245,7 @@ jobs:
             **macOS** — `.dmg`, drag to Applications. First launch: right-click → Open.
             **Linux** — extract the `.tar.gz` and run `./Laydown`. No Python needed.
 
-            What changed is in [CHANGELOG.md](https://github.com/danielmevit/laydown/blob/main/CHANGELOG.md).
+            What changed is in [CHANGELOG.md](https://github.com/damt-xyz/laydown/blob/main/CHANGELOG.md).
             The site is at https://laydown.damt.xyz/.
 
             **Upgrading from PressReady?** This app was called PressReady up to 0.3.0

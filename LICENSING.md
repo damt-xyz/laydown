@@ -9,8 +9,7 @@ SPDX identifier: **Apache-2.0** (see `pyproject.toml`).
 ## Copyright
 
 ```
-Copyright 2026 Daniel Mitev
-Public attribution: Daniel Mevit (@danielmevit)
+Copyright 2026 damt.xyz and contributors
 ```
 
 ## Prebuilt binaries & third-party runtime dependencies
