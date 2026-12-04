@@ -1,156 +1,91 @@
 <p align="center">
-  <img src="assets/readme/featured.jpg" alt="Laydown — Print Layouts: booklets, cards and multi-page layouts from any PDF"/>
+  <a href="https://laydown.damt.xyz/">
+    <img src="assets/icons/icon_256x256.png" width="80" height="80" alt="Laydown app icon" />
+  </a>
 </p>
 
-# Laydown — Print Layouts
+<h1 align="center">Laydown</h1>
 
-**Laydown lays PDF pages out on printing sheets.** Give it a document, tell it what you're
-printing on, and it arranges the pages so they come out right after they're printed, folded and
-cut. Two-up on A3, a saddle-stitched booklet, a sheet of labels — that job.
+<p align="center">PDF imposition for print: booklets, N-up sheets and printer's marks.</p>
 
-It runs on your own machine — nothing is uploaded anywhere. **[Get it on the Microsoft Store](https://apps.microsoft.com/search?query=Laydown%20Print%20Layouts)** for a
-signed, auto-updating install that supports development, or build the same open-source app yourself from the source below.
+<p align="center">
+  <a href="https://apps.microsoft.com/detail/9NK737K3435N"><strong>Microsoft Store</strong></a> ·
+  <a href="https://github.com/damt-xyz/laydown/releases/latest">Download</a> ·
+  <a href="https://laydown.damt.xyz/">Website</a> ·
+  <a href="docs/README.md">Docs</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
 
-[![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Laydown-D07B24)](https://apps.microsoft.com/search?query=Laydown%20Print%20Layouts)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-informational)](#install)
-[![Release](https://img.shields.io/github/v/release/damt-xyz/laydown?display_name=tag&sort=semver)](https://github.com/damt-xyz/laydown/releases)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/readme/hero-light.webp" />
+    <img src="assets/readme/hero-dark.webp" width="100%" alt="An 8-page PDF laid out by Laydown as a saddle-stitched booklet: the pages move onto two press sheets in folding order, with cut lines and crop marks" />
+  </picture>
+</p>
 
-![Laydown in a 24-second loop: booklets in the right order, business cards on one sheet, the Source, Layout, Sheet and Marks tabs, preflight warnings and the step-by-step workflow](assets/readme/slideshow.webp)
+Laydown lays PDF pages out on printing sheets. Give it a document, tell it what you are printing on, and it arranges
+the pages so they come out right after they are printed, folded and cut: two-up on A3, a saddle-stitched booklet, a
+sheet of labels. It runs on your own computer and uploads nothing.
 
-- **Your pages stay sharp.** Pages are embedded as vectors, never turned into pictures. What
-  comes out is exactly as crisp as what went in.
-- **It reads print files properly.** If your PDF has a trim box and bleed — the way a
-  print-ready export does — Laydown uses them. Ordinary PDFs work fine too.
-- **The preview is the real thing.** The sheets on screen are rendered from an actual
-  imposition, and the pink outlines are the cut lines that run used. It can't show you one thing
-  and print another.
-- **It tells you before the press does.** Margins that don't fit, a missing trim box, pages
-  getting shrunk — you hear about it while you can still fix it.
+## What you get
+
+- **Pages stay sharp.** Pages are placed as vectors, never turned into pictures. Text stays text.
+- **It reads print files properly.** If your PDF has a trim box and bleed, Laydown uses them and can carry the bleed
+  past the cut line. Ordinary PDFs work too.
+- **The preview is the sheet.** The preview is drawn from the real imposition, and the pink outlines are the cut
+  lines the job will use.
+- **It speaks up early.** Preflight warns about margins that don't fit, a missing trim box or pages being shrunk,
+  while you can still fix it.
+- **Booklets that fold right.** Saddle stitch or perfect binding, page order worked out for you, and creep
+  compensation for thicker booklets.
+- **Your marks, your way.** Crop, gap crop, registration, fold, perforation and collating marks, a colour bar, text
+  labels, and custom marks from any PDF.
+- **A command line too.** Impose or preflight a PDF from a script, with the same engine and presets.
+
+<p align="center">
+  <img src="assets/readme/app.png" width="100%" alt="The Laydown app showing a booklet imposed on press sheets, with the layout, booklet, creep and gutter settings" />
+</p>
 
 ## Install
 
-**Windows — Microsoft Store** — [Laydown - Print Layouts](https://apps.microsoft.com/search?query=Laydown%20Print%20Layouts): one click, signed, and it updates itself.
+- **[Microsoft Store](https://apps.microsoft.com/detail/9NK737K3435N)** (Windows 10 or 11, 64-bit): signed, updates
+  itself, and supports development. It is a one-time purchase after a 15-day free trial, with no subscription.
+- **[GitHub release](https://github.com/damt-xyz/laydown/releases/latest)**: free builds of the same open-source app.
 
-**Windows — download** — the portable `.zip` from
-[Releases](https://github.com/danielmevit/laydown/releases): unzip, run `Laydown.exe`
-(SmartScreen warns once — **More info → Run anyway**). Prefer a proper install? The `.msix` is
-signed with the project's own certificate, so Windows asks you to trust it once first — grab
-`Laydown-msix-signing.cer` from the same release and, in an **elevated** PowerShell:
+| Platform | Download |
+|----------|----------|
+| Windows 10/11, 64-bit | Portable `.zip` (unzip, run `Laydown.exe`) or `.msix` installer |
+| macOS 11+, Apple silicon or Intel | `.dmg` (`arm64` or `x86_64`), drag to Applications |
+| Linux, 64-bit (X11 or Wayland) | `.tar.gz` (extract, run `./laydown`) |
 
-```powershell
-Import-Certificate -FilePath .\Laydown-msix-signing.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
-Add-AppxPackage .\Laydown-<version>-windows-x64.msix
-```
-
-Skipping the trust step gets you error `0x800B010A`. It's one-time — releases share the same
-certificate. **64-bit only** — see the FAQ.
-
-**macOS** — download the `.dmg`, drag it to Applications. First launch is right-click → Open (the
-app isn't code-signed yet).
-
-**Linux** — download the `.tar.gz`, extract, run `./laydown`. No Python or Qt needed.
-
-**From source** — any platform:
-
-```bash
-git clone https://github.com/danielmevit/laydown.git
-cd laydown
-pip install -e .
-python -m laydown
-```
-
-The Windows and macOS builds aren't signed, so you'll get a "publisher unknown" warning the first
-time. On Windows that's **More info → Run anyway**. Signing costs money and isn't there yet.
+The GitHub builds are not code-signed, so Windows and macOS warn on the first run.
+[Install and uninstall](docs/user/install.md) covers the warnings, the `.msix` certificate step, first run and
+removal.
 
 ## How it works
 
-1. Open a PDF — button, `Ctrl+O`, or drag it onto the window.
+1. Open a PDF: the button, `Ctrl+O`, or drag it onto the window.
 2. Pick your sheet size and how many pages go on it.
-3. Look at the preview. That's your printed sheet.
-4. **Generate PDF** — send that to the printer.
+3. Check the preview. That is your printed sheet.
+4. Click **Generate PDF** and send the file to the printer.
 
-## What it does
+## Documentation
 
-**Layouts**
-- **N-up** — 1, 2, 4, 6, 8, 9 or 16 pages per sheet, or set rows × columns yourself.
-- **Booklets** — saddle stitch (nested and stapled through the fold) or perfect binding
-  (signatures folded separately and glued). The page order is worked out for you.
-- **Creep** — folded booklets push out at the open edge and lose margin on the inner pages;
-  Laydown can shift the pages to compensate.
-- **Right-to-left** binding, blank-page placement, gutters, page ranges.
-- **Turn pages to fit** — landscape artwork on a portrait sheet, without editing the file.
+- [Install and uninstall](docs/user/install.md)
+- [Features](docs/user/features.md)
+- [Using Laydown](docs/user/how-it-works.md)
+- [Command line](docs/user/command-line.md)
+- [FAQ](docs/user/faq.md)
 
-**Source pages**
-- Choose which box gets imposed — trim, bleed, crop or media.
-- Pull bleed past the cut line so a slightly-off cut still lands on ink.
-- Rotate, scale or reorder pages before they're laid out.
-
-**Marks**
-- Crop marks, gap crop marks (cuts that run right across the sheet), trim lines, registration
-  marks, fold marks, perforation marks, collating marks, a colour bar, and text labels.
-- **Custom marks** — point it at any PDF and it gets stamped on the sheet. Your own bull's-eye,
-  star target, or house colour bar.
-
-**Working with it**
-- Undo/redo, per-section reset, and presets you can save and reload for a repeat job.
-- Millimetres, centimetres, inches or points — your choice.
-- Preflight warnings before you export.
-
-## Requirements
-
-- **64-bit** Windows 10/11, macOS 11+, or a Linux desktop (X11 or Wayland)
-- Nothing else — the downloads include everything
-- Python 3.10+ only if you're running from source
-
-## FAQ
-
-**Does it upload my documents?** No. There's no network code in it at all. It opens your file,
-writes a new one, and that's the whole story.
-
-**Does it cost anything?** On the Microsoft Store it's a one-time purchase, with no subscription, and buying it
-supports development. The source code is open source under Apache-2.0, so you can also build it yourself for free.
-
-**Will my pages lose quality?** No. They're embedded as vectors, not re-rendered. Text stays
-text.
-
-**My PDF has bleed. Does that work?** Yes — that's rather the point. Laydown imposes the trim
-box by default and can carry your bleed past the cut line. If your PDF has no boxes, it uses the
-whole page.
-
-**What's "creep"?** When you nest folded sheets inside each other, the inner pages stick out
-further at the open edge. Trimming the stack flush takes more off them, so their margins end up
-narrower. Creep compensation nudges the pages to even that out. On a thin booklet you can ignore
-it.
-
-**Can it do work-and-turn?** Not yet. That's a press technique where both forms go on one plate,
-and getting it subtly wrong wastes plates and paper — so it stays out until someone who runs a
-press has checked it. See [ROADMAP.md](ROADMAP.md).
-
-**Is there a 32-bit Windows build?** No, and there can't be a sensible one: PyQt6 — the toolkit
-the interface is built on — only publishes 64-bit Windows packages. Building it for 32-bit would
-mean compiling Qt itself from source, which isn't something this project can support. If you're
-on a 32-bit machine, sorry — that one's not on us to fix.
+[All docs](docs/README.md) has the full list, including building from source.
 
 ## Contributing
 
-Issues and pull requests are welcome. The repo has notes for anyone (or anything) working on it:
-start at [`AGENTS.md`](AGENTS.md), then [`docs/ai/START_HERE.md`](docs/ai/START_HERE.md).
-[`ROADMAP.md`](ROADMAP.md) is what's next; [`CHANGELOG.md`](CHANGELOG.md) is what happened.
-
-```bash
-pip install -e ".[dev]"
-pytest                          # the full suite, no display needed
-python -m laydown --smoke    # end-to-end check, exits 0 or 1
-python -m laydown impose SRC.pdf -o OUT.pdf [--preset P.json] [--set TARGET=VALUE ...] [--force]
-python -m laydown preflight SRC.pdf [--preset ...] [--set ...] [--json]
-```
-
-The engine (`laydown/engine/`) doesn't import Qt, so it's testable on its own — and every
-setting the UI offers has to be one the engine actually honours, or the test suite fails. That's
-deliberate; there's a story behind it in [`docs/ai/DECISIONS.md`](docs/ai/DECISIONS.md).
-
-The headless CLI never loads Qt: exit 0 ok / 1 error / 2 blocked by a preflight error.
+- Issues and pull requests are welcome.
+- Every change needs passing tests and a [CHANGELOG](CHANGELOG.md) entry. The engine (`laydown/engine/`) must stay
+  free of Qt so it can be tested on its own.
+- [Build from source](docs/development/build-from-source.md) has the steps; project conventions are in
+  [AGENTS.md](AGENTS.md), and [ROADMAP.md](ROADMAP.md) is what's next.
 
 ## Development & AI disclosure
 
@@ -168,13 +103,3 @@ Prebuilt bundles that package PyMuPDF (GNU AGPL-3.0) and PyQt6 (GNU GPL-3.0) rem
 Made by **[damt.xyz](https://damt.xyz)** (freelance design & development).
 
 Provided "as is", without warranty. **Check your output before you commit a job to press.**
-
----
-
-<sub><b>Keywords:</b> pdf imposition · imposition software · n-up pdf · booklet printing · saddle
-stitch imposition · perfect binding imposition · pdf booklet maker · impose pdf pages · printers
-marks · crop marks pdf · bleed and trim · prepress software · open
-source imposition · Imposition Wizard alternative · Quite Imposing alternative · BookletCreator
-alternative · pdf to press sheet · signature imposition · page creep compensation · gang up
-printing · print shop tools · commercial printing software · pdf prepress · vector imposition ·
-2-up 4-up printing · Windows imposition software · macOS imposition · Linux imposition</sub>
