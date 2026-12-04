@@ -43,7 +43,10 @@ sheet of labels. It runs on your own computer and uploads nothing.
 - **A command line too.** Impose or preflight a PDF from a script, with the same engine and presets.
 
 <p align="center">
-  <img src="assets/readme/app.png" width="100%" alt="The Laydown app showing a booklet imposed on press sheets, with the layout, booklet, creep and gutter settings" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/app.png" />
+    <img src="assets/readme/app-light.png" width="100%" alt="The Laydown app showing a 16-page booklet imposed on press sheets, with the layout, booklet, creep and gutter settings" />
+  </picture>
 </p>
 
 ## Install
