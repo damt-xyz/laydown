@@ -13,7 +13,7 @@ authors = [
     {name = "damt.xyz", email = "support@damt.xyz"}
 ]
 classifiers = [
-    "License :: OSI Approved :: Apache Software License",
+    "License :: OSI Approved :: GNU Affero General Public License v3 (AGPLv3)",
 ]
 dependencies = [
     "PyQt6>=6.4.0",

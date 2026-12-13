@@ -3,7 +3,7 @@
 ## Does it cost anything?
 
 On the Microsoft Store it is a one-time purchase after a 15-day free trial, with no subscription and no ads, and
-buying it supports development. The GitHub downloads and the source code are free and open source under Apache-2.0.
+buying it supports development. The GitHub downloads and the source code are free and open source under AGPL-3.0.
 
 ## Does it upload my documents?
 
