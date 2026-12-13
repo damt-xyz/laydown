@@ -100,10 +100,10 @@ Throughout, a real person steers the work and decides what is released.
 
 ## License
 
-Laydown's source code is licensed under the [Apache License, Version 2.0](LICENSE) (see [NOTICE](NOTICE) and [LICENSING.md](LICENSING.md)).
+Laydown's source code is licensed under the [GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-only`; see [NOTICE](NOTICE) and [LICENSING.md](LICENSING.md)).
 Prebuilt bundles that package PyMuPDF (GNU AGPL-3.0) and PyQt6 (GNU GPL-3.0) remain subject to those libraries' licenses.
 
 Copyright © 2026 [damt.xyz](https://damt.xyz) and contributors. The license covers the code. It doesn't cover the Laydown and damt.xyz
-names and logos (Apache-2.0, section 6), so forks should use their own.
+names and logos, so forks should use their own.
 
 Provided "as is", without warranty. **Check your output before you commit a job to press.**

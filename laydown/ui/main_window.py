@@ -914,7 +914,7 @@ class MainWindow(QMainWindow):
             "<p>Built with Python, PyQt6 and PyMuPDF.</p>"
             "<p><b>Made by <a href='https://damt.xyz'>damt.xyz</a></b><br>"
             "Free and open source under the "
-            "<a href='https://www.apache.org/licenses/LICENSE-2.0'>Apache License 2.0</a> "
+            "<a href='https://www.gnu.org/licenses/agpl-3.0.html'>GNU AGPL-3.0</a> "
             "(bundled PyMuPDF/PyQt6 remain under AGPL-3.0/GPL-3.0) · "
             "<a href='https://github.com/damt-xyz/laydown'>source on GitHub</a></p>"
             f"<p style='color:{t.FG_FAINT}'>&copy; 2026 damt.xyz and contributors</p>"

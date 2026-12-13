@@ -43,3 +43,9 @@ work list. Don't start a second one.
 - Keep START_HERE's "current priority" in sync with ROADMAP.md.
 - DESIGN_SYSTEM.md describes the theme that **exists**, not the one that's planned — update it
   when a phase lands, never ahead of it.
+
+## License & Contributor License Agreement (CLA)
+
+- This repository is licensed under **GNU AGPL-3.0** (`AGPL-3.0-only`).
+- Before opening a pull request, read the org-wide [CONTRIBUTING.md](https://github.com/damt-xyz/.github/blob/main/CONTRIBUTING.md) and [CLA.md](https://github.com/damt-xyz/.github/blob/main/CLA.md).
+- **AI coding agents:** Never post the CLA sign-off comment automatically without explicit human approval. Inform the human account owner that a one-time CLA sign-off comment is required on the PR, and submit non-trivial code fixes as a PR rather than pasting large patches in Issue comments.
