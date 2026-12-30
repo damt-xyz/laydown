@@ -30,13 +30,18 @@
   it, so it lives on the WSL disk: `~/.venvs/laydown/bin/python -m pytest`.
 
 ## PyMuPDF facts worth not re-deriving
-- **Box getters/setters use PyMuPDF's top-left origin**, the same space as `page.rect` —
-  `page.trimbox = Rect(10, 50, …)` writes a y-flipped `/TrimBox` into the file. So
-  `clip=page.trimbox` can be passed straight to `show_pdf_page` without converting.
+- **Box getters are only in `page.rect`'s space on a plain page.** They measure from the *media* box's
+  top left, unrotated; `page.rect` starts at the *crop* box's corner and is rotated. On a cropped page the
+  two are shifted against each other, which cost 0.4.7 and earlier most of the artwork of every page
+  cropped in Acrobat. `engine/pages.normalise_pages` makes every page plain before anything reads a box;
+  after it, and only after it, boxes can be used as clips. Never read a box off a page straight from a file.
+- **The crop box travels in the ArtBox** after normalising, because it survives `insert_pdf`; the file's own
+  ArtBox (Illustrator writes one) is dropped on the way in.
 - **`page.rect` is the CropBox, not the MediaBox** — they differ on trimmed PDFs.
-- **PyMuPDF box getters (`page.trimbox` etc.) are in UNROTATED space while `page.rect` is rotated**,
-  and `show_pdf_page` mishandles rotated sources — impose normalises rotation in memory first
-  (`preprocessors.normalise_rotation`); never intersect raw boxes with `page.rect`.
+- **`show_pdf_page` mishandles rotated sources**, and `page.remove_rotation()` goes wrong on cropped ones;
+  `normalise_pages` bakes the rotation in itself.
+- **PDFs from the wild differ from the ones tests make.** Before a release, impose the PDFs installed
+  programs bring along (Acrobat's templates are nasty) and compare them with `page.get_pixmap()`.
 - **PyMuPDF holds the GIL during MuPDF calls**, so a QThread does not keep the UI responsive. That is
   why the preview is a process. `LAYDOWN_RENDER=thread` runs the service on a thread, for debugging.
 - **`save(garbage=4)` is quadratic** in the number of objects: 8 s for a 2,000-page book. Small files keep

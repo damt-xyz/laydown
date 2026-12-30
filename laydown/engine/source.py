@@ -12,16 +12,17 @@ layout does, so :func:`prepare_key` says which jobs can share one prepared docum
 
 import os
 from dataclasses import dataclass
-from typing import Hashable, List, Optional
+from typing import Hashable, List
 
 import fitz
 
 from laydown.engine.data_model import Project
+from laydown.engine.pages import PageFacts, normalise_pages
 from laydown.engine.preprocessors import (
-    apply_preprocessors, flatten_annotations_and_forms, make_bleed, normalise_rotation,
+    apply_preprocessors, flatten_annotations_and_forms, make_bleed,
 )
 
-IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".webp")
+IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp")  # what MuPDF reads
 #: Illustrator files saved with "Create PDF Compatible File" (the default) are PDFs.
 PDF_EXTENSIONS = (".pdf", ".ai")
 SUPPORTED_EXTENSIONS = PDF_EXTENSIONS + IMAGE_EXTENSIONS
@@ -126,30 +127,6 @@ def open_source(project: Project) -> fitz.Document:
     return doc
 
 
-@dataclass(frozen=True)
-class PageFacts:
-    """
-    What layout and preflight need to know about one page.
-
-    Reading boxes out of a large document costs more than all the arithmetic done with
-    them, and settings change far more often than pages do. The names match fitz.Page,
-    so anything that only reads boxes accepts either.
-    """
-    rect: fitz.Rect
-    mediabox: fitz.Rect
-    cropbox: fitz.Rect
-    trimbox: fitz.Rect
-    bleedbox: fitz.Rect
-    rotation: int = 0
-    rotation_matrix: Optional[fitz.Matrix] = None
-
-    @classmethod
-    def of(cls, page: fitz.Page) -> "PageFacts":
-        return cls(fitz.Rect(page.rect), page.mediabox, page.cropbox, page.trimbox,
-                   page.bleedbox, page.rotation,
-                   page.rotation_matrix if page.rotation else fitz.Matrix(1, 1))
-
-
 @dataclass
 class ExtraContent:
     """Annotations and form fields on one page of the input, before flattening."""
@@ -238,13 +215,14 @@ def prepare_document(project: Project, doc: fitz.Document) -> Prepared:
         if any(e.annotations or e.fields for e in extras):
             flatten_annotations_and_forms(doc)
 
-        replacement = apply_preprocessors(current, project.preprocessors, flatten=False)
+        # Before anything reads a box or places a page: rotated, cropped and offset pages
+        # all become plain ones.
+        normalise_pages(current)
+        replacement = apply_preprocessors(current, project.preprocessors, prepared=True)
         if replacement is not current:
             current.close()
             current = replacement
-        # Bake any /Rotate into the content before a box is read or a page placed —
-        # after the preprocessors, so the Rotate step is covered too.
-        normalise_rotation(current)
+        normalise_pages(current, crop_in_artbox=True)  # the Rotate step sets a flag again
         if project.source.make_bleed and project.source.bleed_mm > 0:
             replacement = make_bleed(current, project.source.box, project.source.bleed_mm)
             if replacement is not current:

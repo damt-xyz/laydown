@@ -116,9 +116,16 @@ def is_auto_grid(layout: LayoutSettings) -> bool:
             and not (layout.rows and layout.cols))
 
 
+#: Most rows or columns an automatic grid makes. A stray page a few points wide would
+#: otherwise be laid out a hundred thousand times on one sheet.
+MAX_ACROSS = 50
+
+
 def _count_across(space: float, size: float, gap: float) -> int:
+    if size <= 0:
+        return 0
     # The epsilon forgives rounding in the source: four 52.5 mm labels do fit 210 mm.
-    return max(0, int(math.floor((space + gap) / (size + gap) + 1e-3))) if size > 0 else 0
+    return min(MAX_ACROSS, max(0, int(math.floor((space + gap) / (size + gap) + 1e-3))))
 
 
 def layout_grid(
@@ -167,15 +174,13 @@ def layout_grid(
 
 # ── source boxes ─────────────────────────────────────
 
-def _raw_box(page: fitz.Page, which: SourceBox) -> fitz.Rect:
+def _raw_box(page, which: SourceBox) -> fitz.Rect:
     """
-    The requested box, in the page's visual (rotated) space.
+    The requested box in ``page.rect``'s space, where the page is actually seen.
 
-    PyMuPDF's box getters report UNROTATED coordinates while ``page.rect`` is the
-    rotated page, so on a /Rotate page the two live in different spaces and
-    intersecting them (``source_boxes`` does) silently crops artwork. Mapping
-    through ``rotation_matrix`` puts the box where the page is actually seen;
-    it is the identity for unrotated pages.
+    For :class:`~laydown.engine.pages.PageFacts` it already is. PyMuPDF's own getters
+    report unrotated coordinates measured from the media box, so for a bare fitz.Page the
+    crop's corner has to be taken off and the rotation put on.
     """
     if which == SourceBox.MEDIA:
         box = page.mediabox
@@ -185,10 +190,13 @@ def _raw_box(page: fitz.Page, which: SourceBox) -> fitz.Rect:
         box = page.bleedbox
     else:
         box = page.trimbox
+    if getattr(page, "normalised", False):
+        return box
 
-    if page.rotation:
-        box = box * page.rotation_matrix
-    return box
+    if which == SourceBox.MEDIA:
+        box = fitz.Rect(box.x0, 0, box.x1, box.height)
+    corner = page.cropbox.tl
+    return (box + (-corner.x, -corner.y, -corner.x, -corner.y)) * page.rotation_matrix
 
 
 def source_page_box(page, which: SourceBox) -> fitz.Rect:

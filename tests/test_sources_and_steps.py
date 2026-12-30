@@ -338,3 +338,59 @@ class TestPrepareKey:
         assert prepare_key(stepped(src, PreprocessorStep(PreprocessorType.ROTATE_PAGES))) != before
         os.utime(src, (1, 1))
         assert prepare_key(plain) != before
+
+
+class TestFilesFromTheWild:
+    """Found by imposing the PDFs that come with other programs."""
+
+    def test_a_crop_box_that_sticks_out_of_a_rotated_page(self, tmp_path, out_path):
+        path = str(tmp_path / "odd.pdf")
+        doc = fitz.open()
+        page = doc.new_page(width=612, height=792)
+        page.insert_text((250, 300), "PG001", fontsize=30)
+        doc.xref_set_key(page.xref, "CropBox", "[187.8 28.3 528.1 735.6004]")
+        doc.xref_set_key(page.xref, "TrimBox", "[-40 -40 700 900]")
+        doc.xref_set_key(page.xref, "Rotate", "270")
+        doc.save(path)
+        impose_detailed(Project(source_pdf_path=path), out_path())
+        with fitz.open(out_path()) as out:
+            assert "PG001" in out[0].get_text()
+
+    def test_a_tiny_page_does_not_fill_a_sheet_with_thousands(self, tmp_path):
+        import time
+        from laydown.engine.geometry import MAX_ACROSS
+        from laydown.engine.impose import Job
+        path = str(tmp_path / "tiny.pdf")
+        doc = fitz.open()
+        doc.new_page(width=4, height=4)
+        doc.save(path)
+        project = Project(source_pdf_path=path)
+        project.layout = LayoutSettings(layout_type=LayoutType.STEP_REPEAT, nup=0)
+        started = time.perf_counter()
+        with prepare(project) as prepared:
+            job = Job(project, prepared)
+            job.draw_sheet(0, fitz.open())
+        assert len(job.plan[0].placements) == MAX_ACROSS ** 2
+        assert time.perf_counter() - started < 15
+
+    def test_repeats_land_exactly_where_the_plan_says(self, tmp_path, out_path):
+        # After the first, copies are the same drawing shifted. All of them must be there,
+        # each in its own place, bleed included.
+        src = make_source_pdf(str(tmp_path / "card.pdf"), n_pages=2, w_mm=95, h_mm=65,
+                              trim_inset_mm=5, bleed_mm=3)
+        project = Project(source_pdf_path=src, source=SourceSettings(bleed_mm=3))
+        project.layout = LayoutSettings(layout_type=LayoutType.STEP_REPEAT, nup=0,
+                                        double_sided=True, gutter_h_mm=6, gutter_v_mm=6)
+        result = impose_detailed(project, out_path())
+        with fitz.open(out_path()) as out:
+            for side in range(2):
+                spots = [fitz.Rect(w[:4]) for w in out[side].get_text("words")
+                         if w[4] == page_token(side + 1)]
+                assert len(spots) == len(result.placed[side]) > 4
+                for page in result.placed[side]:
+                    middle = (page.trim.tl + page.trim.br) / 2
+                    # The token's middle is a few points off the page's, in whichever
+                    # direction the page was turned.
+                    near = [r for r in spots if abs((r.x0 + r.x1) / 2 - middle.x) < 9
+                            and abs((r.y0 + r.y1) / 2 - middle.y) < 9]
+                    assert len(near) == 1

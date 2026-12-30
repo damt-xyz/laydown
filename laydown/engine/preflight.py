@@ -29,10 +29,11 @@ from laydown.engine.data_model import (
     BookletMode, LayoutType, MarkType, PageScaling, Project, SourceBox,
 )
 from laydown.engine.geometry import (
-    bleed_caps, cell_grid, grid_for, is_auto_grid, source_boxes,
+    bleed_caps, cell_grid, grid_for, is_auto_grid, source_boxes, source_page_box,
 )
 from laydown.engine.inspection import MIN_IMAGE_DPI, PageInk
-from laydown.engine.source import ExtraContent, PageFacts, Prepared, prepare_document
+from laydown.engine.pages import PageFacts
+from laydown.engine.source import ExtraContent, Prepared, prepare_document
 from laydown.engine.utils import is_network_path, parse_page_range, pt_to_mm
 
 
@@ -302,38 +303,9 @@ def _inspect_prepared(
     return findings
 
 
-def _raw_box(page, which: SourceBox) -> fitz.Rect:
-    if which == SourceBox.MEDIA:
-        return page.mediabox
-    if which == SourceBox.CROP:
-        return page.cropbox
-    if which == SourceBox.BLEED:
-        return page.bleedbox
-    return page.trimbox
-
-
-def _box_as_rendered(page, box: fitz.Rect) -> fitz.Rect:
-    """
-    A raw PDF box moved into the space the page renders in — page.rect's.
-
-    The box getters report /Rotate-unrotated coordinates while page.rect is the
-    turned page, so comparing them directly answers the wrong question on a
-    rotated page. page.rect is exactly the cropbox pushed through
-    page.rotation_matrix and shifted to the origin, so the same trip puts a raw
-    box alongside it.
-    """
-    m = page.rotation_matrix
-    crop = page.cropbox * m
-    dx = page.rect.x0 - crop.x0
-    dy = page.rect.y0 - crop.y0
-    r = box * m
-    return fitz.Rect(r.x0 + dx, r.y0 + dy, r.x1 + dx, r.y1 + dy)
-
-
-def _available_bleed_mm(page, which: SourceBox) -> float:
+def _available_bleed_mm(page: PageFacts, which: SourceBox) -> float:
     """How much artwork exists beyond the imposed box, on its tightest side."""
-    r = page.rect
-    p = _box_as_rendered(page, _raw_box(page, which))
+    r, p = page.rect, source_page_box(page, which)
     return pt_to_mm(min(p.x0 - r.x0, r.x1 - p.x1, p.y0 - r.y0, r.y1 - p.y1))
 
 
@@ -377,7 +349,8 @@ def _check_pages(
                 "page outwards to fill it.",
             ))
 
-    sizes = {(round(p.rect.width, 1), round(p.rect.height, 1)) for p in pages}
+    finished = [source_page_box(p, project.source.box) for p in pages]
+    sizes = {(round(b.width, 1), round(b.height, 1)) for b in finished}
     if len(sizes) > 1:
         findings.append(Finding(
             Severity.WARNING,

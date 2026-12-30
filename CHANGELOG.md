@@ -8,6 +8,17 @@ All notable changes to Laydown (formerly PressReady) are documented here.
 
 A much faster preview, layouts for cards, labels and tickets, and a proper first start.
 
+### Wrong output, fixed
+
+- **Pages cropped in Acrobat (or any program that sets a crop box) lost most of their artwork, without a
+  warning.** Only the part that happened to overlap was printed; if such a page was also rotated, the job
+  failed. Every combination of crop, rotation and page origin is now compared pixel by pixel with what a
+  PDF reader shows (`tests/test_page_space.py`). **0.4.7 and earlier are affected**: check jobs made from
+  cropped PDFs.
+- **Crop marks no longer print on the neighbouring page** when the gutter is narrower than the marks.
+- **Booklets with different left and right margins** had their fold in a different place on the back.
+- **Bleed was cut off next to a neighbour even with bare paper in between.**
+
 ### Faster and steadier
 
 - **The preview draws only what is on screen, in a process of its own.** Measured on the same files and
@@ -70,9 +81,6 @@ A much faster preview, layouts for cards, labels and tickets, and a proper first
 - **Changing a mark or a page step did nothing visible.** The new crop-mark length was used by the export,
   but the preview, preflight and undo never heard about it.
 - **Reset put the value back but left the old number in the field.**
-- **Crop marks no longer print on the neighbouring page** when the gutter is narrower than the marks.
-- **Booklets with different left and right margins** had their fold in a different place on the back.
-- **Bleed was cut off next to a neighbour even with bare paper in between.**
 - **Show Page Tops** ignored rotation; it now points at the page's real top edge.
 - The display unit was saved but never read; keyboard focus was never visible; scrolling the settings with
   the mouse wheel changed the values under the pointer; settings that were hidden still shaped the job.

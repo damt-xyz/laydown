@@ -41,7 +41,8 @@ once all platforms pass (no partial releases). The website deploys from `main`.
 
 ## Layout of the work
 - `laydown/engine/` — **no Qt imports**, that's what makes it testable.
-  `source.py` (files in, one clean document out) → `geometry.py` (the plan: what goes where) →
+  `source.py` (files in, one clean document out; `pages.py` puts every page into one coordinate
+  system) → `geometry.py` (the plan: what goes where) →
   `impose.py` (`Job`: draws any one side) → `marks.py`. Beside them `preprocessors.py`,
   `preflight.py`, `inspection.py` (images and fonts), `capabilities.py`, and `service.py`, the
   process the window talks to.

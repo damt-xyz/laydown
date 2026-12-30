@@ -21,6 +21,7 @@ from laydown.engine.data_model import (
     SourceBox,
     SplitDirection,
 )
+from laydown.engine.pages import PageFacts, normalise_pages, set_box
 from laydown.engine.utils import mm_to_pt
 
 
@@ -55,17 +56,19 @@ def flatten_annotations_and_forms(doc: fitz.Document) -> None:
 def apply_preprocessors(
     doc: fitz.Document,
     steps: List[PreprocessorStep],
-    flatten: bool = True,
+    prepared: bool = False,
 ) -> fitz.Document:
     """
     Apply a chain of preprocessor steps to *doc*. Annotations and form fields are
-    flattened first unless the caller has already dealt with them (*flatten*).
+    flattened and the pages normalised first, unless the caller has done so (*prepared*).
 
     Raises ValueError if a step is configured with something that can't be applied —
     a preprocessor must never quietly do nothing.
     """
-    if flatten:
+    if not prepared:
         flatten_annotations_and_forms(doc)
+        if any(step.enabled for step in steps):
+            normalise_pages(doc)
 
     current = doc
     ours = False  # whether `current` is an intermediate we must close on replacement
@@ -103,41 +106,6 @@ def apply_preprocessors(
     return current
 
 
-def normalise_rotation(doc: fitz.Document) -> None:
-    """
-    Bake every page's /Rotate into its content stream, in place.
-
-    A rotated page is a trap twice over: PyMuPDF's box getters report UNROTATED
-    coordinates while ``page.rect`` is the rotated (visual) page, and
-    ``show_pdf_page`` mishandles rotated source pages — together they silently
-    crop artwork. After this call every page has rotation 0 and its boxes
-    describe the visual page, so boxes and placement can be reasoned about in
-    one space.
-
-    ``remove_rotation`` resets the Trim/Bleed/Art boxes to the full page, so each
-    box is captured first in visual coordinates (``box * page.rotation_matrix``)
-    and set again afterwards. A box that already covered the whole page is left
-    alone — that is the default the reset produced.
-
-    In-memory only: the caller's document object changes, the file on disk never
-    does (nothing here saves).
-    """
-    for page in doc:
-        if page.rotation == 0:
-            continue
-        visual_rect = fitz.Rect(page.rect)
-        boxes = {}
-        for name in ("cropbox", "trimbox", "bleedbox", "artbox"):
-            box = getattr(page, name)
-            if not box.is_empty:
-                boxes[name] = box * page.rotation_matrix
-        page.remove_rotation()
-        for name, box in boxes.items():
-            if box.is_empty or box == visual_rect:
-                continue
-            getattr(page, f"set_{name}")(box)
-
-
 def _rotate(doc: fitz.Document, angle: RotateAngle) -> None:
     for page in doc:
         page.set_rotation((page.rotation + angle.value) % 360)
@@ -157,12 +125,8 @@ def _scale(doc: fitz.Document, factor: float) -> fitz.Document:
     if factor == 1.0:
         return doc
 
-    # A rotated page's boxes are reported in unrotated coordinates while
-    # page.rect is the rotated page, and show_pdf_page mishandles rotated
-    # sources — re-placing one would mis-scale its boxes and crop artwork.
-    # Normalise first, whether the rotation came from the source file or an
-    # earlier Rotate step. In place, which a step is allowed to do.
-    normalise_rotation(doc)
+    # An earlier Rotate step leaves a flag that show_pdf_page mishandles.
+    normalise_pages(doc, crop_in_artbox=True)
 
     out = fitz.open()
     for page in doc:
@@ -251,7 +215,7 @@ def _split(doc: fitz.Document, direction: SplitDirection) -> fitz.Document:
     Bleed is kept on all four sides. Along the cut it is the start of the other half,
     which is exactly what a spread that runs through the fold should bleed with.
     """
-    normalise_rotation(doc)
+    normalise_pages(doc, crop_in_artbox=True)
     out = fitz.open()
     for page in doc:
         trim = page.trimbox & page.rect
@@ -297,7 +261,7 @@ def _resize(doc: fitz.Document, width_mm: float, height_mm: float) -> fitz.Docum
     """
     if width_mm <= 0 or height_mm <= 0:
         raise ValueError(f"Page size must be greater than 0, got {width_mm} x {height_mm} mm")
-    normalise_rotation(doc)
+    normalise_pages(doc, crop_in_artbox=True)
     width, height = mm_to_pt(width_mm), mm_to_pt(height_mm)
     out = fitz.open()
     for page in doc:
@@ -341,16 +305,16 @@ def _insert_blanks(doc: fitz.Document, where: str) -> None:
         if not 0 <= position <= n:
             raise ValueError(
                 f"Cannot add a blank after page {position}: this document has {n} pages")
+    normalise_pages(doc, crop_in_artbox=True)
     for position in positions:
         like = doc[max(0, position - 1)]
-        media, trim, crop = like.mediabox, like.trimbox, like.cropbox
-        rotation = like.rotation
+        media, trim, shown = like.rect, like.trimbox, like.artbox
         doc.new_page(pno=position if position < n else -1,
                      width=media.width, height=media.height)
         blank = doc[position]
-        if trim != crop:
-            blank.set_trimbox(trim & blank.rect)
-        blank.set_rotation(rotation)
+        for name, box in (("trimbox", trim), ("artbox", shown)):
+            if box != blank.rect:
+                set_box(blank, name, box)
 
 
 # ── making bleed ─────────────────────────────────────
@@ -375,12 +339,12 @@ def make_bleed(doc: fitz.Document, box: SourceBox, bleed_mm: float) -> fitz.Docu
     is reflected in each of its edges and corners, so colours, photos and patterns run
     on seamlessly past the cut. It is the same vector artwork drawn again mirrored.
     """
-    from laydown.engine.geometry import source_page_box  # geometry needs nothing from here
+    from laydown.engine.geometry import source_page_box
 
     bleed = mm_to_pt(bleed_mm)
     lacking = []
     for page in doc:
-        finished, have = source_page_box(page, box), page.rect
+        finished, have = source_page_box(PageFacts.of(page), box), page.rect
         lacking.append(min(finished.x0 - have.x0, finished.y0 - have.y0,
                            have.x1 - finished.x1, have.y1 - finished.y1) < bleed - 0.05)
     if not any(lacking):
@@ -391,7 +355,7 @@ def make_bleed(doc: fitz.Document, box: SourceBox, bleed_mm: float) -> fitz.Docu
         if not short:
             out.insert_pdf(doc, from_page=page.number, to_page=page.number, final=False)
             continue
-        finished = source_page_box(page, box)
+        finished = source_page_box(PageFacts.of(page), box)
         w, h = finished.width, finished.height
         new = out.new_page(width=w + 2 * bleed, height=h + 2 * bleed)
         centre = fitz.Rect(bleed, bleed, bleed + w, bleed + h)
@@ -410,6 +374,5 @@ def make_bleed(doc: fitz.Document, box: SourceBox, bleed_mm: float) -> fitz.Docu
             for sx, tx in xs for sy, ty in ys if (sx, sy) != (1, 1)), under=True)
         new.set_trimbox(centre & new.rect)
         new.set_bleedbox(new.rect)
-        if box == SourceBox.CROP:
-            new.set_cropbox(centre & new.rect)
+        new.set_artbox(centre & new.rect)  # carries the crop; see engine/pages.py
     return out

@@ -13,7 +13,7 @@ one sheet. Export draws them all; the preview draws the ones on screen. Both go 
 import os
 import tempfile
 from dataclasses import dataclass, field
-from typing import Callable, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Tuple
 
 import fitz
 
@@ -34,6 +34,7 @@ from laydown.engine.geometry import (
     source_page_box,
 )
 from laydown.engine.marks import draw_marks
+from laydown.engine.preprocessors import append_content
 from laydown.engine.source import Prepared, prepare
 from laydown.engine.utils import parse_page_range
 
@@ -149,13 +150,29 @@ class Job:
         sheet = self.plan[index]
         page = out_doc.new_page(width=self.sheet_w, height=self.sheet_h)
         placed: List[PlacedPage] = []
+        # A sheet of cards is one picture many times over. Placing it afresh each time
+        # costs more the more there are; after the first, it is only drawn again shifted.
+        drawn: Dict[tuple, Tuple[str, fitz.Rect]] = {}
+        repeats: List[str] = []
         for page_index, clip, target, info in self.place(index):
-            if min(clip.width, clip.height, target.width, target.height) > 0:
-                page.show_pdf_page(
-                    target, self.prepared.doc, page_index,
-                    clip=clip, rotate=info.rotate, keep_proportion=True, overlay=True,
-                )
             placed.append(info)
+            if min(clip.width, clip.height, target.width, target.height) <= 0:
+                continue
+            key = (page_index, info.rotate, round(target.width, 3), round(target.height, 3),
+                   *(round(v, 3) for v in clip))
+            if key in drawn:
+                name, first = drawn[key]
+                repeats.append(f"q 1 0 0 1 {target.x0 - first.x0:.4f} "
+                               f"{first.y0 - target.y0:.4f} cm /{name} Do Q")
+                continue
+            page.show_pdf_page(
+                target, self.prepared.doc, page_index,
+                clip=clip, rotate=info.rotate, keep_proportion=True, overlay=True,
+            )
+            # show_pdf_page names the page's forms fzFrm0, fzFrm1 … in order.
+            drawn[key] = (f"fzFrm{len(drawn)}", target)
+        if repeats:
+            append_content(page, " ".join(repeats))
 
         ml, mr, mt, mb = margins_pt(self.project)
         if sheet.side == "Back":
