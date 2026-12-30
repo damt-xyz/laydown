@@ -23,6 +23,7 @@ import fitz
 
 from laydown.engine.utils import is_network_path, mm_to_pt
 from laydown.engine.data_model import MarkItem, MarkType
+from laydown.engine.preprocessors import append_content
 
 # Defaults
 _CROP_LEN_MM = 5.0
@@ -71,14 +72,7 @@ def _flush_registration(page: fitz.Page, ops: List[str]) -> None:
     # streams are PDF y-up, so the whole stream is flipped once, here, and
     # every operator inside keeps top-left coordinates.
     stream = f"q 1 0 0 -1 0 {_n(page.rect.height)} cm " + " ".join(ops) + " Q"
-    doc = page.parent
-    xref = doc.get_new_xref()
-    doc.update_object(xref, "<<>>")
-    doc.update_stream(xref, stream.encode())
-    doc.xref_set_key(
-        page.xref, "Contents",
-        "[" + " ".join(f"{x} 0 R" for x in page.get_contents() + [xref]) + "]",
-    )
+    append_content(page, stream)
 
 
 def _reg_line(

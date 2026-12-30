@@ -4,6 +4,10 @@ Imposition engine — renders a sheet plan into an output PDF.
 Uses PyMuPDF show_pdf_page for vector-quality placement (zero rasterization).
 Layout decisions live in :mod:`laydown.engine.geometry`; this module only turns
 the plan it produces into pages.
+
+:class:`Job` is the engine opened up: a prepared source plus its plan, able to draw any
+one sheet. Export draws them all; the preview draws the ones on screen. Both go through
+:meth:`Job.draw_sheet`, so what is on screen is what gets printed.
 """
 
 import os
@@ -13,23 +17,34 @@ from typing import Callable, List, Optional, Tuple
 
 import fitz
 
-from laydown.engine.data_model import Project
+from laydown.engine.data_model import LayoutType, Project
 from laydown.engine.geometry import (
     Sheet,
     bleed_caps,
     booklet_page_order,  # re-exported: callers import it from here
     clamped_clip,
+    is_auto_grid,
+    largest_page,
+    layout_grid,
     margins_pt,
     place_page,
     sheet_plan,
     sheet_size_pt,
     source_boxes,
+    source_page_box,
 )
 from laydown.engine.marks import draw_marks
-from laydown.engine.preprocessors import apply_preprocessors, normalise_rotation
+from laydown.engine.source import Prepared, prepare
 from laydown.engine.utils import parse_page_range
 
-__all__ = ["impose", "impose_to_temp", "booklet_page_order", "ImposeResult", "PlacedPage"]
+__all__ = [
+    "impose", "impose_detailed", "impose_to_temp", "booklet_page_order",
+    "ImposeResult", "Job", "PlacedPage",
+]
+
+#: Above this many objects, comparing them all for duplicates costs more than it saves:
+#: MuPDF checks every pair, so a 2000-page book spent 8 s of a 14 s export on it.
+_DEDUPLICATE_UP_TO = 12_000
 
 
 @dataclass(frozen=True)
@@ -37,6 +52,8 @@ class PlacedPage:
     """Where one source page actually ended up on a sheet."""
     trim: fitz.Rect      # the cut line on the sheet — not the cell, which may be larger
     page_number: int     # 1-based, in the document as the preprocessors left it
+    rotate: int = 0      # how far it was turned, anticlockwise
+    scale: float = 1.0   # printed size / original size
 
 
 @dataclass(frozen=True)
@@ -52,8 +69,139 @@ class ImposeResult:
     placed: List[List[PlacedPage]] = field(default_factory=list)
 
 
+class Job:
+    """
+    A project bound to its prepared source: planned once, drawn sheet by sheet.
+
+    The prepared source is borrowed, not owned — the preview keeps one across many
+    settings changes — so whoever prepared it closes it.
+    """
+
+    def __init__(self, project: Project, prepared: Prepared):
+        self.project = project
+        self.prepared = prepared
+        total = len(prepared)
+        expr = project.layout.page_range.strip()
+        self.page_indices = parse_page_range(expr, total) if expr else list(range(total))
+        self.page_size = self._finished_size() if is_auto_grid(project.layout) else None
+        self.plan: List[Sheet] = sheet_plan(project, self.page_indices, self.page_size)
+        self.sheet_w, self.sheet_h = sheet_size_pt(project)
+        paths = project.source_paths()
+        name = os.path.basename(paths[0]) if paths else ""
+        self.source_name = f"{name} + {len(paths) - 1} more" if len(paths) > 1 else name
+        self.layout_info = self._describe_layout()
+
+    def _finished_size(self) -> Optional[Tuple[float, float]]:
+        boxes = [source_page_box(self.prepared.facts[i], self.project.source.box)
+                 for i in self.page_indices]
+        return largest_page([(b.width, b.height) for b in boxes])
+
+    def _describe_layout(self) -> str:
+        layout, preset = self.project.layout, self.project.sheet.preset
+        if layout.layout_type == LayoutType.BOOKLET:
+            return f"Booklet on {preset}"
+        count = len(layout_grid(self.project, self.page_size).cells)
+        if layout.layout_type == LayoutType.NUP:
+            return f"{count}-Up on {preset}"
+        return f"{layout.layout_type.value}, {count} per sheet on {preset}"
+
+    def __len__(self) -> int:
+        """Printed sides, which is pages in the output."""
+        return len(self.plan)
+
+    def place(self, index: int) -> List[Tuple[int, fitz.Rect, fitz.Rect, PlacedPage]]:
+        """
+        Exactly where each page of a side goes: (page index, clip, target, placed).
+        """
+        project, sheet = self.project, self.plan[index]
+        allow_rotate = project.layout.auto_rotate or sheet.turned_pages
+        result = []
+        for placement in sheet.placements:
+            place, clip = source_boxes(self.prepared.facts[placement.page_index], project.source)
+
+            def fit(area: fitz.Rect):
+                return place_page(
+                    placement.cell, place, area, allow_rotate=allow_rotate,
+                    scaling=project.layout.scaling,
+                    turn=placement.turn, sideways=placement.sideways)
+
+            target, trim, rotate = fit(clip)
+            # Bleed is welcome on bare paper, but never over a neighbour's live area or
+            # across a booklet fold. Each side is capped in sheet space and the clip
+            # shrinks to match; the place box stays put, so the trim (and the marks that
+            # follow it) do not move. The caps apply with no bleed too: there the clip
+            # starts equal to the place box, and a negative fold cap — creep pushed the
+            # trim past the fold — is the only thing that can cut in.
+            clamped = clamped_clip(
+                place, clip, trim, rotate, bleed_caps(project, sheet, placement, trim))
+            if clamped != clip:
+                clip = clamped
+                target, trim, rotate = fit(clip)
+            width = place.width if rotate % 180 == 0 else place.height
+            result.append((placement.page_index, clip, target, PlacedPage(
+                trim=trim, page_number=placement.page_index + 1, rotate=rotate,
+                scale=trim.width / width if width else 1.0)))
+        return result
+
+    def draw_sheet(self, index: int, out_doc: fitz.Document) -> List[PlacedPage]:
+        """Append one finished side to *out_doc*: artwork, then marks."""
+        sheet = self.plan[index]
+        page = out_doc.new_page(width=self.sheet_w, height=self.sheet_h)
+        placed: List[PlacedPage] = []
+        for page_index, clip, target, info in self.place(index):
+            if min(clip.width, clip.height, target.width, target.height) > 0:
+                page.show_pdf_page(
+                    target, self.prepared.doc, page_index,
+                    clip=clip, rotate=info.rotate, keep_proportion=True, overlay=True,
+                )
+            placed.append(info)
+
+        ml, mr, mt, mb = margins_pt(self.project)
+        if sheet.side == "Back":
+            ml, mr = mr, ml  # seen from behind
+        side = f" — {sheet.side}" if sheet.side else ""
+        # Marks follow the trim rects, not the cells: a page whose proportions differ
+        # from its cell is letterboxed inside it, and crop marks drawn on the cell would
+        # sit off the page edge.
+        draw_marks(
+            page, self.project.marks, [p.trim for p in placed],
+            self.sheet_w, self.sheet_h, ml, mr, mt, mb,
+            sheet_num=sheet.number, total_sheets=sheet.total,
+            filename=self.source_name,
+            layout_info=self.layout_info + side,
+            fold_x=sheet.fold_x,
+        )
+        return placed
+
+    def write(
+        self,
+        output_path: str,
+        progress_callback: Optional[Callable[[int, int], None]] = None,
+    ) -> ImposeResult:
+        """Draw every side and save the result."""
+        out_doc = fitz.open()
+        placed: List[List[PlacedPage]] = []
+        try:
+            for index in range(len(self.plan)):
+                if progress_callback:
+                    progress_callback(index, len(self.plan))
+                placed.append(self.draw_sheet(index, out_doc))
+            if progress_callback:
+                progress_callback(len(self.plan), len(self.plan))
+            out_doc.set_metadata({
+                "title": os.path.splitext(self.source_name)[0],
+                "producer": "Laydown", "creator": "Laydown",
+            })
+            # Object streams stay off: they need PDF 1.5, and older RIPs do not read it.
+            small = out_doc.xref_length() <= _DEDUPLICATE_UP_TO
+            out_doc.save(output_path, garbage=4 if small else 2, deflate=True)
+        finally:
+            out_doc.close()
+        return ImposeResult(sheets=len(self.plan), placed=placed)
+
+
 # ──────────────────────────────────────────────────────
-#  Imposition entry point
+#  Imposition entry points
 # ──────────────────────────────────────────────────────
 
 
@@ -76,32 +224,8 @@ def impose_detailed(
     progress_callback: Optional[Callable[[int, int], None]] = None,
 ) -> ImposeResult:
     """As :func:`impose`, but also reports the placement geometry it used."""
-    if not project.source_pdf_path:
-        raise ValueError("No source PDF set")
-
-    src_doc = fitz.open(project.source_pdf_path)
-    try:
-        if len(src_doc) == 0:
-            raise ValueError("Source PDF has no pages")
-
-        # May hand back a different document (see apply_preprocessors' contract).
-        work_doc = apply_preprocessors(src_doc, project.preprocessors)
-        # Bake any /Rotate into the content stream before a box is read or a page
-        # placed — after the preprocessors, so the Rotate preprocessor is covered
-        # too. In-memory only; the source file on disk is never touched.
-        normalise_rotation(work_doc)
-        try:
-            expr = project.layout.page_range.strip()
-            page_indices = (
-                parse_page_range(expr, len(work_doc)) if expr else list(range(len(work_doc)))
-            )
-            plan = sheet_plan(project, page_indices)
-            return _render(project, work_doc, plan, output_path, progress_callback)
-        finally:
-            if work_doc is not src_doc:
-                work_doc.close()
-    finally:
-        src_doc.close()
+    with prepare(project) as prepared:
+        return Job(project, prepared).write(output_path, progress_callback)
 
 
 def impose_to_temp(
@@ -124,95 +248,3 @@ def impose_to_temp(
         except OSError:
             pass
         raise
-
-
-# ──────────────────────────────────────────────────────
-#  Rendering the plan
-# ──────────────────────────────────────────────────────
-
-
-def _layout_info(project: Project, sheet: Sheet) -> str:
-    preset = project.sheet.preset
-    if sheet.side:
-        return f"Booklet on {preset} — {sheet.side}"
-    from laydown.engine.geometry import grid_for
-    cols, rows = grid_for(project.layout)
-    return f"{cols * rows}-Up on {preset}"
-
-
-def _render(
-    project: Project,
-    src_doc: fitz.Document,
-    plan: List[Sheet],
-    output_path: str,
-    progress_callback: Optional[Callable],
-) -> ImposeResult:
-    sheet_w, sheet_h = sheet_size_pt(project)
-    ml, mr, mt, mb = margins_pt(project)
-    filename = os.path.basename(project.source_pdf_path)
-    out_doc = fitz.open()
-    placed: List[List[PlacedPage]] = []
-
-    try:
-        for si, sheet in enumerate(plan):
-            if progress_callback:
-                progress_callback(si, len(plan))
-
-            page = out_doc.new_page(width=sheet_w, height=sheet_h)
-            trim_rects: List[fitz.Rect] = []
-            on_this_sheet: List[PlacedPage] = []
-
-            for placement in sheet.placements:
-                src_page = src_doc[placement.page_index]
-                place, clip = source_boxes(src_page, project.source)
-                target, trim, rotate = place_page(
-                    placement.cell, place, clip,
-                    allow_rotate=project.layout.auto_rotate,
-                    scaling=project.layout.scaling,
-                )
-                # Bleed is welcome on bare paper, but never over a
-                # neighbour's live area or across a booklet fold. Each
-                # side is capped in sheet space and the clip shrinks to
-                # match; the place box stays put, so the trim (and the
-                # marks that follow it) do not move. The caps apply with
-                # no bleed too: there the clip starts equal to the place
-                # box, and a negative fold cap — creep pushed the trim
-                # past the fold — is the only thing that can cut in.
-                caps = bleed_caps(project, sheet, placement.cell, trim)
-                clamped = clamped_clip(place, clip, trim, rotate, caps)
-                if clamped != clip:
-                    clip = clamped
-                    target, trim, rotate = place_page(
-                        placement.cell, place, clip,
-                        allow_rotate=project.layout.auto_rotate,
-                        scaling=project.layout.scaling,
-                    )
-
-                if clip.width > 0 and clip.height > 0 and target.width > 0 and target.height > 0:
-                    page.show_pdf_page(
-                        target, src_doc, placement.page_index,
-                        clip=clip, rotate=rotate, keep_proportion=True, overlay=True,
-                    )
-                # Marks follow the trim rect, not the cell: a page whose proportions
-                # differ from the cell is letterboxed inside it, and crop marks drawn
-                # on the cell would sit off the page edge.
-                trim_rects.append(trim)
-                on_this_sheet.append(PlacedPage(trim=trim, page_number=placement.page_index + 1))
-
-            draw_marks(
-                page, project.marks, trim_rects,
-                sheet_w, sheet_h, ml, mr, mt, mb,
-                sheet_num=sheet.number, total_sheets=sheet.total,
-                filename=filename,
-                layout_info=_layout_info(project, sheet),
-                fold_x=sheet.fold_x,
-            )
-            placed.append(on_this_sheet)
-
-        if progress_callback:
-            progress_callback(len(plan), len(plan))
-
-        out_doc.save(output_path, garbage=4, deflate=True)
-    finally:
-        out_doc.close()
-    return ImposeResult(sheets=len(plan), placed=placed)

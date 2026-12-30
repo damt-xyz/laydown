@@ -35,11 +35,15 @@ from laydown.engine.data_model import MarkType, PreprocessorType, Project
 
 # Settings the engine reads and acts on. The UI may offer these.
 HONOURED: Set[str] = {
+    # Input files — engine/source.open_source
     "source_pdf_path",
+    "extra_source_paths",
+    "source_passwords",
 
     # Source pages — engine/geometry.source_boxes
     "source.box",
     "source.bleed_mm",
+    "source.make_bleed",
 
     # Preprocessors — engine/preprocessors.apply_preprocessors
     "preprocessors",
@@ -49,6 +53,8 @@ HONOURED: Set[str] = {
     "layout.nup",
     "layout.rows",
     "layout.cols",
+    "layout.double_sided",
+    "layout.sheet_turn",
     "layout.auto_rotate",
     "layout.scaling",
     "layout.booklet_mode",
@@ -167,37 +173,39 @@ MARK_NOT_IMPLEMENTED: Dict[MarkType, Set[str]] = {
 }
 
 
+_STEP_FIELDS = (
+    "rotate_angle", "scale_factor", "page_order", "split_direction", "copies",
+    "resize_width_mm", "resize_height_mm", "blank_after",
+)
+
+# What each implemented step reads beyond "type" and "enabled".
+_STEP_READS: Dict[PreprocessorType, Set[str]] = {
+    PreprocessorType.ROTATE_PAGES: {"rotate_angle"},
+    PreprocessorType.SCALE_PAGES: {"scale_factor"},
+    PreprocessorType.REORDER_PAGES: {"page_order"},
+    PreprocessorType.SPLIT_PAGES: {"split_direction"},
+    PreprocessorType.CLONE_PAGES: {"copies"},
+    PreprocessorType.RESIZE_PAGES: {"resize_width_mm", "resize_height_mm"},
+    PreprocessorType.INSERT_BLANKS: {"blank_after"},
+}
+
+# The remaining types are declared in the model but the pipeline rejects them with a
+# ValueError rather than silently running them, so not even "type" is honoured —
+# enabled is still read before the dispatch.
+_STEPS_NOT_IMPLEMENTED = (
+    PreprocessorType.N_PLUS_1_PAGES, PreprocessorType.SHUFFLE_PAGES,
+    PreprocessorType.OVERRIDE_BOX, PreprocessorType.SETUP_BLEEDS,
+    PreprocessorType.CENTER_AND_CROP, PreprocessorType.SLICE_PAGES,
+)
+
 PREPROCESSOR_HONOURED: Dict[PreprocessorType, Set[str]] = {
-    PreprocessorType.ROTATE_PAGES: {"type", "enabled", "rotate_angle"},
-    PreprocessorType.SCALE_PAGES: {"type", "enabled", "scale_factor"},
-    PreprocessorType.REORDER_PAGES: {"type", "enabled", "page_order"},
-    # The remaining types are declared in the model but the pipeline rejects
-    # them with a ValueError rather than silently running them, so not even
-    # "type" is honoured — enabled is still read before the dispatch.
-    PreprocessorType.CLONE_PAGES: {"enabled"},
-    PreprocessorType.N_PLUS_1_PAGES: {"enabled"},
-    PreprocessorType.SPLIT_PAGES: {"enabled"},
-    PreprocessorType.SHUFFLE_PAGES: {"enabled"},
-    PreprocessorType.RESIZE_PAGES: {"enabled"},
-    PreprocessorType.OVERRIDE_BOX: {"enabled"},
-    PreprocessorType.SETUP_BLEEDS: {"enabled"},
-    PreprocessorType.CENTER_AND_CROP: {"enabled"},
-    PreprocessorType.SLICE_PAGES: {"enabled"},
+    **{kind: {"type", "enabled", *reads} for kind, reads in _STEP_READS.items()},
+    **{kind: {"enabled"} for kind in _STEPS_NOT_IMPLEMENTED},
 }
 
 PREPROCESSOR_NOT_IMPLEMENTED: Dict[PreprocessorType, Set[str]] = {
-    PreprocessorType.ROTATE_PAGES: {"scale_factor", "page_order"},
-    PreprocessorType.SCALE_PAGES: {"rotate_angle", "page_order"},
-    PreprocessorType.REORDER_PAGES: {"rotate_angle", "scale_factor"},
-    PreprocessorType.CLONE_PAGES: {"type", "rotate_angle", "scale_factor", "page_order"},
-    PreprocessorType.N_PLUS_1_PAGES: {"type", "rotate_angle", "scale_factor", "page_order"},
-    PreprocessorType.SPLIT_PAGES: {"type", "rotate_angle", "scale_factor", "page_order"},
-    PreprocessorType.SHUFFLE_PAGES: {"type", "rotate_angle", "scale_factor", "page_order"},
-    PreprocessorType.RESIZE_PAGES: {"type", "rotate_angle", "scale_factor", "page_order"},
-    PreprocessorType.OVERRIDE_BOX: {"type", "rotate_angle", "scale_factor", "page_order"},
-    PreprocessorType.SETUP_BLEEDS: {"type", "rotate_angle", "scale_factor", "page_order"},
-    PreprocessorType.CENTER_AND_CROP: {"type", "rotate_angle", "scale_factor", "page_order"},
-    PreprocessorType.SLICE_PAGES: {"type", "rotate_angle", "scale_factor", "page_order"},
+    **{kind: set(_STEP_FIELDS) - reads for kind, reads in _STEP_READS.items()},
+    **{kind: {"type", *_STEP_FIELDS} for kind in _STEPS_NOT_IMPLEMENTED},
 }
 
 

@@ -12,6 +12,7 @@ import fitz
 import pytest
 
 from laydown.engine.data_model import (
+    BookletMode,
     LayoutSettings, LayoutType, MarkItem, MarkType, Orientation, PageScaling,
     PreprocessorStep, PreprocessorType, Project, RotateAngle, SheetSettings,
     SourceBox, SourceSettings,
@@ -310,12 +311,19 @@ class TestBleedOverlap:
         project = a_project(src, bleed=3.0, nup=1)
         assert not with_messages(run_preflight(project, src), "half the gutter")
 
-    def test_bleed_on_a_booklet_is_warned_about_at_the_fold(self, tmp_path):
+    def test_saddle_stitch_bleed_is_not_scolded_at_the_fold(self, tmp_path):
+        # The engine has stopped bleed at the fold since 0.4.6, but preflight went on
+        # warning that it "prints onto the facing page" for every booklet with bleed.
         src = make_source_pdf(str(tmp_path / "src.pdf"), n_pages=8)
         project = a_project(src, bleed=3.0, layout_type=LayoutType.BOOKLET)
-        findings = run_preflight(project, src)
-        fold = with_messages(findings, "fold")
-        assert fold and fold[0].severity is Severity.WARNING
+        assert not with_messages(run_preflight(project, src), "fold")
+
+    def test_a_perfect_bound_book_is_told_bleed_stops_at_the_fold(self, tmp_path):
+        src = make_source_pdf(str(tmp_path / "src.pdf"), n_pages=16)
+        project = a_project(src, bleed=3.0, layout_type=LayoutType.BOOKLET,
+                            booklet_mode=BookletMode.PERFECT_BOUND)
+        fold = with_messages(run_preflight(project, src), "fold")
+        assert fold and fold[0].severity is Severity.NOTE
 
     def test_a_booklet_without_bleed_stays_quiet_at_the_fold(self, tmp_path):
         src = make_source_pdf(str(tmp_path / "src.pdf"), n_pages=8)

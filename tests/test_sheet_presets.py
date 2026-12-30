@@ -29,8 +29,9 @@ class TestPresetTable:
     def test_dropdown_reads_naturally(self):
         control = next(c for c in all_controls() if c.target == "sheet.preset")
         assert [key for key, _ in control.options] == [
-            "A5", "A4", "SRA4", "A3", "SRA3", "A2", "SRA2",
-            "Letter", "Legal", "Tabloid", "Custom",
+            "A6", "A5", "A4", "SRA4", "A3", "SRA3", "A2", "SRA2", "A1", "A0",
+            "B4", "B3", "B2",
+            "Letter", "Legal", "Tabloid", "12 × 18 in", "13 × 19 in", "Custom",
         ]
 
     def test_default_stays_a3(self):
