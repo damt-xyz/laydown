@@ -172,7 +172,7 @@ Store.)
 
 ## 9. Store listing (text + images)
 All the wording — description, short description, the 7 search terms, "what's new" — is in
-`docs/store/LISTING.md`, translated in `docs/store/listing/`. Pictures: `docs/store/store-pictures/`.
+`docs/store/LISTING.md`. Pictures: `docs/store/store-pictures/`.
 
 The package says which languages the app speaks, and Partner Center then offers a listing in each of them. Only one is
 required. Fill in as many as you like; people see the one in their language, or English.

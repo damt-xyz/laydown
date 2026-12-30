@@ -72,7 +72,7 @@ def sheet(work: str, name: str, source: str, dpi: int = 170, sides=(0,), clip=No
 
 
 def app_window(work: str) -> None:
-    from look_at_languages import _prepare
+    from look_at_languages import _prepare, unseen
     _prepare()
     os.environ["QT_SCALE_FACTOR"] = "2"
     from PyQt6.QtWidgets import QApplication
@@ -83,7 +83,7 @@ def app_window(work: str) -> None:
 
     app = QApplication([])
     use_language(app, "en")
-    window = MainWindow()
+    window = unseen(MainWindow())
     window.resize(1500, 900)
     window.show()
     window.open_sample()

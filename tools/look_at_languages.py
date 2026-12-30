@@ -3,12 +3,12 @@ Every language in the real window: what is cut off, and pictures to look at.
 
     python tools/look_at_languages.py [folder for the pictures] [language ...]
 
-Measured with the fonts Windows really uses for each script, so it only works there. The
-window is not shown.
+Measured with the fonts Windows really uses for each script, so the answer is only right
+there. The window is not shown.
 """
 
 import os
-import shutil
+import re
 import sys
 import tempfile
 import time
@@ -16,18 +16,17 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-FONTS = ("segoeui.ttf", "segoeuib.ttf", "seguisb.ttf", "malgun.ttf", "malgunbd.ttf",
-         "YuGothR.ttc", "YuGothB.ttc", "YuGothM.ttc", "msyh.ttc", "msyhbd.ttc", "Nirmala.ttc")
-
 
 def _prepare() -> None:
-    folder = tempfile.mkdtemp(prefix="laydown-look-")
-    for name in FONTS:                       # only these: thousands would take minutes
-        source = os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts", name)
-        if os.path.exists(source):
-            shutil.copy(source, folder)
-    os.environ.update(QT_QPA_PLATFORM="offscreen", QT_QPA_FONTDIR=folder,
-                      LAYDOWN_SETTINGS_FILE=os.path.join(folder, "settings.ini"))
+    os.environ["LAYDOWN_SETTINGS_FILE"] = os.path.join(
+        tempfile.mkdtemp(prefix="laydown-look-"), "settings.ini")
+
+
+def unseen(widget):
+    """Drawn by Windows with its own fonts, but never put on the screen."""
+    from PyQt6.QtCore import Qt
+    widget.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen)
+    return widget
 
 
 def cut_off(root) -> list:
@@ -61,7 +60,8 @@ def cut_off(root) -> list:
                 if text and needs > widget.height() + 2:
                     report(widget, text, f"{needs} high", widget.height())
                 longest = max((metrics.horizontalAdvance(w) for w in text.split()), default=0)
-                if longest > room and "<" not in text:
+                # Chinese and Japanese have no spaces and may break anywhere.
+                if longest > room and "<" not in text and not re.search("[\u3040-\u9fff]", text):
                     report(widget, text, longest, room)
                 continue
         else:
@@ -104,8 +104,9 @@ def main(argv) -> int:
 
     bad = 0
     for code in codes:
-        use_language(app, code)
-        window = MainWindow()
+        if use_language(app, code) != code:
+            raise SystemExit(f"there is no translation for {code}")
+        window = unseen(MainWindow())
         window._settings.setValue("language", code)
         window.resize(1280, 860)
         window.show()
@@ -156,7 +157,7 @@ def main(argv) -> int:
         window._tour.go(len(STEPS))
         look("goodbye")
         window._tour.end(True)
-        dialog = UnlimitedDialog(window._limit, window, used_up=True)
+        dialog = unseen(UnlimitedDialog(window._limit, window, used_up=True))
         dialog.show()
         settle(0.5)
         look("prices", dialog)

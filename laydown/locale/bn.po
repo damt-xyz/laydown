@@ -8,101 +8,101 @@ msgstr ""
 
 #: laydown/ui/main_window.py
 msgid "&About Laydown"
-msgstr "Laydown &সম্পর্কে"
+msgstr "Laydown সম্পর্কে (&A)"
 
 #: laydown/ui/main_window.py
 msgid "&Actual Size"
-msgstr "&আসল মাপ"
+msgstr "আসল মাপ (&A)"
 
 #: laydown/ui/main_window.py
 msgid "&Add Files…"
-msgstr "ফাইল &যোগ করুন…"
+msgstr "ফাইল যোগ করুন (&A)…"
 
 #: laydown/ui/main_window.py
 msgid "&Close File"
-msgstr "ফাইল &বন্ধ করুন"
+msgstr "ফাইল বন্ধ করুন (&C)"
 
 #. a button or the menu of a text field
 msgid "&Copy"
-msgstr "&কপি"
+msgstr "কপি (&C)"
 
 #: laydown/ui/main_window.py
 msgid "&Edit"
-msgstr "&সম্পাদনা"
+msgstr "সম্পাদনা (&E)"
 
 #: laydown/ui/main_window.py
 msgid "&File"
-msgstr "&ফাইল"
+msgstr "ফাইল (&F)"
 
 #: laydown/ui/main_window.py
 msgid "&Generate PDF…"
-msgstr "&PDF তৈরি করুন…"
+msgstr "PDF তৈরি করুন (&G)…"
 
 #: laydown/ui/main_window.py
 msgid "&Help"
-msgstr "&সাহায্য"
+msgstr "সাহায্য (&H)"
 
 #. a button or the menu of a text field
 msgid "&No"
-msgstr "&না"
+msgstr "না (&N)"
 
 #: laydown/ui/main_window.py
 msgid "&Open…"
-msgstr "&খুলুন…"
+msgstr "খুলুন (&O)…"
 
 #. a button or the menu of a text field
 msgid "&Paste"
-msgstr "&পেস্ট"
+msgstr "পেস্ট (&P)"
 
 #: laydown/ui/main_window.py
 msgid "&Preflight…"
-msgstr "&যাচাই…"
+msgstr "যাচাই (&P)…"
 
 #: laydown/ui/main_window.py
 msgid "&Presets"
-msgstr "&প্রিসেট"
+msgstr "প্রিসেট (&P)"
 
 #: laydown/ui/main_window.py
 msgid "&Print…"
-msgstr "প্রি&ন্ট…"
+msgstr "প্রিন্ট (&P)…"
 
 #: laydown/ui/main_window.py
 msgid "&Quit"
-msgstr "&বেরিয়ে যান"
+msgstr "বেরিয়ে যান (&Q)"
 
 #: laydown/ui/main_window.py
 #. a button or the menu of a text field
 msgid "&Redo"
-msgstr "&আবার করুন"
+msgstr "আবার করুন (&R)"
 
 #: laydown/ui/main_window.py
 msgid "&Save These Settings…"
-msgstr "এই সেটিং &সংরক্ষণ করুন…"
+msgstr "এই সেটিং সংরক্ষণ করুন (&S)…"
 
 #. a button or the menu of a text field
 msgid "&Step up"
-msgstr "&বাড়ান"
+msgstr "বাড়ান (&S)"
 
 #: laydown/ui/main_window.py
 msgid "&Tour of the App"
-msgstr "অ্যাপ &ঘুরে দেখুন"
+msgstr "অ্যাপ ঘুরে দেখুন (&T)"
 
 #: laydown/ui/main_window.py
 #. a button or the menu of a text field
 msgid "&Undo"
-msgstr "&ফিরিয়ে নিন"
+msgstr "ফিরিয়ে নিন (&U)"
 
 #: laydown/ui/main_window.py
 msgid "&Units"
-msgstr "&একক"
+msgstr "একক (&U)"
 
 #: laydown/ui/main_window.py
 msgid "&View"
-msgstr "&দৃশ্য"
+msgstr "দৃশ্য (&V)"
 
 #. a button or the menu of a text field
 msgid "&Yes"
-msgstr "&হ্যাঁ"
+msgstr "হ্যাঁ (&Y)"
 
 #: laydown/engine/preflight.py
 msgid "'Fit to cell' makes small pages larger. 'Actual size' (Layout) keeps them at 100%, which matters if the job has to hold its dimensions."
@@ -463,7 +463,7 @@ msgstr "প্রতি পৃষ্ঠার কপি"
 
 #. a button or the menu of a text field
 msgid "Copy &Link Location"
-msgstr "&লিংকের ঠিকানা কপি করুন"
+msgstr "লিংকের ঠিকানা কপি করুন (&L)"
 
 #: laydown/ui/main_window.py
 msgid "Could not load the last settings"
@@ -495,7 +495,7 @@ msgstr "কাটার চিহ্ন"
 
 #. a button or the menu of a text field
 msgid "Cu&t"
-msgstr "কা&টুন"
+msgstr "কাটুন (&T)"
 
 #. Sheet > Press Sheet, Size: one of the choices
 msgid "Custom"
@@ -637,7 +637,7 @@ msgstr "শেষ"
 
 #: laydown/ui/main_window.py
 msgid "Fit &Width"
-msgstr "&চওড়ায় মানানসই"
+msgstr "চওড়ায় মানানসই (&W)"
 
 #: laydown/ui/main_window.py
 msgid "Fit the whole sheet"
@@ -653,7 +653,7 @@ msgstr "ঘরে মানানসই"
 
 #: laydown/ui/main_window.py
 msgid "Fit Whole &Sheet"
-msgstr "পুরো &শিট দেখান"
+msgstr "পুরো শিট দেখান (&S)"
 
 #. a kind of printer's mark
 msgid "Folding Marks"
@@ -813,7 +813,7 @@ msgstr "আগের কাজ"
 
 #: laydown/ui/main_window.py
 msgid "Laydown &Unlimited…"
-msgstr "Laydown &Unlimited…"
+msgstr "Laydown Unlimited (&U)…"
 
 #: laydown/ui/dialogs.py
 msgid "Laydown is open source: anyone can read its code. License: {license}"
@@ -1022,7 +1022,7 @@ msgstr "খুলুন"
 
 #: laydown/ui/main_window.py
 msgid "Open &Recent"
-msgstr "&সাম্প্রতিক খুলুন"
+msgstr "সাম্প্রতিক খুলুন (&R)"
 
 #. tour, 'Your files'
 msgid "Open a PDF or pictures here, or drop them on the window. This sample has 8 pages. If you add more files, their pages follow in order."
@@ -1038,7 +1038,7 @@ msgstr "প্রিসেট খুলুন"
 
 #: laydown/ui/main_window.py
 msgid "Open a Preset &File…"
-msgstr "প্রিসেট &ফাইল খুলুন…"
+msgstr "প্রিসেট ফাইল খুলুন (&F)…"
 
 #: laydown/ui/files_panel.py
 #: laydown/ui/help.py
@@ -1063,11 +1063,11 @@ msgstr "\"প্রিসেট\" খুলে একটি কাজ বেছ�
 
 #: laydown/ui/main_window.py
 msgid "Open Program &Folder"
-msgstr "প্রোগ্রামের &ফোল্ডার খুলুন"
+msgstr "প্রোগ্রামের ফোল্ডার খুলুন (&F)"
 
 #: laydown/ui/main_window.py
 msgid "Open the &Sample"
-msgstr "&নমুনা খুলুন"
+msgstr "নমুনা খুলুন (&S)"
 
 #. page step 'Reorder': the name of a setting
 msgid "Order"
@@ -1304,7 +1304,7 @@ msgstr "PDF পৃষ্ঠা ছাপার শিটে বসায়"
 
 #: laydown/ui/main_window.py
 msgid "Re&load"
-msgstr "আবার &লোড করুন"
+msgstr "আবার লোড করুন (&L)"
 
 #: laydown/ui/help.py
 msgid "Read the file again"
@@ -1358,7 +1358,7 @@ msgstr "রিসেট"
 
 #: laydown/ui/main_window.py
 msgid "Reset &All Settings"
-msgstr "সব সেটিং &রিসেট করুন"
+msgstr "সব সেটিং রিসেট করুন (&A)"
 
 #. a change made to the pages before they are laid out
 msgid "Resize to one size"
@@ -1483,7 +1483,7 @@ msgstr "প্রতি ভাগে শিট"
 
 #: laydown/ui/main_window.py
 msgid "Show Cut &Lines"
-msgstr "কাটার &রেখা দেখান"
+msgstr "কাটার রেখা দেখান (&L)"
 
 #: laydown/ui/main_window.py
 msgid "Show in folder"
@@ -1499,15 +1499,15 @@ msgstr "নম্বর, কাটার রেখা, পৃষ্ঠার ও
 
 #: laydown/ui/main_window.py
 msgid "Show Page &Numbers"
-msgstr "পৃষ্ঠা &নম্বর দেখান"
+msgstr "পৃষ্ঠা নম্বর দেখান (&N)"
 
 #: laydown/ui/main_window.py
 msgid "Show Page &Tops"
-msgstr "পৃষ্ঠার &ওপর দেখান"
+msgstr "পৃষ্ঠার ওপর দেখান (&T)"
 
 #: laydown/ui/main_window.py
 msgid "Show Page Con&tent"
-msgstr "পৃষ্ঠার &বিষয় দেখান"
+msgstr "পৃষ্ঠার বিষয় দেখান (&T)"
 
 #: laydown/ui/main_window.py
 msgid "Show Saved Presets"
@@ -1574,7 +1574,7 @@ msgstr "\"পুনরাবৃত্তি\" এক পৃষ্ঠার ক�
 
 #. a button or the menu of a text field
 msgid "Step &down"
-msgstr "&কমান"
+msgstr "কমান (&D)"
 
 #: laydown/ui/main_window.py
 msgctxt "in a file name"
@@ -1836,7 +1836,7 @@ msgstr "ঘুরিয়ে মানানসই"
 
 #: laydown/ui/main_window.py
 msgid "Tutorials and &Reference"
-msgstr "নির্দেশিকা ও &তথ্য"
+msgstr "নির্দেশিকা ও তথ্য (&R)"
 
 #: laydown/ui/dialogs.py
 msgid "Tutorials and reference"
@@ -1912,11 +1912,11 @@ msgstr "আপনার"
 
 #: laydown/ui/main_window.py
 msgid "Zoom &In"
-msgstr "&বড় করুন"
+msgstr "বড় করুন (&I)"
 
 #: laydown/ui/main_window.py
 msgid "Zoom &Out"
-msgstr "&ছোট করুন"
+msgstr "ছোট করুন (&O)"
 
 #: laydown/ui/main_window.py
 msgid "Zoom in (Ctrl++, or Ctrl and the mouse wheel)"

@@ -42,8 +42,9 @@ const fine = icon('<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>', '
 const names = [
   ['English', '简体中文', 'हिन्दी', 'Español', 'العربية', 'Français'],
   ['বাংলা', 'Português', 'Русский', 'اردو', 'Bahasa Indonesia', 'Deutsch'],
-  ['日本語', 'Türkçe', '한국어', 'Italiano', 'Polski', 'Українська', 'Română'],
-  ['Nederlands', 'Ελληνικά', 'Čeština', 'Srpski', 'Български', 'Slovenčina', 'Hrvatski', 'Shqip', 'Slovenščina', 'Македонски']];
+  ['日本語', 'Türkçe', '한국어', 'Italiano', 'Polski', 'Українська'],
+  ['Română', 'Nederlands', 'Ελληνικά', 'Čeština', 'Srpski', 'Български'],
+  ['Slovenčina', 'Hrvatski', 'Shqip', 'Slovenščina', 'Македонски']];
 const row = (list, top, size, colour) => `<div class="names" style="top:${top}px;font-size:${size}px;color:${colour}">${list.map((n) => `<span>${n}</span>`).join('')}</div>`;
 
 const S = {
@@ -75,7 +76,7 @@ const S = {
       <path d="M110 52 530 418" stroke="#F0943A" stroke-width="22" stroke-linecap="round"/></svg></div>`,
   8: `<div class="s L">${row(names[0], 40, 74, '#3A2A1A')}${row(names[1], 176, 56, '#5F4C39')}
     ${head('Speaks 29 languages', 'Choose yours when you start', 386)}
-    ${row(names[2], 742, 54, '#7B6751')}${row(names[3], 884, 32, '#9C8871')}</div>`,
+    ${row(names[2], 706, 52, '#7B6751')}${row(names[3], 822, 45, '#8D7862')}${row(names[4], 930, 39, '#A08C75')}</div>`,
 };
 document.body.innerHTML = S[P.get('s') || 1];
 </script>

@@ -4,7 +4,8 @@ Texts for every field in Partner Center, for the first version with languages, t
 written: like Eqho's listing. Say what the app does, first. Short sentences, real things, no praise. After reading, people
 have fewer questions than before. **No links to the code and no names of other programs anywhere in the listing.**
 
-Translations of these texts, one file per language: [`listing/`](listing/).
+Partner Center offers a listing in every language the package speaks. Only English is written so far; people with another
+language see it until there is one in theirs.
 
 ---
 
