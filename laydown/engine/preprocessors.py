@@ -356,16 +356,15 @@ def _insert_blanks(doc: fitz.Document, where: str) -> None:
 # ── making bleed ─────────────────────────────────────
 
 
-def append_content(page: fitz.Page, stream: str) -> None:
-    """Add raw drawing operators to the end of a page, in PDF (y-up) space."""
+def append_content(page: fitz.Page, stream: str, under: bool = False) -> None:
+    """Add raw drawing operators over (or *under*) a page's content, in PDF y-up space."""
     doc = page.parent
     xref = doc.get_new_xref()
     doc.update_object(xref, "<<>>")
     doc.update_stream(xref, stream.encode())
+    order = [xref] + page.get_contents() if under else page.get_contents() + [xref]
     doc.xref_set_key(
-        page.xref, "Contents",
-        "[" + " ".join(f"{x} 0 R" for x in page.get_contents() + [xref]) + "]",
-    )
+        page.xref, "Contents", "[" + " ".join(f"{x} 0 R" for x in order) + "]")
 
 
 def make_bleed(doc: fitz.Document, box: SourceBox, bleed_mm: float) -> fitz.Document:
@@ -400,13 +399,15 @@ def make_bleed(doc: fitz.Document, box: SourceBox, bleed_mm: float) -> fitz.Docu
         # The page's own form, not the one nested inside it.
         name = next(x[1] for x in out.get_page_xobjects(new.number) if x[1].startswith("fzFrm"))
         # Reflecting x about the left edge is x' = 2*bleed - x; about the right edge,
-        # x' = 2*(bleed + w) - x. The same for y. The mirrored copies meet the original
-        # exactly at the trim and run off the sheet beyond the bleed.
-        xs = ((1, 0.0), (-1, 2 * bleed), (-1, 2 * (bleed + w)))
-        ys = ((1, 0.0), (-1, 2 * bleed), (-1, 2 * (bleed + h)))
+        # x' = 2*(bleed + w) - x. The same for y. The copies go underneath and tuck a
+        # hair (0.04 mm) under the original: butted edge to edge, the two soft edges
+        # let a thin pale line through right where the cut goes.
+        tuck = 0.05
+        xs = ((1, 0.0), (-1, 2 * (bleed + tuck)), (-1, 2 * (bleed + w - tuck)))
+        ys = ((1, 0.0), (-1, 2 * (bleed + tuck)), (-1, 2 * (bleed + h - tuck)))
         append_content(new, " ".join(
             f"q {sx} 0 0 {sy} {tx:.4f} {ty:.4f} cm /{name} Do Q"
-            for sx, tx in xs for sy, ty in ys if (sx, sy) != (1, 1)))
+            for sx, tx in xs for sy, ty in ys if (sx, sy) != (1, 1)), under=True)
         new.set_trimbox(centre & new.rect)
         new.set_bleedbox(new.rect)
         if box == SourceBox.CROP:

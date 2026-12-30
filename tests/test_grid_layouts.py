@@ -281,3 +281,42 @@ class TestBleedInAGrid:
             y = (a.trim.y0 + a.trim.y1) / 2
             assert_pixel(doc[side], a.trim.x1 - 1 * MM, y, page_colour(a.page_number), "own ink")
             assert_pixel(doc[side], b.trim.x0 + 1 * MM, y, page_colour(b.page_number), "own ink")
+
+
+class TestCropMarksKeepOffNeighbours:
+    def _cards(self, tmp_path, gutter):
+        from laydown.engine.data_model import MarkItem, MarkType
+        doc = fitz.open()
+        page = doc.new_page(width=mm_to_pt(60), height=mm_to_pt(40))
+        page.draw_rect(page.rect, color=None, fill=(1, 1, 0))
+        src = str(tmp_path / "plain.pdf")
+        doc.save(src)
+        project = a_project(src, preset="A4", layout_type=LayoutType.STEP_REPEAT,
+                            nup=NUP_AS_MANY_AS_FIT, gutter_h_mm=gutter, gutter_v_mm=gutter,
+                            margins=(15, 15, 15, 15))
+        project.marks = [MarkItem(MarkType.CROP_MARKS)]  # 3 mm offset + 5 mm long
+        return project
+
+    @pytest.mark.parametrize("gutter", [0, 2, 5, 12])
+    def test_no_tick_lands_on_a_page(self, tmp_path, out_path, gutter):
+        doc, result = imposed(self._cards(tmp_path, gutter), out_path())
+        pix = doc[0].get_pixmap(dpi=200, alpha=False)
+        s = 200 / 72
+        for p in result.placed[0]:
+            inside = fitz.IRect(int(p.trim.x0 * s) + 2, int(p.trim.y0 * s) + 2,
+                                int(p.trim.x1 * s) - 2, int(p.trim.y1 * s) - 2)
+            for x in range(inside.x0, inside.x1, 3):
+                assert pix.pixel(x, inside.y0) == (255, 255, 0)
+                assert pix.pixel(x, inside.y1) == (255, 255, 0)
+            for y in range(inside.y0, inside.y1, 3):
+                assert pix.pixel(inside.x0, y) == (255, 255, 0)
+                assert pix.pixel(inside.x1, y) == (255, 255, 0)
+
+    def test_the_outer_ticks_are_all_there(self, tmp_path, out_path):
+        doc, result = imposed(self._cards(tmp_path, 0), out_path())
+        left = min(p.trim.x0 for p in result.placed[0])
+        pix = doc[0].get_pixmap(dpi=200, alpha=False)
+        x = int((left - mm_to_pt(5)) * 200 / 72)
+        for y in {round(v, 1) for p in result.placed[0] for v in (p.trim.y0, p.trim.y1)}:
+            row = int(y * 200 / 72)
+            assert any(pix.pixel(x, row + d)[0] < 200 for d in (-1, 0, 1)), "tick missing"

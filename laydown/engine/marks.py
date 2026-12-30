@@ -17,7 +17,7 @@ No mark is drawn in DeviceRGB any more.
 """
 
 import os
-from typing import List, Optional, Tuple
+from typing import List, Optional, Sequence, Tuple
 
 import fitz
 
@@ -143,8 +143,9 @@ def draw_marks(
         if not m.enabled:
             continue
         if m.mark_type == MarkType.CROP_MARKS:
-            for r in cell_rects:
-                _draw_crop_marks(reg, r, m.crop_length_mm, m.crop_offset_mm, m.crop_width_pt)
+            for i, r in enumerate(cell_rects):
+                _draw_crop_marks(reg, r, m.crop_length_mm, m.crop_offset_mm, m.crop_width_pt,
+                                 keep_off=cell_rects[:i] + cell_rects[i + 1:])
         elif m.mark_type == MarkType.GAP_CROP_MARKS:
             _draw_gap_crop_marks(reg, cell_rects, sheet_w, sheet_h,
                                  margin_l, margin_r, margin_t, margin_b,
@@ -182,7 +183,9 @@ def _draw_crop_marks(
     length_mm: float = _CROP_LEN_MM,
     offset_mm: float = _CROP_OFF_MM,
     width: float = _CROP_W,
+    keep_off: Sequence[fitz.Rect] = (),
 ) -> None:
+    """The eight corner ticks, minus any part that would print on another page."""
     ml = mm_to_pt(length_mm)
     mo = mm_to_pt(offset_mm)
     x0, y0, x1, y1 = rect.x0, rect.y0, rect.x1, rect.y1
@@ -197,7 +200,29 @@ def _draw_crop_marks(
         ((x1, y1 + mo), (x1, y1 + mo + ml)),
     ]
     for a, b in lines:
-        _reg_line(ops, a, b, width)
+        for start, end in _outside(a, b, keep_off):
+            _reg_line(ops, start, end, width)
+
+
+def _outside(a, b, rects: Sequence[fitz.Rect]) -> List[Tuple[tuple, tuple]]:
+    """
+    The parts of the straight line a-b that lie outside every rect (edges included).
+
+    With a gutter narrower than offset + length, a tick reaches the page next door and
+    ends up on the finished piece. The cut is still marked: the outer ticks line up.
+    """
+    axis = 0 if a[1] == b[1] else 1
+    across = a[1 - axis]
+    spans = [(a[axis], b[axis])]
+    for r in rects:
+        near, far = (r.y0, r.y1) if axis == 0 else (r.x0, r.x1)
+        if not near - 0.01 <= across <= far + 0.01:
+            continue
+        lo, hi = (r.x0, r.x1) if axis == 0 else (r.y0, r.y1)
+        spans = [part for s, e in spans
+                 for part in ((s, min(e, lo)), (max(s, hi), e)) if part[1] - part[0] > 0.01]
+    point = (lambda v: (v, across)) if axis == 0 else (lambda v: (across, v))
+    return [(point(s), point(e)) for s, e in spans]
 
 
 # ── gap crop marks ──────────────────────────────────
