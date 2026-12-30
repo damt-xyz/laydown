@@ -20,12 +20,12 @@ from typing import Dict, List, Optional, Sequence
 
 from PyQt6.QtCore import QFileSystemWatcher, QSize, Qt, QTimer, QUrl
 from PyQt6.QtGui import (
-    QAction, QActionGroup, QDesktopServices, QDragEnterEvent, QDropEvent, QIcon,
+    QAction, QActionGroup, QDesktopServices, QDragEnterEvent, QDropEvent, QFont, QIcon,
     QKeySequence,
 )
 from PyQt6.QtWidgets import (
     QApplication, QButtonGroup, QFileDialog, QFrame, QHBoxLayout, QInputDialog, QLabel,
-    QMainWindow, QMessageBox, QProgressDialog, QPushButton, QSizePolicy, QStackedWidget,
+    QMainWindow, QMenu, QMessageBox, QProgressDialog, QPushButton, QSizePolicy, QStackedWidget,
     QStatusBar, QToolButton, QVBoxLayout, QWidget,
 )
 
@@ -35,19 +35,23 @@ from laydown.engine.preflight import Finding, Severity, preflight
 from laydown.engine.service import PlanInfo
 from laydown.engine.source import PasswordNeeded, SUPPORTED_EXTENSIONS, is_supported
 from laydown.engine.utils import Unit
-from laydown.i18n import number, tr, trn
+from laydown.i18n import LANGUAGES, number, tr, trn
 from laydown.ui import dialogs, theme as t
 from laydown.ui.components import QuietScrollArea
 from laydown.ui.files_panel import FilesPanel
 from laydown.ui.icons import lucide
 from laydown.ui.item_list import marks_editor, steps_editor
+from laydown.ui.language import (
+    KEY as LANGUAGE_KEY, chosen_language, families, use_language,
+)
 from laydown.ui.panel import SchemaTab, ValueStore
 from laydown.ui.presets import dumps, load_preset, loads, save_preset
 from laydown.ui.preview_panel import SheetCanvas
 from laydown.ui.schema import SCHEMA, defaults
 from laydown.ui.settings import app_settings, data_dir, presets_dir, read_bool, read_list
 from laydown.ui.templates import TEMPLATES, preset_path, saved_presets
-from laydown.ui.welcome import StartPage, run_guide
+from laydown.ui.tour import Tour
+from laydown.ui.welcome import StartPage
 
 _LOG = logging.getLogger(__name__)
 
@@ -168,6 +172,8 @@ class MainWindow(QMainWindow):
         self._findings: List[Finding] = []
         self._recent: List[str] = []
         self._progress: Optional[QProgressDialog] = None
+        self._tour: Optional[Tour] = None
+        self._before_tour: Optional[tuple] = None
         self._settings = app_settings()
 
         self._watcher = QFileSystemWatcher(self)
@@ -272,6 +278,7 @@ class MainWindow(QMainWindow):
             unit_group.addAction(action)
             units_menu.addAction(action)
             self._unit_actions[unit] = action
+        self._build_language_menu(view_menu)
         view_menu.addSeparator()
 
         self._act_nums = QAction(tr("Show Page &Numbers"), self, checkable=True, checked=True,
@@ -287,7 +294,7 @@ class MainWindow(QMainWindow):
             view_menu.addAction(action)
 
         help_menu = bar.addMenu(tr("&Help"))
-        act(help_menu, "guide", tr("&Tour of the App"), self.show_guide)
+        act(help_menu, "guide", tr("&Tour of the App"), self.start_tour)
         act(help_menu, "sample", tr("Open the &Sample"), self.open_sample)
         act(help_menu, "tutorials", tr("Tutorials and &Reference"), self._on_tutorials, "F1")
         act(help_menu, "preflight", tr("&Preflight…"), self._show_preflight_details, "F7")
@@ -295,6 +302,30 @@ class MainWindow(QMainWindow):
         act(help_menu, "sysdir", tr("Open Program &Folder"), self._on_sysdir)
         act(help_menu, "about", tr("&About Laydown"), self._on_about)
         self._rebuild_recent()
+
+    def _build_language_menu(self, menu: QMenu) -> None:
+        # "Language" stays in it, so that whoever chose one they cannot read finds the way back.
+        here = tr("Language")
+        languages = menu.addMenu(
+            lucide("globe", 16), here if here == "Language" else f"{here} (Language)")
+        group = QActionGroup(self)
+        saved = chosen_language()
+        automatic = languages.addAction(tr("Same as the system"))
+        automatic.setCheckable(True)
+        automatic.setChecked(not saved)
+        automatic.triggered.connect(lambda _=False: self.change_language(""))
+        group.addAction(automatic)
+        languages.addSeparator()
+        for entry in LANGUAGES:
+            action = languages.addAction(entry.name)
+            font = QFont()
+            font.setFamilies(families(entry.code))
+            font.setPixelSize(t.TEXT_SM)
+            action.setFont(font)
+            action.setCheckable(True)
+            action.setChecked(entry.code == saved)
+            action.triggered.connect(lambda _=False, code=entry.code: self.change_language(code))
+            group.addAction(action)
 
     # ── layout ───────────────────────────────────
 
@@ -336,7 +367,8 @@ class MainWindow(QMainWindow):
         column.addWidget(self._notice)
         root.addWidget(left, 1)
 
-        root.addWidget(self._create_settings_panel())
+        self._settings_panel = self._create_settings_panel()
+        root.addWidget(self._settings_panel)
 
         self._status = QStatusBar()
         self._status.setSizeGripEnabled(False)
@@ -750,8 +782,8 @@ class MainWindow(QMainWindow):
         self._passwords = {p: w for p, w in self._passwords.items() if p in self._files}
         self._watch()
         self._after_files_changed()
-        if len(paths) == 1:
-            self._add_recent(paths[0])
+        if len(paths) == 1 and not is_same_file(os.path.dirname(paths[0]), data_dir()):
+            self._add_recent(paths[0])      # the sample has a place of its own
 
     def _on_files_edited(self, paths: List[str]) -> None:
         if paths:
@@ -779,7 +811,7 @@ class MainWindow(QMainWindow):
         self._after_files_changed()
         self._run_preflight()
 
-    def open_sample(self) -> None:
+    def open_sample(self, layout: LayoutType = LayoutType.BOOKLET) -> None:
         """The built-in booklet, with the settings that show it off."""
         from laydown.sample import sample_in
         try:
@@ -788,7 +820,7 @@ class MainWindow(QMainWindow):
             QMessageBox.critical(self, tr("Could not make the sample"), str(exc))
             return
         self._store.load({**defaults(), "preprocessors": [], "marks": [],
-                          "layout.layout_type": LayoutType.BOOKLET, "source.bleed_mm": 3.0})
+                          "layout.layout_type": layout, "source.bleed_mm": 3.0})
         self.open_files([path])
         self._tab_buttons[1].click()
 
@@ -1091,17 +1123,81 @@ class MainWindow(QMainWindow):
 
     # ── help ─────────────────────────────────────
 
-    def show_guide(self, first_run: bool = False) -> None:
-        dialog = run_guide(self, first_run)
-        self._settings.setValue("guide_at_start", dialog.show_again.isChecked())
-        if dialog.use_sample:
-            self.open_sample()
+    def start_tour(self, first_run: bool = False) -> None:
+        if self._tour is not None:
+            return
+        self._tour = Tour(self, first_run)
+        self._tour.finished.connect(self._on_tour_finished)
+        self._tour.open_file.connect(self._on_open)
+        self._tour.language_chosen.connect(self.change_language)
 
-    def show_guide_if_new(self) -> None:
-        """On the very first start, and later only if asked to."""
-        first_run = self._settings.value("guide_at_start") is None
-        if first_run or read_bool(self._settings, "guide_at_start"):
-            self.show_guide(first_run)
+    def start_tour_job(self) -> None:
+        """The sample with plain settings, over whatever is open; that is kept."""
+        self._before_tour = (list(self._files), dict(self._passwords), self._store.snapshot(),
+                             self._stack.currentIndex())
+        self._notice.hide()
+        self.open_sample(LayoutType.NUP)
+
+    def _on_tour_finished(self, completed: bool) -> None:
+        self._tour = None
+        self._settings.setValue("tour_seen", True)
+        before, self._before_tour = self._before_tour, None
+        self._canvas.fit_width()
+        if before is None or (completed and not before[0]):
+            return                      # it never began, or there was nothing to go back to
+        files, self._passwords, settings, tab = before
+        self._store.restore(settings)
+        self._tab_buttons[tab].click()
+        if files:
+            self.open_files(files)
+        else:
+            self._on_close_pdf()
+
+    def start_tour_if_new(self) -> None:
+        if not read_bool(self._settings, "tour_seen"):
+            self.start_tour(first_run=True)
+
+    # ── language ─────────────────────────────────
+
+    def change_language(self, code: str) -> None:
+        """
+        Say everything again in another language, with the job as it is.
+
+        The window is taken apart and built anew: hundreds of texts, and for some languages
+        the whole layout the other way round. It takes a fraction of a second.
+        """
+        if self._canvas.client.is_exporting:
+            return
+        self._settings.setValue(LANGUAGE_KEY, code)
+        use_language(QApplication.instance(), code)
+        touring = self._tour is not None
+        if touring:
+            self._tour.finished.disconnect()
+            self._tour.end(False)
+            self._tour = None
+        self._save_view()
+        tab = self._stack.currentIndex()
+
+        self._canvas.cleanup()
+        self._plan = None
+        old = self.takeCentralWidget()
+        old.hide()
+        old.deleteLater()
+        self.menuBar().clear()
+        for leftover in self.findChildren((QAction, QActionGroup)):
+            if leftover.parent() is self:
+                leftover.deleteLater()
+        self._store.unit_changed.disconnect()
+
+        self._build_menubar()
+        self._build_main_area()
+        self._update_title()
+        self._restore_view()
+        self._tab_buttons[tab].click()
+        self._after_files_changed()
+        self._on_values_changed()
+        if touring:
+            self.start_tour(first_run=not read_bool(self._settings, "tour_seen"))
 
     def _on_tutorials(self):
         dialogs.TutorialsDialog(self).exec()

@@ -126,7 +126,8 @@ class Job:
                 return place_page(
                     placement.cell, place, area, allow_rotate=allow_rotate,
                     scaling=project.layout.scaling,
-                    turn=placement.turn, sideways=placement.sideways)
+                    turn=placement.turn, sideways=placement.sideways,
+                    towards=placement.towards)
 
             target, trim, rotate = fit(clip)
             # Bleed is welcome on bare paper, but never over a neighbour's live area or

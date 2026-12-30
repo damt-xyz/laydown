@@ -163,23 +163,6 @@ class TestRemembering:
         window._on_last_job()
         assert window._store.get("layout.nup") == 4
 
-    def test_the_guide_comes_once(self, window, monkeypatch):
-        from laydown.ui import main_window
-        shown = []
-
-        class Closed:
-            use_sample = False
-
-            class show_again:
-                isChecked = staticmethod(lambda: False)
-
-        monkeypatch.setattr(main_window, "run_guide",
-                            lambda parent, first: shown.append(first) or Closed)
-        window._settings.remove("guide_at_start")
-        window.show_guide_if_new()
-        window.show_guide_if_new()
-        assert shown == [True]
-
 
 class TestTemplatesAndPresets:
     @pytest.mark.parametrize("template", TEMPLATES, ids=lambda x: x.name)
@@ -223,7 +206,7 @@ class TestTemplatesAndPresets:
         wait_for(lambda: window._plan is not None, "the file")
         assert window.suggested_name() == "book, 2-up, A3.pdf"
         window._store.set("layout.layout_type", LayoutType.BOOKLET)
-        assert window.suggested_name() == "book, booklet on A3.pdf"
+        assert window.suggested_name() == "book, booklet, A3.pdf"
 
 
 class TestOneInstance:

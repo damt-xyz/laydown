@@ -232,8 +232,12 @@ def fitted_rect(
     width: float,
     height: float,
     max_scale: float = math.inf,
+    towards: int = 0,
 ) -> fitz.Rect:
     """Where a width×height box lands inside *cell*, fitted and centred.
+
+    *towards* puts it against the left (-1) or right (1) side instead: the pages of a
+    booklet meet at the fold, however much paper is left over around them.
 
     *max_scale* caps how far the box may be *enlarged* to fill the cell: 1.0
     keeps it at actual size, shrinking only when it doesn't fit, while the
@@ -241,7 +245,7 @@ def fitted_rect(
     """
     scale = min(cell.width / width, cell.height / height, max_scale)
     w, h = width * scale, height * scale
-    x0 = cell.x0 + (cell.width - w) / 2
+    x0 = cell.x0 + (cell.width - w) * (1 + towards) / 2
     y0 = cell.y0 + (cell.height - h) / 2
     return fitz.Rect(x0, y0, x0 + w, y0 + h)
 
@@ -272,6 +276,7 @@ def place_page(
     scaling: PageScaling = PageScaling.ACTUAL_SIZE,
     turn: int = 0,
     sideways: int = 90,
+    towards: int = 0,
 ) -> Tuple[fitz.Rect, fitz.Rect, int]:
     """
     Work out where to draw so that *place* lands inside the cell.
@@ -309,7 +314,7 @@ def place_page(
             rotate = sideways
 
     pw, ph = (place.width, place.height) if rotate == 0 else (place.height, place.width)
-    trim = fitted_rect(cell, pw, ph, max_scale=1.0 if actual else math.inf)
+    trim = fitted_rect(cell, pw, ph, 1.0 if actual else math.inf, towards)
     rotate = (rotate + turn) % 360
     if clip == place:
         return trim, trim, rotate
@@ -498,6 +503,9 @@ class Placement:
     # How far past each side of the *cell* (left, top, right, bottom) ink may go before
     # it lands on a neighbour, in points. Infinite where there is only bare paper.
     room: Tuple[float, float, float, float] = _NO_LIMIT
+    # The side of the cell the page goes to: -1 left, 1 right, 0 centred. Set in booklets,
+    # where a page has to reach the fold or the finished book has a white strip inside.
+    towards: int = 0
 
 
 @dataclass(frozen=True)
@@ -555,6 +563,7 @@ def _back_side(sheet: Sheet, sheet_w: float, sheet_h: float, turn: SheetTurn) ->
                            sheet_w - p.cell.x0, sheet_h - p.cell.y0),
             turn=(p.turn + 180) % 360,
             room=(p.room[2], p.room[3], p.room[0], p.room[1]),
+            towards=-p.towards,
         )
         for p in sheet.placements
     ]
@@ -680,9 +689,9 @@ def _plan_booklet(project: Project, page_indices: List[int]) -> List[Sheet]:
 
             placements = []
             if left >= 0:
-                placements.append(Placement(left_cell, page_indices[left]))
+                placements.append(Placement(left_cell, page_indices[left], towards=1))
             if right >= 0:
-                placements.append(Placement(right_cell, page_indices[right]))
+                placements.append(Placement(right_cell, page_indices[right], towards=-1))
 
             sheet = Sheet(
                 placements=placements,

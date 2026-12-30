@@ -65,9 +65,9 @@ def _claim_windows_taskbar_identity() -> None:
 
 def run_gui(files=(), new_window: bool = False) -> int:
     from PyQt6.QtCore import QTimer
-    from PyQt6.QtGui import QFont
     from PyQt6.QtWidgets import QApplication
 
+    from laydown.ui.language import use_language
     from laydown.ui.single_instance import InstanceServer, hand_over
 
     _claim_windows_taskbar_identity()
@@ -75,7 +75,7 @@ def run_gui(files=(), new_window: bool = False) -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("Laydown")
     app.setApplicationVersion(__version__)
-    app.setFont(QFont("Segoe UI", 9))
+    use_language(app)
     # Before anything slow: a second start should be over in a blink.
     if not new_window and hand_over(list(files)):
         return 0
@@ -93,7 +93,7 @@ def run_gui(files=(), new_window: bool = False) -> int:
     if files:
         win.open_files([os.path.abspath(f) for f in files])
     else:
-        QTimer.singleShot(250, win.show_guide_if_new)
+        QTimer.singleShot(250, win.start_tour_if_new)
     code = app.exec()
     _take_down(win)
     return code

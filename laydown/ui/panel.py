@@ -160,6 +160,16 @@ class ValueStore(QObject):
         self._values = base
         self.changed.emit()
 
+    # -- the whole state, for something that has to leave no trace (the tour)
+
+    def snapshot(self) -> tuple:
+        return copy.deepcopy((self._values, self._undo, self._redo))
+
+    def restore(self, state: tuple) -> None:
+        self._values, self._undo, self._redo = copy.deepcopy(state)
+        self._last_edit = ("", 0.0)
+        self.changed.emit()
+
     # -- history
 
     def _push_undo(self) -> None:

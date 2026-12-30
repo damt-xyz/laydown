@@ -213,8 +213,11 @@ def stylesheet() -> str:
     so clicking a field doesn't light it up but tabbing to it does — Toolcraft's
     keyboard-only focus rule. ``components.KeyboardFocus`` maintains the property.
     """
+    from laydown.ui.language import families
+
+    fonts = ", ".join(f'"{name}"' for name in families())
     return f"""
-QWidget {{ color: {FG}; font-family: "{FONT_FAMILY}"; font-size: {TEXT_SM}px; }}
+QWidget {{ color: {FG}; font-family: {fonts}; font-size: {TEXT_SM}px; }}
 QMainWindow, QDialog {{ background: {BG}; }}
 
 /* menu */

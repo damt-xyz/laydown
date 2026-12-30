@@ -26,6 +26,7 @@ from laydown.engine.service import PlanInfo, Request, SheetImage
 from laydown.engine.utils import Unit, pt_to_mm
 from laydown.i18n import number as written, tr
 from laydown.ui import theme as t
+from laydown.ui.language import families
 from laydown.ui.render_client import RenderClient
 
 #: Pictures kept for scrolling back, across the whole job.
@@ -458,6 +459,34 @@ class SheetCanvas(QAbstractScrollArea):
         row = index // self._cols()
         self.verticalScrollBar().setValue(round(row * self._row_pitch()))
 
+    def look_at(self, index: int, x: float, y: float, span: float) -> bool:
+        """
+        Bring a spot of a side to the middle. *x* and *y* go from 0 to 1 across the sheet;
+        *span* is how much of its width to show. False if there is nothing to show yet.
+        """
+        if self._plan is None:
+            return False
+        self.go_to_side(min(index, self._plan.sides - 1))
+        rect = self._sheet_rect(min(index, self._plan.sides - 1))
+        spot = QPointF(rect.x() + x * rect.width(), rect.y() + y * rect.height())
+        middle = QPointF(self.viewport().rect().center())
+        self._scroll_by(spot.x() - middle.x(), spot.y() - middle.y())
+        rect = self._sheet_rect(min(index, self._plan.sides - 1))
+        spot = QPointF(rect.x() + x * rect.width(), rect.y() + y * rect.height())
+        self._zoom_to(self.viewport().width() / (span * self._plan.width), spot)
+        rect = self._sheet_rect(min(index, self._plan.sides - 1))
+        self._scroll_by(rect.x() + x * rect.width() - middle.x(),
+                        rect.y() + y * rect.height() - middle.y())
+        return True
+
+    def look_at_corner(self, span: float) -> bool:
+        """The top left corner of the first page, where cuts, bleed and marks meet."""
+        placed = self._placed.get(0)
+        if self._plan is None or not placed or self._generation != self.client.generation:
+            return False
+        first = min(placed, key=lambda page: (page.trim.y0, page.trim.x0)).trim
+        return self.look_at(0, first.x0 / self._plan.width, first.y0 / self._plan.height, span)
+
     # ── painting ─────────────────────────────────
 
     def paintEvent(self, _event) -> None:
@@ -701,7 +730,8 @@ class SheetCanvas(QAbstractScrollArea):
 
 
 def _font(pixels: float, weight=QFont.Weight.Normal) -> QFont:
-    font = QFont(t.FONT_FAMILY)
+    font = QFont()
+    font.setFamilies(families())
     font.setPixelSize(max(1, round(pixels)))
     font.setWeight(weight)
     return font

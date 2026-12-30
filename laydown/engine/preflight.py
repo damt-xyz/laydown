@@ -468,6 +468,8 @@ def _check_fit(
         findings.append(Finding(
             Severity.NOTE,
             tr("About {percent}% of each cell is empty", percent=number(worst_waste * 100)),
+            tr("The pages would also fit on a smaller sheet.")
+            if layout.layout_type == LayoutType.BOOKLET else
             tr("The page is smaller than its cell or shaped differently. 'As many as fit' "
                "(Layout) packs pages of this size as tightly as the sheet allows."),
         ))

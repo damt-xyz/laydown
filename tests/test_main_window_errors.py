@@ -48,7 +48,7 @@ class TestPreflightErrors:
         path.write_bytes(b"this is not a PDF")
         window.load_pdf(str(path))
         wait_for(lambda: window._canvas._message, "the message")
-        assert window._preflight_bar.isVisible()
+        wait_for(window._preflight_bar.isVisible, "the line above the preview")
         assert not window._generate.isEnabled()
 
     def test_a_file_that_is_gone_is_dropped_from_recent(self, window):
