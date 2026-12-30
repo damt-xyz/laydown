@@ -86,3 +86,16 @@ def test_the_store_package_claims_what_there_is():
 def test_the_files_are_packaged():
     assert 'laydown/locale/*.po' in (ROOT / "Laydown.spec").read_text(encoding="utf-8")
     assert os.path.isdir(i18n.LOCALE_DIR)
+
+
+def test_the_list_of_languages_loads_no_fonts_until_it_is_opened(qapp_):
+    # 28 names in their own scripts: measuring them pulls 400 MB of fonts into memory.
+    from PyQt6.QtCore import Qt
+    from laydown.ui.tour import LanguageBox
+    box = LanguageBox()
+    assert box.count() == len(LANGUAGES) and box.currentData() == "en"
+    fonts = [box.itemData(i, Qt.ItemDataRole.FontRole) for i in range(box.count())]
+    assert fonts == [None] * len(LANGUAGES)
+    box.showPopup()
+    assert box.itemData(box.findData("zh"), Qt.ItemDataRole.FontRole) is not None
+    box.hidePopup()

@@ -16,7 +16,7 @@ from PyQt6.QtCore import (
     QEasingCurve, QEvent, QPoint, QRect, QRectF, Qt, QTimer, QVariantAnimation,
     pyqtSignal,
 )
-from PyQt6.QtGui import QColor, QPainter, QPainterPath, QPen, QRegion
+from PyQt6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen, QRegion
 from PyQt6.QtWidgets import (
     QAbstractButton, QComboBox, QFrame, QHBoxLayout, QLabel, QPushButton, QSizePolicy,
     QVBoxLayout, QWidget,
@@ -380,7 +380,7 @@ class WelcomeCard(QFrame):
 
         row = QHBoxLayout()
         row.setSpacing(t.SPACE_3)
-        self.languages = language_box()
+        self.languages = LanguageBox()
         self.languages.activated.connect(
             lambda _: self.language_chosen.emit(self.languages.currentData()))
         row.addWidget(self.languages)
@@ -440,22 +440,31 @@ class DoneCard(QFrame):
         column.addLayout(row)
 
 
-def language_box(parent=None) -> QComboBox:
-    """Every language under its own name, each in a font that has its letters."""
-    from PyQt6.QtGui import QFont
+class LanguageBox(QComboBox):
+    """
+    Every language under its own name, each in a font that has its letters.
 
-    box = QComboBox(parent)
-    box.setAccessibleName(tr("Language"))
-    box.setMinimumWidth(150)
-    box.setMaxVisibleItems(16)
-    for index, entry in enumerate(LANGUAGES):
-        box.addItem(entry.name, entry.code)
-        font = QFont()
-        font.setFamilies(families(entry.code))
-        font.setPixelSize(t.TEXT_SM)
-        box.setItemData(index, font, Qt.ItemDataRole.FontRole)
-    box.setCurrentIndex(box.findData(language()))
-    return box
+    The fonts come when the list is opened. Measuring a name in Chinese or Hindi loads the
+    whole font: all of them together are 400 MB that most people would never look at.
+    """
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setAccessibleName(tr("Language"))
+        self.setMinimumWidth(170)
+        self.setMaxVisibleItems(16)
+        self.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        for entry in LANGUAGES:
+            self.addItem(entry.name, entry.code)
+        self.setCurrentIndex(self.findData(language()))
+
+    def showPopup(self) -> None:
+        for index, entry in enumerate(LANGUAGES):
+            font = QFont()
+            font.setFamilies(families(entry.code))
+            font.setPixelSize(t.TEXT_SM)
+            self.setItemData(index, font, Qt.ItemDataRole.FontRole)
+        super().showPopup()
 
 
 # ── the light ────────────────────────────────────────

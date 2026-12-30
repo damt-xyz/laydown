@@ -85,7 +85,6 @@ def main(argv) -> int:
     from laydown.__main__ import _take_down
     from laydown.engine.data_model import BookletMode, LayoutType, MarkType, PreprocessorType
     from laydown.i18n import LANGUAGES
-    from laydown.ui import shop
     from laydown.ui.language import use_language
     from laydown.ui.main_window import MainWindow
     from laydown.ui.tour import STEPS
