@@ -14,18 +14,13 @@ import pytest
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import fitz
-from PyQt6.QtWidgets import QApplication, QFileDialog
+from PyQt6.QtWidgets import QFileDialog
 
 from laydown.engine.preflight import Severity
 from laydown.ui.main_window import MainWindow
 from laydown.ui.panel import ValueStore
 from laydown.ui.presets import load_preset, save_preset
 from tests.helpers import make_source_pdf
-
-
-@pytest.fixture(scope="module")
-def app():
-    return QApplication.instance() or QApplication([])
 
 
 class TestPreflightErrors:

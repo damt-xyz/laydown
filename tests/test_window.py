@@ -326,3 +326,13 @@ class TestAlignment:
         qapp_.processEvents()
         assert window._stack.currentWidget().verticalScrollBar().maximum() > 0
         assert field(window, "layout.layout_type")[0].width() == wide
+
+
+def test_only_conftest_makes_an_application():
+    """See qapp_ there: a second one in a run crashes tests far away, now and then."""
+    here = os.path.dirname(__file__)
+    made = "QApplication" + "(["
+    for name in sorted(os.listdir(here)):
+        if name.endswith(".py") and name != "conftest.py":
+            with open(os.path.join(here, name), encoding="utf-8") as handle:
+                assert made not in handle.read(), f"{name} makes one of its own: use qapp_"

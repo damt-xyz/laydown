@@ -51,6 +51,13 @@ class TestLimit:
             it.count(f"job {i}")
         assert it.left == 0 and not it.allows("another")
 
+    def test_an_answer_after_the_window_was_closed_is_dropped(self, qapp_, tmp_path):
+        from PyQt6 import sip
+        it = DailyLimit(Answers(False), str(tmp_path / "today.json"))
+        late = it._on_paid
+        sip.delete(it)
+        late(False)
+
     def test_the_same_job_again_is_free(self, limit):
         it = limit()
         for _ in range(10):

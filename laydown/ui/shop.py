@@ -22,6 +22,7 @@ import os
 from enum import Enum
 from typing import Callable, List, NamedTuple, Optional, Sequence
 
+from PyQt6 import sip
 from PyQt6.QtCore import QObject, QTimer, pyqtSignal
 
 from laydown.ui.settings import data_dir
@@ -225,6 +226,8 @@ class DailyLimit(QObject):
         self.shop.ask_paid(self._on_paid)
 
     def _on_paid(self, paid_: Optional[bool]) -> None:
+        if sip.isdeleted(self):
+            return                               # the window was closed before the shop answered
         self.applies = paid_ is False and not self._bought
         self.changed.emit()
 

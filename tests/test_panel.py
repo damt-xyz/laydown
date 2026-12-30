@@ -13,8 +13,6 @@ import pytest
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PyQt6.QtWidgets import QApplication
-
 from laydown.engine.data_model import (
     BookletMode, LayoutType, MarkItem, MarkType, Orientation, PreprocessorStep,
     PreprocessorType, Project, SourceBox,
@@ -23,11 +21,6 @@ from laydown.engine.utils import Unit
 from laydown.ui.panel import SchemaTab, ValueStore
 from laydown.ui.presets import load_preset, save_preset
 from laydown.ui.schema import SCHEMA, defaults
-
-
-@pytest.fixture(scope="module")
-def app():
-    return QApplication.instance() or QApplication([])
 
 
 @pytest.fixture
