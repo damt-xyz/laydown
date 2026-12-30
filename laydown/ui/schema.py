@@ -19,32 +19,40 @@ Section titles name the thing being edited (``Booklet``, `Bleed`), never
 ``Settings`` or ``Options``.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, fields
 from enum import Enum
-from typing import Any, Callable, Optional, Sequence, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 from laydown.engine.data_model import (
-    BookletMode, LayoutType, Orientation, PageScaling, SourceBox, SHEET_PRESETS_MM,
+    BookletMode, LayoutType, MarkItem, MarkType, NUP_AS_MANY_AS_FIT, NUP_CUSTOM, Orientation,
+    PageScaling, PreprocessorStep, PreprocessorType, RotateAngle, SheetTurn, SourceBox,
+    SplitDirection, SHEET_PRESETS_MM,
 )
 
 
 class ControlType(Enum):
     SEGMENTED = "segmented"    # full-width, finite, ≤4 short options
+    TILES = "tiles"            # the same, two by two with icons: the main choice of a tab
     SELECT = "select"          # dropdown
     SWITCH = "switch"          # binary
     NUMBER = "number"          # spin box
     TEXT = "text"              # single line
+    FILE = "file"              # a path, typed or browsed for
     COLLECTION = "collection"  # growable list with its own editor
 
 
 @dataclass(frozen=True)
 class When:
-    """A visibility condition on another control's value."""
+    """A visibility condition on another control's value, or on any of several."""
     target: str
     equals: Any = None
     one_of: Optional[Tuple[Any, ...]] = None
+    above: Optional[float] = None
+    alternatives: Tuple["When", ...] = ()
 
     def holds(self, value: Any) -> bool:
+        if self.above is not None:
+            return value is not None and value > self.above
         if self.one_of is not None:
             return value in self.one_of
         return value == self.equals
@@ -65,6 +73,7 @@ class Control:
     suffix: str = ""
     placeholder: str = ""
     visible_when: Optional[When] = None
+    half: bool = False             # shares its row with the next half-width control
 
 
 @dataclass(frozen=True)
@@ -88,7 +97,9 @@ def _enum_options(enum_cls) -> Tuple[Tuple[Any, str], ...]:
 _PRESET_OPTIONS = tuple((k, k) for k in SHEET_PRESETS_MM) + (("Custom", "Custom"),)
 
 _IS_BOOKLET = When(target="layout.layout_type", equals=LayoutType.BOOKLET)
-_IS_NUP = When(target="layout.layout_type", equals=LayoutType.NUP)
+_IS_GRID = When(target="layout.layout_type",
+                one_of=(LayoutType.NUP, LayoutType.STEP_REPEAT, LayoutType.CUT_STACK))
+_IS_CUSTOM_GRID = When(target="layout.nup", equals=NUP_CUSTOM)
 
 
 SCHEMA: Tuple[Tab, ...] = (
@@ -122,11 +133,23 @@ SCHEMA: Tuple[Tab, ...] = (
                         ),
                         maximum=50.0, decimals=1, step=0.5, suffix=" mm",
                     ),
+                    Control(
+                        type=ControlType.SWITCH,
+                        target="source.make_bleed",
+                        label="Make missing bleed",
+                        default=False,
+                        description=(
+                            "Where a page has no artwork past its edge, mirror the edge "
+                            "outwards to make some. It stays vector. Best for backgrounds "
+                            "and photos; check pages with text close to the edge."
+                        ),
+                        visible_when=When(target="source.bleed_mm", above=0.0),
+                    ),
                 ),
             ),
             Section(
-                title="Preprocessors",
-                entity="transforms applied before imposition",
+                title="Page Steps",
+                entity="changes made to the pages before they are laid out, in order",
                 controls=(
                     Control(
                         type=ControlType.COLLECTION,
@@ -145,10 +168,17 @@ SCHEMA: Tuple[Tab, ...] = (
                 entity="how pages are placed on the sheet",
                 controls=(
                     Control(
-                        type=ControlType.SEGMENTED,
+                        type=ControlType.TILES,
                         target="layout.layout_type",
-                        label="Type",
+                        label="",
                         default=LayoutType.NUP,
+                        description=(
+                            "N-Up puts several pages on a sheet in reading order. Booklet "
+                            "orders them so the folded sheets read as a book. Step & Repeat "
+                            "fills each sheet with copies of one page. Cut & Stack deals "
+                            "pages through the pile, so the cut stacks go on top of each "
+                            "other in page order."
+                        ),
                         options=_enum_options(LayoutType),
                     ),
                     Control(
@@ -156,9 +186,32 @@ SCHEMA: Tuple[Tab, ...] = (
                         target="layout.nup",
                         label="Pages per sheet",
                         default=2,
-                        options=((1, "1-Up"), (2, "2-Up"), (4, "4-Up"), (6, "6-Up"),
-                                 (8, "8-Up"), (9, "9-Up"), (16, "16-Up")),
-                        visible_when=_IS_NUP,
+                        description=(
+                            "As many as fit works the grid out from the page size and packs "
+                            "the pages tightly, separated by the gutters — the way to gang "
+                            "cards and labels."
+                        ),
+                        options=((NUP_AS_MANY_AS_FIT, "As many as fit"),
+                                 (1, "1"), (2, "2"), (4, "4"), (6, "6"),
+                                 (8, "8"), (9, "9"), (16, "16"),
+                                 (NUP_CUSTOM, "Columns and rows…")),
+                        visible_when=_IS_GRID,
+                    ),
+                    Control(
+                        type=ControlType.NUMBER,
+                        target="layout.cols",
+                        label="Columns",
+                        default=0,
+                        minimum=1, maximum=50,
+                        visible_when=_IS_CUSTOM_GRID, half=True,
+                    ),
+                    Control(
+                        type=ControlType.NUMBER,
+                        target="layout.rows",
+                        label="Rows",
+                        default=0,
+                        minimum=1, maximum=50,
+                        visible_when=_IS_CUSTOM_GRID, half=True,
                     ),
                     Control(
                         type=ControlType.SWITCH,
@@ -169,7 +222,8 @@ SCHEMA: Tuple[Tab, ...] = (
                             "Rotate a page a quarter turn when that fills its cell better — "
                             "landscape artwork on a portrait sheet."
                         ),
-                        visible_when=_IS_NUP,
+                        visible_when=When(
+                            target="layout.nup", one_of=(NUP_CUSTOM, 1, 2, 4, 6, 8, 9, 16)),
                     ),
                     Control(
                         type=ControlType.SEGMENTED,
@@ -182,6 +236,39 @@ SCHEMA: Tuple[Tab, ...] = (
                             "which enlarges pages smaller than it."
                         ),
                         options=_enum_options(PageScaling),
+                    ),
+                ),
+            ),
+            Section(
+                title="Second Side",
+                entity="printing on the back of the sheet",
+                controls=(
+                    Control(
+                        type=ControlType.SWITCH,
+                        target="layout.double_sided",
+                        label="Print both sides",
+                        default=False,
+                        description=(
+                            "Page 2 goes on the back of page 1, page 4 on the back of page "
+                            "3. Each back is placed exactly behind its front."
+                        ),
+                        visible_when=_IS_GRID,
+                    ),
+                    Control(
+                        type=ControlType.SEGMENTED,
+                        target="layout.sheet_turn",
+                        label="Sheet turns over",
+                        default=SheetTurn.LEFT_RIGHT,
+                        description=(
+                            "How your press or printer turns the sheet for its second side. "
+                            "Left to right is a page turn; top to bottom rolls it over. In a "
+                            "printer dialog, a landscape sheet that turns left to right is "
+                            "'flip on short edge'. The finished piece is the same either way."
+                        ),
+                        options=_enum_options(SheetTurn),
+                        visible_when=When(
+                            target="layout.double_sided", equals=True,
+                            alternatives=(_IS_BOOKLET,)),
                     ),
                 ),
             ),
@@ -253,7 +340,7 @@ SCHEMA: Tuple[Tab, ...] = (
                         label="Outer sheet",
                         default=0.0,
                         minimum=-50.0, maximum=50.0, decimals=2, step=0.1, suffix=" mm",
-                        visible_when=When(target="layout.creep_enabled", equals=True),
+                        visible_when=When(target="layout.creep_enabled", equals=True), half=True,
                     ),
                     Control(
                         type=ControlType.NUMBER,
@@ -262,7 +349,7 @@ SCHEMA: Tuple[Tab, ...] = (
                         default=0.0,
                         description="The innermost sheet creeps most; the rest interpolate.",
                         minimum=-50.0, maximum=50.0, decimals=2, step=0.1, suffix=" mm",
-                        visible_when=When(target="layout.creep_enabled", equals=True),
+                        visible_when=When(target="layout.creep_enabled", equals=True), half=True,
                     ),
                 ),
             ),
@@ -273,17 +360,17 @@ SCHEMA: Tuple[Tab, ...] = (
                     Control(
                         type=ControlType.NUMBER,
                         target="layout.gutter_h_mm",
-                        label="Horizontal",
+                        label="Between columns",
                         default=0.0,
-                        maximum=100.0, decimals=1, step=0.5, suffix=" mm",
+                        maximum=100.0, decimals=1, step=0.5, suffix=" mm", half=True,
                     ),
                     Control(
                         type=ControlType.NUMBER,
                         target="layout.gutter_v_mm",
-                        label="Vertical",
+                        label="Between rows",
                         default=0.0,
-                        maximum=100.0, decimals=1, step=0.5, suffix=" mm",
-                        visible_when=_IS_NUP,
+                        maximum=100.0, decimals=1, step=0.5, suffix=" mm", half=True,
+                        visible_when=_IS_GRID,
                     ),
                 ),
             ),
@@ -296,7 +383,7 @@ SCHEMA: Tuple[Tab, ...] = (
                         target="layout.page_range",
                         label="Pages",
                         default="",
-                        placeholder="e.g. 1-4,7,10-12  (all if empty)",
+                        placeholder="All pages, or 1-4, 7, 10-12",
                         description="Order matters: 5,2 imposes page 5 first.",
                     ),
                 ),
@@ -323,7 +410,7 @@ SCHEMA: Tuple[Tab, ...] = (
                         label="Width",
                         default=297.0,
                         minimum=1.0, maximum=5000.0, decimals=1, suffix=" mm",
-                        visible_when=When(target="sheet.preset", equals="Custom"),
+                        visible_when=When(target="sheet.preset", equals="Custom"), half=True,
                     ),
                     Control(
                         type=ControlType.NUMBER,
@@ -331,7 +418,7 @@ SCHEMA: Tuple[Tab, ...] = (
                         label="Height",
                         default=420.0,
                         minimum=1.0, maximum=5000.0, decimals=1, suffix=" mm",
-                        visible_when=When(target="sheet.preset", equals="Custom"),
+                        visible_when=When(target="sheet.preset", equals="Custom"), half=True,
                     ),
                     Control(
                         type=ControlType.SEGMENTED,
@@ -347,13 +434,17 @@ SCHEMA: Tuple[Tab, ...] = (
                 entity="the unprintable edge of the sheet",
                 controls=(
                     Control(type=ControlType.NUMBER, target="sheet.margin_top_mm",
-                            label="Top", default=5.0, maximum=500.0, decimals=1, suffix=" mm"),
+                            label="Top", default=5.0, maximum=500.0, decimals=1, suffix=" mm",
+                            half=True),
                     Control(type=ControlType.NUMBER, target="sheet.margin_bottom_mm",
-                            label="Bottom", default=5.0, maximum=500.0, decimals=1, suffix=" mm"),
+                            label="Bottom", default=5.0, maximum=500.0, decimals=1, suffix=" mm",
+                            half=True),
                     Control(type=ControlType.NUMBER, target="sheet.margin_left_mm",
-                            label="Left", default=5.0, maximum=500.0, decimals=1, suffix=" mm"),
+                            label="Left", default=5.0, maximum=500.0, decimals=1, suffix=" mm",
+                            half=True),
                     Control(type=ControlType.NUMBER, target="sheet.margin_right_mm",
-                            label="Right", default=5.0, maximum=500.0, decimals=1, suffix=" mm"),
+                            label="Right", default=5.0, maximum=500.0, decimals=1, suffix=" mm",
+                            half=True),
                 ),
             ),
         ),
@@ -397,12 +488,49 @@ def defaults() -> dict:
             if c.type is not ControlType.COLLECTION}
 
 
+def _owners() -> dict:
+    """{target: (its control, the section that holds it)}"""
+    return {c.target: (c, s) for tab in SCHEMA for s in tab.sections for c in s.controls}
+
+
 def is_visible(control_or_section, values: dict) -> bool:
-    """Whether a control/section applies, given the current values."""
+    """
+    Whether a control/section applies, given the current values.
+
+    A condition only counts while the control it looks at applies itself: "Columns and
+    rows" chosen for an N-Up must not bring its fields up in a booklet.
+    """
     cond = control_or_section.visible_when
     if cond is None:
         return True
-    return cond.holds(values.get(cond.target))
+    owners = _owners()
+
+    def met(condition: When) -> bool:
+        if not condition.holds(values.get(condition.target)):
+            return False
+        control, section = owners[condition.target]
+        return is_visible(control, values) and is_visible(section, values)
+
+    return any(met(c) for c in (cond, *cond.alternatives))
+
+
+def effective(values: dict) -> dict:
+    """
+    *values* as the job sees them: a setting that is not on screen is at its default.
+
+    Settings are kept when they stop applying, so switching to Booklet and back loses
+    nothing. But one you cannot see must not act either — three rows left over from a
+    custom grid would quietly override the "4 per sheet" the panel is showing.
+    """
+    result = dict(values)
+    for section in all_sections():
+        section_applies = is_visible(section, values)
+        for control in section.controls:
+            if control.type is ControlType.COLLECTION:
+                continue
+            if not (section_applies and is_visible(control, values)):
+                result[control.target] = control.default
+    return result
 
 
 def is_length(control: Control) -> bool:
@@ -413,3 +541,130 @@ def is_length(control: Control) -> bool:
     marker: these are the fields that get shown in cm/in/pt when asked.
     """
     return control.type is ControlType.NUMBER and control.suffix.strip() == "mm"
+
+
+# ── items in the two growable lists ──────────────────
+#
+# What the Marks and Page Steps editors offer per item, declared the same way as
+# everything else. Targets are field names on MarkItem / PreprocessorStep, and the
+# tests hold them to the per-item tables in engine/capabilities.py.
+
+def _mm(target: str, label: str, maximum: float, minimum: float = 0.0, **kw) -> Control:
+    return Control(type=ControlType.NUMBER, target=target, label=label, minimum=minimum,
+                   maximum=maximum, decimals=1, suffix=" mm", half=True, **kw)
+
+
+_LINE_WIDTH = Control(
+    type=ControlType.NUMBER, target="crop_width_pt", label="Line weight",
+    minimum=0.1, maximum=3.0, decimals=2, step=0.05, suffix=" pt", half=True)
+
+MARK_CONTROLS: Dict[MarkType, Tuple[Control, ...]] = {
+    MarkType.CROP_MARKS: (
+        _mm("crop_length_mm", "Length", 30, 1),
+        _mm("crop_offset_mm", "Distance", 20,
+            description="The gap between the page and the mark."),
+        _LINE_WIDTH,
+    ),
+    MarkType.GAP_CROP_MARKS: (
+        _mm("crop_offset_mm", "Distance", 20,
+            description="The gap between the page and the mark."),
+        _LINE_WIDTH,
+    ),
+    MarkType.TRIM_LINE: (),
+    MarkType.REGISTRATION: (),
+    MarkType.FOLDING_MARKS: (_mm("fold_line_length_mm", "Length", 50, 2),),
+    MarkType.PERFORATION_MARKS: (),
+    MarkType.COLLATING_MARKS: (),
+    MarkType.COLOR_BAR: (_mm("patch_size_mm", "Patch size", 20, 2),),
+    MarkType.TEXT_LABEL: (
+        Control(type=ControlType.TEXT, target="label_text", label="Text",
+                placeholder="File name and layout",
+                description="Printed at the bottom left. The sheet number is always added."),
+        Control(type=ControlType.NUMBER, target="label_font_size", label="Size",
+                minimum=4, maximum=24, suffix=" pt", half=True),
+    ),
+    MarkType.CUSTOM_MARK: (
+        Control(type=ControlType.FILE, target="mark_pdf_path", label="Artwork",
+                placeholder="A PDF on this computer"),
+        _mm("mark_width_mm", "Width", 500, 1),
+        _mm("mark_x_mm", "From the left", 5000),
+        _mm("mark_y_mm", "From the top", 5000),
+    ),
+}
+
+#: One line each: what the mark is for, and what it needs to show up at all.
+MARK_NOTES: Dict[MarkType, str] = {
+    MarkType.CROP_MARKS: "Ticks at the corners of every page, where to cut.",
+    MarkType.GAP_CROP_MARKS: "Ticks at the sheet's edge, for cuts that run right across.",
+    MarkType.TRIM_LINE: "A thin grey outline around every page.",
+    MarkType.REGISTRATION: "Targets for lining the plates up. Needs margins of 8 mm or more.",
+    MarkType.FOLDING_MARKS: "Dashes at the fold of a booklet.",
+    MarkType.PERFORATION_MARKS: "A dotted line along the fold of a booklet.",
+    MarkType.COLLATING_MARKS: "A block that steps down sheet by sheet, so a missing or "
+                              "misplaced one shows.",
+    MarkType.COLOR_BAR: "Ink patches for checking density. Needs a top margin 2 mm larger "
+                        "than a patch.",
+    MarkType.TEXT_LABEL: "File name and sheet number. Needs a bottom margin of 6 mm or more.",
+    MarkType.CUSTOM_MARK: "Your own artwork, printed on every sheet.",
+}
+
+STEP_CONTROLS: Dict[PreprocessorType, Tuple[Control, ...]] = {
+    PreprocessorType.ROTATE_PAGES: (
+        Control(type=ControlType.SEGMENTED, target="rotate_angle", label="Clockwise",
+                options=tuple((a, f"{a.value}°") for a in RotateAngle)),
+    ),
+    PreprocessorType.SCALE_PAGES: (
+        Control(type=ControlType.NUMBER, target="scale_factor", label="Scale",
+                minimum=0.1, maximum=10.0, decimals=2, step=0.05, suffix=" ×", half=True),
+    ),
+    PreprocessorType.RESIZE_PAGES: (
+        _mm("resize_width_mm", "Width", 5000, 1),
+        _mm("resize_height_mm", "Height", 5000, 1),
+    ),
+    PreprocessorType.SPLIT_PAGES: (
+        Control(type=ControlType.SELECT, target="split_direction", label="Into",
+                options=_enum_options(SplitDirection)),
+    ),
+    PreprocessorType.CLONE_PAGES: (
+        Control(type=ControlType.NUMBER, target="copies", label="Copies of each page",
+                minimum=1, maximum=1000),
+    ),
+    PreprocessorType.INSERT_BLANKS: (
+        Control(type=ControlType.TEXT, target="blank_after", label="After pages",
+                placeholder="1, 8  (0 = before the first)"),
+    ),
+    PreprocessorType.REORDER_PAGES: (
+        Control(type=ControlType.TEXT, target="page_order", label="Order",
+                placeholder="reverse, or 4, 3, 2, 1"),
+    ),
+}
+
+STEP_NAMES: Dict[PreprocessorType, str] = {
+    PreprocessorType.ROTATE_PAGES: "Rotate",
+    PreprocessorType.SCALE_PAGES: "Scale",
+    PreprocessorType.RESIZE_PAGES: "Resize to one size",
+    PreprocessorType.SPLIT_PAGES: "Split spreads",
+    PreprocessorType.CLONE_PAGES: "Repeat pages",
+    PreprocessorType.INSERT_BLANKS: "Insert blank pages",
+    PreprocessorType.REORDER_PAGES: "Reorder",
+}
+
+STEP_NOTES: Dict[PreprocessorType, str] = {
+    PreprocessorType.ROTATE_PAGES: "Turn every page.",
+    PreprocessorType.SCALE_PAGES: "Make pages and everything on them larger or smaller.",
+    PreprocessorType.RESIZE_PAGES: "Scale every page to fit the same finished size, centred. "
+                                   "For files that mix page sizes.",
+    PreprocessorType.SPLIT_PAGES: "Cut each page down the middle into two. For PDFs exported "
+                                  "or scanned as spreads.",
+    PreprocessorType.CLONE_PAGES: "Every page several times in a row: 1, 1, 2, 2.",
+    PreprocessorType.INSERT_BLANKS: "Empty pages after the page numbers you list.",
+    PreprocessorType.REORDER_PAGES: "'reverse', or every page number in the new order.",
+}
+
+
+def item_defaults(cls) -> dict:
+    """{field: default} for MarkItem or PreprocessorStep."""
+    kind = next(f for f in fields(cls) if f.name in ("mark_type", "type"))
+    example = MarkItem(MarkType.CROP_MARKS) if cls is MarkItem else PreprocessorStep(
+        PreprocessorType.ROTATE_PAGES)
+    return {f.name: getattr(example, f.name) for f in fields(cls) if f.name != kind.name}

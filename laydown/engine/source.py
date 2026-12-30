@@ -45,12 +45,26 @@ def is_supported(path: str) -> bool:
     return path.lower().endswith(SUPPORTED_EXTENSIONS)
 
 
+#: Files up to this size are read into memory and let go of. An open handle would stop
+#: InDesign or Acrobat from saving a new version over the file while Laydown shows it.
+_READ_INTO_MEMORY_UP_TO = 400 * 1024 * 1024
+
+
+def _open_pdf(path: str) -> fitz.Document:
+    if not os.path.isfile(path):
+        raise FileNotFoundError(f"File not found: {path}")
+    if os.path.getsize(path) > _READ_INTO_MEMORY_UP_TO:
+        return fitz.open(path, filetype="pdf")
+    with open(path, "rb") as handle:
+        return fitz.open("pdf", handle.read())
+
+
 def open_file(path: str, password: str = "") -> fitz.Document:
     """One input file as a PDF document. The caller closes it."""
     lower = path.lower()
     if lower.endswith(IMAGE_EXTENSIONS):
         return _image_as_pdf(path)
-    doc = fitz.open(path, filetype="pdf") if lower.endswith(".ai") else fitz.open(path)
+    doc = _open_pdf(path) if lower.endswith(PDF_EXTENSIONS) else fitz.open(path)
     if doc.needs_pass and not doc.authenticate(password):
         doc.close()
         raise PasswordNeeded(path, wrong=bool(password))

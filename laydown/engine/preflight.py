@@ -459,10 +459,8 @@ def _check_fit(
         findings.append(Finding(
             Severity.WARNING,
             f"Pages are being enlarged to {biggest * 100:.0f}% to fill their cell",
-            "Imposition scales pages to fill their cell — up as well as down. Smaller "
-            "cells (a smaller sheet, tighter margins, or more pages per sheet) would "
-            "keep them at or below 100%, which matters if the job has to hold its "
-            "dimensions.",
+            "'Fit to cell' makes small pages larger. 'Actual size' (Layout) keeps them at "
+            "100%, which matters if the job has to hold its dimensions.",
         ))
 
     if smallest < 0.999:
@@ -474,11 +472,11 @@ def _check_fit(
         findings.append(Finding(
             severity,
             f"Pages are being scaled to {smallest * 100:.0f}% to fit their cell",
-            "Imposition scales pages to fill their cell — down here, and up when the "
-            "artwork is smaller than the cell. A larger sheet, smaller margins, or "
-            "fewer pages per sheet would keep them at 100% — which matters if the job "
-            "has to hold its dimensions."
-            + ("" if layout.auto_rotate else " Turning pages to fit may also help."),
+            "They are too large for their cell at 100%. A larger sheet, smaller margins, or fewer "
+            "pages per sheet would leave them as they are, which matters if the job has to "
+            "hold its dimensions."
+            + ("" if layout.auto_rotate or layout.layout_type == LayoutType.BOOKLET
+               else " 'Turn pages to fit' may also help."),
         ))
 
     worst_waste = max(wastes)

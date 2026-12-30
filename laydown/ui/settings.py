@@ -9,7 +9,7 @@ the tests and ``--smoke`` set it, and it also gives a portable copy its own sett
 
 import os
 
-from PyQt6.QtCore import QSettings
+from PyQt6.QtCore import QSettings, QStandardPaths
 
 ENV_VAR = "LAYDOWN_SETTINGS_FILE"
 
@@ -38,3 +38,22 @@ def read_list(settings: QSettings, key: str) -> list:
     if isinstance(value, str):
         return [value]
     return [str(v) for v in value]
+
+
+def data_dir() -> str:
+    """Folder for the user's own files: saved presets and the sample booklet."""
+    override = os.environ.get(ENV_VAR)
+    if override:
+        folder = os.path.join(os.path.dirname(os.path.abspath(override)), "data")
+    else:
+        base = QStandardPaths.writableLocation(
+            QStandardPaths.StandardLocation.GenericDataLocation)
+        folder = os.path.join(base or os.path.expanduser("~"), "Laydown")
+    os.makedirs(folder, exist_ok=True)
+    return folder
+
+
+def presets_dir() -> str:
+    folder = os.path.join(data_dir(), "presets")
+    os.makedirs(folder, exist_ok=True)
+    return folder

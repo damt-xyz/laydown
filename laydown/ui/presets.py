@@ -60,20 +60,30 @@ def _decode(value: Any) -> Any:
     return value
 
 
-def save_preset(path: str, values: dict) -> None:
+def dumps(values: dict) -> str:
+    """The preset as text."""
     payload = {
         "format": FORMAT_VERSION,
         "application": "Laydown",
         "values": {k: _encode(v) for k, v in values.items()},
     }
+    return json.dumps(payload, indent=2, ensure_ascii=False)
+
+
+def save_preset(path: str, values: dict) -> None:
+    text = dumps(values)  # first, so a value that cannot be written never costs the old file
     with open(path, "w", encoding="utf-8") as handle:
-        json.dump(payload, handle, indent=2, ensure_ascii=False)
+        handle.write(text)
 
 
 def load_preset(path: str) -> dict:
     with open(path, encoding="utf-8") as handle:
-        payload = json.load(handle)
+        return loads(handle.read())
 
+
+def loads(text: str) -> dict:
+    """The settings in a preset's text. Raises ValueError if it isn't one."""
+    payload = json.loads(text)
     if not isinstance(payload, dict) or "values" not in payload:
         raise ValueError("That file is not a Laydown preset")
     if payload.get("format", 0) > FORMAT_VERSION:

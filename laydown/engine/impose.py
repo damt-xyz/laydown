@@ -38,7 +38,8 @@ from laydown.engine.source import Prepared, prepare
 from laydown.engine.utils import parse_page_range
 
 __all__ = [
-    "impose", "impose_detailed", "impose_to_temp", "booklet_page_order",
+    "impose", "impose_detailed", "impose_to_temp", "write_atomically", "is_same_file",
+    "booklet_page_order",
     "ImposeResult", "Job", "PlacedPage",
 ]
 
@@ -226,6 +227,49 @@ def impose_detailed(
     """As :func:`impose`, but also reports the placement geometry it used."""
     with prepare(project) as prepared:
         return Job(project, prepared).write(output_path, progress_callback)
+
+
+def write_atomically(
+    job: Job,
+    output_path: str,
+    progress_callback: Optional[Callable[[int, int], None]] = None,
+) -> ImposeResult:
+    """
+    Write *job* so that *output_path* is either the finished PDF or untouched.
+
+    Written beside the target first: a job that fails or is cancelled halfway must not
+    leave a broken file where a good one was. Refuses to overwrite any of its inputs.
+    """
+    target = os.path.abspath(output_path)
+    if any(is_same_file(target, source) for source in job.project.source_paths()):
+        raise ValueError("Cannot overwrite the source PDF — choose a different output file")
+    folder = os.path.dirname(target)
+    if not os.path.isdir(folder):
+        raise FileNotFoundError(f"Directory does not exist: {folder}")
+    handle, temporary = tempfile.mkstemp(
+        prefix=f".{os.path.basename(target)}.", suffix=".tmp", dir=folder)
+    os.close(handle)
+    try:
+        result = job.write(temporary, progress_callback)
+        os.replace(temporary, target)
+        return result
+    except BaseException:
+        try:
+            os.remove(temporary)
+        except OSError:
+            pass
+        raise
+
+
+def is_same_file(a: str, b: str) -> bool:
+    """True when both paths point at the same file, however they are written."""
+    if not a or not b:
+        return False
+    try:
+        return (os.path.normcase(os.path.realpath(a))
+                == os.path.normcase(os.path.realpath(b)))
+    except OSError:
+        return False
 
 
 def impose_to_temp(

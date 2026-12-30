@@ -1,6 +1,7 @@
 """Laydown entry point.  Run with: python -m laydown"""
 
 import argparse
+import multiprocessing
 import os
 import sys
 
@@ -14,7 +15,11 @@ def _build_parser() -> argparse.ArgumentParser:
         prog="laydown",
         description="Laydown — PDF imposition for commercial printing.",
     )
-    p.add_argument("pdf", nargs="?", help="PDF to open on startup")
+    p.add_argument("files", nargs="*", metavar="FILE", help="PDFs or images to open")
+    p.add_argument(
+        "--new-window", action="store_true",
+        help="start a second window even if Laydown is already running",
+    )
     p.add_argument(
         "--smoke", action="store_true",
         help="run a headless end-to-end self-check and exit (0 = healthy, 1 = broken)",
@@ -56,27 +61,54 @@ def _claim_windows_taskbar_identity() -> None:
         pass
 
 
-def run_gui(pdf: str = "") -> int:
-    from PyQt6.QtWidgets import QApplication
+def run_gui(files=(), new_window: bool = False) -> int:
+    from PyQt6.QtCore import QTimer
     from PyQt6.QtGui import QFont
+    from PyQt6.QtWidgets import QApplication
 
-    from laydown.ui import theme
-    from laydown.ui.main_window import MainWindow, app_icon
+    from laydown.ui.single_instance import InstanceServer, hand_over
 
     _claim_windows_taskbar_identity()
 
     app = QApplication(sys.argv)
-    theme.apply(app)
     app.setApplicationName("Laydown")
     app.setApplicationVersion(__version__)
-    app.setWindowIcon(app_icon())
     app.setFont(QFont("Segoe UI", 9))
+    # Before anything slow: a second start should be over in a blink.
+    if not new_window and hand_over(list(files)):
+        return 0
 
+    from laydown.ui.main_window import MainWindow, app_icon
+
+    app.setWindowIcon(app_icon())
     win = MainWindow()
+    if not new_window:
+        server = InstanceServer(app)
+        server.activated.connect(win.bring_to_front)
     win.show()
-    if pdf:
-        win.load_pdf(pdf)
-    return app.exec()
+    # The preview process takes a moment to start. Let it, while the user finds the file.
+    QTimer.singleShot(0, win._canvas.client.start)
+    if files:
+        win.open_files([os.path.abspath(f) for f in files])
+    else:
+        QTimer.singleShot(250, win.show_guide_if_new)
+    code = app.exec()
+    _take_down(win)
+    return code
+
+
+def _take_down(window) -> None:
+    """
+    Destroy the window while the application still exists.
+
+    Left to Python, the two go in whatever order their references run out, and a widget
+    that outlives its QApplication crashes the process on the way out.
+    """
+    from PyQt6 import sip
+
+    window.close()
+    if not sip.isdeleted(window):
+        sip.delete(window)
 
 
 def run_smoke() -> int:
@@ -88,6 +120,7 @@ def run_smoke() -> int:
     or from WSL where the GUI can't run (see docs/ai/GOTCHAS.md).
     """
     import tempfile
+    import time
     import traceback
 
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -150,13 +183,36 @@ def run_smoke() -> int:
 
             app = QApplication.instance() or QApplication([])
             win = MainWindow()
+            win.show()
             win.load_pdf(src)
             built = win.build_project()
-            if built.source_pdf_path != src:
+            if os.path.normpath(built.source_pdf_path) != os.path.normpath(src):
                 raise AssertionError("main window did not take the loaded PDF")
-            win.close()
-            del app
-            done.append("built the main window offscreen and loaded a PDF")
+
+            # 5. the preview process: start it, get a picture back, export through it.
+            # In a packaged build this is the part that breaks without anyone noticing.
+            def wait_for(ready, what):
+                deadline = time.monotonic() + 60
+                while not ready():
+                    if time.monotonic() > deadline:
+                        raise AssertionError(f"timed out waiting for {what}")
+                    app.processEvents()
+                    time.sleep(0.005)
+
+            canvas = win._canvas
+            wait_for(lambda: canvas._pictures, "the first preview picture")
+            if canvas.plan.sides != 2:
+                raise AssertionError(f"expected 2 sides in the preview, got {canvas.plan.sides}")
+            done.append("built the main window offscreen and previewed a PDF"
+                        + (" in its own process" if hasattr(canvas.client._worker, "pid") else ""))
+            exported = os.path.join(tmp, "from the window.pdf")
+            win.export_to(exported)
+            wait_for(lambda: not canvas.client.is_exporting, "the export")
+            with fitz.open(exported) as check:
+                if len(check) != 2:
+                    raise AssertionError(f"expected 2 exported sides, got {len(check)}")
+            done.append("exported from the window")
+            _take_down(win)
 
     except Exception:
         traceback.print_exc()
@@ -172,6 +228,10 @@ def run_smoke() -> int:
 
 
 def main(argv=None) -> int:
+    # The preview runs in a child process. In a packaged build the child is this same
+    # program started again; this line is where it turns into the child and never returns.
+    multiprocessing.freeze_support()
+
     effective_argv = sys.argv[1:] if argv is None else list(argv)
     if effective_argv and effective_argv[0] in ("impose", "preflight"):
         from laydown.cli import main as cli_main
@@ -180,7 +240,7 @@ def main(argv=None) -> int:
     args = _build_parser().parse_args(argv)
     if args.smoke:
         return run_smoke()
-    return run_gui(args.pdf or "")
+    return run_gui(args.files, args.new_window)
 
 
 if __name__ == "__main__":

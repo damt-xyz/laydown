@@ -206,7 +206,7 @@ class TestEnlargement:
         assert not any("full size" in f.detail.lower() for f in findings)
         # The honest text says pages are scaled to fill the cell, both ways.
         scaled = with_messages(findings, "scaled to")
-        assert scaled and "fill their cell" in scaled[0].detail
+        assert scaled and "too large for their cell" in scaled[0].detail
 
 
 # ── encrypted sources ───────────────────────────────
