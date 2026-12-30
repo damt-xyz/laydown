@@ -34,6 +34,7 @@ from laydown.engine.data_model import (
     SourceSettings,
 )
 from laydown.engine.utils import mm_to_pt
+from laydown.i18n import tr
 
 
 # ── sheet-level geometry ─────────────────────────────
@@ -89,7 +90,7 @@ def cell_grid(project: Project, cols: int, rows: int) -> List[fitz.Rect]:
     cell_w = (sheet_w - ml - mr - (cols - 1) * gh) / cols
     cell_h = (sheet_h - mt - mb - (rows - 1) * gv) / rows
     if cell_w <= 0 or cell_h <= 0:
-        raise ValueError("Margins/gutters too large for sheet size")
+        raise ValueError(tr("Margins/gutters too large for sheet size"))
 
     cells = []
     for i in range(cols * rows):

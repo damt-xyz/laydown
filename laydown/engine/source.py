@@ -21,6 +21,7 @@ from laydown.engine.pages import PageFacts, normalise_pages
 from laydown.engine.preprocessors import (
     apply_preprocessors, flatten_annotations_and_forms, make_bleed,
 )
+from laydown.i18n import tr
 
 IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp")  # what MuPDF reads
 #: Illustrator files saved with "Create PDF Compatible File" (the default) are PDFs.
@@ -35,8 +36,9 @@ class PasswordNeeded(ValueError):
         self.path, self.wrong = path, wrong
         name = os.path.basename(path)
         super().__init__(
-            f"That password does not open '{name}'" if wrong
-            else f"'{name}' is password-protected and cannot be imposed without its password")
+            tr("That password does not open '{name}'", name=name) if wrong else
+            tr("'{name}' is password-protected and cannot be imposed without its password",
+               name=name))
 
     def __reduce__(self):  # keep it picklable: it crosses from the preview process
         return PasswordNeeded, (self.path, self.wrong)
@@ -53,7 +55,7 @@ _READ_INTO_MEMORY_UP_TO = 400 * 1024 * 1024
 
 def _open_pdf(path: str) -> fitz.Document:
     if not os.path.isfile(path):
-        raise FileNotFoundError(f"File not found: {path}")
+        raise FileNotFoundError(tr("File not found: {path}", path=path))
     if os.path.getsize(path) > _READ_INTO_MEMORY_UP_TO:
         return fitz.open(path, filetype="pdf")
     with open(path, "rb") as handle:
@@ -210,7 +212,7 @@ def prepare_document(project: Project, doc: fitz.Document) -> Prepared:
     current = doc
     try:
         if len(doc) == 0:
-            raise ValueError("Source PDF has no pages")
+            raise ValueError(tr("Source PDF has no pages"))
         extras = extra_content(doc)
         if any(e.annotations or e.fields for e in extras):
             flatten_annotations_and_forms(doc)

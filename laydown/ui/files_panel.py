@@ -12,6 +12,7 @@ from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from laydown.engine.source import IMAGE_EXTENSIONS
+from laydown.i18n import tr
 from laydown.ui import theme as t
 from laydown.ui.components import Elided, SectionHeader, divider, icon_button
 from laydown.ui.icons import lucide
@@ -27,7 +28,7 @@ class FilesPanel(QWidget):
         column = QVBoxLayout(self)
         column.setContentsMargins(0, 0, 0, 0)
         column.setSpacing(0)
-        self.header = SectionHeader("Files")
+        self.header = SectionHeader(tr("Files"))
         column.addWidget(self.header)
         body = QWidget()
         self.header.toggled.connect(body.setVisible)
@@ -35,16 +36,17 @@ class FilesPanel(QWidget):
         inner.setContentsMargins(
             t.PANEL_PAD, t.SECTION_TOP_PAD, t.PANEL_PAD, t.SECTION_BOTTOM_PAD)
         inner.setSpacing(t.SPACE_4)
-        self._empty = QLabel("No file open.")
+        self._empty = QLabel(tr("No file open."))
         self._empty.setStyleSheet(f"color: {t.FG_MUTED}; font-size: {t.TEXT_XS}px;")
         inner.addWidget(self._empty)
         self._rows = QVBoxLayout()
         self._rows.setSpacing(2)
         inner.addLayout(self._rows)
-        self.add_button = QPushButton("Add files")
+        self.add_button = QPushButton()
         self.add_button.setIcon(lucide("plus", 14, t.FG))
         self.add_button.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.add_button.setToolTip("Pages of the added files follow the ones already here")
+        self.add_button.setToolTip(
+            tr("Pages of the added files follow the ones already here"))
         self.add_button.clicked.connect(self.add_requested)
         inner.addWidget(self.add_button)
         column.addWidget(body)
@@ -63,7 +65,7 @@ class FilesPanel(QWidget):
         for index, path in enumerate(self._paths):
             self._rows.addWidget(self._row(index, path))
         self._empty.setVisible(not self._paths)
-        self.add_button.setText("Add files" if self._paths else "Open files")
+        self.add_button.setText(tr("Add files") if self._paths else tr("Open files"))
 
     def _row(self, index: int, path: str) -> QWidget:
         row = QWidget()
@@ -82,16 +84,16 @@ class FilesPanel(QWidget):
         line.addWidget(label, 1)
         if len(self._paths) > 1:
             if index:
-                up = icon_button("arrow_up", "Move this file up", 14)
+                up = icon_button("arrow_up", tr("Move this file up"), 14)
                 up.clicked.connect(lambda: self._swap(index, index - 1))
                 line.addWidget(up)
             if index < len(self._paths) - 1:
-                down = icon_button("arrow_down", "Move this file down", 14)
+                down = icon_button("arrow_down", tr("Move this file down"), 14)
                 down.clicked.connect(lambda: self._swap(index, index + 1))
                 line.addWidget(down)
             else:
                 line.addSpacing(26)
-        remove = icon_button("close", f"Remove {os.path.basename(path)}", 14)
+        remove = icon_button("close", tr("Remove {name}", name=os.path.basename(path)), 14)
         remove.clicked.connect(lambda: self._remove(index))
         line.addWidget(remove)
         return row

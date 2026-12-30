@@ -17,6 +17,7 @@ from PyQt6.QtWidgets import (
     QVBoxLayout, QWidget,
 )
 
+from laydown.i18n import tr
 from laydown.ui import theme as t
 from laydown.ui.icons import lucide
 
@@ -240,9 +241,9 @@ class SectionHeader(QWidget):
         row.addWidget(self._title)
         row.addStretch(1)
 
-        self._reset = QPushButton("Reset")
+        self._reset = QPushButton(tr("Reset"))
         self._reset.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._reset.setToolTip("Put this section back to its defaults")
+        self._reset.setToolTip(tr("Put this section back to its defaults"))
         self._reset.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self._reset.setStyleSheet(
             f"QPushButton {{ background: transparent; border: 1px solid transparent;"

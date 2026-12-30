@@ -221,7 +221,7 @@ class TestTemplatesAndPresets:
     def test_file_names_say_what_was_done(self, window, wait_for, pdf):
         window.load_pdf(pdf)
         wait_for(lambda: window._plan is not None, "the file")
-        assert window.suggested_name() == "book, 2-up on A3.pdf"
+        assert window.suggested_name() == "book, 2-up, A3.pdf"
         window._store.set("layout.layout_type", LayoutType.BOOKLET)
         assert window.suggested_name() == "book, booklet on A3.pdf"
 

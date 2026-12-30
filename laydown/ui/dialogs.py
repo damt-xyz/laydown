@@ -11,6 +11,7 @@ from PyQt6.QtWidgets import (
 
 from laydown import __version__
 from laydown.engine.preflight import Finding, Severity
+from laydown.i18n import tr
 from laydown.ui import theme as t
 from laydown.ui.components import icon_button
 from laydown.ui.help import tutorials_html
@@ -26,7 +27,7 @@ SEVERITY_LOOK = {
 class TutorialsDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Laydown — Tutorials & Reference")
+        self.setWindowTitle(tr("Tutorials and reference"))
         self.resize(760, 640)
         column = QVBoxLayout(self)
         browser = QTextBrowser()
@@ -43,7 +44,7 @@ class PreflightDialog(QDialog):
 
     def __init__(self, findings: Sequence[Finding], parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Preflight")
+        self.setWindowTitle(tr("Preflight"))
         self.resize(560, 460)
         column = QVBoxLayout(self)
         column.setContentsMargins(0, 0, 0, 0)
@@ -55,8 +56,8 @@ class PreflightDialog(QDialog):
         rows.setContentsMargins(t.SPACE_6, t.SPACE_6, t.SPACE_6, t.SPACE_4)
         rows.setSpacing(t.SPACE_5 + 4)
         if not findings:
-            rows.addLayout(self._row("check", t.FG_MUTED, "Nothing to report",
-                                     "This job looks fine."))
+            rows.addLayout(self._row("check", t.FG_MUTED, tr("Nothing to report"),
+                                     tr("This job looks fine.")))
         for finding in findings:
             icon, colour = SEVERITY_LOOK[finding.severity]
             rows.addLayout(self._row(icon, colour, finding.message, finding.detail))
@@ -98,10 +99,10 @@ class PreflightDialog(QDialog):
 def ask_password(parent, path: str, wrong: bool) -> Optional[str]:
     """The password for a locked file, or None if the user would rather not."""
     name = os.path.basename(path)
-    text = (f"That password does not open {name}. Try again:" if wrong
-            else f"{name} is locked. Password:")
+    text = (tr("That password does not open {name}. Try again:", name=name) if wrong
+            else tr("{name} is locked. Password:", name=name))
     password, accepted = QInputDialog.getText(
-        parent, "Password needed", text, QLineEdit.EchoMode.Password)
+        parent, tr("Password needed"), text, QLineEdit.EchoMode.Password)
     return password if accepted and password else None
 
 
@@ -127,7 +128,7 @@ class NoticeBar(QFrame):
         self._text.setWordWrap(True)
         self._row.addWidget(self._text, 1)
         self._buttons: List[QPushButton] = []
-        self._close = icon_button("close", "Dismiss")
+        self._close = icon_button("close", tr("Dismiss"))
         self._close.clicked.connect(self.hide)
         self._row.addWidget(self._close)
         self._timer = QTimer(self)
@@ -163,23 +164,19 @@ class NoticeBar(QFrame):
 def show_about(parent, icon) -> None:
     html = (
         f"<h2 style='color:{t.ACCENT}; margin-bottom:2px'>Laydown {__version__}</h2>"
-        f"<p style='color:{t.FG_MUTED}; margin-top:0'>PDF imposition for commercial printing</p>"
-        "<p>Lay your PDF pages out on the press sheet: n-up layouts, booklets "
-        "(saddle stitch and perfect binding), cards and labels, printer's marks, and "
-        "trim and bleed handling, with a live preview of the finished sheet.</p>"
-        "<p>Imposition is <b>vector</b>: pages are embedded, never rasterized, so quality "
-        "always follows the source. Everything runs on your machine. Nothing is uploaded, "
-        "no account, no telemetry.</p>"
-        "<p>Built with Python, PyQt6 and PyMuPDF. Icons by Lucide.</p>"
-        "<p><b>Made by <a href='https://damt.xyz'>damt.xyz</a></b><br>"
-        "Free and open source under the "
-        "<a href='https://www.gnu.org/licenses/agpl-3.0.html'>GNU AGPL-3.0</a> "
-        "(bundled PyMuPDF/PyQt6 remain under AGPL-3.0/GPL-3.0) · "
-        "<a href='https://github.com/damt-xyz/laydown'>source on GitHub</a></p>"
+        f"<p style='color:{t.FG_MUTED}; margin-top:0'>"
+        f"{tr('Puts PDF pages on printing sheets')}</p>"
+        f"<p>{tr('Your PC does all the work. Your files are not uploaded to a server, and there is no account.')}</p>"
+        f"<p>{tr('Pages are placed as they are, never turned into pictures, so they print as sharp as the file you opened.')}</p>"
+        "<p>Python · PyQt6 · PyMuPDF · Lucide</p>"
+        "<p><b><a href='https://damt.xyz'>damt.xyz</a></b><br>"
+        + tr("Laydown is open source: anyone can read its code. License: {license}",
+             license="<a href='https://www.gnu.org/licenses/agpl-3.0.html'>GNU AGPL-3.0</a>")
+        + " · <a href='https://github.com/damt-xyz/laydown'>GitHub</a></p>"
         f"<p style='color:{t.FG_FAINT}'>&copy; 2026 damt.xyz and contributors</p>"
     )
     box = QMessageBox(parent)
-    box.setWindowTitle("About Laydown")
+    box.setWindowTitle(tr("About Laydown"))
     box.setTextFormat(Qt.TextFormat.RichText)
     box.setText(html)
     box.setIconPixmap(icon.pixmap(72, 72))

@@ -43,6 +43,7 @@ from laydown.engine.preflight import (
     Finding, Severity, locked_finding, preflight, step_finding,
 )
 from laydown.engine.source import PasswordNeeded, Prepared, open_source, prepare_document, prepare_key
+from laydown.i18n import set_language, tr
 
 #: Sheets kept ready to be drawn again at another zoom.
 _KEEP_SHEETS = 8
@@ -314,13 +315,15 @@ class PreviewService:
 def explain(exc: Exception, path: str) -> str:
     """A write error in words that say what to do about it."""
     if isinstance(exc, PermissionError):
-        return (f"'{os.path.basename(path)}' could not be written. It may be open in another "
-                "program — close it there, or choose another name.")
+        return tr("'{name}' could not be written. It may be open in another "
+                  "program — close it there, or choose another name.",
+                  name=os.path.basename(path))
     return str(exc)
 
 
-def serve(conn) -> None:
-    """Entry point of the child process."""
+def serve(conn, language: str = "en") -> None:
+    """Entry point of the child process, which words its findings in *language*."""
+    set_language(language)
     if sys.platform == "win32":
         try:
             # Yield to the window when the machine is busy. BELOW_NORMAL_PRIORITY_CLASS.

@@ -24,6 +24,7 @@ from laydown.engine.data_model import Project
 from laydown.engine.impose import ImposeResult, PlacedPage
 from laydown.engine.service import PlanInfo, Request, SheetImage
 from laydown.engine.utils import Unit, pt_to_mm
+from laydown.i18n import number as written, tr
 from laydown.ui import theme as t
 from laydown.ui.render_client import RenderClient
 
@@ -471,7 +472,7 @@ class SheetCanvas(QAbstractScrollArea):
             self._paint_sheet(painter, index)
 
     def _paint_message(self, painter: QPainter) -> None:
-        text = self._message or ("Reading the file…" if self._project is not None else "")
+        text = self._message or (tr("Reading the file…") if self._project is not None else "")
         painter.setPen(QColor(t.DESTRUCTIVE if self._message else t.FG_MUTED))
         painter.setFont(_font(t.TEXT_MD))
         area = self.viewport().rect().adjusted(80, 0, -80, 0)
@@ -502,7 +503,8 @@ class SheetCanvas(QAbstractScrollArea):
         painter.restore()
 
         number, side = self._plan.labels[index]
-        label = f"Sheet {number}" + (f"  ·  {side}" if side else "")
+        label = tr("Sheet {number}", number=number) + (
+            f"  ·  {tr(side, 'side of the sheet')}" if side else "")
         painter.setPen(QColor(t.FG_FAINT))
         painter.setFont(_font(t.TEXT_2XS))
         painter.drawText(QRectF(rect.x(), rect.bottom(), rect.width(), _LABEL_H),
@@ -631,11 +633,13 @@ class SheetCanvas(QAbstractScrollArea):
         if page.rotate % 180:
             w, h = h, w
         size = " × ".join(
-            f"{self.unit.from_mm(pt_to_mm(v)):.{max(0, self.unit.decimals - 1)}f}" for v in (w, h))
-        lines = [f"Page {page.page_number}", f"{size} {self.unit.value}, "
-                 f"{page.scale * 100:.0f}% of original size"]
+            written(self.unit.from_mm(pt_to_mm(v)), max(0, self.unit.decimals - 1))
+            for v in (w, h))
+        lines = [tr("Page {number}", number=page.page_number),
+                 tr("{size}, {percent}% of original size",
+                    size=f"{size} {self.unit.value}", percent=written(page.scale * 100))]
         if page.rotate:
-            lines.append({90: "On its side", 180: "Upside down", 270: "On its side"}[page.rotate])
+            lines.append(tr("Upside down") if page.rotate == 180 else tr("On its side"))
         return "\n".join(lines)
 
     def wheelEvent(self, event) -> None:

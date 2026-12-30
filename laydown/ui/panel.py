@@ -23,6 +23,7 @@ from PyQt6.QtWidgets import (
 from laydown.engine.capabilities import assign
 from laydown.engine.data_model import Project
 from laydown.engine.utils import Unit
+from laydown.i18n import tr
 from laydown.ui import theme as t
 from laydown.ui.components import (
     FieldRow, PairRow, SectionHeader, Segmented, Switch, Tiles, divider,
@@ -223,49 +224,52 @@ def _build_control(control: Control, store):
     new one is the panel lying about the job.
     """
     value = store.get(control.target)
+    # The schema is written in English; this is where it meets the reader.
+    label, description = tr(control.label), tr(control.description)
+    options = [(option, tr(text)) for option, text in control.options]
 
     if control.type is ControlType.SWITCH:
         widget = Switch()
         widget.setChecked(bool(value))
         widget.toggled.connect(lambda v, c=control: store.set(c.target, bool(v)))
-        widget.setAccessibleName(control.label)
+        widget.setAccessibleName(label)
         row = QWidget()
         line = QHBoxLayout(row)
         line.setContentsMargins(0, 0, 0, 0)
         line.setSpacing(t.SPACE_3)
-        caption = QLabel(control.label)
+        caption = QLabel(label)
         caption.setStyleSheet(f"color: {t.FG}; font-size: {t.TEXT_XS}px;")
         caption.setWordWrap(True)
-        if control.description:
-            caption.setToolTip(control.description)
-            widget.setToolTip(control.description)
+        if description:
+            caption.setToolTip(description)
+            widget.setToolTip(description)
         line.addWidget(caption, 1)
         line.addWidget(widget, 0, Qt.AlignmentFlag.AlignRight)
         return row, widget
 
     if control.type is ControlType.SEGMENTED:
-        widget = Segmented(list(control.options))
+        widget = Segmented(options)
         widget.set_value(value)
         widget.changed.connect(lambda v, c=control: store.set(c.target, v))
-        return FieldRow(control.label, widget, control.description), widget
+        return FieldRow(label, widget, description), widget
 
     if control.type is ControlType.TILES:
-        widget = Tiles(list(control.options), list(_TILE_ICONS[control.target]))
+        widget = Tiles(options, list(_TILE_ICONS[control.target]))
         widget.set_value(value)
         widget.changed.connect(lambda v, c=control: store.set(c.target, v))
-        return FieldRow(control.label, widget, control.description), widget
+        return FieldRow(label, widget, description), widget
 
     if control.type is ControlType.SELECT:
         widget = QComboBox()
         widget.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        for option_value, text in control.options:
+        for option_value, text in options:
             widget.addItem(text, option_value)
         index = widget.findData(value)
         if index >= 0:
             widget.setCurrentIndex(index)
         widget.currentIndexChanged.connect(
             lambda _, c=control, w=widget: store.set(c.target, w.currentData()))
-        return FieldRow(control.label, widget, control.description), widget
+        return FieldRow(label, widget, description), widget
 
     if control.type is ControlType.NUMBER:
         if is_length(control):
@@ -291,25 +295,25 @@ def _build_control(control: Control, store):
         if control.suffix and not is_length(control):
             widget.setSuffix(control.suffix)
         widget.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        return FieldRow(control.label, widget, control.description), widget
+        return FieldRow(label, widget, description), widget
 
     if control.type is ControlType.TEXT:
         widget = QLineEdit(str(value or ""))
         if control.placeholder:
-            widget.setPlaceholderText(control.placeholder)
+            widget.setPlaceholderText(tr(control.placeholder))
         widget.textChanged.connect(lambda v, c=control: store.set(c.target, v, merge=c.target))
-        return FieldRow(control.label, widget, control.description), widget
+        return FieldRow(label, widget, description), widget
 
     if control.type is ControlType.FILE:
         widget = QLineEdit(str(value or ""))
-        widget.setPlaceholderText(control.placeholder)
+        widget.setPlaceholderText(tr(control.placeholder))
         widget.textChanged.connect(lambda v, c=control: store.set(c.target, v, merge=c.target))
-        browse = QPushButton("Choose…")
+        browse = QPushButton(tr("Choose…"))
         browse.setCursor(Qt.CursorShape.PointingHandCursor)
 
         def choose() -> None:
             path, _ = QFileDialog.getOpenFileName(
-                widget, "Choose artwork", widget.text(), "PDF Files (*.pdf)")
+                widget, tr("Choose artwork"), widget.text(), tr("PDF files") + " (*.pdf)")
             if path:
                 widget.setText(path)
 
@@ -320,7 +324,7 @@ def _build_control(control: Control, store):
         line.setSpacing(t.SPACE_3)
         line.addWidget(widget, 1)
         line.addWidget(browse)
-        return FieldRow(control.label, both, control.description), widget
+        return FieldRow(label, both, description), widget
 
     return None, None  # collections are supplied by the caller
 
@@ -386,7 +390,7 @@ class SectionWidget(QWidget):
         column.setContentsMargins(0, 0, 0, 0)
         column.setSpacing(0)
 
-        self.header = SectionHeader(section.title)
+        self.header = SectionHeader(tr(section.title))
         self.header.reset_clicked.connect(self._reset)
         self.header.toggled.connect(self._set_expanded)
         column.addWidget(self.header)

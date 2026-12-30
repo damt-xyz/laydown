@@ -4,6 +4,8 @@ import re
 from enum import Enum
 from typing import List
 
+from laydown.i18n import tr
+
 PT_PER_MM = 72.0 / 25.4  # ~2.8346
 
 
@@ -74,7 +76,7 @@ def parse_page_range(expr: str, total_pages: int) -> List[int]:
 
     expr = re.sub(r"\s+", "", expr)
     if not expr:
-        raise ValueError("Page range expression cannot be empty")
+        raise ValueError(tr("Page range expression cannot be empty"))
 
     result: List[int] = []
     for part in expr.split(","):
@@ -83,31 +85,34 @@ def parse_page_range(expr: str, total_pages: int) -> List[int]:
         if "-" in part:
             pieces = part.split("-")
             if len(pieces) != 2:
-                raise ValueError(f"Invalid range: '{part}'")
+                raise ValueError(tr("Invalid range: '{given}'", given=part))
             try:
                 start, end = int(pieces[0]), int(pieces[1])
             except ValueError:
-                raise ValueError(f"Invalid page numbers in range: '{part}'")
+                raise ValueError(
+                    tr("Invalid page numbers in range: '{given}'", given=part))
             if start < 1:
-                raise ValueError(f"Page number must be >= 1, got {start}")
+                raise ValueError(tr("Page number must be >= 1, got {given}", given=start))
             if end > total_pages:
-                raise ValueError(f"Page {end} exceeds document ({total_pages} pages)")
+                raise ValueError(tr("Page {number} exceeds document ({all} pages)",
+                                    number=end, all=total_pages))
             if start > end:
-                raise ValueError(f"Invalid range: {start} > {end}")
+                raise ValueError(tr("Invalid range: '{given}'", given=f"{start}-{end}"))
             result.extend(range(start - 1, end))
         else:
             try:
                 page = int(part)
             except ValueError:
-                raise ValueError(f"Invalid page number: '{part}'")
+                raise ValueError(tr("Invalid page number: '{given}'", given=part))
             if page < 1:
-                raise ValueError(f"Page number must be >= 1, got {page}")
+                raise ValueError(tr("Page number must be >= 1, got {given}", given=page))
             if page > total_pages:
-                raise ValueError(f"Page {page} exceeds document ({total_pages} pages)")
+                raise ValueError(tr("Page {number} exceeds document ({all} pages)",
+                                    number=page, all=total_pages))
             result.append(page - 1)
 
     if not result:
-        raise ValueError("No valid pages in expression")
+        raise ValueError(tr("No valid pages in expression"))
     return result
 
 
