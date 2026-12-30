@@ -15,8 +15,8 @@ Two rects matter for every placed page and they are not the same:
 All rects are PDF points in PyMuPDF's top-left coordinate space.
 """
 
-from dataclasses import dataclass
-from typing import List, Optional, Tuple
+from dataclasses import dataclass, replace
+from typing import List, Optional, Sequence, Tuple
 import math
 
 import fitz
@@ -25,8 +25,11 @@ from laydown.engine.data_model import (
     BookletMode,
     LayoutSettings,
     LayoutType,
+    NUP_AS_MANY_AS_FIT,
+    NUP_CUSTOM,
     PageScaling,
     Project,
+    SheetTurn,
     SourceBox,
     SourceSettings,
 )
@@ -64,11 +67,14 @@ def grid_for(layout) -> Tuple[int, int]:
             raise ValueError(
                 f"rows and cols must be at least 1, got {layout.rows}×{layout.cols}")
         return layout.cols, layout.rows
+    if layout.nup == NUP_CUSTOM:
+        return max(1, layout.cols), max(1, layout.rows)
     try:
         return _NUP_GRIDS[layout.nup]
     except KeyError:
         raise ValueError(
-            f"nup must be one of {sorted(_NUP_GRIDS)} (or set rows/cols explicitly), "
+            f"nup must be one of {sorted(_NUP_GRIDS)} (or set rows/cols explicitly, or "
+            f"{NUP_AS_MANY_AS_FIT} for as many as fit), "
             f"got {layout.nup}"
         ) from None
 
@@ -94,17 +100,87 @@ def cell_grid(project: Project, cols: int, rows: int) -> List[fitz.Rect]:
     return cells
 
 
+@dataclass(frozen=True)
+class Grid:
+    """The cells of a grid layout, and whether its pages lie on their side."""
+    cols: int
+    rows: int
+    cells: List[fitz.Rect]
+    turned: bool = False
+
+
+def is_auto_grid(layout: LayoutSettings) -> bool:
+    """Whether the grid is worked out from the page size ("as many as fit")."""
+    return (layout.layout_type != LayoutType.BOOKLET
+            and layout.nup == NUP_AS_MANY_AS_FIT
+            and not (layout.rows and layout.cols))
+
+
+#: Most rows or columns an automatic grid makes. A stray page a few points wide would
+#: otherwise be laid out a hundred thousand times on one sheet.
+MAX_ACROSS = 50
+
+
+def _count_across(space: float, size: float, gap: float) -> int:
+    if size <= 0:
+        return 0
+    # The epsilon forgives rounding in the source: four 52.5 mm labels do fit 210 mm.
+    return min(MAX_ACROSS, max(0, int(math.floor((space + gap) / (size + gap) + 1e-3))))
+
+
+def layout_grid(
+    project: Project,
+    page_size: Optional[Tuple[float, float]] = None,
+) -> Grid:
+    """
+    The grid a sheet is divided into.
+
+    A named or custom grid splits the printable area evenly. "As many as fit" works
+    the other way round: cells are exactly the size of the page, packed at the gutter
+    distance and centred on the printable area, upright or on their side — whichever
+    holds more. That is how cards and labels are ganged, so one cut serves two pieces.
+
+    *page_size* is the finished page in points; only the automatic grid needs it.
+    """
+    layout = project.layout
+    if not is_auto_grid(layout):
+        cols, rows = grid_for(layout)
+        return Grid(cols, rows, cell_grid(project, cols, rows))
+
+    area = cell_grid(project, 1, 1)[0]  # the printable area; raises if there is none
+    if not page_size:
+        return Grid(1, 1, [area])
+
+    gh, gv = mm_to_pt(layout.gutter_h_mm), mm_to_pt(layout.gutter_v_mm)
+    pw, ph = page_size
+    upright = (_count_across(area.width, pw, gh), _count_across(area.height, ph, gv))
+    sideways = (_count_across(area.width, ph, gh), _count_across(area.height, pw, gv))
+    turned = sideways[0] * sideways[1] > upright[0] * upright[1]
+    cols, rows = sideways if turned else upright
+    if cols * rows == 0:
+        # Bigger than the sheet either way: one page, shrunk to fit like any other.
+        return Grid(1, 1, [area])
+
+    w, h = (ph, pw) if turned else (pw, ph)
+    x0 = area.x0 + (area.width - cols * w - (cols - 1) * gh) / 2
+    y0 = area.y0 + (area.height - rows * h - (rows - 1) * gv) / 2
+    cells = [
+        fitz.Rect(x0 + c * (w + gh), y0 + r * (h + gv),
+                  x0 + c * (w + gh) + w, y0 + r * (h + gv) + h)
+        for r in range(rows) for c in range(cols)
+    ]
+    return Grid(cols, rows, cells, turned)
+
+
 # ── source boxes ─────────────────────────────────────
 
-def _raw_box(page: fitz.Page, which: SourceBox) -> fitz.Rect:
+def _raw_box(page, which: SourceBox) -> fitz.Rect:
     """
-    The requested box, in the page's visual (rotated) space.
+    The requested box in ``page.rect``'s space, where the page is actually seen.
 
-    PyMuPDF's box getters report UNROTATED coordinates while ``page.rect`` is the
-    rotated page, so on a /Rotate page the two live in different spaces and
-    intersecting them (``source_boxes`` does) silently crops artwork. Mapping
-    through ``rotation_matrix`` puts the box where the page is actually seen;
-    it is the identity for unrotated pages.
+    For :class:`~laydown.engine.pages.PageFacts` it already is. PyMuPDF's own getters
+    report unrotated coordinates measured from the media box, so for a bare fitz.Page the
+    crop's corner has to be taken off and the rotation put on.
     """
     if which == SourceBox.MEDIA:
         box = page.mediabox
@@ -114,24 +190,30 @@ def _raw_box(page: fitz.Page, which: SourceBox) -> fitz.Rect:
         box = page.bleedbox
     else:
         box = page.trimbox
+    if getattr(page, "normalised", False):
+        return box
 
-    if page.rotation:
-        box = box * page.rotation_matrix
-    return box
+    if which == SourceBox.MEDIA:
+        box = fitz.Rect(box.x0, 0, box.x1, box.height)
+    corner = page.cropbox.tl
+    return (box + (-corner.x, -corner.y, -corner.x, -corner.y)) * page.rotation_matrix
 
 
-def source_boxes(page: fitz.Page, source: SourceSettings) -> Tuple[fitz.Rect, fitz.Rect]:
+def source_page_box(page, which: SourceBox) -> fitz.Rect:
+    """The box that gets imposed, clipped to the page; the whole page if it is unusable."""
+    box = _raw_box(page, which) & page.rect
+    return fitz.Rect(page.rect) if box.is_empty else box
+
+
+def source_boxes(page, source: SourceSettings) -> Tuple[fitz.Rect, fitz.Rect]:
     """
-    Return (place_box, clip_box) for *page*.
+    Return (place_box, clip_box) for *page* (a fitz.Page, or its PageFacts).
 
     PDF defines TrimBox/BleedBox to default to the CropBox, and PyMuPDF honours that,
     so asking for the TrimBox of a plain PDF that has none simply yields the whole
     page — which is why TrimBox is a safe default rather than a risky one.
     """
-    box = _raw_box(page, source.box) & page.rect
-    if box.is_empty:
-        box = fitz.Rect(page.rect)
-
+    box = source_page_box(page, source.box)
     if source.bleed_mm <= 0:
         return box, box
 
@@ -163,12 +245,32 @@ def fitted_rect(
     return fitz.Rect(x0, y0, x0 + w, y0 + h)
 
 
+def _sides_on_sheet(sides, rotate: int):
+    """
+    Per-side values of a source page (left, top, right, bottom), as they fall on the
+    sheet once the page is turned by *rotate*.
+
+    show_pdf_page's quarter turn sends the source's top edge to the left of the sheet
+    and its right edge to the top (verified against output, not assumed), so each
+    quarter turn shifts the four sides along by one.
+    """
+    k = (rotate // 90) % 4
+    return tuple(sides[k:]) + tuple(sides[:k])
+
+
+def _sides_on_source(sides, rotate: int):
+    """The inverse of :func:`_sides_on_sheet`."""
+    return _sides_on_sheet(sides, 360 - rotate)
+
+
 def place_page(
     cell: fitz.Rect,
     place: fitz.Rect,
     clip: fitz.Rect,
     allow_rotate: bool = False,
     scaling: PageScaling = PageScaling.ACTUAL_SIZE,
+    turn: int = 0,
+    sideways: int = 90,
 ) -> Tuple[fitz.Rect, fitz.Rect, int]:
     """
     Work out where to draw so that *place* lands inside the cell.
@@ -181,7 +283,9 @@ def place_page(
       must follow: a page whose proportions don't match its cell is letterboxed
       inside it, and marking the cell instead is how you get crop marks that miss
       the paper.
-    * *rotate* — 0 or 90. With *allow_rotate*, a page is turned a quarter turn
+    * *rotate* — 0 or *sideways* (the quarter turn for a page laid on its side: 90,
+      or 270 on the back of a sheet so both sides share a head), plus *turn* (0 or
+      180: the back of a tumbled sheet is imposed upside down). With *allow_rotate*, a page is turned a quarter turn
       when that fills its cell better (Fit to cell) or when it avoids or reduces
       shrinking (Actual size, which prefers upright on a tie), which is what lets
       landscape artwork sit on a portrait sheet without the operator
@@ -201,22 +305,19 @@ def place_page(
             # or reduces shrinking, so one that already fits upright stays put.
             upright, turned = min(upright, 1.0), min(turned, 1.0)
         if turned > upright:
-            rotate = 90
+            rotate = sideways
 
     pw, ph = (place.width, place.height) if rotate == 0 else (place.height, place.width)
     trim = fitted_rect(cell, pw, ph, max_scale=1.0 if actual else math.inf)
+    rotate = (rotate + turn) % 360
     if clip == place:
         return trim, trim, rotate
 
     scale = trim.width / pw
-    # Bleed margins around the place box, in source space.
-    left, top = place.x0 - clip.x0, place.y0 - clip.y0
-    right, bottom = clip.x1 - place.x1, clip.y1 - place.y1
-    if rotate == 90:
-        # show_pdf_page's quarter turn sends the source's top edge to the left of the
-        # sheet and its right edge to the top (verified against output, not assumed),
-        # so the bleed margins travel with it.
-        left, top, right, bottom = top, right, bottom, left
+    # Bleed margins around the place box, in source space, then as the sheet sees them.
+    left, top, right, bottom = _sides_on_sheet((
+        place.x0 - clip.x0, place.y0 - clip.y0,
+        clip.x1 - place.x1, clip.y1 - place.y1), rotate)
 
     target = fitz.Rect(
         trim.x0 - left * scale, trim.y0 - top * scale,
@@ -260,22 +361,13 @@ def clamped_clip(
     if all(c == math.inf for c in caps):
         return clip
 
-    pw = place.width if rotate == 0 else place.height
+    pw = place.width if rotate % 180 == 0 else place.height
     scale = trim.width / pw
-    left, top = place.x0 - clip.x0, place.y0 - clip.y0
-    right, bottom = clip.x1 - place.x1, clip.y1 - place.y1
-    if rotate == 90:
-        # The same side-swap place_page applies: source top -> sheet left, etc.
-        left, top, right, bottom = top, right, bottom, left
-
-    left, top, right, bottom = (
-        min(margin * scale, cap) / scale
-        for margin, cap in zip((left, top, right, bottom), caps)
-    )
-
-    if rotate == 90:
-        # And back: the sheet-left margin came from the source's top, and so on.
-        top, right, bottom, left = left, top, right, bottom
+    margins = _sides_on_sheet((
+        place.x0 - clip.x0, place.y0 - clip.y0,
+        clip.x1 - place.x1, clip.y1 - place.y1), rotate)
+    left, top, right, bottom = _sides_on_source(tuple(
+        min(margin * scale, cap) / scale for margin, cap in zip(margins, caps)), rotate)
     return fitz.Rect(
         place.x0 - left, place.y0 - top, place.x1 + right, place.y1 + bottom)
 
@@ -390,11 +482,21 @@ def creep_shift_pt(layout, depth: int, sheets_in_signature: int) -> float:
 
 # ── the plan ─────────────────────────────────────────
 
+_NO_LIMIT = (math.inf, math.inf, math.inf, math.inf)
+
+
 @dataclass(frozen=True)
 class Placement:
     """One source page in one cell of one sheet."""
     cell: fitz.Rect
     page_index: int  # index into the source document; -1 = deliberately blank
+    turn: int = 0    # 0, or 180 on the back of a tumbled sheet
+    # The quarter turn used if the page is laid on its side. Backs go the other way
+    # round: seen through the paper, 90 on both sides would put them head to foot.
+    sideways: int = 90
+    # How far past each side of the *cell* (left, top, right, bottom) ink may go before
+    # it lands on a neighbour, in points. Infinite where there is only bare paper.
+    room: Tuple[float, float, float, float] = _NO_LIMIT
 
 
 @dataclass(frozen=True)
@@ -405,41 +507,129 @@ class Sheet:
     total: int                       # physical sheets in the job
     side: str = ""                   # "", "Front" or "Back"
     fold_x: Optional[float] = None   # x of the fold line, booklet only
+    turned_pages: bool = False       # an automatic grid laid the pages on their side
 
     @property
     def cells(self) -> List[fitz.Rect]:
         return [p.cell for p in self.placements]
 
 
-def sheet_plan(project: Project, page_indices: List[int]) -> List[Sheet]:
+def sheet_plan(
+    project: Project,
+    page_indices: List[int],
+    page_size: Optional[Tuple[float, float]] = None,
+) -> List[Sheet]:
     """
     Plan the whole job: which source page goes in which cell of which sheet.
 
     The one place layout decisions are made. The imposition engine renders this
     plan; the preview draws its overlays from the same plan, so they cannot drift.
+    *page_size* (points) is the finished page, needed for "as many as fit".
     """
     if project.layout.layout_type == LayoutType.BOOKLET:
         return _plan_booklet(project, page_indices)
-    return _plan_nup(project, page_indices)
+    return _plan_grid(project, page_indices, page_size)
 
 
-def _plan_nup(project: Project, page_indices: List[int]) -> List[Sheet]:
-    cols, rows = grid_for(project.layout)
-    cells = cell_grid(project, cols, rows)
-    per_sheet = cols * rows
+def largest_page(sizes: Sequence[Tuple[float, float]]) -> Optional[Tuple[float, float]]:
+    """The page size an automatic grid is built for: one every page fits into."""
+    if not sizes:
+        return None
+    return max(w for w, _ in sizes), max(h for _, h in sizes)
+
+
+def _back_side(sheet: Sheet, sheet_w: float, sheet_h: float, turn: SheetTurn) -> Sheet:
+    """
+    A side planned as if the sheet turned left to right, adapted to how it really turns.
+
+    Tumbling a sheet shows its back upside down compared with turning it like a page, so
+    the whole side — cells, artwork, fold and the room for bleed — goes round half a turn.
+    """
+    if turn != SheetTurn.TOP_BOTTOM:
+        return sheet
+    placements = [
+        replace(
+            p,
+            cell=fitz.Rect(sheet_w - p.cell.x1, sheet_h - p.cell.y1,
+                           sheet_w - p.cell.x0, sheet_h - p.cell.y0),
+            turn=(p.turn + 180) % 360,
+            room=(p.room[2], p.room[3], p.room[0], p.room[1]),
+        )
+        for p in sheet.placements
+    ]
+    fold_x = None if sheet.fold_x is None else sheet_w - sheet.fold_x
+    return replace(sheet, placements=placements, fold_x=fold_x)
+
+
+def _grid_room(grid: Grid, index: int, gh: float, gv: float):
+    """Bleed may reach the middle of a gutter; the outer sides face bare paper."""
+    col, row = index % grid.cols, index // grid.cols
+    return (
+        gh / 2 if col > 0 else math.inf,
+        gv / 2 if row > 0 else math.inf,
+        gh / 2 if col < grid.cols - 1 else math.inf,
+        gv / 2 if row < grid.rows - 1 else math.inf,
+    )
+
+
+def _plan_grid(
+    project: Project,
+    page_indices: List[int],
+    page_size: Optional[Tuple[float, float]],
+) -> List[Sheet]:
+    """
+    N-Up, Step & Repeat and Cut & Stack: the same grid, dealt out differently.
+
+    Everything is counted in *leaves* — what one cell holds once the sheet is cut: one
+    page, or two when the job is double-sided. The three layouts differ only in which
+    leaf a given cell of a given sheet gets.
+    """
+    layout = project.layout
+    grid = layout_grid(project, page_size)
+    per_sheet = len(grid.cells)
+    sheet_w, sheet_h = sheet_size_pt(project)
+    gh, gv = mm_to_pt(layout.gutter_h_mm), mm_to_pt(layout.gutter_v_mm)
 
     n = len(page_indices)
-    num_sheets = max(1, (n + per_sheet - 1) // per_sheet)
+    pages_per_leaf = 2 if layout.double_sided else 1
+    leaves = max(1, -(-n // pages_per_leaf))
+    if layout.layout_type == LayoutType.STEP_REPEAT:
+        num_sheets = leaves
+    else:
+        num_sheets = -(-leaves // per_sheet)
 
-    sheets = []
+    def leaf_at(sheet: int, cell: int) -> int:
+        if layout.layout_type == LayoutType.STEP_REPEAT:
+            return sheet
+        if layout.layout_type == LayoutType.CUT_STACK:
+            return cell * num_sheets + sheet
+        return sheet * per_sheet + cell
+
+    rooms = [_grid_room(grid, i, gh, gv) for i in range(per_sheet)]
+    sheets: List[Sheet] = []
     for si in range(num_sheets):
-        placements = []
-        for ci in range(per_sheet):
-            idx = si * per_sheet + ci
-            if idx >= n:
-                break
-            placements.append(Placement(cells[ci], page_indices[idx]))
-        sheets.append(Sheet(placements=placements, number=si + 1, total=num_sheets))
+        for back in ((False, True) if layout.double_sided else (False,)):
+            placements = []
+            for ci in range(per_sheet):
+                leaf = leaf_at(si, ci)
+                page = leaf * pages_per_leaf + (1 if back else 0)
+                if leaf >= leaves or page >= n:
+                    continue
+                cell, room = grid.cells[ci], rooms[ci]
+                if back:
+                    # Behind its own front: mirrored across the sheet, margins included.
+                    cell = fitz.Rect(sheet_w - cell.x1, cell.y0, sheet_w - cell.x0, cell.y1)
+                    room = (room[2], room[1], room[0], room[3])
+                placements.append(Placement(
+                    cell, page_indices[page], room=room, sideways=270 if back else 90))
+            sheet = Sheet(
+                placements=placements, number=si + 1, total=num_sheets,
+                side=("Back" if back else "Front") if layout.double_sided else "",
+                turned_pages=grid.turned,
+            )
+            if back:
+                sheet = _back_side(sheet, sheet_w, sheet_h, layout.sheet_turn)
+            sheets.append(sheet)
     return sheets
 
 
@@ -450,6 +640,7 @@ def _shifted(cell: fitz.Rect, dx: float) -> fitz.Rect:
 def _plan_booklet(project: Project, page_indices: List[int]) -> List[Sheet]:
     layout = project.layout
     cells = cell_grid(project, 2, 1)
+    sheet_w, sheet_h = sheet_size_pt(project)
     gh = mm_to_pt(layout.gutter_h_mm)
     fold_x = cells[0].x1 + gh / 2 if gh else cells[0].x1
 
@@ -464,7 +655,8 @@ def _plan_booklet(project: Project, page_indices: List[int]) -> List[Sheet]:
 
         for si, (a, b) in enumerate(positions):
             depth = si // 2  # 0 = outermost sheet of this signature
-            if si % 2 == 0:
+            back = si % 2 == 1
+            if not back:
                 sheet_no += 1
 
             # Creep moves each page towards the spine, which is the fold between the
@@ -472,6 +664,14 @@ def _plan_booklet(project: Project, page_indices: List[int]) -> List[Sheet]:
             shift = creep_shift_pt(layout, depth, sheets_in_signature)
             left_cell = _shifted(cells[0], shift)
             right_cell = _shifted(cells[1], -shift)
+            side_fold_x = fold_x
+            if back:
+                # Seen from behind, the sheet is mirrored — unequal left and right
+                # margins swap over. Without this the two sides fold in different places.
+                left_cell, right_cell = (
+                    fitz.Rect(sheet_w - c.x1, c.y0, sheet_w - c.x0, c.y1)
+                    for c in (right_cell, left_cell))
+                side_fold_x = sheet_w - fold_x
 
             left, right = group[a], group[b]
             if layout.right_to_left:
@@ -483,13 +683,16 @@ def _plan_booklet(project: Project, page_indices: List[int]) -> List[Sheet]:
             if right >= 0:
                 placements.append(Placement(right_cell, page_indices[right]))
 
-            sheets.append(Sheet(
+            sheet = Sheet(
                 placements=placements,
                 number=sheet_no,
                 total=total_sheets,
-                side="Front" if si % 2 == 0 else "Back",
-                fold_x=fold_x,
-            ))
+                side="Back" if back else "Front",
+                fold_x=side_fold_x,
+            )
+            if back:
+                sheet = _back_side(sheet, sheet_w, sheet_h, layout.sheet_turn)
+            sheets.append(sheet)
     return sheets
 
 
@@ -498,43 +701,34 @@ def _plan_booklet(project: Project, page_indices: List[int]) -> List[Sheet]:
 def bleed_caps(
     project: Project,
     sheet: Sheet,
-    cell: fitz.Rect,
+    placement: Placement,
     trim: fitz.Rect,
 ) -> Tuple[float, float, float, float]:
     """
     Per-side ceiling on how far a placed page's ink may spill past its trim:
     (left, top, right, bottom) in sheet points, ``math.inf`` for no ceiling.
 
-    Bleed is welcome wherever it lands on bare paper — past a sheet edge or
-    into a margin — but it must never print over a neighbour's live area or
-    across a booklet fold: the neighbour is cut there, so stray ink would show
-    on the finished piece. A side facing another cell is therefore capped at
-    half the gutter between the two, and a booklet's spine side at half the
-    gutter and at the fold itself. The fold cap goes negative when creep has
-    pushed the trim past the fold; the caller then clips into the page, which
-    is how crept content is kept off the facing page.
+    Bleed is welcome wherever it lands on bare paper — past a sheet edge, into a
+    margin, or into the empty part of its own cell — but it must never print over a
+    neighbour's live area or across a booklet fold: the neighbour is cut there, so
+    stray ink would show on the finished piece. A side facing another cell therefore
+    stops at the middle of the gutter, and a booklet's spine side at half the gutter
+    and at the fold itself. The fold cap goes negative when creep has pushed the trim
+    past the fold; the caller then clips into the page, which is how crept content is
+    kept off the facing page.
     """
     inf = math.inf
+    cell = placement.cell
     if sheet.fold_x is not None:
         spine = mm_to_pt(project.layout.gutter_h_mm) / 2
         if (cell.x0 + cell.x1) / 2 < sheet.fold_x:  # left page: spine on its right
             return (inf, inf, min(spine, sheet.fold_x - trim.x1), inf)
         return (min(spine, trim.x0 - sheet.fold_x), inf, inf, inf)
 
-    cols, rows = grid_for(project.layout)
-    col = row = None
-    for i, c in enumerate(cell_grid(project, cols, rows)):
-        if abs(c.x0 - cell.x0) < 0.1 and abs(c.y0 - cell.y0) < 0.1:
-            col, row = i % cols, i // cols
-            break
-    if col is None:  # not a grid cell: nothing known to collide with
-        return (inf, inf, inf, inf)
-
-    gh = mm_to_pt(project.layout.gutter_h_mm) / 2
-    gv = mm_to_pt(project.layout.gutter_v_mm) / 2
+    left, top, right, bottom = placement.room
     return (
-        gh if col > 0 else inf,
-        gv if row > 0 else inf,
-        gh if col < cols - 1 else inf,
-        gv if row < rows - 1 else inf,
+        trim.x0 - cell.x0 + left,
+        trim.y0 - cell.y0 + top,
+        cell.x1 - trim.x1 + right,
+        cell.y1 - trim.y1 + bottom,
     )

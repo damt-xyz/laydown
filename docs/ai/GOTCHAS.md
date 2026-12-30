@@ -1,5 +1,17 @@
 # Gotchas — traps that cost time
 
+## Environment (Windows)
+- **The workspace is `C:\Vibe Coding\laydown`** since 2026-12-30 (`repo/`, `coord/`, `wt/`); the notes on
+  `/mnt/d` below apply to `/mnt/c` the same way.
+- Tests on Windows: `..\venv\Scripts\python -m pytest -n 12` (about 20 s). `CLAUDE.md` and `GEMINI.md` can be
+  WSL symlinks that Windows cannot stat; `--ignore-glob=*.md` in pyproject keeps pytest off them.
+- **Never construct `QSettings` directly**; use `ui/settings.app_settings()`. The tests used to write to the
+  real registry key and filled the owner's Recent Files with temporary PDFs. `LAYDOWN_SETTINGS_FILE` points
+  the app somewhere else.
+- **Characters the interface font lacks are expensive.** Windows then searches every installed font: 3.9 s
+  with 3,800 fonts, before the window shows. `tests/test_icons.py` holds the list of allowed ones. Listing
+  the fonts at all costs about 1.1 s on such a machine, and that part is Qt's.
+
 ## Environment (WSL on /mnt/d)
 - **CodeGraph does not auto-sync here** — run `codegraph sync` after editing code.
 - **Git push needs Windows credentials:** `cmd.exe /c "git push origin dev"`.
@@ -18,15 +30,25 @@
   it, so it lives on the WSL disk: `~/.venvs/laydown/bin/python -m pytest`.
 
 ## PyMuPDF facts worth not re-deriving
-- **Box getters/setters use PyMuPDF's top-left origin**, the same space as `page.rect` —
-  `page.trimbox = Rect(10, 50, …)` writes a y-flipped `/TrimBox` into the file. So
-  `clip=page.trimbox` can be passed straight to `show_pdf_page` without converting.
+- **Box getters are only in `page.rect`'s space on a plain page.** They measure from the *media* box's
+  top left, unrotated; `page.rect` starts at the *crop* box's corner and is rotated. On a cropped page the
+  two are shifted against each other, which cost 0.4.7 and earlier most of the artwork of every page
+  cropped in Acrobat. `engine/pages.normalise_pages` makes every page plain before anything reads a box;
+  after it, and only after it, boxes can be used as clips. Never read a box off a page straight from a file.
+- **The crop box travels in the ArtBox** after normalising, because it survives `insert_pdf`; the file's own
+  ArtBox (Illustrator writes one) is dropped on the way in.
 - **`page.rect` is the CropBox, not the MediaBox** — they differ on trimmed PDFs.
-- **PyMuPDF box getters (`page.trimbox` etc.) are in UNROTATED space while `page.rect` is rotated**,
-  and `show_pdf_page` mishandles rotated sources — impose normalises rotation in memory first
-  (`preprocessors.normalise_rotation`); never intersect raw boxes with `page.rect`.
-- **PyMuPDF holds the GIL during MuPDF calls**, so a QThread does not keep the UI responsive on
-  its own — keep preview work bounded (the preview has a raster-memory budget).
+- **`show_pdf_page` mishandles rotated sources**, and `page.remove_rotation()` goes wrong on cropped ones;
+  `normalise_pages` bakes the rotation in itself.
+- **PDFs from the wild differ from the ones tests make.** Before a release, impose the PDFs installed
+  programs bring along (Acrobat's templates are nasty) and compare them with `page.get_pixmap()`.
+- **PyMuPDF holds the GIL during MuPDF calls**, so a QThread does not keep the UI responsive. That is
+  why the preview is a process. `LAYDOWN_RENDER=thread` runs the service on a thread, for debugging.
+- **`save(garbage=4)` is quadratic** in the number of objects: 8 s for a 2,000-page book. Small files keep
+  it, large ones use `garbage=2` (`impose._DEDUPLICATE_UP_TO`).
+- **An unlocked document is not a decrypted one.** Pages copied out of it with `insert_pdf` arrive
+  scrambled; `source.open_file` continues with a decrypted copy in memory.
+- **`get_page_xobjects` lists nested forms too**; the page's own is the one called `fzFrm…`.
 - **Output is not byte-reproducible**: MuPDF randomises the trailer `/ID` per save. Page
   content streams *are* byte-identical, which is what `tests/test_determinism.py` asserts.
 - **PDF has no in-place content transform** — scaling artwork means re-placing the page into
@@ -96,6 +118,8 @@
   they linger. Remove them with `Get-AppxPackage PressReadyTeam.PressReady | Remove-AppxPackage`
   — keep that OLD identity string; it is not a stale name to "fix". The old PressReady cert
   trust does not cover Laydown's cert either.
+- **The packaged app starts itself again as the preview process.** `multiprocessing.freeze_support()` must
+  stay the first line of `main()`. `Laydown.exe --smoke` tests it in the build; a test from source can't.
 - PyInstaller frozen mode resolves icons via `sys._MEIPASS` (`app_icon()` in
   `ui/main_window.py`) — test icon changes in a frozen build, not just from source.
 - **A "blank taskbar/Explorer icon" report on Windows is probably the machine's shell state,
@@ -124,14 +148,19 @@
 - The site lives in `site/` (Astro) and deploys **from `main`**, not `dev`.
 
 ## Qt traps
+- **Destroy the window before the QApplication** (`__main__._take_down`). Left to Python the order is
+  random, and a widget that outlives the application crashes the process on the way out.
+- **`&` in a button's text is a mnemonic.** "Step & Repeat" needs `&&`.
+- **A list editor must hand the store new objects.** The old ones changed the objects the store was
+  holding; it compared the list with itself, saw no change, and nothing updated.
 - **The dark theme needs the palette, not just the stylesheet.** Any widget a QSS rule
   doesn't reach falls back to the platform palette, which is light. `QScrollArea`'s viewport
   is a separate child widget, so `QScrollArea { background: transparent }` misses it — that
   is how the settings panel ended up painting near-white behind near-white titles. Always go
   through `theme.apply(app)`.
-- **Widgets don't follow the store on their own.** After undo/redo or a preset load, call
-  `SchemaTab.sync_from_store()` — and if you add a control type to `ui/panel.py`, teach
-  `sync_from_store` about it. A test enforces that every control is resyncable.
+- **Widgets follow the store because the window makes them**: `_on_values_changed` calls
+  `SchemaTab.sync_from_store()` after every change. If you add a control type to `ui/panel.py`, teach
+  `sync_from_store` *and* `_shows` about it. A test enforces that every control is resyncable.
 - Watch for local names shadowing `theme as t` (`for t in ...` cost an hour).
 
 ## Repo oddities

@@ -6,7 +6,7 @@ Used as the shared contract between engine and UI.
 """
 
 from dataclasses import dataclass, field
-from typing import List, Optional, Tuple
+from typing import Dict, List, Tuple
 from enum import Enum
 
 
@@ -15,6 +15,7 @@ from enum import Enum
 # ──────────────────────────────────────────────
 
 SHEET_PRESETS_MM = {
+    "A6": (105.0, 148.0),
     "A5": (148.0, 210.0),
     "A4": (210.0, 297.0),
     "SRA4": (225.0, 320.0),
@@ -22,9 +23,16 @@ SHEET_PRESETS_MM = {
     "SRA3": (320.0, 450.0),
     "A2": (420.0, 594.0),
     "SRA2": (450.0, 640.0),
+    "A1": (594.0, 841.0),
+    "A0": (841.0, 1189.0),
+    "B4": (250.0, 353.0),
+    "B3": (353.0, 500.0),
+    "B2": (500.0, 707.0),
     "Letter": (215.9, 279.4),
     "Legal": (215.9, 355.6),
     "Tabloid": (279.4, 431.8),
+    "12 × 18 in": (304.8, 457.2),
+    "13 × 19 in": (330.2, 482.6),
 }
 
 
@@ -52,9 +60,14 @@ class SourceSettings:
 
     ``bleed_mm`` pulls extra artwork beyond that box and lets it spill outside the
     cell, so an imprecise cut still lands on ink.
+
+    ``make_bleed`` mirrors the page's own edge outwards wherever the artwork stops
+    short of that bleed — the standard rescue for a file exported without any. The
+    mirrored edge is the same vector artwork reflected, never a picture of it.
     """
     box: SourceBox = SourceBox.TRIM
     bleed_mm: float = 0.0
+    make_bleed: bool = False
 
 
 # ──────────────────────────────────────────────
@@ -74,12 +87,19 @@ class PreprocessorType(Enum):
     SETUP_BLEEDS = "Setup Bleeds"
     CENTER_AND_CROP = "Center and Crop"
     SLICE_PAGES = "Slice Pages"
+    INSERT_BLANKS = "Insert Blank Pages"
 
 
 class RotateAngle(Enum):
     CW_90 = 90
     CW_180 = 180
     CW_270 = 270
+
+
+class SplitDirection(Enum):
+    """Which way a spread is cut into two pages."""
+    LEFT_RIGHT = "Left and right halves"
+    TOP_BOTTOM = "Top and bottom halves"
 
 
 @dataclass
@@ -96,14 +116,52 @@ class PreprocessorStep:
     # Reorder
     page_order: str = ""  # e.g. "4,3,2,1" or "reverse"
 
+    # Split — one scanned or exported spread becomes two pages
+    split_direction: SplitDirection = SplitDirection.LEFT_RIGHT
+
+    # Clone — every page this many times, side by side: 1,1,2,2…
+    copies: int = 2
+
+    # Resize — artwork scaled to fit this page size, centred
+    resize_width_mm: float = 210.0
+    resize_height_mm: float = 297.0
+
+    # Insert blanks — after these page numbers, 0 = before the first: "0,1,8"
+    blank_after: str = ""
+
 
 # ──────────────────────────────────────────────
 #  Layout
 # ──────────────────────────────────────────────
 
 class LayoutType(Enum):
+    """
+    N-Up lays pages out in reading order. Step & Repeat fills a whole sheet with one
+    page (cards, labels). Cut & Stack deals pages *through* the pile, so the sheets can
+    be guillotined once and the piles stacked in order (tickets, pads, cut books).
+    """
     NUP = "N-Up"
     BOOKLET = "Booklet"
+    STEP_REPEAT = "Step & Repeat"
+    CUT_STACK = "Cut & Stack"
+
+
+# Two values of ``LayoutSettings.nup`` that are choices rather than counts.
+NUP_AS_MANY_AS_FIT = 0   # work the grid out from the page size, cells at page size
+NUP_CUSTOM = -1          # use rows x cols
+
+
+class SheetTurn(Enum):
+    """
+    How the sheet is turned over to print its second side.
+
+    LEFT_RIGHT turns it like a book page (most presses, "flip on short edge" for a
+    landscape sheet). TOP_BOTTOM tumbles it ("flip on long edge" for landscape), so the
+    back side is imposed rotated half a turn. Either way the finished piece reads the
+    same: the setting describes the machine, not the product.
+    """
+    LEFT_RIGHT = "Left to right"
+    TOP_BOTTOM = "Top to bottom"
 
 
 class BookletMode(Enum):
@@ -136,10 +194,11 @@ class PageScaling(Enum):
 class LayoutSettings:
     layout_type: LayoutType = LayoutType.NUP
 
-    # N-Up. rows/cols override nup when both are set.
-    nup: int = 2  # 2, 4
+    # Grid layouts. rows/cols override nup when both are set.
+    nup: int = 2  # a count, NUP_AS_MANY_AS_FIT or NUP_CUSTOM
     rows: int = 0
     cols: int = 0
+    double_sided: bool = False  # page 2 prints on the back of page 1
     auto_rotate: bool = False  # turn a page 90° when that fits its cell better
 
     # Sizing (see PageScaling): shrink to fit by default, fill only on request.
@@ -150,6 +209,9 @@ class LayoutSettings:
     signature_sheets: int = 4  # sheets per signature; perfect-bound only
     right_to_left: bool = False
     fillers_in_middle: bool = False  # pad in the centre instead of at the end
+
+    # Any layout with a second side
+    sheet_turn: SheetTurn = SheetTurn.LEFT_RIGHT
 
     # Gutters
     gutter_h_mm: float = 0.0
@@ -259,3 +321,12 @@ class Project:
     sheet: SheetSettings = field(default_factory=SheetSettings)
     marks: List[MarkItem] = field(default_factory=list)
     source_pdf_path: str = ""
+    # More files whose pages follow the first one's, in order. PDFs or images.
+    extra_source_paths: List[str] = field(default_factory=list)
+    # {path: password} for locked files. Never written to a preset.
+    source_passwords: Dict[str, str] = field(default_factory=dict)
+
+    def source_paths(self) -> List[str]:
+        """Every input file, in the order its pages are imposed."""
+        first = [self.source_pdf_path] if self.source_pdf_path else []
+        return first + list(self.extra_source_paths)

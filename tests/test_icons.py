@@ -73,9 +73,9 @@ class TestWiredIntoTheWindow:
         assert not w._generate.icon().isNull()
         w.close()
 
-    def test_tab_icons_are_centred_in_their_buttons(self, app):
+    def test_tabs_are_centred_in_their_buttons(self, app):
         # A QTabBar left-biases an icon-only tab by ~7px (0.4.3 and earlier); the
-        # QToolButton strip centres each glyph. Guards the regression.
+        # QToolButton strip centres each glyph and its name. Guards the regression.
         from laydown.ui.main_window import MainWindow
         w = MainWindow()
         w.resize(1600, 980)
@@ -84,9 +84,37 @@ class TestWiredIntoTheWindow:
         for i, btn in enumerate(w._tab_buttons):
             img = btn.grab().toImage()
             width, height = img.width(), img.height()
-            xs = [x for x in range(width) for y in range(0, height, 2)
-                  if img.pixelColor(x, y).alpha() > 60]
-            assert xs, f"tab {i} drew no icon"
-            offset = sum(xs) / len(xs) - width / 2
-            assert abs(offset) < 4, f"tab {i} icon off-centre by {offset:.1f}px"
+            blank = img.pixelColor(2, 2).lightness()
+            # The icon only: the offscreen platform may have no fonts, and then draws
+            # the name as a row of boxes with a gap after the last one.
+            xs = [x for x in range(width) for y in range(4, min(27, height))
+                  if abs(img.pixelColor(x, y).lightness() - blank) > 60]
+            assert xs, f"tab {i} drew nothing"
+            offset = (min(xs) + max(xs) + 1) / 2 - width / 2
+            assert abs(offset) < 2, f"tab {i} off-centre by {offset:.1f}px"
         w.close()
+
+
+class TestNoCostlyCharacters:
+    # Segoe UI has all of these. For a character it lacks, Windows searches every font on
+    # the machine: 3.9 s on a designer's PC with 3,800 of them, before the window shows.
+    # The section chevrons used to be such characters; draw a Lucide icon instead.
+    ALLOWED = set("©·×–—‘’“”…°≤→")
+
+    def test_interface_text_stays_within_the_interface_font(self):
+        import ast
+        import pathlib
+        root = pathlib.Path(__file__).resolve().parent.parent / "laydown" / "ui"
+        offenders = {}
+        for path in root.glob("*.py"):
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            docstrings = {id(n.body[0].value) for n in ast.walk(tree)
+                          if isinstance(n, (ast.Module, ast.ClassDef, ast.FunctionDef))
+                          and n.body and isinstance(n.body[0], ast.Expr)}
+            for node in ast.walk(tree):
+                if (isinstance(node, ast.Constant) and isinstance(node.value, str)
+                        and id(node) not in docstrings):
+                    odd = {c for c in node.value if ord(c) > 0x7E} - self.ALLOWED
+                    if odd:
+                        offenders.setdefault(path.name, set()).update(odd)
+        assert not offenders, f"characters outside the interface font: {offenders}"

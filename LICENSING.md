@@ -2,9 +2,11 @@
 
 ## Project source license
 
-**Laydown**'s original source code and documentation are released under the [**Apache License, Version 2.0 (Apache-2.0)**](https://www.apache.org/licenses/LICENSE-2.0). The full legal text is in [`LICENSE`](LICENSE). Attribution and third-party notices are in [`NOTICE`](NOTICE).
+**Laydown**'s original source code and documentation are released under the [**GNU Affero General Public License, Version 3.0 (AGPL-3.0-only)**](https://www.gnu.org/licenses/agpl-3.0.html). The full legal text is in [`LICENSE`](LICENSE). Attribution and third-party notices are in [`NOTICE`](NOTICE).
 
-SPDX identifier: **Apache-2.0** (see `pyproject.toml`).
+SPDX identifier: **AGPL-3.0-only** (see `pyproject.toml`).
+
+External pull requests require signing the [damt.xyz Contributor License Agreement (CLA.md)](https://github.com/damt-xyz/.github/blob/main/CLA.md).
 
 ## Copyright
 
@@ -22,8 +24,8 @@ Because prebuilt Laydown executables and installer bundles package **PyMuPDF** a
 
 ## No warranty; use at your own risk
 
-The software is provided **"as is"**, without warranty of any kind (express or implied), to the extent permitted by applicable law. **You use Laydown at your own risk.** The authors and contributors are not liable for any damage or loss arising from use, including incorrect imposition, misprinted jobs, or corrupted files. The complete disclaimer of warranty and limitation of liability is in the [`LICENSE`](LICENSE) file (Apache License 2.0 sections 7 and 8).
+The software is provided **"as is"**, without warranty of any kind (express or implied), to the extent permitted by applicable law. **You use Laydown at your own risk.** The authors and contributors are not liable for any damage or loss arising from use, including incorrect imposition, misprinted jobs, or corrupted files. The complete disclaimer of warranty and limitation of liability is in the [`LICENSE`](LICENSE) file (GNU AGPL-3.0 sections 15 and 16).
 
 ## Legacy code
 
-The `_legacy/v1/` tree is archived historical code; unless otherwise marked in a file, it is under the same **Apache-2.0** license as the rest of this repository.
+The `_legacy/v1/` tree is archived historical code; unless otherwise marked in a file, it is under the same **AGPL-3.0-only** license as the rest of this repository.

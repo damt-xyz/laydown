@@ -13,7 +13,7 @@ authors = [
     {name = "damt.xyz", email = "support@damt.xyz"}
 ]
 classifiers = [
-    "License :: OSI Approved :: Apache Software License",
+    "License :: OSI Approved :: GNU Affero General Public License v3 (AGPLv3)",
 ]
 dependencies = [
     "PyQt6>=6.4.0",
@@ -24,6 +24,7 @@ dependencies = [
 dev = [
     "pytest>=7.0.0",
     "pytest-qt>=4.2.0",
+    "pytest-xdist>=3.5.0",
 ]
 
 [project.scripts]
@@ -41,3 +42,6 @@ version = {attr = "laydown.__version__"}
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_functions = ["test_*"]
+# CLAUDE.md / GEMINI.md can be WSL symlinks, which Windows cannot stat: without this,
+# collection dies with WinError 1920 before a single test runs.
+addopts = "--ignore-glob=*.md"

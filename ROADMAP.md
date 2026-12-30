@@ -7,18 +7,20 @@ starts (`_refs/ai-full-build-recipe.md` §4). Sizes: **S** ≈ a session, **M** 
 Laydown stays in **0.4.x while it is in beta** — every release is the next 0.4 patch; anything
 bigger is "later 0.4.x", not a new minor version.
 
-## 0.4.8 — next (MUST)
-- **First-launch onboarding** (owner requirement 2026-10-15, same for Vecto and Eqho). A short, skippable welcome on
-  the very first start, plain language:
-  1. What Laydown does: puts PDF pages on printing sheets — booklets, several pages per sheet, printer's marks.
-  2. Open a PDF (button, Ctrl+O or drag in) — offer a built-in sample PDF to try right away.
-  3. Pick Booklet or N-Up (one sentence each), then the sheet size.
-  4. Check the preview and the warnings bar.
-  5. Generate PDF.
-  "Don't show again" + reopen from Help. Remembered in settings. One window, a few steps, no pop-up chain.
-- **One window only (single instance)** (owner 2026-10-16): clicking "Open" in the Microsoft Store (or the Start
-  menu) while the app is already running opened a SECOND window. A second launch must hand over to the running
-  window (bring it to the front; pass along a PDF it was asked to open) and then exit.
+## 0.4.8 — written, waiting for the owner to try it
+On branch `feature/0.4.8` (2026-12-30); what is in it: `CHANGELOG.md` [Unreleased]. Both owner requirements are done:
+- **First-launch onboarding** — a start page with a built-in sample booklet, and a five-step guide on the very first
+  start (Help ▸ Quick Guide brings it back).
+- **One window only** — a second start hands its files to the running window and exits.
+
+Left for the release itself: version bump, changelog heading, new README and Store screenshots, and the website's feature
+list. Check the packaged build on macOS and Linux in CI: the preview is now a second process, which `--smoke` tests.
+
+## Ideas from 0.4.8, not started
+- **Printing straight from the app** (today: export, then print from a PDF reader).
+- **How many sheets for a quantity**: "500 cards" → 24 sheets, next to the job summary.
+- **Numbering** for tickets: 0001, 0002 … placed as a mark, for jobs without a numbered PDF.
+- **Booklets two-up**: several small booklets on one large sheet.
 
 ## Distribution — after 0.4.8 (owner 2026-10-17)
 - **winget listing** like Eqho's `damt.Eqho`: new-package PR to microsoft/winget-pkgs as `damt.Laydown`
@@ -201,15 +203,11 @@ Each item lands with a bench test, and only then does its schema control come ba
 ---
 
 ## Backlog
-- **Step & Repeat** and **Cut Stack** — of IW's six layout modes these two carry real label/card
-  work; Dutch Cut is niche and Shuffle is deprecated even in IW.
-- **CLI / batch / hot folders** — the headless CLI landed 2026-10-12 (`laydown impose` and
-  `laydown preflight`); batch / hot folders still open.
+- Dutch Cut is niche and Shuffle is deprecated even in IW. (Step & Repeat, Cut & Stack, batch and hot folders
+  are in 0.4.8.)
 - Barcode marks — one or two symbologies (Code128, DataMatrix), not IW's thirty.
 - **Work-and-turn / work-and-tumble** — needs a pressman to validate the plate semantics (see
   "Not done from the original plan" above).
-- **Preview scale** — memory is now bounded (2026-10-12) but viewport-only rendering / reusing
-  the imposed document is still open.
 
 ## Not doing (and why)
 - **Rewriting as a Toolcraft web app.** Toolcraft is React/Vite; Laydown is a shipped desktop

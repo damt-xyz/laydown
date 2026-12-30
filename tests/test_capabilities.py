@@ -9,10 +9,8 @@ no test could see it.
 These tests are that gap. They are the reason the defect cannot come back.
 """
 
-import ast
 import os
 from dataclasses import fields as dataclass_fields
-from pathlib import Path
 
 import pytest
 
@@ -24,10 +22,11 @@ from laydown.engine.capabilities import (
     PREPROCESSOR_HONOURED, PREPROCESSOR_NOT_IMPLEMENTED,
 )
 from laydown.engine.data_model import (
-    MarkItem, MarkType, PreprocessorStep, PreprocessorType, Project,
+    LayoutType, MarkItem, MarkType, NUP_CUSTOM, PreprocessorStep, PreprocessorType, Project,
 )
 from laydown.ui.schema import (
-    SCHEMA, ControlType, all_controls, all_sections, all_targets, defaults, is_visible,
+    MARK_CONTROLS, MARK_NOTES, SCHEMA, STEP_CONTROLS, STEP_NAMES, STEP_NOTES, ControlType,
+    all_controls, all_sections, all_targets, defaults, effective, is_visible,
 )
 
 
@@ -150,9 +149,10 @@ class TestVisibility:
         targets = set(all_targets())
         for item in list(all_controls()) + list(all_sections()):
             if item.visible_when is not None:
-                assert item.visible_when.target in targets, (
-                    f"visible_when refers to {item.visible_when.target}, which no control owns"
-                )
+                for condition in (item.visible_when, *item.visible_when.alternatives):
+                    assert condition.target in targets, (
+                        f"visible_when refers to {condition.target}, which no control owns"
+                    )
 
     def test_booklet_controls_are_hidden_for_n_up(self):
         from laydown.engine.data_model import LayoutType
@@ -170,7 +170,7 @@ class TestVisibility:
 
     def test_signature_size_only_shows_for_perfect_binding(self):
         from laydown.engine.data_model import BookletMode
-        values = defaults()
+        values = {**defaults(), "layout.layout_type": LayoutType.BOOKLET}
         control = next(c for c in all_controls() if c.target == "layout.signature_sheets")
 
         values["layout.booklet_mode"] = BookletMode.SADDLE_STITCH
@@ -186,126 +186,23 @@ class TestVisibility:
         assert is_visible(control, values)
 
     def test_creep_amounts_only_show_when_compensating(self):
-        values = defaults()
+        values = {**defaults(), "layout.layout_type": LayoutType.BOOKLET}
         control = next(c for c in all_controls() if c.target == "layout.creep_outer_mm")
         assert not is_visible(control, values)
         values["layout.creep_enabled"] = True
         assert is_visible(control, values)
 
 
-# ── the per-item contract: marks and preprocessors ──
+# ── the per-item contract: marks and page steps ─────
 #
 # "marks" and "preprocessors" are lists, so the dotted-path contract above
 # can only see them as wholes. The tables in capabilities.py classify every
-# field of every item, per item type, and these tests wire them to the two
-# tabs that edit the lists — by reading the tabs' own source, so a control
-# wired to a field the engine ignores for that type fails the build.
-
-_UI_ROOT = Path(__file__).resolve().parent.parent / "laydown" / "ui"
+# field of every item, per item type, and what the editors offer per type is
+# declared in ui/schema.py — these tests hold one against the other.
 
 
 def _field_names(cls) -> set:
     return {f.name for f in dataclass_fields(cls)}
-
-
-def _enum_names(node) -> set:
-    """Every MarkType.X / PreprocessorType.X name referenced in *node*."""
-    names = set()
-    for sub in ast.walk(node):
-        if (isinstance(sub, ast.Attribute) and isinstance(sub.value, ast.Name)
-                and sub.value.id in ("MarkType", "PreprocessorType")):
-            names.add(sub.attr)
-    return names
-
-
-def _method(tree, name):
-    for node in ast.walk(tree):
-        if isinstance(node, ast.FunctionDef) and node.name == name:
-            return node
-    raise AssertionError(f"method {name!r} not found — the tab changed shape")
-
-
-def _branch_writes(body):
-    """{item field: widget} for every `m.X = self.Y(...)` in *body*."""
-    writes = {}
-    for sub in body:
-        if not (isinstance(sub, ast.Assign) and isinstance(sub.targets[0], ast.Attribute)
-                and isinstance(sub.targets[0].value, ast.Name)
-                and sub.targets[0].value.id in ("m", "step")):
-            continue
-        widget = None
-        value = sub.value
-        if (isinstance(value, ast.Call) and isinstance(value.func, ast.Attribute)
-                and isinstance(value.func.value, ast.Attribute)
-                and isinstance(value.func.value.value, ast.Name)
-                and value.func.value.value.id == "self"):
-            widget = value.func.value.attr
-        writes[sub.targets[0].attr] = widget
-    return writes
-
-
-def _type_branches(func):
-    """[(type names, {field: widget})] for every if/elif keyed on the item type."""
-    out = []
-
-    def visit(ifnode):
-        types = _enum_names(ifnode.test)
-        if types:
-            out.append((types, _branch_writes(ifnode.body)))
-        for sub in ifnode.orelse:
-            if isinstance(sub, ast.If):
-                visit(sub)
-
-    for node in func.body:
-        if isinstance(node, ast.If):
-            visit(node)
-    return out
-
-
-def _widgets_enabled_only_for(tree):
-    """{widget: the one type it is enabled for} from setEnabled(type == X) calls."""
-    only_for = {}
-    for node in ast.walk(tree):
-        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
-                and node.func.attr == "setEnabled" and len(node.args) == 1):
-            types = _enum_names(node.args[0])
-            if (len(types) == 1 and isinstance(node.func.value, ast.Attribute)
-                    and isinstance(node.func.value.value, ast.Name)
-                    and node.func.value.value.id == "self"):
-                only_for[node.func.value.attr] = next(iter(types))
-    return only_for
-
-
-def _edited_mark_fields():
-    """{MarkType name: fields the Marks tab writes for that type}."""
-    tree = ast.parse((_UI_ROOT / "marks_tab.py").read_text())
-    only_for = _widgets_enabled_only_for(tree)
-    edited = {}
-    for types, writes in _type_branches(_method(tree, "_on_param")):
-        for tname in types:
-            fields_ = {f for f, w in writes.items()
-                       if w is None or only_for.get(w, tname) == tname}
-            edited.setdefault(tname, set()).update(fields_)
-    return edited
-
-
-def _edited_preprocessor_fields():
-    """{PreprocessorType name: fields the Preprocessors tab writes for that type}."""
-    tree = ast.parse((_UI_ROOT / "preprocessors_tab.py").read_text())
-    edited = {}
-    for types, writes in _type_branches(_method(tree, "_on_param_changed")):
-        for tname in types:
-            edited.setdefault(tname, set()).update(writes)
-    return edited
-
-
-def _offered_preprocessor_types():
-    tree = ast.parse((_UI_ROOT / "preprocessors_tab.py").read_text())
-    for node in tree.body:
-        if (isinstance(node, ast.Assign)
-                and any(isinstance(t, ast.Name) and t.id == "_AVAILABLE" for t in node.targets)):
-            return _enum_names(node.value)
-    raise AssertionError("_AVAILABLE list not found in preprocessors_tab.py")
 
 
 class TestEveryItemFieldIsClassified:
@@ -326,49 +223,56 @@ class TestEveryItemFieldIsClassified:
             assert not honoured & missing, f"{t.name}: field in both tables"
 
 
-class TestTheTabsCannotEditUnhonouredFields:
-    def test_marks_tab_edits_only_honoured_fields(self):
-        edited = _edited_mark_fields()
-        assert edited, "the marks-tab parser went blind — it found no edits"
-        for tname, fields_ in edited.items():
-            offenders = fields_ - MARK_HONOURED[MarkType[tname]]
-            assert not offenders, (
-                f"the Marks tab edits {offenders} for {tname}, which the engine "
-                "does not honour for that mark type"
-            )
+class TestTheEditorsOnlyOfferHonouredFields:
+    @pytest.mark.parametrize("controls,honoured,cls", [
+        (MARK_CONTROLS, MARK_HONOURED, MarkItem),
+        (STEP_CONTROLS, PREPROCESSOR_HONOURED, PreprocessorStep),
+    ])
+    def test_nothing_offered_is_ignored(self, controls, honoured, cls):
+        for kind, offered in controls.items():
+            targets = {c.target for c in offered}
+            assert targets <= _field_names(cls), f"{kind.name}: no such field"
+            assert targets <= honoured[kind], (
+                f"{kind.name} offers {targets - honoured[kind]}, which the engine does not "
+                "read for that type")
 
-    def test_preprocessors_tab_edits_only_honoured_fields(self):
-        edited = _edited_preprocessor_fields()
-        assert edited, "the preprocessors-tab parser went blind — it found no edits"
-        for tname, fields_ in edited.items():
-            offenders = fields_ - PREPROCESSOR_HONOURED[PreprocessorType[tname]]
-            assert not offenders, (
-                f"the Preprocessors tab edits {offenders} for {tname}, which the "
-                "engine does not honour for that preprocessor type"
-            )
+    @pytest.mark.parametrize("controls,honoured,kind_field", [
+        (MARK_CONTROLS, MARK_HONOURED, "mark_type"),
+        (STEP_CONTROLS, PREPROCESSOR_HONOURED, "type"),
+    ])
+    def test_nothing_honoured_is_hidden(self, controls, honoured, kind_field):
+        # The other direction: until 0.4.8 the engine read a line weight and a patch
+        # size that no part of the app let anyone set.
+        for kind, offered in controls.items():
+            missing = honoured[kind] - {c.target for c in offered} - {kind_field, "enabled"}
+            assert not missing, f"{kind.name} honours {missing}, but the editor hides it"
 
-    def test_offered_preprocessor_types_are_implemented(self):
-        offered = _offered_preprocessor_types()
-        assert offered, "no preprocessors offered — the parser went blind"
-        for tname in offered:
-            assert "type" in PREPROCESSOR_HONOURED[PreprocessorType[tname]], (
-                f"the Preprocessors tab offers {tname}, which the pipeline rejects"
-            )
+    def test_every_mark_and_every_working_step_is_offered(self):
+        assert set(MARK_CONTROLS) == set(MarkType) == set(MARK_NOTES)
+        working = {k for k in PreprocessorType if "type" in PREPROCESSOR_HONOURED[k]}
+        assert set(STEP_CONTROLS) == working == set(STEP_NAMES) == set(STEP_NOTES)
 
-    def test_the_parser_sees_the_fields_that_matter(self):
-        # Not vacuous in the other direction: the parser must find the very
-        # edit that motivated these tables (label_text, 2026-10-12 review F4).
-        assert "label_text" in _edited_mark_fields().get("TEXT_LABEL", set())
-        assert "crop_offset_mm" in _edited_mark_fields().get("GAP_CROP_MARKS", set())
-        assert "crop_length_mm" not in _edited_mark_fields().get("GAP_CROP_MARKS", set())
-        assert "scale_factor" in _edited_preprocessor_fields().get("SCALE_PAGES", set())
 
-    def test_the_guard_has_teeth(self):
-        # Prove the check fails if a field stops being honoured: pretend the
-        # engine dropped label_text, and the same computation must flag it —
-        # and only it.
-        edited = _edited_mark_fields()
-        starved = {t: MARK_HONOURED[t] - {"label_text"} for t in MarkType}
-        offenders = {t.name: edited.get(t.name, set()) - starved[t] for t in MarkType}
-        assert offenders["TEXT_LABEL"] == {"label_text"}
-        assert not any(v for k, v in offenders.items() if k != "TEXT_LABEL")
+class TestHiddenSettingsDoNotAct:
+    """What the panel does not show must not shape the job."""
+
+    def test_rows_left_over_from_a_custom_grid_are_ignored(self):
+        values = {**defaults(), "layout.nup": 4, "layout.rows": 3, "layout.cols": 5}
+        assert effective(values)["layout.rows"] == 0
+
+    def test_they_count_while_the_custom_grid_is_chosen(self):
+        values = {**defaults(), "layout.nup": NUP_CUSTOM, "layout.rows": 3, "layout.cols": 5}
+        assert effective(values)["layout.rows"] == 3
+
+    def test_a_condition_on_a_hidden_control_does_not_count(self):
+        values = {**defaults(), "layout.layout_type": LayoutType.BOOKLET,
+                  "layout.nup": NUP_CUSTOM, "layout.rows": 3, "layout.double_sided": True}
+        assert effective(values)["layout.rows"] == 0
+        assert effective(values)["layout.double_sided"] is False
+
+    def test_either_of_two_reasons_shows_the_sheet_turn(self):
+        turn = next(c for c in all_controls() if c.target == "layout.sheet_turn")
+        values = defaults()
+        assert not is_visible(turn, values)
+        assert is_visible(turn, {**values, "layout.double_sided": True})
+        assert is_visible(turn, {**values, "layout.layout_type": LayoutType.BOOKLET})
