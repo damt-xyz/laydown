@@ -198,6 +198,7 @@ msgstr "Добавяне на маркер"
 msgid "Add a step"
 msgstr "Добавяне на стъпка"
 
+#: laydown/__main__.py
 #: laydown/ui/files_panel.py
 #: laydown/ui/main_window.py
 msgid "Add files"
@@ -624,6 +625,7 @@ msgstr "Име на файла и номер на листа. Изисква д�
 msgid "File not found: {path}"
 msgstr "Файлът не е намерен: {path}"
 
+#: laydown/__main__.py
 #: laydown/ui/files_panel.py
 msgid "Files"
 msgstr "Файлове"

@@ -198,6 +198,7 @@ msgstr ""
 msgid "Add a step"
 msgstr ""
 
+#: laydown/__main__.py
 #: laydown/ui/files_panel.py
 #: laydown/ui/main_window.py
 msgid "Add files"
@@ -624,6 +625,7 @@ msgstr ""
 msgid "File not found: {path}"
 msgstr ""
 
+#: laydown/__main__.py
 #: laydown/ui/files_panel.py
 msgid "Files"
 msgstr ""

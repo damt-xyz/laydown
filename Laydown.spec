@@ -49,7 +49,8 @@ a = Analysis(
            ("laydown/pictures", "laydown/pictures"), *store_files],
     # Only what the app imports. Collecting every PyQt6 submodule used to pull in Qt's
     # QML, PDF, multimedia and database engines: twice the download, none of it used.
-    hiddenimports=["fitz", "PyQt6.QtSvg", "PyQt6.QtNetwork", *store_imports],
+    hiddenimports=["fitz", "PyQt6.QtSvg", "PyQt6.QtNetwork",
+                   "PyQt6.QtPrintSupport", *store_imports],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
@@ -62,7 +63,7 @@ a = Analysis(
         "PyQt6.QtCharts", "PyQt6.QtDataVisualization", "PyQt6.QtSql",
         "PyQt6.QtTest", "PyQt6.QtNetworkAuth", "PyQt6.QtPositioning",
         "PyQt6.QtPdf", "PyQt6.QtPdfWidgets", "PyQt6.QtDesigner", "PyQt6.QtHelp",
-        "PyQt6.QtOpenGL", "PyQt6.QtOpenGLWidgets", "PyQt6.QtDBus", "PyQt6.QtPrintSupport",
+        "PyQt6.QtOpenGL", "PyQt6.QtOpenGLWidgets", "PyQt6.QtDBus",
     ],
     noarchive=False,
     optimize=0,

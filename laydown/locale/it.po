@@ -8,2023 +8,2025 @@ msgstr ""
 
 #: laydown/ui/main_window.py
 msgid "&About Laydown"
-msgstr ""
+msgstr "&Informazioni su Laydown"
 
 #: laydown/ui/main_window.py
 msgid "&Actual Size"
-msgstr ""
+msgstr "Dimensione &reale"
 
 #: laydown/ui/main_window.py
 msgid "&Add Files…"
-msgstr ""
+msgstr "&Aggiungi file…"
 
 #: laydown/ui/main_window.py
 msgid "&Close File"
-msgstr ""
+msgstr "&Chiudi file"
 
 #. a button or the menu of a text field
 msgid "&Copy"
-msgstr ""
+msgstr "&Copia"
 
 #: laydown/ui/main_window.py
 msgid "&Edit"
-msgstr ""
+msgstr "&Modifica"
 
 #: laydown/ui/main_window.py
 msgid "&File"
-msgstr ""
+msgstr "&File"
 
 #: laydown/ui/main_window.py
 msgid "&Generate PDF…"
-msgstr ""
+msgstr "&Crea PDF…"
 
 #: laydown/ui/main_window.py
 msgid "&Help"
-msgstr ""
+msgstr "&Aiuto"
 
 #. a button or the menu of a text field
 msgid "&No"
-msgstr ""
+msgstr "&No"
 
 #: laydown/ui/main_window.py
 msgid "&Open…"
-msgstr ""
+msgstr "&Apri…"
 
 #. a button or the menu of a text field
 msgid "&Paste"
-msgstr ""
+msgstr "&Incolla"
 
 #: laydown/ui/main_window.py
 msgid "&Preflight…"
-msgstr ""
+msgstr "&Controllo…"
 
 #: laydown/ui/main_window.py
 msgid "&Presets"
-msgstr ""
+msgstr "&Preimpostazioni"
 
 #: laydown/ui/main_window.py
 msgid "&Print…"
-msgstr ""
+msgstr "S&tampa…"
 
 #: laydown/ui/main_window.py
 msgid "&Quit"
-msgstr ""
+msgstr "&Esci"
 
 #: laydown/ui/main_window.py
 #. a button or the menu of a text field
 msgid "&Redo"
-msgstr ""
+msgstr "&Ripeti"
 
 #: laydown/ui/main_window.py
 msgid "&Save These Settings…"
-msgstr ""
+msgstr "&Salva queste impostazioni…"
 
 #. a button or the menu of a text field
 msgid "&Step up"
-msgstr ""
+msgstr "A&umenta"
 
 #: laydown/ui/main_window.py
 msgid "&Tour of the App"
-msgstr ""
+msgstr "&Tour dell'app"
 
 #: laydown/ui/main_window.py
 #. a button or the menu of a text field
 msgid "&Undo"
-msgstr ""
+msgstr "&Annulla"
 
 #: laydown/ui/main_window.py
 msgid "&Units"
-msgstr ""
+msgstr "&Unità"
 
 #: laydown/ui/main_window.py
 msgid "&View"
-msgstr ""
+msgstr "&Visualizza"
 
 #. a button or the menu of a text field
 msgid "&Yes"
-msgstr ""
+msgstr "&Sì"
 
 #: laydown/engine/preflight.py
 msgid "'Fit to cell' makes small pages larger. 'Actual size' (Layout) keeps them at 100%, which matters if the job has to hold its dimensions."
-msgstr ""
+msgstr "«Adatta alla cella» ingrandisce le pagine piccole. «Dimensione reale» (Montaggio) le lascia al 100%, cosa importante se il lavoro deve mantenere le misure."
 
 #. what 'Reorder' does
 msgid "'reverse', or every page number in the new order."
-msgstr ""
+msgstr "«reverse», oppure tutti i numeri di pagina nel nuovo ordine."
 
 #: laydown/engine/preflight.py
 msgid "'Turn pages to fit' may also help."
-msgstr ""
+msgstr "Anche «Ruota per adattare» può aiutare."
 
 #: laydown/engine/service.py
 msgid "'{name}' could not be written. It may be open in another program — close it there, or choose another name."
-msgstr ""
+msgstr "Impossibile scrivere «{name}». Forse è aperto in un altro programma: chiudilo o scegli un altro nome."
 
 #: laydown/engine/source.py
 msgid "'{name}' is password-protected and cannot be imposed without its password"
-msgstr ""
+msgstr "«{name}» è protetto da password e non si può usare senza"
 
 #: laydown/i18n.py
 msgctxt "list"
 msgid ", "
-msgstr ""
+msgstr ", "
 
 #. page step 'Insert blank pages', After pages: grey hint in the empty field
 msgid "1, 8  (0 = before the first)"
-msgstr ""
+msgstr "1, 8  (0 = prima della prima)"
 
 #. what the mark 'Collating Marks' is for
 msgid "A block that steps down sheet by sheet, so a missing or misplaced one shows."
-msgstr ""
+msgstr "Un blocco che scende foglio dopo foglio: così si vede se ne manca uno o è fuori posto."
 
 #. Layout > Booklet, Blanks in the middle: explanation
 msgid "A booklet pads out to a multiple of four. Put the blanks at the centre spread instead of the end, to keep a printed back cover. An odd blank goes just inside the back cover, so every page stays on its own side of the spread."
-msgstr ""
+msgstr "Un opuscolo viene completato fino a un multiplo di quattro. Metti le pagine bianche al centro invece che alla fine per avere la quarta di copertina stampata. Se ne avanza una, va subito prima della quarta di copertina, così ogni pagina resta dal suo lato."
 
 #. what the mark 'Perforation Marks' is for
 msgid "A dotted line along the fold of a booklet."
-msgstr ""
+msgstr "Una linea punteggiata lungo la piega di un opuscolo."
 
 #: laydown/engine/preflight.py
 msgid "A folded sheet always carries four pages. Use 'Blanks in the middle' to keep a printed back cover."
-msgstr ""
+msgstr "Un foglio piegato ha sempre quattro pagine. Usa «Bianche al centro» per avere la quarta di copertina stampata."
 
 #: laydown/engine/preflight.py
 msgid "A mark PDF that is not readable as a PDF with pages is silently skipped at export time."
-msgstr ""
+msgstr "Un PDF di segno illeggibile o senza pagine viene saltato all'esportazione."
 
 #: laydown/engine/preflight.py
 msgid "A page without a trim box falls back to its crop box, which is the right behaviour for an ordinary PDF."
-msgstr ""
+msgstr "Una pagina senza formato al vivo usa il riquadro di ritaglio. In un PDF normale è giusto così."
 
 #. mark 'Custom Mark (PDF)', Artwork: grey hint in the empty field
 msgid "A PDF on this computer"
-msgstr ""
+msgstr "Un PDF su questo computer"
 
 #: laydown/engine/preflight.py
 msgid "A preprocessor cannot be applied: {problem}"
-msgstr ""
+msgstr "Un passaggio non si può applicare: {problem}"
 
 #. what the mark 'Trim Line' is for
 msgid "A thin grey outline around every page."
-msgstr ""
+msgstr "Un sottile contorno grigio attorno a ogni pagina."
 
 #: laydown/ui/dialogs.py
 msgid "About Laydown"
-msgstr ""
+msgstr "Informazioni su Laydown"
 
 #: laydown/engine/preflight.py
 msgid "About {percent}% of each cell is empty"
-msgstr ""
+msgstr "Circa il {percent}% di ogni cella è vuoto"
 
 #: laydown/ui/main_window.py
 msgid "actual size"
-msgstr ""
+msgstr "dimensione reale"
 
 #: laydown/ui/main_window.py
 #. Layout > Arrangement, Page size: one of the choices
 msgid "Actual size"
-msgstr ""
+msgstr "Dimensione reale"
 
 #. Layout > Arrangement, Page size: explanation
 msgid "Actual size prints each page at 100%, shrinking it only when it doesn't fit the cell. Fit to cell scales to fill the cell, which enlarges pages smaller than it."
-msgstr ""
+msgstr "«Dimensione reale» stampa ogni pagina al 100% e la riduce solo se non entra nella cella. «Adatta alla cella» riempie la cella e quindi ingrandisce le pagine più piccole."
 
 #: laydown/ui/item_list.py
 msgid "Add a mark"
-msgstr ""
+msgstr "Aggiungi un segno"
 
 #: laydown/ui/item_list.py
 msgid "Add a step"
-msgstr ""
+msgstr "Aggiungi un passaggio"
 
+#: laydown/__main__.py
 #: laydown/ui/files_panel.py
 #: laydown/ui/main_window.py
 msgid "Add files"
-msgstr ""
+msgstr "Aggiungi file"
 
 #: laydown/ui/help.py
 msgid "Add files after the open ones, or hold Shift while dropping"
-msgstr ""
+msgstr "Aggiungi file dopo quelli aperti, o tieni premuto Maiusc mentre trascini"
 
 #. page step 'Insert blank pages': the name of a setting
 msgid "After pages"
-msgstr ""
+msgstr "Dopo le pagine"
 
 #: laydown/ui/main_window.py
 msgid "All files"
-msgstr ""
+msgstr "Tutti i file"
 
 #. Layout > Page Range, Pages: grey hint in the empty field
 msgid "All pages, or 1-4, 7, 10-12"
-msgstr ""
+msgstr "Tutte, o 1-4, 7, 10-12"
 
 #: laydown/ui/help.py
 msgid "All settings"
-msgstr ""
+msgstr "Tutte le impostazioni"
 
 #. tour, 'Ready-made jobs': shown once it is done
 msgid "All settings changed at once. Ctrl+Z brings the previous ones back."
-msgstr ""
+msgstr "Tutte le impostazioni sono cambiate insieme. Ctrl+Z riporta le precedenti."
 
 #. Layout: a heading
 msgid "Arrangement"
-msgstr ""
+msgstr "Disposizione"
 
 #. mark 'Custom Mark (PDF)': the name of a setting
 msgid "Artwork"
-msgstr ""
+msgstr "Grafica"
 
 #. Layout > Arrangement, Pages per sheet: one of the choices
 msgid "As many as fit"
-msgstr ""
+msgstr "Quante ne entrano"
 
 #. explains the ready-made job 'Labels, edge to edge'
 msgid "As many as fit on SRA3 with no gaps, one cut between two labels."
-msgstr ""
+msgstr "Quante ne entrano su SRA3, senza spazi, un solo taglio tra due etichette."
 
 #. explains the ready-made job 'Cards and postcards, both sides'
 msgid "As many as fit on SRA3. Page 1 is the front, page 2 the back. Missing bleed is made."
-msgstr ""
+msgstr "Quante ne entrano su SRA3. Pagina 1 è il fronte, pagina 2 il retro. L'abbondanza che manca viene creata."
 
 #. Layout > Arrangement, Pages per sheet: explanation
 msgid "As many as fit works the grid out from the page size and packs the pages tightly, separated by the gutters — the way to gang cards and labels."
-msgstr ""
+msgstr "«Quante ne entrano» calcola la griglia dal formato della pagina e accosta le pagine, separate dagli spazi: l'ideale per biglietti ed etichette."
 
 #: laydown/engine/preflight.py
 msgid "Asked for {bleed} mm of bleed but the tightest page only carries {available} mm"
-msgstr ""
+msgstr "Chiesti {bleed} mm di abbondanza, ma la pagina più stretta ne ha solo {available} mm"
 
 #: laydown/ui/unlimited.py
 msgid "Asking the Microsoft Store for the prices…"
-msgstr ""
+msgstr "Chiedo i prezzi al Microsoft Store…"
 
 #: laydown/ui/unlimited.py
 msgid "Asks the Microsoft Store again. Use the Microsoft account you bought Laydown with."
-msgstr ""
+msgstr "Chiede di nuovo al Microsoft Store. Usa l'account Microsoft con cui hai comprato Laydown."
 
 #: laydown/ui/tour.py
 msgid "Back"
-msgstr ""
+msgstr "Indietro"
 
 #. which side of a printed sheet
 msgctxt "side of the sheet"
 msgid "Back"
-msgstr ""
+msgstr "Retro"
 
 #. Layout > Gutters: the name of a setting
 msgid "Between columns"
-msgstr ""
+msgstr "Tra le colonne"
 
 #. Layout > Gutters: the name of a setting
 msgid "Between rows"
-msgstr ""
+msgstr "Tra le righe"
 
 #. Layout > Booklet: the name of a setting
 msgid "Binding"
-msgstr ""
+msgstr "Rilegatura"
 
 #: laydown/engine/preprocessors.py
 msgid "Blank pages need page numbers separated by commas (e.g. '0,1,8'), got '{given}'"
-msgstr ""
+msgstr "Per le pagine bianche servono numeri separati da virgole (es. «0,1,8»), non «{given}»"
 
 #. Layout > Booklet: the name of a setting
 msgid "Blanks in the middle"
-msgstr ""
+msgstr "Bianche al centro"
 
 #: laydown/ui/help.py
 #. Source > Page Box: the name of a setting
 #. tour: heading of a step
 msgid "Bleed"
-msgstr ""
+msgstr "Abbondanza"
 
 #. Source > Page Box, Impose: one of the choices
 msgid "Bleed Box"
-msgstr ""
+msgstr "Abbondanza (BleedBox)"
 
 #: laydown/ui/help.py
 #. tour, 'Bleed'
 msgid "Bleed is colour that runs past the edge of the page. If a cut is a little off, there is still colour and no white line."
-msgstr ""
+msgstr "L'abbondanza è colore che supera il bordo della pagina. Se il taglio è un po' spostato, resta colore e nessun filetto bianco."
 
 #: laydown/engine/preflight.py
 msgid "Bleed stops at the fold"
-msgstr ""
+msgstr "L'abbondanza si ferma alla piega"
 
 #: laydown/ui/help.py
 #. Layout > Arrangement, the choice: one of the choices
 #. Layout: a heading
 msgid "Booklet"
-msgstr ""
+msgstr "Opuscolo"
 
 #: laydown/ui/main_window.py
 msgctxt "in a file name"
 msgid "booklet"
-msgstr ""
+msgstr "opuscolo"
 
 #. a ready-made job in the Presets menu
 msgid "Booklet on A3"
-msgstr ""
+msgstr "Opuscolo su A3"
 
 #. a ready-made job in the Presets menu
 msgid "Booklet on A4"
-msgstr ""
+msgstr "Opuscolo su A4"
 
 #. a ready-made job in the Presets menu
 msgid "Booklet on SRA3, for cutting"
-msgstr ""
+msgstr "Opuscolo su SRA3, da tagliare"
 
 #: laydown/ui/help.py
 msgid "Booklets always use both sides. For other layouts, switch on 'Print both sides'. 'Sheet turns over' has to match your printer. Print one sheet and hold it up to the light. If the back is not exactly behind the front, choose the other setting."
-msgstr ""
+msgstr "Gli opuscoli usano sempre i due lati. Per gli altri montaggi attiva «Stampa fronte/retro». «Giro del foglio» deve corrispondere alla tua stampante. Stampa un foglio e guardalo in controluce. Se il retro non è esattamente dietro il fronte, scegli l'altra opzione."
 
 #. tour, 'Ready-made jobs'
 msgid "Booklets, cards, labels, tickets and handouts are already set up in this menu. You can save your own settings here too."
-msgstr ""
+msgstr "Opuscoli, biglietti, etichette, ticket e dispense sono già pronti in questo menu. Puoi salvarci anche le tue impostazioni."
 
 #. Sheet > Margins: the name of a setting
 msgid "Bottom"
-msgstr ""
+msgstr "Inferiore"
 
 #: laydown/ui/unlimited.py
 msgid "Buy"
-msgstr ""
+msgstr "Compra"
 
 #: laydown/ui/main_window.py
 #. a button or the menu of a text field
 msgid "Cancel"
-msgstr ""
+msgstr "Annulla"
 
 #: laydown/ui/main_window.py
 msgid "Cancelled. Nothing was written."
-msgstr ""
+msgstr "Annullato. Non è stato scritto nulla."
 
 #: laydown/engine/preprocessors.py
 msgid "Cannot add a blank after page {number}: this document has {all} pages"
-msgstr ""
+msgstr "Impossibile aggiungere una pagina bianca dopo la {number}: il documento ha {all} pagine"
 
 #: laydown/engine/impose.py
 #: laydown/ui/main_window.py
 msgid "Cannot overwrite the source PDF — choose a different output file"
-msgstr ""
+msgstr "Impossibile sovrascrivere il PDF originale: scegli un altro file"
 
 #. tour: heading of a step
 msgid "Cards and labels"
-msgstr ""
+msgstr "Biglietti ed etichette"
 
 #. a ready-made job in the Presets menu
 msgid "Cards and postcards, both sides"
-msgstr ""
+msgstr "Biglietti e cartoline, due lati"
 
 #: laydown/ui/main_window.py
 msgid "Centimetres"
-msgstr ""
+msgstr "Centimetri"
 
 #. tour, 'How many on one sheet'
 msgid "Choose a number, or let Laydown work out how many pages have room on the paper."
-msgstr ""
+msgstr "Scegli un numero, o lascia che Laydown calcoli quante pagine entrano sulla carta."
 
 #: laydown/ui/panel.py
 msgid "Choose artwork"
-msgstr ""
+msgstr "Scegli grafica"
 
 #. tour, 'How many on one sheet': what to do now
 msgid "Choose As many as fit."
-msgstr ""
+msgstr "Scegli «Quante ne entrano»."
 
 #. tour, 'The paper': what to do now
 msgid "Choose SRA3."
-msgstr ""
+msgstr "Scegli SRA3."
 
 #. tour, 'The paper'
 msgid "Choose the paper you print on. The preview always shows it in the right proportions."
-msgstr ""
+msgstr "Scegli la carta su cui stampi. L'anteprima la mostra sempre nelle giuste proporzioni."
 
 #: laydown/ui/panel.py
 msgid "Choose…"
-msgstr ""
+msgstr "Scegli…"
 
 #: laydown/ui/main_window.py
 msgid "Clear This List"
-msgstr ""
+msgstr "Svuota questo elenco"
 
 #. tour, 'Lines for cutting': what to do now
 msgid "Click Add a mark and choose Crop Marks."
-msgstr ""
+msgstr "Fai clic su «Aggiungi un segno» e scegli «Crocini di taglio»."
 
 #. tour, 'Make a booklet': what to do now
 msgid "Click Booklet."
-msgstr ""
+msgstr "Fai clic su «Opuscolo»."
 
 #. tour, 'Cards and labels': what to do now
 msgid "Click Step & Repeat."
-msgstr ""
+msgstr "Fai clic su «Ripeti pagina»."
 
 #. page step 'Rotate': the name of a setting
 msgid "Clockwise"
-msgstr ""
+msgstr "Senso orario"
 
 #. a button or the menu of a text field
 msgid "Close"
-msgstr ""
+msgstr "Chiudi"
 
 #: laydown/ui/help.py
 msgid "Close the file"
-msgstr ""
+msgstr "Chiudi il file"
 
 #. a kind of printer's mark
 msgid "Collating Marks"
-msgstr ""
+msgstr "Segni di raccolta"
 
 #. a kind of printer's mark
 msgid "Colour Bar"
-msgstr ""
+msgstr "Barra colore"
 
 #. Layout > Arrangement: the name of a setting
 msgid "Columns"
-msgstr ""
+msgstr "Colonne"
 
 #. Layout > Arrangement, Pages per sheet: one of the choices
 msgid "Columns and rows…"
-msgstr ""
+msgstr "Colonne e righe…"
 
 #. Layout > Creep: the name of a setting
 msgid "Compensate"
-msgstr ""
+msgstr "Compensa"
 
 #: laydown/engine/preprocessors.py
 msgid "Copies must be at least 1, got {given}"
-msgstr ""
+msgstr "Serve almeno 1 copia, non {given}"
 
 #. page step 'Repeat pages': the name of a setting
 msgid "Copies of each page"
-msgstr ""
+msgstr "Copie di ogni pagina"
 
 #. a button or the menu of a text field
 msgid "Copy &Link Location"
-msgstr ""
+msgstr "Copia indirizzo &link"
 
 #: laydown/ui/main_window.py
 msgid "Could not load the last settings"
-msgstr ""
+msgstr "Impossibile caricare le ultime impostazioni"
 
 #: laydown/ui/main_window.py
 msgid "Could not load the preset"
-msgstr ""
+msgstr "Impossibile caricare la preimpostazione"
 
 #: laydown/ui/main_window.py
 msgid "Could not make the sample"
-msgstr ""
+msgstr "Impossibile creare l'esempio"
 
 #: laydown/ui/main_window.py
 msgid "Could not save the preset"
-msgstr ""
+msgstr "Impossibile salvare la preimpostazione"
 
 #. Layout: a heading
 msgid "Creep"
-msgstr ""
+msgstr "Slittamento"
 
 #. Source > Page Box, Impose: one of the choices
 msgid "Crop Box"
-msgstr ""
+msgstr "Ritaglio (CropBox)"
 
 #. a kind of printer's mark
 msgid "Crop Marks"
-msgstr ""
+msgstr "Crocini di taglio"
 
 #. a button or the menu of a text field
 msgid "Cu&t"
-msgstr ""
+msgstr "&Taglia"
 
 #. Sheet > Press Sheet, Size: one of the choices
 msgid "Custom"
-msgstr ""
+msgstr "Personalizzato"
 
 #. a kind of printer's mark
 msgid "Custom Mark (PDF)"
-msgstr ""
+msgstr "Segno personale (PDF)"
 
 #: laydown/engine/preflight.py
 msgid "Custom mark PDF '{name}' cannot be opened, so the mark will not be drawn"
-msgstr ""
+msgstr "Il PDF del segno «{name}» non si apre, quindi il segno non viene stampato"
 
 #: laydown/engine/preflight.py
 msgid "Custom mark PDF '{name}' does not exist, so the mark will not be drawn"
-msgstr ""
+msgstr "Il PDF del segno «{name}» non esiste, quindi il segno non viene stampato"
 
 #: laydown/engine/preflight.py
 msgid "Custom mark PDF is on a network location, so it is not used — copy it to this computer"
-msgstr ""
+msgstr "Il PDF del segno è in rete e non viene usato: copialo su questo computer"
 
 #: laydown/ui/help.py
 #. Layout > Arrangement, the choice: one of the choices
 msgid "Cut & Stack"
-msgstr ""
+msgstr "Taglia e impila"
 
 #: laydown/ui/main_window.py
 msgctxt "in a file name"
 msgid "cut and stack"
-msgstr ""
+msgstr "taglia e impila"
 
 #. what 'Split spreads' does
 msgid "Cut each page down the middle into two. For PDFs exported or scanned as spreads."
-msgstr ""
+msgstr "Taglia ogni pagina a metà. Per PDF esportati o scansionati a pagine doppie."
 
 #. what the mark 'Folding Marks' is for
 msgid "Dashes at the fold of a booklet."
-msgstr ""
+msgstr "Trattini sulla piega di un opuscolo."
 
 #. a button or the menu of a text field
 msgid "Delete"
-msgstr ""
+msgstr "Elimina"
 
 #: laydown/ui/main_window.py
 msgid "Details"
-msgstr ""
+msgstr "Dettagli"
 
 #: laydown/engine/impose.py
 msgid "Directory does not exist: {folder}"
-msgstr ""
+msgstr "La cartella non esiste: {folder}"
 
 #: laydown/ui/dialogs.py
 msgid "Dismiss"
-msgstr ""
+msgstr "Chiudi"
 
 #. mark 'Crop Marks': the name of a setting
 #. mark 'Gap Crop Marks': the name of a setting
 msgid "Distance"
-msgstr ""
+msgstr "Distanza"
 
 #: laydown/ui/item_list.py
 msgid "Do this earlier"
-msgstr ""
+msgstr "Fallo prima"
 
 #: laydown/ui/item_list.py
 msgid "Do this later"
-msgstr ""
+msgstr "Fallo dopo"
 
 #. tour, 'Look closer': what to do now
 msgid "Double-click a page."
-msgstr ""
+msgstr "Fai doppio clic su una pagina."
 
 #. tour, 'Look closer': shown once it is done
 msgid "Double-click again to see the whole sheet."
-msgstr ""
+msgstr "Fai di nuovo doppio clic per vedere tutto il foglio."
 
 #: laydown/engine/preflight.py
 msgid "Double-sided pages come in pairs: page 1 with page 2 behind it, and so on."
-msgstr ""
+msgstr "Le pagine fronte/retro vanno a coppie: la 1 con la 2 dietro, e così via."
 
 #: laydown/ui/welcome.py
 msgid "Drop it anywhere in this window, or choose it below. Several files and images work too."
-msgstr ""
+msgstr "Trascinalo ovunque in questa finestra o sceglilo qui sotto. Vanno bene anche più file e immagini."
 
 #: laydown/ui/main_window.py
 msgid "Drop to open. Hold Shift to add to the open file."
-msgstr ""
+msgstr "Rilascia per aprire. Tieni premuto Maiusc per aggiungere al file aperto."
 
 #: laydown/engine/preflight.py
 msgid "Each page is fitted to its cell individually, so they will not line up."
-msgstr ""
+msgstr "Ogni pagina è adattata alla sua cella da sola, quindi non saranno allineate."
 
 #. what 'Insert blank pages' does
 msgid "Empty pages after the page numbers you list."
-msgstr ""
+msgstr "Pagine vuote dopo i numeri indicati."
 
 #: laydown/ui/tour.py
 msgid "End the tour"
-msgstr ""
+msgstr "Termina il tour"
 
 #: laydown/engine/preflight.py
 msgid "Every layout needs at least one page."
-msgstr ""
+msgstr "Ogni montaggio ha bisogno di almeno una pagina."
 
 #. what 'Repeat pages' does
 msgid "Every page several times in a row: 1, 1, 2, 2."
-msgstr ""
+msgstr "Ogni pagina più volte di seguito: 1, 1, 2, 2."
 
 #. tour, 'Cards and labels': shown once it is done
 msgid "Every sheet now carries one page, many times."
-msgstr ""
+msgstr "Ora ogni foglio porta una sola pagina, molte volte."
 
 #. Source > Page Box, Bleed: explanation
 msgid "Extra artwork pulled beyond the box and allowed to spill outside the cell, so a slightly off cut still lands on ink."
-msgstr ""
+msgstr "Grafica presa oltre il bordo, che può uscire dalla cella: così un taglio un po' spostato cade ancora sul colore."
 
 #. mark 'Text Label', Text: grey hint in the empty field
 msgid "File name and layout"
-msgstr ""
+msgstr "Nome del file e montaggio"
 
 #. what the mark 'Text Label' is for
 msgid "File name and sheet number. Needs a bottom margin of 6 mm or more."
-msgstr ""
+msgstr "Nome del file e numero del foglio. Serve un margine inferiore di almeno 6 mm."
 
 #: laydown/engine/source.py
 #: laydown/ui/main_window.py
 msgid "File not found: {path}"
-msgstr ""
+msgstr "File non trovato: {path}"
 
+#: laydown/__main__.py
 #: laydown/ui/files_panel.py
 msgid "Files"
-msgstr ""
+msgstr "File"
 
 #: laydown/ui/tour.py
 #. a part of the tour
 msgid "Finish"
-msgstr ""
+msgstr "Fine"
 
 #: laydown/ui/main_window.py
 msgid "Fit &Width"
-msgstr ""
+msgstr "Adatta alla &larghezza"
 
 #: laydown/ui/main_window.py
 msgid "Fit the whole sheet"
-msgstr ""
+msgstr "Tutto il foglio"
 
 #: laydown/ui/main_window.py
 msgid "Fit the width"
-msgstr ""
+msgstr "Adatta alla larghezza"
 
 #. Layout > Arrangement, Page size: one of the choices
 msgid "Fit to cell"
-msgstr ""
+msgstr "Adatta alla cella"
 
 #: laydown/ui/main_window.py
 msgid "Fit Whole &Sheet"
-msgstr ""
+msgstr "Tutto il &foglio"
 
 #. a kind of printer's mark
 msgid "Folding Marks"
-msgstr ""
+msgstr "Segni di piega"
 
 #: laydown/engine/preflight.py
 msgid "Fonts are not embedded ({fonts}) on {pages}"
-msgstr ""
+msgstr "Font non incorporati ({fonts}) a {pages}"
 
 #: laydown/ui/help.py
 msgid "For books and brochures that are folded and stapled or glued."
-msgstr ""
+msgstr "Per libri e opuscoli piegati e pinzati o incollati."
 
 #: laydown/ui/help.py
 msgid "For business cards, postcards and labels."
-msgstr ""
+msgstr "Per biglietti da visita, cartoline ed etichette."
 
 #: laydown/ui/help.py
 msgid "For handouts with several pages on each sheet."
-msgstr ""
+msgstr "Per dispense con più pagine su ogni foglio."
 
 #. explains the ready-made job 'Handout, 4 slides per page'
 msgid "For presentations and notes, on A4."
-msgstr ""
+msgstr "Per presentazioni e appunti, su A4."
 
 #: laydown/ui/help.py
 msgid "For tickets, pads and numbered forms."
-msgstr ""
+msgstr "Per ticket, blocchi e moduli numerati."
 
 #: laydown/ui/main_window.py
 msgid "Four sheets per row"
-msgstr ""
+msgstr "Quattro fogli per riga"
 
 #. mark 'Custom Mark (PDF)': the name of a setting
 msgid "From the left"
-msgstr ""
+msgstr "Da sinistra"
 
 #. mark 'Custom Mark (PDF)': the name of a setting
 msgid "From the top"
-msgstr ""
+msgstr "Dall'alto"
 
 #. which side of a printed sheet
 msgctxt "side of the sheet"
 msgid "Front"
-msgstr ""
+msgstr "Fronte"
 
 #. a kind of printer's mark
 msgid "Gap Crop Marks"
-msgstr ""
+msgstr "Crocini al bordo"
 
 #: laydown/ui/help.py
 #: laydown/ui/main_window.py
 msgid "Generate PDF"
-msgstr ""
+msgstr "Crea PDF"
 
 #. Layout: a heading
 msgid "Gutters"
-msgstr ""
+msgstr "Spazi"
 
 #. a ready-made job in the Presets menu
 msgid "Handout, 4 slides per page"
-msgstr ""
+msgstr "Dispensa, 4 diapositive per pagina"
 
 #. Sheet > Press Sheet: the name of a setting
 #. page step 'Resize to one size': the name of a setting
 msgid "Height"
-msgstr ""
+msgstr "Altezza"
 
 #. tour: heading of a step
 msgid "How many on one sheet"
-msgstr ""
+msgstr "Quante su un foglio"
 
 #. Layout > Second Side, Sheet turns over: explanation
 msgid "How your press or printer turns the sheet for its second side. Left to right is a page turn; top to bottom rolls it over. In a printer dialog, a landscape sheet that turns left to right is 'flip on short edge'. The finished piece is the same either way."
-msgstr ""
+msgstr "Come la macchina o la stampante gira il foglio per il secondo lato. «Da sinistra a destra» è come voltare pagina; «Dall'alto in basso» lo ribalta. Nella finestra di stampa, un foglio orizzontale che gira da sinistra a destra è «capovolgi sul lato corto». Il lavoro finito è uguale in entrambi i casi."
 
 #: laydown/ui/unlimited.py
 msgid "I have already paid"
-msgstr ""
+msgstr "Ho già pagato"
 
 #: laydown/ui/help.py
 msgid "If your file has none, 'Make missing bleed' mirrors the edge of the page outwards."
-msgstr ""
+msgstr "Se il tuo file non ne ha, «Crea l'abbondanza» specchia il bordo della pagina verso l'esterno."
 
 #: laydown/engine/preflight.py
 msgid "Images print soft below about {dpi} dpi; 300 is the usual target. Ask for the original pictures, or place them smaller."
-msgstr ""
+msgstr "Sotto circa {dpi} dpi le immagini risultano sfocate; di solito servono 300. Chiedi gli originali o mettile più piccole."
 
 #. Source > Page Box: the name of a setting
 msgid "Impose"
-msgstr ""
+msgstr "Usa il riquadro"
 
 #: laydown/engine/preflight.py
 msgid "Imposition reads the same page range, so the export will fail the same way."
-msgstr ""
+msgstr "Il montaggio legge lo stesso intervallo di pagine, quindi anche l'esportazione non riuscirà."
 
 #: laydown/engine/preflight.py
 msgid "Imposition runs the same steps on the same pages, so the export will fail the same way."
-msgstr ""
+msgstr "Il montaggio esegue gli stessi passaggi sulle stesse pagine, quindi anche l'esportazione non riuscirà."
 
 #: laydown/ui/main_window.py
 msgid "Inches"
-msgstr ""
+msgstr "Pollici"
 
 #. what the mark 'Colour Bar' is for
 msgid "Ink patches for checking density. Needs a top margin 2 mm larger than a patch."
-msgstr ""
+msgstr "Tacche d'inchiostro per controllare la densità. Il margine superiore deve superare di 2 mm una tacca."
 
 #. Layout > Creep: the name of a setting
 msgid "Inner sheet"
-msgstr ""
+msgstr "Foglio interno"
 
 #. a change made to the pages before they are laid out
 msgid "Insert blank pages"
-msgstr ""
+msgstr "Inserisci pagine bianche"
 
 #. page step 'Split spreads': the name of a setting
 msgid "Into"
-msgstr ""
+msgstr "In"
 
 #: laydown/engine/utils.py
 msgid "Invalid page number: '{given}'"
-msgstr ""
+msgstr "Numero di pagina non valido: «{given}»"
 
 #: laydown/engine/utils.py
 msgid "Invalid page numbers in range: '{given}'"
-msgstr ""
+msgstr "Numeri di pagina non validi nell'intervallo: «{given}»"
 
 #: laydown/engine/utils.py
 msgid "Invalid range: '{given}'"
-msgstr ""
+msgstr "Intervallo non valido: «{given}»"
 
 #: laydown/ui/tour.py
 msgid "Keep the sample"
-msgstr ""
+msgstr "Tieni l'esempio"
 
 #: laydown/ui/help.py
 msgid "Keyboard"
-msgstr ""
+msgstr "Tastiera"
 
 #. a ready-made job in the Presets menu
 msgid "Labels, edge to edge"
-msgstr ""
+msgstr "Etichette, bordo a bordo"
 
 #. Sheet > Press Sheet, Orientation: one of the choices
 msgid "Landscape"
-msgstr ""
+msgstr "Orizzontale"
 
 #: laydown/ui/main_window.py
 #: laydown/ui/tour.py
 msgid "Language"
-msgstr ""
+msgstr "Lingua"
 
 #: laydown/ui/main_window.py
 msgid "Last job"
-msgstr ""
+msgstr "Ultimo lavoro"
 
 #: laydown/ui/main_window.py
 msgid "Laydown &Unlimited…"
-msgstr ""
+msgstr "Laydown &Unlimited…"
 
 #: laydown/ui/dialogs.py
 msgid "Laydown is open source: anyone can read its code. License: {license}"
-msgstr ""
+msgstr "Laydown è open source: chiunque può leggerne il codice. Licenza: {license}"
 
 #: laydown/ui/main_window.py
 msgid "Laydown preset"
-msgstr ""
+msgstr "Preimpostazione Laydown"
 
 #: laydown/ui/tour.py
 msgid "Laydown puts the pages of a PDF on printing sheets: booklets, cards, labels and handouts. Try it with a small sample. It takes about two minutes."
-msgstr ""
+msgstr "Laydown mette le pagine di un PDF su fogli di stampa: opuscoli, biglietti, etichette e dispense. Provalo con un piccolo esempio. Ci vogliono circa due minuti."
 
 #: laydown/ui/unlimited.py
 msgid "Laydown Unlimited"
-msgstr ""
+msgstr "Laydown Unlimited"
 
 #: laydown/ui/unlimited.py
 msgid "Laydown Unlimited has no daily limit."
-msgstr ""
+msgstr "Laydown Unlimited non ha limiti giornalieri."
 
 #. a tab of the settings (very short)
 #. a part of the tour
 msgid "Layout"
-msgstr ""
+msgstr "Montaggio"
 
 #. Sheet > Margins: the name of a setting
 msgid "Left"
-msgstr ""
+msgstr "Sinistro"
 
 #. page step 'Split spreads', Into: one of the choices
 msgid "Left and right halves"
-msgstr ""
+msgstr "Metà sinistra e destra"
 
 #. Layout > Second Side, Sheet turns over: one of the choices
 msgid "Left to right"
-msgstr ""
+msgstr "Da sinistra a destra"
 
 #. mark 'Crop Marks': the name of a setting
 #. mark 'Folding Marks': the name of a setting
 msgid "Length"
-msgstr ""
+msgstr "Lunghezza"
 
 #: laydown/ui/unlimited.py
 msgid "Lifetime"
-msgstr ""
+msgstr "Per sempre"
 
 #. mark 'Crop Marks': the name of a setting
 #. mark 'Gap Crop Marks': the name of a setting
 msgid "Line weight"
-msgstr ""
+msgstr "Spessore linea"
 
 #. tour: heading of a step
 msgid "Lines for cutting"
-msgstr ""
+msgstr "Linee per tagliare"
 
 #. tour, 'Bleed': shown once it is done
 msgid "Look at the pink line in the preview: that is the cut. The colour now runs 3 mm past it. The pink line is not printed."
-msgstr ""
+msgstr "Guarda la linea rosa nell'anteprima: lì passa il taglio. Ora il colore la supera di 3 mm. La linea rosa non viene stampata."
 
 #. tour: heading of a step
 msgid "Look closer"
-msgstr ""
+msgstr "Guarda da vicino"
 
 #: laydown/engine/preflight.py
 msgid "Low-resolution images on {pages}: down to {dpi} dpi"
-msgstr ""
+msgstr "Immagini a bassa risoluzione a {pages}: fino a {dpi} dpi"
 
 #: laydown/ui/main_window.py
 msgid "Made {name}, {n} page."
 msgid_plural "Made {name}, {n} pages."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Creato {name}, {n} pagina."
+msgstr[1] "Creato {name}, {n} pagine."
 
 #. tour: heading of a step
 msgid "Make a booklet"
-msgstr ""
+msgstr "Fai un opuscolo"
 
 #. Source > Page Box: the name of a setting
 msgid "Make missing bleed"
-msgstr ""
+msgstr "Crea l'abbondanza"
 
 #. what 'Scale' does
 msgid "Make pages and everything on them larger or smaller."
-msgstr ""
+msgstr "Ingrandisce o riduce le pagine con tutto il contenuto."
 
 #. tour: heading of a step
 msgid "Make the PDF"
-msgstr ""
+msgstr "Crea il PDF"
 
 #: laydown/ui/unlimited.py
 msgid "Making the same file again does not count."
-msgstr ""
+msgstr "Rifare lo stesso file non conta."
 
 #. Sheet: a heading
 msgid "Margins"
-msgstr ""
+msgstr "Margini"
 
 #: laydown/engine/geometry.py
 msgid "Margins/gutters too large for sheet size"
-msgstr ""
+msgstr "Margini o spazi troppo grandi per questo foglio"
 
 #. a tab of the settings (very short)
 #. Marks > Printer Marks: the name of a setting
 #. a part of the tour
 msgid "Marks"
-msgstr ""
+msgstr "Segni"
 
 #. tour, 'Lines for cutting'
 msgid "Marks are printed around the pages. They show where to cut and where to fold."
-msgstr ""
+msgstr "I segni si stampano attorno alle pagine. Mostrano dove tagliare e dove piegare."
 
 #. Source > Page Box, Impose: one of the choices
 msgid "Media Box"
-msgstr ""
+msgstr "Supporto (MediaBox)"
 
 #: laydown/ui/main_window.py
 msgid "Millimetres"
-msgstr ""
+msgstr "Millimetri"
 
 #: laydown/ui/unlimited.py
 msgid "Monthly"
-msgstr ""
+msgstr "Mensile"
 
 #: laydown/ui/files_panel.py
 msgid "Move this file down"
-msgstr ""
+msgstr "Sposta giù questo file"
 
 #: laydown/ui/files_panel.py
 msgid "Move this file up"
-msgstr ""
+msgstr "Sposta su questo file"
 
 #: laydown/ui/help.py
 #. Layout > Arrangement, the choice: one of the choices
 msgid "N-Up"
-msgstr ""
+msgstr "Più per foglio"
 
 #. Layout > Arrangement, the choice: explanation
 msgid "N-Up puts several pages on a sheet in reading order. Booklet orders them so the folded sheets read as a book. Step & Repeat fills each sheet with copies of one page. Cut & Stack deals pages through the pile, so the cut stacks go on top of each other in page order."
-msgstr ""
+msgstr "«Più per foglio» mette più pagine su un foglio in ordine di lettura. «Opuscolo» le ordina in modo che i fogli piegati si leggano come un libro. «Ripeti pagina» riempie ogni foglio con copie di una pagina. «Taglia e impila» distribuisce le pagine in profondità, così le pile tagliate si mettono una sull'altra in ordine."
 
 #: laydown/ui/main_window.py
 msgid "Name for the preset:"
-msgstr ""
+msgstr "Nome della preimpostazione:"
 
 #: laydown/engine/preflight.py
 msgid "Neighbouring pages share the gutter between them, and one page's bleed must not print on the next. Widen the gutters to at least twice the bleed, or cut neighbours apart with a single cut and leave the bleed at 0."
-msgstr ""
+msgstr "Le pagine vicine condividono lo spazio che le separa, e l'abbondanza di una non deve finire sull'altra. Allarga gli spazi ad almeno il doppio dell'abbondanza, oppure separa le pagine con un solo taglio e lascia l'abbondanza a 0."
 
 #. Layout > Creep, Compensate: explanation
 msgid "Nested sheets push out at the fore-edge, and trimming the folded stack flush takes more off the inner leaves. This walks each sheet's pages towards the spine to even the margins out."
-msgstr ""
+msgstr "I fogli infilati uno nell'altro sporgono sul bordo, e il taglio toglie di più a quelli interni. Questo avvicina a poco a poco le pagine al dorso, così i margini restano uguali."
 
 #: laydown/ui/tour.py
 msgid "Next"
-msgstr ""
+msgstr "Avanti"
 
 #: laydown/ui/files_panel.py
 msgid "No file open."
-msgstr ""
+msgstr "Nessun file aperto."
 
 #: laydown/ui/item_list.py
 msgid "No marks: sheets print clean."
-msgstr ""
+msgstr "Nessun segno: i fogli restano puliti."
 
 #: laydown/ui/item_list.py
 msgid "No steps: pages are used as they are in the file."
-msgstr ""
+msgstr "Nessun passaggio: le pagine si usano come sono nel file."
 
 #: laydown/engine/utils.py
 msgid "No valid pages in expression"
-msgstr ""
+msgstr "Nessuna pagina valida nell'espressione"
 
 #: laydown/ui/tour.py
 #: laydown/ui/unlimited.py
 msgid "Not now"
-msgstr ""
+msgstr "Non ora"
 
 #: laydown/ui/dialogs.py
 msgid "Nothing to report"
-msgstr ""
+msgstr "Niente da segnalare"
 
 #. tour, 'Make a booklet': shown once it is done
 msgid "Now page 8 is next to page 1. That is right: print the sheets, fold them in the middle, and all pages are in order. Look how the halves of the sun meet."
-msgstr ""
+msgstr "Ora la pagina 8 è accanto alla 1. È giusto: stampa i fogli, piegali a metà e tutte le pagine sono in ordine. Guarda come si uniscono le metà del sole."
 
 #. explains the ready-made job 'Tickets, cut and stack'
 msgid "Numbered pages run through the pile: cut it, stack the piles, and they are in order."
-msgstr ""
+msgstr "Le pagine numerate attraversano la pila: tagliala, metti le pile una sull'altra e sono in ordine."
 
 #. a button or the menu of a text field
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 #: laydown/ui/preview_panel.py
 msgid "On its side"
-msgstr ""
+msgstr "Su un fianco"
 
 #: laydown/ui/main_window.py
 msgid "One sheet per row"
-msgstr ""
+msgstr "Un foglio per riga"
 
 #: laydown/ui/main_window.py
 msgid "Open"
-msgstr ""
+msgstr "Apri"
 
 #: laydown/ui/main_window.py
 msgid "Open &Recent"
-msgstr ""
+msgstr "Apri &recenti"
 
 #. tour, 'Your files'
 msgid "Open a PDF or pictures here, or drop them on the window. This sample has 8 pages. If you add more files, their pages follow in order."
-msgstr ""
+msgstr "Apri qui un PDF o delle immagini, o trascinali nella finestra. Questo esempio ha 8 pagine. Se aggiungi altri file, le loro pagine seguono in ordine."
 
 #: laydown/ui/welcome.py
 msgid "Open a PDF to start"
-msgstr ""
+msgstr "Apri un PDF per iniziare"
 
 #: laydown/ui/main_window.py
 msgid "Open a preset"
-msgstr ""
+msgstr "Apri una preimpostazione"
 
 #: laydown/ui/main_window.py
 msgid "Open a Preset &File…"
-msgstr ""
+msgstr "Apri un &file di preimpostazione…"
 
 #: laydown/ui/files_panel.py
 #: laydown/ui/help.py
 msgid "Open files"
-msgstr ""
+msgstr "Apri file"
 
 #: laydown/ui/welcome.py
 msgid "Open files…"
-msgstr ""
+msgstr "Apri file…"
 
 #: laydown/engine/preflight.py
 msgid "Open it in Laydown and type its password, or save a copy without one (print-to-PDF or qpdf --decrypt) and load that."
-msgstr ""
+msgstr "Aprilo in Laydown e scrivi la password, o salva una copia senza password (stampa su PDF o qpdf --decrypt) e carica quella."
 
 #: laydown/ui/tour.py
 msgid "Open my own file"
-msgstr ""
+msgstr "Apri il mio file"
 
 #. tour, 'Ready-made jobs': what to do now
 msgid "Open Presets and choose a job."
-msgstr ""
+msgstr "Apri «Preimpostazioni» e scegli un lavoro."
 
 #: laydown/ui/main_window.py
 msgid "Open Program &Folder"
-msgstr ""
+msgstr "Apri la &cartella del programma"
 
 #: laydown/ui/main_window.py
 msgid "Open the &Sample"
-msgstr ""
+msgstr "Apri l'&esempio"
 
 #. page step 'Reorder': the name of a setting
 msgid "Order"
-msgstr ""
+msgstr "Ordine"
 
 #. Layout > Page Range, Pages: explanation
 msgid "Order matters: 5,2 imposes page 5 first."
-msgstr ""
+msgstr "L'ordine conta: 5,2 mette prima la pagina 5."
 
 #. Sheet > Press Sheet: the name of a setting
 msgid "Orientation"
-msgstr ""
+msgstr "Orientamento"
 
 #. Layout > Creep: the name of a setting
 msgid "Outer sheet"
-msgstr ""
+msgstr "Foglio esterno"
 
 #. Layout > Second Side, Print both sides: explanation
 msgid "Page 2 goes on the back of page 1, page 4 on the back of page 3. Each back is placed exactly behind its front."
-msgstr ""
+msgstr "La pagina 2 va dietro la 1, la 4 dietro la 3. Ogni retro sta esattamente dietro il suo fronte."
 
 #. Source: a heading
 msgid "Page Box"
-msgstr ""
+msgstr "Riquadro pagina"
 
 #: laydown/engine/utils.py
 msgid "Page number must be >= 1, got {given}"
-msgstr ""
+msgstr "Il numero di pagina deve essere almeno 1, non {given}"
 
 #: laydown/engine/preprocessors.py
 msgid "Page order must be 'reverse' or comma-separated page numbers (e.g. '4,3,2,1'), got '{given}'"
-msgstr ""
+msgstr "L'ordine deve essere «reverse» o numeri separati da virgole (es. «4,3,2,1»), non «{given}»"
 
 #: laydown/engine/preprocessors.py
 msgid "Page order must list every one of the {all} pages exactly once (got {given}). To impose only some pages, use the page range."
-msgstr ""
+msgstr "L'ordine deve contenere ognuna delle {all} pagine esattamente una volta (indicate: {given}). Per usarne solo alcune c'è l'intervallo di pagine."
 
 #: laydown/engine/preprocessors.py
 msgid "Page order refers to page(s) {numbers}, outside this document (1-{last})"
-msgstr ""
+msgstr "L'ordine cita pagine ({numbers}) che non ci sono nel documento (1-{last})"
 
 #. Layout: a heading
 msgid "Page Range"
-msgstr ""
+msgstr "Intervallo di pagine"
 
 #: laydown/engine/utils.py
 msgid "Page range expression cannot be empty"
-msgstr ""
+msgstr "L'intervallo di pagine non può essere vuoto"
 
 #. Layout > Arrangement: the name of a setting
 msgid "Page size"
-msgstr ""
+msgstr "Dimensione pagina"
 
 #: laydown/engine/preprocessors.py
 msgid "Page size must be greater than 0, got {width} x {height} mm"
-msgstr ""
+msgstr "La dimensione della pagina deve essere maggiore di 0, non {width} x {height} mm"
 
 #: laydown/ui/help.py
 #. Source: a heading
 msgid "Page Steps"
-msgstr ""
+msgstr "Passaggi sulle pagine"
 
 #. tour: heading of a step
 msgid "Page steps"
-msgstr ""
+msgstr "Passaggi sulle pagine"
 
 #: laydown/engine/preflight.py
 msgid "page {number}"
-msgstr ""
+msgstr "pagina {number}"
 
 #: laydown/ui/preview_panel.py
 msgid "Page {number}"
-msgstr ""
+msgstr "Pagina {number}"
 
 #: laydown/engine/utils.py
 msgid "Page {number} exceeds document ({all} pages)"
-msgstr ""
+msgstr "La pagina {number} supera il documento ({all} pagine)"
 
 #. Layout > Page Range: the name of a setting
 msgid "Pages"
-msgstr ""
+msgstr "Pagine"
 
 #: laydown/engine/preflight.py
 msgid "Pages are being enlarged to {percent}% to fill their cell"
-msgstr ""
+msgstr "Le pagine vengono ingrandite al {percent}% per riempire la cella"
 
 #: laydown/engine/preflight.py
 msgid "Pages are being scaled to {percent}% to fit their cell"
-msgstr ""
+msgstr "Le pagine vengono ridotte al {percent}% per entrare nella cella"
 
 #: laydown/ui/dialogs.py
 msgid "Pages are placed as they are, never turned into pictures, so they print as sharp as the file you opened."
-msgstr ""
+msgstr "Le pagine vengono messe così come sono, mai trasformate in immagini: si stampano nitide come il file aperto."
 
 #: laydown/engine/preflight.py
 msgid "Pages are placed with their printed contents only; annotations and form field values are dropped. Flatten them into the page contents first (e.g. print-to-PDF) if they must print."
-msgstr ""
+msgstr "Delle pagine si usa solo il contenuto stampato; annotazioni e campi modulo vanno persi. Se devono essere stampati, uniscili prima alla pagina (es. stampando su PDF)."
 
 #: laydown/ui/files_panel.py
 msgid "Pages of the added files follow the ones already here"
-msgstr ""
+msgstr "Le pagine dei file aggiunti seguono quelle già presenti"
 
 #. Layout > Arrangement: the name of a setting
 msgid "Pages per sheet"
-msgstr ""
+msgstr "Pagine per foglio"
 
 #: laydown/engine/preflight.py
 msgid "pages {numbers}"
-msgstr ""
+msgstr "pagine {numbers}"
 
 #: laydown/ui/dialogs.py
 msgid "Password needed"
-msgstr ""
+msgstr "Serve la password"
 
 #. mark 'Colour Bar': the name of a setting
 msgid "Patch size"
-msgstr ""
+msgstr "Dimensione tacca"
 
 #: laydown/ui/unlimited.py
 msgid "Pay once. No subscription."
-msgstr ""
+msgstr "Paghi una volta sola. Nessun abbonamento."
 
 #: laydown/ui/main_window.py
 #: laydown/ui/panel.py
 msgid "PDF files"
-msgstr ""
+msgstr "File PDF"
 
 #: laydown/ui/main_window.py
 msgid "PDFs and images"
-msgstr ""
+msgstr "PDF e immagini"
 
 #. Layout > Booklet, Binding: one of the choices
 msgid "Perfect Bound"
-msgstr ""
+msgstr "Brossura"
 
 #. a ready-made job in the Presets menu
 msgid "Perfect-bound book on SRA3"
-msgstr ""
+msgstr "Libro in brossura su SRA3"
 
 #. a kind of printer's mark
 msgid "Perforation Marks"
-msgstr ""
+msgstr "Segni di perforazione"
 
 #: laydown/ui/tour.py
 msgid "Point at any label in the settings to read what it does. You can start this tour again from the Help menu."
-msgstr ""
+msgstr "Passa il mouse su un nome nelle impostazioni per leggere che cosa fa. Puoi rifare questo tour dal menu Aiuto."
 
 #: laydown/ui/main_window.py
 msgid "Points"
-msgstr ""
+msgstr "Punti"
 
 #. Sheet > Press Sheet, Orientation: one of the choices
 msgid "Portrait"
-msgstr ""
+msgstr "Verticale"
 
 #: laydown/ui/dialogs.py
 #: laydown/ui/help.py
 msgid "Preflight"
-msgstr ""
+msgstr "Controllo"
 
 #: laydown/engine/preflight.py
 msgid "Preflight could not inspect this PDF: {problem}"
-msgstr ""
+msgstr "Il controllo non ha potuto esaminare questo PDF: {problem}"
 
 #: laydown/ui/main_window.py
 msgid "Preflight could not run: {problem}"
-msgstr ""
+msgstr "Il controllo non è partito: {problem}"
 
 #. Sheet: a heading
 msgid "Press Sheet"
-msgstr ""
+msgstr "Foglio di stampa"
 
 #: laydown/ui/main_window.py
 msgid "Print"
-msgstr ""
+msgstr "Stampa"
 
 #. Layout > Second Side: the name of a setting
 msgid "Print both sides"
-msgstr ""
+msgstr "Stampa fronte/retro"
 
 #. tour, 'The paper': shown once it is done
 msgid "Print shops often use SRA3. It is a little larger than A3, so there is room around the pages for cutting."
-msgstr ""
+msgstr "Le tipografie usano spesso SRA3. È poco più grande di A3, così attorno alle pagine c'è spazio per tagliare."
 
 #: laydown/ui/main_window.py
 msgid "Print the backs"
-msgstr ""
+msgstr "Stampa i retri"
 
 #: laydown/ui/main_window.py
 msgid "Print the fronts"
-msgstr ""
+msgstr "Stampa i fronti"
 
 #: laydown/ui/main_window.py
 msgid "Print the fronts first. Then put the sheets back into the printer, with the empty side to be printed next, choose Print again and print the backs. Try it with one sheet first."
-msgstr ""
+msgstr "Stampa prima i fronti. Poi rimetti i fogli nella stampante, con il lato vuoto da stampare, scegli di nuovo «Stampa» e stampa i retri. Prova prima con un foglio."
 
 #: laydown/ui/help.py
 #: laydown/ui/main_window.py
 msgid "Print the sheets"
-msgstr ""
+msgstr "Stampa i fogli"
 
 #: laydown/engine/preflight.py
 msgid "Printable annotations and filled form fields are flattened into the page content; screen-only ones are left out."
-msgstr ""
+msgstr "Le annotazioni stampabili e i campi compilati vengono uniti alla pagina; quelli solo per lo schermo vengono tralasciati."
 
 #. mark 'Text Label', Text: explanation
 msgid "Printed at the bottom left. The sheet number is always added."
-msgstr ""
+msgstr "Stampato in basso a sinistra. Il numero del foglio c'è sempre."
 
 #: laydown/ui/help.py
 #. Marks: a heading
 msgid "Printer Marks"
-msgstr ""
+msgstr "Segni di stampa"
 
 #: laydown/ui/help.py
 msgid "Printing on both sides"
-msgstr ""
+msgstr "Stampare su due lati"
 
 #: laydown/ui/main_window.py
 msgid "Printing was cancelled."
-msgstr ""
+msgstr "Stampa annullata."
 
 #: laydown/ui/main_window.py
 msgid "Printing…"
-msgstr ""
+msgstr "Stampa in corso…"
 
 #: laydown/ui/components.py
 msgid "Put this section back to its defaults"
-msgstr ""
+msgstr "Riporta questa sezione ai valori iniziali"
 
 #: laydown/ui/dialogs.py
 msgid "Puts PDF pages on printing sheets"
-msgstr ""
+msgstr "Mette pagine PDF su fogli di stampa"
 
 #: laydown/ui/main_window.py
 msgid "Re&load"
-msgstr ""
+msgstr "&Ricarica"
 
 #: laydown/ui/help.py
 msgid "Read the file again"
-msgstr ""
+msgstr "Rileggi il file"
 
 #: laydown/ui/preview_panel.py
 msgid "Reading the file…"
-msgstr ""
+msgstr "Lettura del file…"
 
 #: laydown/ui/help.py
 #. tour: heading of a step
 msgid "Ready-made jobs"
-msgstr ""
+msgstr "Lavori pronti"
 
 #: laydown/ui/welcome.py
 msgid "Recent"
-msgstr ""
+msgstr "Recenti"
 
 #: laydown/engine/preflight.py
 msgid "Reduce the margins or gutters, or use a larger sheet."
-msgstr ""
+msgstr "Riduci i margini o gli spazi, o usa un foglio più grande."
 
 #. a kind of printer's mark
 msgid "Registration Marks"
-msgstr ""
+msgstr "Crocini di registro"
 
 #: laydown/ui/files_panel.py
 #: laydown/ui/item_list.py
 msgid "Remove {name}"
-msgstr ""
+msgstr "Togli {name}"
 
 #: laydown/ui/unlimited.py
 msgid "Renews every month until you cancel it in your Microsoft account."
-msgstr ""
+msgstr "Si rinnova ogni mese finché non lo annulli nel tuo account Microsoft."
 
 #. a change made to the pages before they are laid out
 msgid "Reorder"
-msgstr ""
+msgstr "Riordina"
 
 #. a change made to the pages before they are laid out
 msgid "Repeat pages"
-msgstr ""
+msgstr "Ripeti le pagine"
 
 #: laydown/ui/main_window.py
 msgid "Replace the preset?"
-msgstr ""
+msgstr "Sostituire la preimpostazione?"
 
 #: laydown/ui/components.py
 msgid "Reset"
-msgstr ""
+msgstr "Ripristina"
 
 #: laydown/ui/main_window.py
 msgid "Reset &All Settings"
-msgstr ""
+msgstr "Ripristina &tutto"
 
 #. a change made to the pages before they are laid out
 msgid "Resize to one size"
-msgstr ""
+msgstr "Un solo formato per tutte"
 
 #. page step 'Reorder', Order: grey hint in the empty field
 msgid "reverse, or 4, 3, 2, 1"
-msgstr ""
+msgstr "reverse, o 4, 3, 2, 1"
 
 #: laydown/engine/preflight.py
 msgid "RGB images on {pages}"
-msgstr ""
+msgstr "Immagini RGB a {pages}"
 
 #. Sheet > Margins: the name of a setting
 msgid "Right"
-msgstr ""
+msgstr "Destro"
 
 #. Layout > Booklet: the name of a setting
 msgid "Right-to-left binding"
-msgstr ""
+msgstr "Dorso a destra"
 
 #. a change made to the pages before they are laid out
 msgid "Rotate"
-msgstr ""
+msgstr "Ruota"
 
 #. Layout > Arrangement, Turn pages to fit: explanation
 msgid "Rotate a page a quarter turn when that fills its cell better — landscape artwork on a portrait sheet."
-msgstr ""
+msgstr "Ruota la pagina di un quarto di giro se così riempie meglio la cella: grafica orizzontale su un foglio verticale."
 
 #. Layout > Arrangement: the name of a setting
 msgid "Rows"
-msgstr ""
+msgstr "Righe"
 
 #. Layout > Booklet, Binding: one of the choices
 msgid "Saddle Stitch"
-msgstr ""
+msgstr "Punto metallico"
 
 #. Layout > Booklet, Binding: explanation
 msgid "Saddle stitch nests every sheet into one signature and staples the fold. Perfect binding folds fixed-size signatures separately and glues them, which changes the page order."
-msgstr ""
+msgstr "«Punto metallico» infila tutti i fogli in una sola segnatura e li pinza sulla piega. «Brossura» piega a parte segnature di misura fissa e le incolla, e l'ordine delle pagine cambia."
 
 #: laydown/ui/main_window.py
 msgid "Same as the system"
-msgstr ""
+msgstr "Come il sistema"
 
 #: laydown/ui/main_window.py
 msgid "Save the preset to a file"
-msgstr ""
+msgstr "Salva la preimpostazione in un file"
 
 #: laydown/ui/help.py
 #: laydown/ui/main_window.py
 msgid "Save these settings"
-msgstr ""
+msgstr "Salva queste impostazioni"
 
 #: laydown/ui/main_window.py
 msgid "Save to a File…"
-msgstr ""
+msgstr "Salva in un file…"
 
 #: laydown/ui/main_window.py
 msgid "Saved '{name}'. Find it in the Presets menu."
-msgstr ""
+msgstr "«{name}» salvata. La trovi nel menu Preimpostazioni."
 
 #: laydown/ui/main_window.py
 msgid "Saving…"
-msgstr ""
+msgstr "Salvataggio…"
 
 #. a change made to the pages before they are laid out
 #. page step 'Scale': the name of a setting
 msgid "Scale"
-msgstr ""
+msgstr "Scala"
 
 #. what 'Resize to one size' does
 msgid "Scale every page to fit the same finished size, centred. For files that mix page sizes."
-msgstr ""
+msgstr "Porta tutte le pagine allo stesso formato finito, centrate. Per file con formati misti."
 
 #: laydown/engine/preprocessors.py
 msgid "Scale factor must be greater than 0, got {given}"
-msgstr ""
+msgstr "La scala deve essere maggiore di 0, non {given}"
 
 #. Layout: a heading
 msgid "Second Side"
-msgstr ""
+msgstr "Secondo lato"
 
 #. a button or the menu of a text field
 msgid "Select All"
-msgstr ""
+msgstr "Seleziona tutto"
 
 #: laydown/ui/main_window.py
 msgid "Sent {n} side to the printer."
 msgid_plural "Sent {n} sides to the printer."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} lato inviato alla stampante."
+msgstr[1] "{n} lati inviati alla stampante."
 
 #. tour, 'Bleed': what to do now
 msgid "Set Bleed to 3 mm."
-msgstr ""
+msgstr "Imposta «Abbondanza» a 3 mm."
 
 #: laydown/ui/main_window.py
 msgid "Settings of the Last PDF Made"
-msgstr ""
+msgstr "Impostazioni dell'ultimo PDF creato"
 
 #. a tab of the settings (very short)
 #. a part of the tour
 msgid "Sheet"
-msgstr ""
+msgstr "Foglio"
 
 #. Layout > Second Side: the name of a setting
 msgid "Sheet turns over"
-msgstr ""
+msgstr "Giro del foglio"
 
 #: laydown/ui/preview_panel.py
 msgid "Sheet {number}"
-msgstr ""
+msgstr "Foglio {number}"
 
 #: laydown/ui/main_window.py
 msgid "Sheet {number} of {all}"
-msgstr ""
+msgstr "Foglio {number} di {all}"
 
 #. Layout > Booklet: the name of a setting
 msgid "Sheets per signature"
-msgstr ""
+msgstr "Fogli per segnatura"
 
 #: laydown/ui/main_window.py
 msgid "Show Cut &Lines"
-msgstr ""
+msgstr "Mostra &linee di taglio"
 
 #: laydown/ui/main_window.py
 msgid "Show in folder"
-msgstr ""
+msgstr "Mostra nella cartella"
 
 #: laydown/ui/tour.py
 msgid "Show me"
-msgstr ""
+msgstr "Mostrami"
 
 #: laydown/ui/help.py
 msgid "Show or hide page numbers, cut lines, page tops and the pages themselves"
-msgstr ""
+msgstr "Mostra o nascondi numeri, linee di taglio, lato superiore e le pagine stesse"
 
 #: laydown/ui/main_window.py
 msgid "Show Page &Numbers"
-msgstr ""
+msgstr "Mostra &numeri di pagina"
 
 #: laydown/ui/main_window.py
 msgid "Show Page &Tops"
-msgstr ""
+msgstr "Mostra lato &superiore"
 
 #: laydown/ui/main_window.py
 msgid "Show Page Con&tent"
-msgstr ""
+msgstr "Mostra &contenuto"
 
 #: laydown/ui/main_window.py
 msgid "Show Saved Presets"
-msgstr ""
+msgstr "Mostra preimpostazioni salvate"
 
 #: laydown/ui/main_window.py
 msgid "Side {number} of {all}"
-msgstr ""
+msgstr "Lato {number} di {all}"
 
 #. explains the ready-made job 'Perfect-bound book on SRA3'
 msgid "Signatures of 16 pages, gathered and glued."
-msgstr ""
+msgstr "Segnature di 16 pagine, raccolte e incollate."
 
 #. Sheet > Press Sheet: the name of a setting
 #. mark 'Text Label': the name of a setting
 msgid "Size"
-msgstr ""
+msgstr "Formato"
 
 #: laydown/ui/main_window.py
 msgid "Size on screen, compared with the printed sheet"
-msgstr ""
+msgstr "Dimensione a schermo rispetto al foglio stampato"
 
 #: laydown/ui/tour.py
 msgid "Skip"
-msgstr ""
+msgstr "Salta"
 
 #. a tab of the settings (very short)
 #. a part of the tour
 msgid "Source"
-msgstr ""
+msgstr "Origine"
 
 #: laydown/engine/source.py
 msgid "Source PDF has no pages"
-msgstr ""
+msgstr "Il PDF non ha pagine"
 
 #. a change made to the pages before they are laid out
 msgid "Split spreads"
-msgstr ""
+msgstr "Dividi pagine doppie"
 
 #. explains the ready-made job 'Booklet on SRA3, for cutting'
 msgid "Stapled A4 booklet with 3 mm bleed, crop and fold marks."
-msgstr ""
+msgstr "Opuscolo A4 pinzato con 3 mm di abbondanza, crocini di taglio e segni di piega."
 
 #. explains the ready-made job 'Booklet on A3'
 msgid "Stapled booklet from an office printer. Folds to A4."
-msgstr ""
+msgstr "Opuscolo pinzato da una stampante d'ufficio. Piegato è A4."
 
 #. explains the ready-made job 'Booklet on A4'
 msgid "Stapled booklet from an office printer. Folds to A5."
-msgstr ""
+msgstr "Opuscolo pinzato da una stampante d'ufficio. Piegato è A5."
 
 #: laydown/ui/tour.py
 msgid "Start the tour"
-msgstr ""
+msgstr "Inizia il tour"
 
 #: laydown/ui/help.py
 #. Layout > Arrangement, the choice: one of the choices
 msgid "Step & Repeat"
-msgstr ""
+msgstr "Ripeti pagina"
 
 #. tour, 'Cards and labels'
 msgid "Step & Repeat fills the whole sheet with copies of one page. Use it for business cards, postcards and labels."
-msgstr ""
+msgstr "«Ripeti pagina» riempie tutto il foglio con copie di una pagina. Per biglietti da visita, cartoline ed etichette."
 
 #. a button or the menu of a text field
 msgid "Step &down"
-msgstr ""
+msgstr "&Diminuisci"
 
 #: laydown/ui/main_window.py
 msgctxt "in a file name"
 msgid "step and repeat"
-msgstr ""
+msgstr "ripeti pagina"
 
 #. Source > Page Steps: the name of a setting
 msgid "Steps"
-msgstr ""
+msgstr "Passaggi"
 
 #: laydown/ui/unlimited.py
 msgid "Subscribe"
-msgstr ""
+msgstr "Abbonati"
 
 #. what the mark 'Registration Marks' is for
 msgid "Targets for lining the plates up. Needs margins of 8 mm or more."
-msgstr ""
+msgstr "Mire per mettere a registro le lastre. Servono margini di almeno 8 mm."
 
 #. mark 'Text Label': the name of a setting
 msgid "Text"
-msgstr ""
+msgstr "Testo"
 
 #. a kind of printer's mark
 msgid "Text Label"
-msgstr ""
+msgstr "Etichetta di testo"
 
 #: laydown/ui/main_window.py
 msgid "Thank you! Laydown is unlimited now."
-msgstr ""
+msgstr "Grazie! Ora Laydown è senza limiti."
 
 #: laydown/ui/unlimited.py
 msgid "That did not work, and nothing was charged. Try again later."
-msgstr ""
+msgstr "Non ha funzionato e non è stato addebitato nulla. Riprova più tardi."
 
 #: laydown/engine/preflight.py
 msgid "That is the right behaviour for an ordinary PDF. If it was exported for print and should carry a trim box, check the export settings."
-msgstr ""
+msgstr "Per un PDF normale è giusto così. Se è stato esportato per la stampa e dovrebbe avere il formato al vivo, controlla le impostazioni di esportazione."
 
 #: laydown/engine/source.py
 msgid "That password does not open '{name}'"
-msgstr ""
+msgstr "Questa password non apre «{name}»"
 
 #: laydown/ui/dialogs.py
 msgid "That password does not open {name}. Try again:"
-msgstr ""
+msgstr "Questa password non apre {name}. Riprova:"
 
 #: laydown/ui/tour.py
 msgid "That's all you need"
-msgstr ""
+msgstr "È tutto quello che serve"
 
 #: laydown/engine/preflight.py
 msgid "The bleed is clamped to the artwork that exists, so the cut edge may run out of ink. 'Make missing bleed' (Source) mirrors the edge of the page outwards to fill it."
-msgstr ""
+msgstr "L'abbondanza arriva solo fin dove c'è grafica, quindi al taglio può mancare inchiostro. «Crea l'abbondanza» (Origine) specchia il bordo della pagina per riempirla."
 
 #: laydown/engine/preflight.py
 msgid "The document could not be read the way the imposition will read it, so nothing else about it could be checked."
-msgstr ""
+msgstr "Non è stato possibile leggere il documento come serve al montaggio, quindi non è stato controllato altro."
 
 #: laydown/engine/preflight.py
 msgid "The facing page starts right at the fold, so bleed on the spine side is left out. A gutter gives the binder room to mill the spine."
-msgstr ""
+msgstr "La pagina accanto inizia proprio sulla piega, quindi l'abbondanza dal lato del dorso viene tralasciata. Uno spazio lascia al legatore il posto per fresare il dorso."
 
 #: laydown/ui/main_window.py
 msgid "The file changed on disk. Preview updated."
-msgstr ""
+msgstr "Il file è cambiato. Anteprima aggiornata."
 
 #. mark 'Crop Marks', Distance: explanation
 #. mark 'Gap Crop Marks', Distance: explanation
 msgid "The gap between the page and the mark."
-msgstr ""
+msgstr "La distanza tra la pagina e il segno."
 
 #. Layout > Creep, Inner sheet: explanation
 msgid "The innermost sheet creeps most; the rest interpolate."
-msgstr ""
+msgstr "Il foglio più interno si sposta di più; gli altri in proporzione."
 
 #: laydown/engine/preflight.py
 msgid "The mark is configured to use {path}, but there is no file there, so it is silently skipped at export time."
-msgstr ""
+msgstr "Il segno usa {path}, ma lì non c'è nessun file, quindi viene saltato all'esportazione."
 
 #: laydown/engine/preflight.py
 msgid "The mark points at {path}. Laydown does not open files on other computers for marks, so it is skipped at export time."
-msgstr ""
+msgstr "Il segno punta a {path}. Laydown non apre file di altri computer per i segni, quindi viene saltato all'esportazione."
 
 #: laydown/ui/unlimited.py
 msgid "The Microsoft Store cannot be reached. Check your internet connection and open this window again."
-msgstr ""
+msgstr "Microsoft Store non è raggiungibile. Controlla la connessione a internet e riapri questa finestra."
 
 #: laydown/ui/unlimited.py
 msgid "The Microsoft Store has no purchase for this account."
-msgstr ""
+msgstr "Microsoft Store non trova acquisti per questo account."
 
 #: laydown/engine/preflight.py
 msgid "The page is smaller than its cell or shaped differently. 'As many as fit' (Layout) packs pages of this size as tightly as the sheet allows."
-msgstr ""
+msgstr "La pagina è più piccola della cella o ha un'altra forma. «Quante ne entrano» (Montaggio) accosta pagine di questo formato quanto il foglio permette."
 
 #: laydown/engine/preflight.py
 msgid "The page range cannot be used: {problem}"
-msgstr ""
+msgstr "L'intervallo di pagine non si può usare: {problem}"
 
 #. tour, 'How many on one sheet': shown once it is done
 msgid "The pages are packed close together. At the bottom you can see how much of the paper is used."
-msgstr ""
+msgstr "Le pagine sono accostate. In basso vedi quanta carta viene usata."
 
 #: laydown/engine/preflight.py
 msgid "The pages would also fit on a smaller sheet."
-msgstr ""
+msgstr "Le pagine entrerebbero anche in un foglio più piccolo."
 
 #. tour: heading of a step
 msgid "The paper"
-msgstr ""
+msgstr "La carta"
 
 #: laydown/ui/main_window.py
 msgid "The paper in the printer is smaller than the sheet. Print everything smaller, so that it fits?"
-msgstr ""
+msgstr "La carta nella stampante è più piccola del foglio. Stampare tutto più piccolo, così entra?"
 
 #. tour, 'Look closer'
 msgid "The preview is exactly what gets printed. Hold Ctrl and turn the mouse wheel to zoom, and drag to move around."
-msgstr ""
+msgstr "L'anteprima è esattamente ciò che viene stampato. Tieni premuto Ctrl e gira la rotella per ingrandire, trascina per spostarti."
 
 #: laydown/ui/main_window.py
 msgid "The printer did not accept the job."
-msgstr ""
+msgstr "La stampante non ha accettato il lavoro."
 
 #: laydown/engine/preflight.py
 msgid "The printer's system will substitute its own version, which can change letter shapes and line breaks. Export the PDF again with fonts embedded."
-msgstr ""
+msgstr "La tipografia userà una propria versione: lettere e a capo possono cambiare. Esporta di nuovo il PDF con i font incorporati."
 
 #. tour, 'Lines for cutting': shown once it is done
 msgid "The small lines at the corners show where to cut. They are outside the page, so they are gone after cutting."
-msgstr ""
+msgstr "Le lineette agli angoli mostrano dove tagliare. Sono fuori dalla pagina, quindi dopo il taglio spariscono."
 
 #: laydown/engine/preflight.py
 msgid "The source carries {things} that will be flattened into the output (screen-only ones are left out)"
-msgstr ""
+msgstr "Il file contiene {things} che verranno uniti al risultato (tranne quelli solo per lo schermo)"
 
 #: laydown/engine/preflight.py
 msgid "The source carries {things} that will not appear in the output"
-msgstr ""
+msgstr "Il file contiene {things} che non compariranno nel risultato"
 
 #: laydown/engine/preflight.py
 msgid "The source mixes {count} different page sizes"
-msgstr ""
+msgstr "Il file ha {count} formati di pagina diversi"
 
 #: laydown/engine/preflight.py
 msgid "The source PDF has no pages"
-msgstr ""
+msgstr "Il PDF non ha pagine"
 
 #: laydown/engine/preflight.py
 msgid "The source PDF is password-protected and cannot be imposed"
-msgstr ""
+msgstr "Il PDF è protetto da password e non si può usare"
 
 #: laydown/ui/main_window.py
 msgid "There already is a preset called '{name}'. Replace it?"
-msgstr ""
+msgstr "Esiste già una preimpostazione «{name}». Sostituirla?"
 
 #. tour, 'Page steps'
 msgid "These change the pages before they go on the sheet: turn them, split spreads, repeat them, add blank pages or change the order. You don't need them for most jobs."
-msgstr ""
+msgstr "Cambiano le pagine prima che vadano sul foglio: le ruotano, dividono le doppie, le ripetono, aggiungono bianche o cambiano l'ordine. Per la maggior parte dei lavori non servono."
 
 #: laydown/engine/preflight.py
 msgid "They are too large for their cell at 100%. A larger sheet, smaller margins, or fewer pages per sheet would leave them as they are, which matters if the job has to hold its dimensions."
-msgstr ""
+msgstr "Al 100% sono troppo grandi per la cella. Con un foglio più grande, margini più piccoli o meno pagine per foglio resterebbero come sono. È importante se il lavoro deve mantenere le misure."
 
 #: laydown/engine/preflight.py
 msgid "They will be converted to CMYK by whoever prints the job, and bright colours can shift. Laydown passes them through unchanged."
-msgstr ""
+msgstr "Chi stampa le convertirà in CMYK e i colori vivi possono cambiare. Laydown le lascia come sono."
 
 #. tour, 'Make the PDF'
 msgid "This button writes a new PDF for the printer. Your own file is not changed. The button next to it prints right away. If something will go wrong in print, a line above the preview tells you first."
-msgstr ""
+msgstr "Questo pulsante crea un nuovo PDF per la stampante. Il tuo file non cambia. Il pulsante accanto stampa subito. Se qualcosa andrà storto in stampa, una riga sopra l'anteprima te lo dice prima."
 
 #. tour, 'Make a booklet'
 msgid "This is the most important choice: how the pages go on the sheet. Right now they are in reading order, two on each sheet."
-msgstr ""
+msgstr "È la scelta più importante: come le pagine vanno sul foglio. Ora sono in ordine di lettura, due per foglio."
 
 #: laydown/ui/dialogs.py
 msgid "This job looks fine."
-msgstr ""
+msgstr "Questo lavoro va bene."
 
 #: laydown/ui/render_client.py
 msgid "This PDF cannot be read. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
-msgstr ""
+msgstr "Questo PDF non si può leggere. Probabilmente è danneggiato: aprilo in un lettore PDF e stampalo in un nuovo PDF."
 
 #: laydown/engine/preflight.py
 msgid "This PDF has no trim box, so the whole page is being imposed"
-msgstr ""
+msgstr "Questo PDF non ha il formato al vivo, quindi si usa la pagina intera"
 
 #: laydown/ui/render_client.py
 msgid "This PDF stopped the export unexpectedly. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
-msgstr ""
+msgstr "Questo PDF ha interrotto l'esportazione. Probabilmente è danneggiato: aprilo in un lettore PDF e stampalo in un nuovo PDF."
 
 #: laydown/ui/main_window.py
 msgid "This printer prints on one side at a time."
-msgstr ""
+msgstr "Questa stampante stampa un lato alla volta."
 
 #: laydown/ui/render_client.py
 msgid "This sheet could not be drawn"
-msgstr ""
+msgstr "Impossibile disegnare questo foglio"
 
 #: laydown/ui/item_list.py
 msgid "This version cannot use it."
-msgstr ""
+msgstr "Questa versione non può usarlo."
 
 #. a ready-made job in the Presets menu
 msgid "Tickets, cut and stack"
-msgstr ""
+msgstr "Ticket, taglia e impila"
 
 #. what the mark 'Crop Marks' is for
 msgid "Ticks at the corners of every page, where to cut."
-msgstr ""
+msgstr "Lineette agli angoli di ogni pagina, dove tagliare."
 
 #. what the mark 'Gap Crop Marks' is for
 msgid "Ticks at the sheet's edge, for cuts that run right across."
-msgstr ""
+msgstr "Lineette al bordo del foglio, per tagli da un lato all'altro."
 
 #: laydown/ui/unlimited.py
 msgid "Today's free PDFs are used up"
-msgstr ""
+msgstr "I PDF gratuiti di oggi sono finiti"
 
 #: laydown/ui/unlimited.py
 msgid "Tomorrow you can go on for free."
-msgstr ""
+msgstr "Domani puoi continuare gratis."
 
 #. Sheet > Margins: the name of a setting
 msgid "Top"
-msgstr ""
+msgstr "Superiore"
 
 #. page step 'Split spreads', Into: one of the choices
 msgid "Top and bottom halves"
-msgstr ""
+msgstr "Metà superiore e inferiore"
 
 #. Layout > Second Side, Sheet turns over: one of the choices
 msgid "Top to bottom"
-msgstr ""
+msgstr "Dall'alto in basso"
 
 #: laydown/ui/tour.py
 msgid "Tour of the app"
-msgstr ""
+msgstr "Tour dell'app"
 
 #. Source > Page Box, Impose: one of the choices
 msgid "Trim Box"
-msgstr ""
+msgstr "Al vivo (TrimBox)"
 
 #. a kind of printer's mark
 msgid "Trim Line"
-msgstr ""
+msgstr "Linea di taglio"
 
 #: laydown/ui/welcome.py
 msgid "Try the sample"
-msgstr ""
+msgstr "Prova l'esempio"
 
 #. what 'Rotate' does
 msgid "Turn every page."
-msgstr ""
+msgstr "Ruota tutte le pagine."
 
 #. Layout > Arrangement: the name of a setting
 msgid "Turn pages to fit"
-msgstr ""
+msgstr "Ruota per adattare"
 
 #: laydown/ui/main_window.py
 msgid "Tutorials and &Reference"
-msgstr ""
+msgstr "Guida e ri&ferimento"
 
 #: laydown/ui/dialogs.py
 msgid "Tutorials and reference"
-msgstr ""
+msgstr "Guida e riferimento"
 
 #: laydown/ui/main_window.py
 msgid "Two sheets per row"
-msgstr ""
+msgstr "Due fogli per riga"
 
 #: laydown/ui/help.py
 msgid "Undo and redo"
-msgstr ""
+msgstr "Annulla e ripeti"
 
 #: laydown/ui/unlimited.py
 msgid "Unlimited"
-msgstr ""
+msgstr "Senza limiti"
 
 #: laydown/ui/preview_panel.py
 msgid "Upside down"
-msgstr ""
+msgstr "Capovolta"
 
 #: laydown/ui/item_list.py
 msgid "Use this one, or keep it for later"
-msgstr ""
+msgstr "Usalo o tienilo per dopo"
 
 #: laydown/ui/tour.py
 msgid "Welcome to Laydown"
-msgstr ""
+msgstr "Ti diamo il benvenuto in Laydown"
 
 #. Source > Page Box, Make missing bleed: explanation
 msgid "Where a page has no artwork past its edge, mirror the edge outwards to make some. It stays vector. Best for backgrounds and photos; check pages with text close to the edge."
-msgstr ""
+msgstr "Dove la pagina non ha grafica oltre il bordo, il bordo viene specchiato verso l'esterno. Resta vettoriale. Ideale per sfondi e foto; controlla le pagine con testo vicino al bordo."
 
 #. Source > Page Box, Impose: explanation
 msgid "Which box of the source page is fitted to each cell. Trim is the finished page a press-ready PDF describes; it falls back to the full page when the file carries no boxes."
-msgstr ""
+msgstr "Quale riquadro della pagina va in ogni cella. Il formato al vivo è la pagina finita di un PDF pronto per la stampa; se il file non ha riquadri, si usa la pagina intera."
 
 #: laydown/ui/help.py
 msgid "Which layout?"
-msgstr ""
+msgstr "Quale montaggio?"
 
 #. Sheet > Press Sheet: the name of a setting
 #. mark 'Custom Mark (PDF)': the name of a setting
 #. page step 'Resize to one size': the name of a setting
 msgid "Width"
-msgstr ""
+msgstr "Larghezza"
 
 #: laydown/ui/main_window.py
 msgid "Writing the PDF…"
-msgstr ""
+msgstr "Scrittura del PDF…"
 
 #: laydown/ui/unlimited.py
 msgid "You can make {n} PDF a day for free, with every feature."
 msgid_plural "You can make {n} PDFs a day for free, with every feature."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Puoi creare gratis {n} PDF al giorno, con tutte le funzioni."
+msgstr[1] "Puoi creare gratis {n} PDF al giorno, con tutte le funzioni."
 
 #. tour: heading of a step
 msgid "Your files"
-msgstr ""
+msgstr "I tuoi file"
 
 #. what the mark 'Custom Mark (PDF)' is for
 msgid "Your own artwork, printed on every sheet."
-msgstr ""
+msgstr "La tua grafica, stampata su ogni foglio."
 
 #: laydown/ui/dialogs.py
 msgid "Your PC does all the work. Your files are not uploaded to a server, and there is no account."
-msgstr ""
+msgstr "Fa tutto il tuo PC. I tuoi file non vengono caricati su un server e non serve un account."
 
 #: laydown/ui/main_window.py
 msgid "Yours"
-msgstr ""
+msgstr "Le tue"
 
 #: laydown/ui/main_window.py
 msgid "Zoom &In"
-msgstr ""
+msgstr "&Ingrandisci"
 
 #: laydown/ui/main_window.py
 msgid "Zoom &Out"
-msgstr ""
+msgstr "&Riduci"
 
 #: laydown/ui/main_window.py
 msgid "Zoom in (Ctrl++, or Ctrl and the mouse wheel)"
-msgstr ""
+msgstr "Ingrandisci (Ctrl++, o Ctrl e la rotella del mouse)"
 
 #: laydown/ui/help.py
 msgid "Zoom in and out"
-msgstr ""
+msgstr "Ingrandisci e riduci"
 
 #: laydown/ui/main_window.py
 msgid "Zoom out"
-msgstr ""
+msgstr "Riduci"
 
 #: laydown/engine/preflight.py
 msgid "{bleed} mm of bleed is wider than half the gutter, so only {room} mm of it prints where pages meet"
-msgstr ""
+msgstr "{bleed} mm di abbondanza superano metà dello spazio: tra le pagine se ne stampano solo {room} mm"
 
 #: laydown/engine/preflight.py
 msgid "{count} more"
-msgstr ""
+msgstr "altre {count}"
 
 #: laydown/engine/preflight.py
 msgid "{count} pages is an odd number, so the last back is blank"
-msgstr ""
+msgstr "{count} pagine sono un numero dispari, quindi l'ultimo retro resta bianco"
 
 #: laydown/ui/main_window.py
 msgctxt "in a file name"
 msgid "{count}-up"
-msgstr ""
+msgstr "{count} per foglio"
 
 #: laydown/i18n.py
 msgid "{first} and {last}"
-msgstr ""
+msgstr "{first} e {last}"
 
 #: laydown/ui/main_window.py
 msgid "{name} and {count} more"
-msgstr ""
+msgstr "{name} e altri {count}"
 
 #: laydown/ui/dialogs.py
 msgid "{name} is locked. Password:"
-msgstr ""
+msgstr "{name} è bloccato. Password:"
 
 #: laydown/ui/main_window.py
 msgid "{name}. Ctrl+Z brings the previous settings back."
-msgstr ""
+msgstr "{name}. Ctrl+Z riporta le impostazioni precedenti."
 
 #: laydown/engine/preflight.py
 msgid "{n} annotation"
 msgid_plural "{n} annotations"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} annotazione"
+msgstr[1] "{n} annotazioni"
 
 #: laydown/engine/preflight.py
 msgid "{n} form field"
 msgid_plural "{n} form fields"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} campo modulo"
+msgstr[1] "{n} campi modulo"
 
 #: laydown/ui/unlimited.py
 msgid "{n} free PDF left today"
 msgid_plural "{n} free PDFs left today"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Oggi ti resta {n} PDF gratis"
+msgstr[1] "Oggi ti restano {n} PDF gratis"
 
 #: laydown/ui/main_window.py
 msgid "{n} page per side at {size}, {percent}% of the paper used"
 msgid_plural "{n} pages per side at {size}, {percent}% of the paper used"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} pagina per lato ({size}), usato il {percent}% della carta"
+msgstr[1] "{n} pagine per lato ({size}), usato il {percent}% della carta"
 
 #: laydown/engine/preflight.py
 msgid "{n} page will be padded to {total} with blanks"
 msgid_plural "{n} pages will be padded to {total} with blanks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} pagina verrà completata fino a {total} con bianche"
+msgstr[1] "{n} pagine verranno completate fino a {total} con bianche"
 
 #: laydown/ui/main_window.py
 msgid "{n} preflight note"
 msgid_plural "{n} preflight notes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} nota del controllo"
+msgstr[1] "{n} note del controllo"
 
 #: laydown/ui/main_window.py
 msgid "{n} sheet"
 msgid_plural "{n} sheets"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} foglio"
+msgstr[1] "{n} fogli"
 
 #: laydown/ui/main_window.py
 msgid "{n} {paper} sheet"
 msgid_plural "{n} {paper} sheets"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} foglio {paper}"
+msgstr[1] "{n} fogli {paper}"
 
 #: laydown/ui/main_window.py
 msgid "{percent}% size"
-msgstr ""
+msgstr "dimensione {percent}%"
 
 #: laydown/ui/unlimited.py
 msgid "{price} a month"
-msgstr ""
+msgstr "{price} al mese"
 
 #: laydown/ui/main_window.py
 msgid "{sheets}, both sides"
-msgstr ""
+msgstr "{sheets}, fronte/retro"
 
 #: laydown/ui/preview_panel.py
 msgid "{size}, {percent}% of original size"
-msgstr ""
+msgstr "{size}, {percent}% della dimensione originale"
 
 #: laydown/engine/preflight.py
 msgid "{some} of {all} pages have no trim box, so those pages are imposed whole"
-msgstr ""
+msgstr "{some} pagine su {all} non hanno il formato al vivo, quindi si usano intere"

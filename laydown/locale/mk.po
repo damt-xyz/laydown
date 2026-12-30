@@ -198,6 +198,7 @@ msgstr "Додај ознака"
 msgid "Add a step"
 msgstr "Додај чекор"
 
+#: laydown/__main__.py
 #: laydown/ui/files_panel.py
 #: laydown/ui/main_window.py
 msgid "Add files"
@@ -624,6 +625,7 @@ msgstr "Име на датотека и број на табак. Потребн
 msgid "File not found: {path}"
 msgstr "Датотеката не е пронајдена: {path}"
 
+#: laydown/__main__.py
 #: laydown/ui/files_panel.py
 msgid "Files"
 msgstr "Датотеки"

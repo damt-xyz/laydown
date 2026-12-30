@@ -198,6 +198,7 @@ msgstr "Pridať značku"
 msgid "Add a step"
 msgstr "Pridať krok"
 
+#: laydown/__main__.py
 #: laydown/ui/files_panel.py
 #: laydown/ui/main_window.py
 msgid "Add files"
@@ -624,6 +625,7 @@ msgstr "Názov súboru a číslo hárka. Vyžaduje dolný okraj aspoň 6 mm."
 msgid "File not found: {path}"
 msgstr "Súbor sa nenašiel: {path}"
 
+#: laydown/__main__.py
 #: laydown/ui/files_panel.py
 msgid "Files"
 msgstr "Súbory"

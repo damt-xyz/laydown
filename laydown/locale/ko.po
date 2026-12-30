@@ -8,2012 +8,2014 @@ msgstr ""
 
 #: laydown/ui/main_window.py
 msgid "&About Laydown"
-msgstr ""
+msgstr "Laydown 정보(&A)"
 
 #: laydown/ui/main_window.py
 msgid "&Actual Size"
-msgstr ""
+msgstr "실제 크기(&A)"
 
 #: laydown/ui/main_window.py
 msgid "&Add Files…"
-msgstr ""
+msgstr "파일 추가(&A)…"
 
 #: laydown/ui/main_window.py
 msgid "&Close File"
-msgstr ""
+msgstr "파일 닫기(&C)"
 
 #. a button or the menu of a text field
 msgid "&Copy"
-msgstr ""
+msgstr "복사(&C)"
 
 #: laydown/ui/main_window.py
 msgid "&Edit"
-msgstr ""
+msgstr "편집(&E)"
 
 #: laydown/ui/main_window.py
 msgid "&File"
-msgstr ""
+msgstr "파일(&F)"
 
 #: laydown/ui/main_window.py
 msgid "&Generate PDF…"
-msgstr ""
+msgstr "PDF 만들기(&G)…"
 
 #: laydown/ui/main_window.py
 msgid "&Help"
-msgstr ""
+msgstr "도움말(&H)"
 
 #. a button or the menu of a text field
 msgid "&No"
-msgstr ""
+msgstr "아니요(&N)"
 
 #: laydown/ui/main_window.py
 msgid "&Open…"
-msgstr ""
+msgstr "열기(&O)…"
 
 #. a button or the menu of a text field
 msgid "&Paste"
-msgstr ""
+msgstr "붙여넣기(&P)"
 
 #: laydown/ui/main_window.py
 msgid "&Preflight…"
-msgstr ""
+msgstr "점검(&P)…"
 
 #: laydown/ui/main_window.py
 msgid "&Presets"
-msgstr ""
+msgstr "프리셋(&P)"
 
 #: laydown/ui/main_window.py
 msgid "&Print…"
-msgstr ""
+msgstr "인쇄(&P)…"
 
 #: laydown/ui/main_window.py
 msgid "&Quit"
-msgstr ""
+msgstr "끝내기(&Q)"
 
 #: laydown/ui/main_window.py
 #. a button or the menu of a text field
 msgid "&Redo"
-msgstr ""
+msgstr "다시 실행(&R)"
 
 #: laydown/ui/main_window.py
 msgid "&Save These Settings…"
-msgstr ""
+msgstr "이 설정 저장(&S)…"
 
 #. a button or the menu of a text field
 msgid "&Step up"
-msgstr ""
+msgstr "늘리기(&S)"
 
 #: laydown/ui/main_window.py
 msgid "&Tour of the App"
-msgstr ""
+msgstr "앱 둘러보기(&T)"
 
 #: laydown/ui/main_window.py
 #. a button or the menu of a text field
 msgid "&Undo"
-msgstr ""
+msgstr "실행 취소(&U)"
 
 #: laydown/ui/main_window.py
 msgid "&Units"
-msgstr ""
+msgstr "단위(&U)"
 
 #: laydown/ui/main_window.py
 msgid "&View"
-msgstr ""
+msgstr "보기(&V)"
 
 #. a button or the menu of a text field
 msgid "&Yes"
-msgstr ""
+msgstr "예(&Y)"
 
 #: laydown/engine/preflight.py
 msgid "'Fit to cell' makes small pages larger. 'Actual size' (Layout) keeps them at 100%, which matters if the job has to hold its dimensions."
-msgstr ""
+msgstr "\"칸에 맞춤\"은 작은 페이지를 확대합니다. \"실제 크기\"(배치)는 100%를 유지하므로 치수가 정확해야 할 때 중요합니다."
 
 #. what 'Reorder' does
 msgid "'reverse', or every page number in the new order."
-msgstr ""
+msgstr "\"reverse\" 또는 새 순서로 쓴 모든 페이지 번호."
 
 #: laydown/engine/preflight.py
 msgid "'Turn pages to fit' may also help."
-msgstr ""
+msgstr "\"돌려서 맞춤\"도 도움이 될 수 있습니다."
 
 #: laydown/engine/service.py
 msgid "'{name}' could not be written. It may be open in another program — close it there, or choose another name."
-msgstr ""
+msgstr "\"{name}\"에 쓸 수 없습니다. 다른 프로그램에서 열려 있을 수 있습니다. 닫거나 다른 이름을 고르세요."
 
 #: laydown/engine/source.py
 msgid "'{name}' is password-protected and cannot be imposed without its password"
-msgstr ""
+msgstr "\"{name}\"은(는) 암호로 보호되어 있어 암호 없이는 쓸 수 없습니다"
 
 #: laydown/i18n.py
 msgctxt "list"
 msgid ", "
-msgstr ""
+msgstr ", "
 
 #. page step 'Insert blank pages', After pages: grey hint in the empty field
 msgid "1, 8  (0 = before the first)"
-msgstr ""
+msgstr "1, 8 (0 = 첫 페이지 앞)"
 
 #. what the mark 'Collating Marks' is for
 msgid "A block that steps down sheet by sheet, so a missing or misplaced one shows."
-msgstr ""
+msgstr "용지마다 한 칸씩 내려가는 표시로, 빠지거나 잘못 놓인 용지가 바로 보입니다."
 
 #. Layout > Booklet, Blanks in the middle: explanation
 msgid "A booklet pads out to a multiple of four. Put the blanks at the centre spread instead of the end, to keep a printed back cover. An odd blank goes just inside the back cover, so every page stays on its own side of the spread."
-msgstr ""
+msgstr "소책자의 페이지 수는 4의 배수로 채워집니다. 빈 페이지를 끝이 아니라 가운데에 넣으면 뒤표지 인쇄가 유지됩니다. 하나 남는 빈 페이지는 뒤표지 바로 앞에 들어가며, 모든 페이지가 제자리를 지킵니다."
 
 #. what the mark 'Perforation Marks' is for
 msgid "A dotted line along the fold of a booklet."
-msgstr ""
+msgstr "소책자의 접는 선을 따라 그은 점선."
 
 #: laydown/engine/preflight.py
 msgid "A folded sheet always carries four pages. Use 'Blanks in the middle' to keep a printed back cover."
-msgstr ""
+msgstr "접은 용지 한 장은 항상 네 페이지입니다. \"빈 페이지를 가운데\"를 쓰면 뒤표지 인쇄가 유지됩니다."
 
 #: laydown/engine/preflight.py
 msgid "A mark PDF that is not readable as a PDF with pages is silently skipped at export time."
-msgstr ""
+msgstr "읽을 수 없거나 페이지가 없는 표시용 PDF는 내보낼 때 건너뜁니다."
 
 #: laydown/engine/preflight.py
 msgid "A page without a trim box falls back to its crop box, which is the right behaviour for an ordinary PDF."
-msgstr ""
+msgstr "재단 상자가 없는 페이지는 자르기 상자를 씁니다. 일반 PDF라면 정상입니다."
 
 #. mark 'Custom Mark (PDF)', Artwork: grey hint in the empty field
 msgid "A PDF on this computer"
-msgstr ""
+msgstr "이 컴퓨터에 있는 PDF"
 
 #: laydown/engine/preflight.py
 msgid "A preprocessor cannot be applied: {problem}"
-msgstr ""
+msgstr "단계를 적용할 수 없습니다: {problem}"
 
 #. what the mark 'Trim Line' is for
 msgid "A thin grey outline around every page."
-msgstr ""
+msgstr "각 페이지를 두르는 가는 회색 선."
 
 #: laydown/ui/dialogs.py
 msgid "About Laydown"
-msgstr ""
+msgstr "Laydown 정보"
 
 #: laydown/engine/preflight.py
 msgid "About {percent}% of each cell is empty"
-msgstr ""
+msgstr "각 칸의 약 {percent}%가 비어 있습니다"
 
 #: laydown/ui/main_window.py
 msgid "actual size"
-msgstr ""
+msgstr "실제 크기"
 
 #: laydown/ui/main_window.py
 #. Layout > Arrangement, Page size: one of the choices
 msgid "Actual size"
-msgstr ""
+msgstr "실제 크기"
 
 #. Layout > Arrangement, Page size: explanation
 msgid "Actual size prints each page at 100%, shrinking it only when it doesn't fit the cell. Fit to cell scales to fill the cell, which enlarges pages smaller than it."
-msgstr ""
+msgstr "\"실제 크기\"는 100%로 인쇄하고 칸에 들어가지 않을 때만 줄입니다. \"칸에 맞춤\"은 칸을 채우므로 작은 페이지는 확대됩니다."
 
 #: laydown/ui/item_list.py
 msgid "Add a mark"
-msgstr ""
+msgstr "표시 추가"
 
 #: laydown/ui/item_list.py
 msgid "Add a step"
-msgstr ""
+msgstr "단계 추가"
 
+#: laydown/__main__.py
 #: laydown/ui/files_panel.py
 #: laydown/ui/main_window.py
 msgid "Add files"
-msgstr ""
+msgstr "파일 추가"
 
 #: laydown/ui/help.py
 msgid "Add files after the open ones, or hold Shift while dropping"
-msgstr ""
+msgstr "열린 파일 뒤에 파일 추가(놓을 때 Shift를 눌러도 됨)"
 
 #. page step 'Insert blank pages': the name of a setting
 msgid "After pages"
-msgstr ""
+msgstr "이 페이지 뒤"
 
 #: laydown/ui/main_window.py
 msgid "All files"
-msgstr ""
+msgstr "모든 파일"
 
 #. Layout > Page Range, Pages: grey hint in the empty field
 msgid "All pages, or 1-4, 7, 10-12"
-msgstr ""
+msgstr "전체 또는 1-4, 7, 10-12"
 
 #: laydown/ui/help.py
 msgid "All settings"
-msgstr ""
+msgstr "모든 설정"
 
 #. tour, 'Ready-made jobs': shown once it is done
 msgid "All settings changed at once. Ctrl+Z brings the previous ones back."
-msgstr ""
+msgstr "모든 설정이 한꺼번에 바뀌었습니다. Ctrl+Z를 누르면 이전 설정으로 돌아갑니다."
 
 #. Layout: a heading
 msgid "Arrangement"
-msgstr ""
+msgstr "배열"
 
 #. mark 'Custom Mark (PDF)': the name of a setting
 msgid "Artwork"
-msgstr ""
+msgstr "그림"
 
 #. Layout > Arrangement, Pages per sheet: one of the choices
 msgid "As many as fit"
-msgstr ""
+msgstr "최대한 많이"
 
 #. explains the ready-made job 'Labels, edge to edge'
 msgid "As many as fit on SRA3 with no gaps, one cut between two labels."
-msgstr ""
+msgstr "SRA3에 빈틈없이 최대한 많이, 라벨 사이는 한 번만 자릅니다."
 
 #. explains the ready-made job 'Cards and postcards, both sides'
 msgid "As many as fit on SRA3. Page 1 is the front, page 2 the back. Missing bleed is made."
-msgstr ""
+msgstr "SRA3에 최대한 많이. 1페이지가 앞면, 2페이지가 뒷면입니다. 모자라는 도련은 만들어집니다."
 
 #. Layout > Arrangement, Pages per sheet: explanation
 msgid "As many as fit works the grid out from the page size and packs the pages tightly, separated by the gutters — the way to gang cards and labels."
-msgstr ""
+msgstr "\"최대한 많이\"는 페이지 크기로 격자를 계산해 간격만 두고 촘촘히 배치합니다. 명함과 라벨에 알맞습니다."
 
 #: laydown/engine/preflight.py
 msgid "Asked for {bleed} mm of bleed but the tightest page only carries {available} mm"
-msgstr ""
+msgstr "도련 {bleed} mm가 필요하지만 가장 빠듯한 페이지에는 {available} mm뿐입니다"
 
 #: laydown/ui/unlimited.py
 msgid "Asking the Microsoft Store for the prices…"
-msgstr ""
+msgstr "Microsoft Store에 가격을 확인하는 중…"
 
 #: laydown/ui/unlimited.py
 msgid "Asks the Microsoft Store again. Use the Microsoft account you bought Laydown with."
-msgstr ""
+msgstr "Microsoft Store에 다시 확인합니다. Laydown을 구매한 Microsoft 계정을 사용하세요."
 
 #: laydown/ui/tour.py
 msgid "Back"
-msgstr ""
+msgstr "뒤로"
 
 #. which side of a printed sheet
 msgctxt "side of the sheet"
 msgid "Back"
-msgstr ""
+msgstr "뒷면"
 
 #. Layout > Gutters: the name of a setting
 msgid "Between columns"
-msgstr ""
+msgstr "열 사이"
 
 #. Layout > Gutters: the name of a setting
 msgid "Between rows"
-msgstr ""
+msgstr "행 사이"
 
 #. Layout > Booklet: the name of a setting
 msgid "Binding"
-msgstr ""
+msgstr "제본"
 
 #: laydown/engine/preprocessors.py
 msgid "Blank pages need page numbers separated by commas (e.g. '0,1,8'), got '{given}'"
-msgstr ""
+msgstr "빈 페이지에는 쉼표로 구분한 페이지 번호가 필요합니다(예: \"0,1,8\"). 입력: \"{given}\""
 
 #. Layout > Booklet: the name of a setting
 msgid "Blanks in the middle"
-msgstr ""
+msgstr "빈 페이지를 가운데"
 
 #: laydown/ui/help.py
 #. Source > Page Box: the name of a setting
 #. tour: heading of a step
 msgid "Bleed"
-msgstr ""
+msgstr "도련"
 
 #. Source > Page Box, Impose: one of the choices
 msgid "Bleed Box"
-msgstr ""
+msgstr "도련 상자"
 
 #: laydown/ui/help.py
 #. tour, 'Bleed'
 msgid "Bleed is colour that runs past the edge of the page. If a cut is a little off, there is still colour and no white line."
-msgstr ""
+msgstr "도련은 페이지 가장자리를 넘어가는 색입니다. 조금 빗나가게 잘라도 흰 선 대신 색이 남습니다."
 
 #: laydown/engine/preflight.py
 msgid "Bleed stops at the fold"
-msgstr ""
+msgstr "도련은 접는 선에서 멈춥니다"
 
 #: laydown/ui/help.py
 #. Layout > Arrangement, the choice: one of the choices
 #. Layout: a heading
 msgid "Booklet"
-msgstr ""
+msgstr "소책자"
 
 #: laydown/ui/main_window.py
 msgctxt "in a file name"
 msgid "booklet"
-msgstr ""
+msgstr "소책자"
 
 #. a ready-made job in the Presets menu
 msgid "Booklet on A3"
-msgstr ""
+msgstr "A3 소책자"
 
 #. a ready-made job in the Presets menu
 msgid "Booklet on A4"
-msgstr ""
+msgstr "A4 소책자"
 
 #. a ready-made job in the Presets menu
 msgid "Booklet on SRA3, for cutting"
-msgstr ""
+msgstr "SRA3 소책자, 재단용"
 
 #: laydown/ui/help.py
 msgid "Booklets always use both sides. For other layouts, switch on 'Print both sides'. 'Sheet turns over' has to match your printer. Print one sheet and hold it up to the light. If the back is not exactly behind the front, choose the other setting."
-msgstr ""
+msgstr "소책자는 항상 양면에 인쇄합니다. 다른 배치에서는 \"양면 인쇄\"를 켜세요. \"용지 뒤집기\"는 프린터와 맞아야 합니다. 한 장을 인쇄해 빛에 비춰 보고, 뒷면이 앞면 바로 뒤에 오지 않으면 다른 설정을 고르세요."
 
 #. tour, 'Ready-made jobs'
 msgid "Booklets, cards, labels, tickets and handouts are already set up in this menu. You can save your own settings here too."
-msgstr ""
+msgstr "소책자, 명함, 라벨, 티켓, 유인물이 이 메뉴에 준비되어 있습니다. 내 설정도 여기에 저장할 수 있습니다."
 
 #. Sheet > Margins: the name of a setting
 msgid "Bottom"
-msgstr ""
+msgstr "아래"
 
 #: laydown/ui/unlimited.py
 msgid "Buy"
-msgstr ""
+msgstr "구매"
 
 #: laydown/ui/main_window.py
 #. a button or the menu of a text field
 msgid "Cancel"
-msgstr ""
+msgstr "취소"
 
 #: laydown/ui/main_window.py
 msgid "Cancelled. Nothing was written."
-msgstr ""
+msgstr "취소했습니다. 아무것도 쓰지 않았습니다."
 
 #: laydown/engine/preprocessors.py
 msgid "Cannot add a blank after page {number}: this document has {all} pages"
-msgstr ""
+msgstr "{number}페이지 뒤에 빈 페이지를 넣을 수 없습니다. 이 문서는 {all}페이지입니다"
 
 #: laydown/engine/impose.py
 #: laydown/ui/main_window.py
 msgid "Cannot overwrite the source PDF — choose a different output file"
-msgstr ""
+msgstr "원본 PDF를 덮어쓸 수 없습니다. 다른 파일을 고르세요"
 
 #. tour: heading of a step
 msgid "Cards and labels"
-msgstr ""
+msgstr "명함과 라벨"
 
 #. a ready-made job in the Presets menu
 msgid "Cards and postcards, both sides"
-msgstr ""
+msgstr "명함과 엽서, 양면"
 
 #: laydown/ui/main_window.py
 msgid "Centimetres"
-msgstr ""
+msgstr "센티미터"
 
 #. tour, 'How many on one sheet'
 msgid "Choose a number, or let Laydown work out how many pages have room on the paper."
-msgstr ""
+msgstr "개수를 고르거나, 용지에 몇 페이지가 들어가는지 Laydown이 계산하게 하세요."
 
 #: laydown/ui/panel.py
 msgid "Choose artwork"
-msgstr ""
+msgstr "그림 선택"
 
 #. tour, 'How many on one sheet': what to do now
 msgid "Choose As many as fit."
-msgstr ""
+msgstr "\"최대한 많이\"를 고르세요."
 
 #. tour, 'The paper': what to do now
 msgid "Choose SRA3."
-msgstr ""
+msgstr "SRA3를 고르세요."
 
 #. tour, 'The paper'
 msgid "Choose the paper you print on. The preview always shows it in the right proportions."
-msgstr ""
+msgstr "인쇄할 용지를 고르세요. 미리 보기는 항상 올바른 비율로 보여 줍니다."
 
 #: laydown/ui/panel.py
 msgid "Choose…"
-msgstr ""
+msgstr "선택…"
 
 #: laydown/ui/main_window.py
 msgid "Clear This List"
-msgstr ""
+msgstr "이 목록 지우기"
 
 #. tour, 'Lines for cutting': what to do now
 msgid "Click Add a mark and choose Crop Marks."
-msgstr ""
+msgstr "\"표시 추가\"를 누르고 \"재단선 표시\"를 고르세요."
 
 #. tour, 'Make a booklet': what to do now
 msgid "Click Booklet."
-msgstr ""
+msgstr "\"소책자\"를 누르세요."
 
 #. tour, 'Cards and labels': what to do now
 msgid "Click Step & Repeat."
-msgstr ""
+msgstr "\"반복 배치\"를 누르세요."
 
 #. page step 'Rotate': the name of a setting
 msgid "Clockwise"
-msgstr ""
+msgstr "시계 방향"
 
 #. a button or the menu of a text field
 msgid "Close"
-msgstr ""
+msgstr "닫기"
 
 #: laydown/ui/help.py
 msgid "Close the file"
-msgstr ""
+msgstr "파일 닫기"
 
 #. a kind of printer's mark
 msgid "Collating Marks"
-msgstr ""
+msgstr "정합 표시"
 
 #. a kind of printer's mark
 msgid "Colour Bar"
-msgstr ""
+msgstr "컬러 바"
 
 #. Layout > Arrangement: the name of a setting
 msgid "Columns"
-msgstr ""
+msgstr "열"
 
 #. Layout > Arrangement, Pages per sheet: one of the choices
 msgid "Columns and rows…"
-msgstr ""
+msgstr "열과 행…"
 
 #. Layout > Creep: the name of a setting
 msgid "Compensate"
-msgstr ""
+msgstr "보정"
 
 #: laydown/engine/preprocessors.py
 msgid "Copies must be at least 1, got {given}"
-msgstr ""
+msgstr "부수는 1 이상이어야 합니다(입력: {given})"
 
 #. page step 'Repeat pages': the name of a setting
 msgid "Copies of each page"
-msgstr ""
+msgstr "페이지당 부수"
 
 #. a button or the menu of a text field
 msgid "Copy &Link Location"
-msgstr ""
+msgstr "링크 주소 복사(&L)"
 
 #: laydown/ui/main_window.py
 msgid "Could not load the last settings"
-msgstr ""
+msgstr "마지막 설정을 불러올 수 없습니다"
 
 #: laydown/ui/main_window.py
 msgid "Could not load the preset"
-msgstr ""
+msgstr "프리셋을 불러올 수 없습니다"
 
 #: laydown/ui/main_window.py
 msgid "Could not make the sample"
-msgstr ""
+msgstr "예제를 만들 수 없습니다"
 
 #: laydown/ui/main_window.py
 msgid "Could not save the preset"
-msgstr ""
+msgstr "프리셋을 저장할 수 없습니다"
 
 #. Layout: a heading
 msgid "Creep"
-msgstr ""
+msgstr "밀림"
 
 #. Source > Page Box, Impose: one of the choices
 msgid "Crop Box"
-msgstr ""
+msgstr "자르기 상자"
 
 #. a kind of printer's mark
 msgid "Crop Marks"
-msgstr ""
+msgstr "재단선 표시"
 
 #. a button or the menu of a text field
 msgid "Cu&t"
-msgstr ""
+msgstr "잘라내기(&T)"
 
 #. Sheet > Press Sheet, Size: one of the choices
 msgid "Custom"
-msgstr ""
+msgstr "사용자 지정"
 
 #. a kind of printer's mark
 msgid "Custom Mark (PDF)"
-msgstr ""
+msgstr "내 표시(PDF)"
 
 #: laydown/engine/preflight.py
 msgid "Custom mark PDF '{name}' cannot be opened, so the mark will not be drawn"
-msgstr ""
+msgstr "표시용 PDF \"{name}\"을(를) 열 수 없어 표시가 인쇄되지 않습니다"
 
 #: laydown/engine/preflight.py
 msgid "Custom mark PDF '{name}' does not exist, so the mark will not be drawn"
-msgstr ""
+msgstr "표시용 PDF \"{name}\"이(가) 없어 표시가 인쇄되지 않습니다"
 
 #: laydown/engine/preflight.py
 msgid "Custom mark PDF is on a network location, so it is not used — copy it to this computer"
-msgstr ""
+msgstr "표시용 PDF가 네트워크에 있어 사용하지 않습니다. 이 컴퓨터로 복사하세요"
 
 #: laydown/ui/help.py
 #. Layout > Arrangement, the choice: one of the choices
 msgid "Cut & Stack"
-msgstr ""
+msgstr "잘라서 쌓기"
 
 #: laydown/ui/main_window.py
 msgctxt "in a file name"
 msgid "cut and stack"
-msgstr ""
+msgstr "잘라서 쌓기"
 
 #. what 'Split spreads' does
 msgid "Cut each page down the middle into two. For PDFs exported or scanned as spreads."
-msgstr ""
+msgstr "각 페이지를 가운데에서 둘로 나눕니다. 펼침면으로 내보내거나 스캔한 PDF에 씁니다."
 
 #. what the mark 'Folding Marks' is for
 msgid "Dashes at the fold of a booklet."
-msgstr ""
+msgstr "소책자의 접는 선에 넣는 짧은 선."
 
 #. a button or the menu of a text field
 msgid "Delete"
-msgstr ""
+msgstr "삭제"
 
 #: laydown/ui/main_window.py
 msgid "Details"
-msgstr ""
+msgstr "자세히"
 
 #: laydown/engine/impose.py
 msgid "Directory does not exist: {folder}"
-msgstr ""
+msgstr "폴더가 없습니다: {folder}"
 
 #: laydown/ui/dialogs.py
 msgid "Dismiss"
-msgstr ""
+msgstr "닫기"
 
 #. mark 'Crop Marks': the name of a setting
 #. mark 'Gap Crop Marks': the name of a setting
 msgid "Distance"
-msgstr ""
+msgstr "거리"
 
 #: laydown/ui/item_list.py
 msgid "Do this earlier"
-msgstr ""
+msgstr "먼저 실행"
 
 #: laydown/ui/item_list.py
 msgid "Do this later"
-msgstr ""
+msgstr "나중에 실행"
 
 #. tour, 'Look closer': what to do now
 msgid "Double-click a page."
-msgstr ""
+msgstr "페이지를 두 번 클릭하세요."
 
 #. tour, 'Look closer': shown once it is done
 msgid "Double-click again to see the whole sheet."
-msgstr ""
+msgstr "다시 두 번 클릭하면 용지 전체가 보입니다."
 
 #: laydown/engine/preflight.py
 msgid "Double-sided pages come in pairs: page 1 with page 2 behind it, and so on."
-msgstr ""
+msgstr "양면 페이지는 짝을 이룹니다. 1페이지 뒤에 2페이지, 이런 식입니다."
 
 #: laydown/ui/welcome.py
 msgid "Drop it anywhere in this window, or choose it below. Several files and images work too."
-msgstr ""
+msgstr "이 창의 아무 곳에나 놓거나 아래에서 고르세요. 여러 파일과 그림도 됩니다."
 
 #: laydown/ui/main_window.py
 msgid "Drop to open. Hold Shift to add to the open file."
-msgstr ""
+msgstr "놓으면 열립니다. Shift를 누르면 열린 파일에 추가합니다."
 
 #: laydown/engine/preflight.py
 msgid "Each page is fitted to its cell individually, so they will not line up."
-msgstr ""
+msgstr "페이지마다 칸에 따로 맞추므로 서로 줄이 맞지 않습니다."
 
 #. what 'Insert blank pages' does
 msgid "Empty pages after the page numbers you list."
-msgstr ""
+msgstr "적은 페이지 번호 뒤에 들어가는 빈 페이지."
 
 #: laydown/ui/tour.py
 msgid "End the tour"
-msgstr ""
+msgstr "둘러보기 끝내기"
 
 #: laydown/engine/preflight.py
 msgid "Every layout needs at least one page."
-msgstr ""
+msgstr "배치에는 적어도 한 페이지가 필요합니다."
 
 #. what 'Repeat pages' does
 msgid "Every page several times in a row: 1, 1, 2, 2."
-msgstr ""
+msgstr "각 페이지를 연달아 여러 번: 1, 1, 2, 2."
 
 #. tour, 'Cards and labels': shown once it is done
 msgid "Every sheet now carries one page, many times."
-msgstr ""
+msgstr "이제 용지마다 한 페이지가 여러 번 들어갑니다."
 
 #. Source > Page Box, Bleed: explanation
 msgid "Extra artwork pulled beyond the box and allowed to spill outside the cell, so a slightly off cut still lands on ink."
-msgstr ""
+msgstr "상자 바깥까지 가져와 칸 밖으로 나갈 수 있는 그림입니다. 조금 빗나가게 잘라도 색 위에서 잘립니다."
 
 #. mark 'Text Label', Text: grey hint in the empty field
 msgid "File name and layout"
-msgstr ""
+msgstr "파일 이름과 배치"
 
 #. what the mark 'Text Label' is for
 msgid "File name and sheet number. Needs a bottom margin of 6 mm or more."
-msgstr ""
+msgstr "파일 이름과 용지 번호. 아래 여백이 6 mm 이상이어야 합니다."
 
 #: laydown/engine/source.py
 #: laydown/ui/main_window.py
 msgid "File not found: {path}"
-msgstr ""
+msgstr "파일을 찾을 수 없습니다: {path}"
 
+#: laydown/__main__.py
 #: laydown/ui/files_panel.py
 msgid "Files"
-msgstr ""
+msgstr "파일"
 
 #: laydown/ui/tour.py
 #. a part of the tour
 msgid "Finish"
-msgstr ""
+msgstr "마무리"
 
 #: laydown/ui/main_window.py
 msgid "Fit &Width"
-msgstr ""
+msgstr "너비에 맞춤(&W)"
 
 #: laydown/ui/main_window.py
 msgid "Fit the whole sheet"
-msgstr ""
+msgstr "용지 전체 보기"
 
 #: laydown/ui/main_window.py
 msgid "Fit the width"
-msgstr ""
+msgstr "너비에 맞춤"
 
 #. Layout > Arrangement, Page size: one of the choices
 msgid "Fit to cell"
-msgstr ""
+msgstr "칸에 맞춤"
 
 #: laydown/ui/main_window.py
 msgid "Fit Whole &Sheet"
-msgstr ""
+msgstr "용지 전체 보기(&S)"
 
 #. a kind of printer's mark
 msgid "Folding Marks"
-msgstr ""
+msgstr "접기 표시"
 
 #: laydown/engine/preflight.py
 msgid "Fonts are not embedded ({fonts}) on {pages}"
-msgstr ""
+msgstr "글꼴이 포함되지 않음({fonts}): {pages}"
 
 #: laydown/ui/help.py
 msgid "For books and brochures that are folded and stapled or glued."
-msgstr ""
+msgstr "접어서 스테이플러로 찍거나 풀로 붙이는 책과 소책자에."
 
 #: laydown/ui/help.py
 msgid "For business cards, postcards and labels."
-msgstr ""
+msgstr "명함, 엽서, 라벨에."
 
 #: laydown/ui/help.py
 msgid "For handouts with several pages on each sheet."
-msgstr ""
+msgstr "한 장에 여러 페이지를 넣는 유인물에."
 
 #. explains the ready-made job 'Handout, 4 slides per page'
 msgid "For presentations and notes, on A4."
-msgstr ""
+msgstr "발표 자료와 메모용, A4."
 
 #: laydown/ui/help.py
 msgid "For tickets, pads and numbered forms."
-msgstr ""
+msgstr "티켓, 메모지, 번호가 있는 양식에."
 
 #: laydown/ui/main_window.py
 msgid "Four sheets per row"
-msgstr ""
+msgstr "한 줄에 네 장"
 
 #. mark 'Custom Mark (PDF)': the name of a setting
 msgid "From the left"
-msgstr ""
+msgstr "왼쪽에서"
 
 #. mark 'Custom Mark (PDF)': the name of a setting
 msgid "From the top"
-msgstr ""
+msgstr "위에서"
 
 #. which side of a printed sheet
 msgctxt "side of the sheet"
 msgid "Front"
-msgstr ""
+msgstr "앞면"
 
 #. a kind of printer's mark
 msgid "Gap Crop Marks"
-msgstr ""
+msgstr "용지 끝 재단 표시"
 
 #: laydown/ui/help.py
 #: laydown/ui/main_window.py
 msgid "Generate PDF"
-msgstr ""
+msgstr "PDF 만들기"
 
 #. Layout: a heading
 msgid "Gutters"
-msgstr ""
+msgstr "간격"
 
 #. a ready-made job in the Presets menu
 msgid "Handout, 4 slides per page"
-msgstr ""
+msgstr "유인물, 페이지당 슬라이드 4개"
 
 #. Sheet > Press Sheet: the name of a setting
 #. page step 'Resize to one size': the name of a setting
 msgid "Height"
-msgstr ""
+msgstr "높이"
 
 #. tour: heading of a step
 msgid "How many on one sheet"
-msgstr ""
+msgstr "한 장에 몇 페이지"
 
 #. Layout > Second Side, Sheet turns over: explanation
 msgid "How your press or printer turns the sheet for its second side. Left to right is a page turn; top to bottom rolls it over. In a printer dialog, a landscape sheet that turns left to right is 'flip on short edge'. The finished piece is the same either way."
-msgstr ""
+msgstr "인쇄기나 프린터가 뒷면을 위해 용지를 뒤집는 방법입니다. \"왼쪽에서 오른쪽\"은 책장을 넘기는 방식이고, \"위에서 아래\"는 위아래로 뒤집습니다. 프린터 창에서 가로 용지를 왼쪽에서 오른쪽으로 뒤집는 것은 \"짧은 쪽으로 넘김\"입니다. 완성품은 어느 쪽이든 같습니다."
 
 #: laydown/ui/unlimited.py
 msgid "I have already paid"
-msgstr ""
+msgstr "이미 결제했습니다"
 
 #: laydown/ui/help.py
 msgid "If your file has none, 'Make missing bleed' mirrors the edge of the page outwards."
-msgstr ""
+msgstr "파일에 도련이 없으면 \"도련 만들기\"가 페이지 가장자리를 바깥으로 거울처럼 비춥니다."
 
 #: laydown/engine/preflight.py
 msgid "Images print soft below about {dpi} dpi; 300 is the usual target. Ask for the original pictures, or place them smaller."
-msgstr ""
+msgstr "약 {dpi} dpi보다 낮으면 그림이 흐리게 인쇄됩니다. 보통 300을 씁니다. 원본을 받거나 더 작게 배치하세요."
 
 #. Source > Page Box: the name of a setting
 msgid "Impose"
-msgstr ""
+msgstr "사용할 상자"
 
 #: laydown/engine/preflight.py
 msgid "Imposition reads the same page range, so the export will fail the same way."
-msgstr ""
+msgstr "배치도 같은 페이지 범위를 읽으므로 내보내기도 실패합니다."
 
 #: laydown/engine/preflight.py
 msgid "Imposition runs the same steps on the same pages, so the export will fail the same way."
-msgstr ""
+msgstr "배치도 같은 페이지에 같은 단계를 적용하므로 내보내기도 실패합니다."
 
 #: laydown/ui/main_window.py
 msgid "Inches"
-msgstr ""
+msgstr "인치"
 
 #. what the mark 'Colour Bar' is for
 msgid "Ink patches for checking density. Needs a top margin 2 mm larger than a patch."
-msgstr ""
+msgstr "잉크 농도를 확인하는 색 조각. 위 여백이 조각보다 2 mm 커야 합니다."
 
 #. Layout > Creep: the name of a setting
 msgid "Inner sheet"
-msgstr ""
+msgstr "안쪽 용지"
 
 #. a change made to the pages before they are laid out
 msgid "Insert blank pages"
-msgstr ""
+msgstr "빈 페이지 넣기"
 
 #. page step 'Split spreads': the name of a setting
 msgid "Into"
-msgstr ""
+msgstr "나누기"
 
 #: laydown/engine/utils.py
 msgid "Invalid page number: '{given}'"
-msgstr ""
+msgstr "잘못된 페이지 번호: \"{given}\""
 
 #: laydown/engine/utils.py
 msgid "Invalid page numbers in range: '{given}'"
-msgstr ""
+msgstr "범위의 페이지 번호가 잘못됨: \"{given}\""
 
 #: laydown/engine/utils.py
 msgid "Invalid range: '{given}'"
-msgstr ""
+msgstr "잘못된 범위: \"{given}\""
 
 #: laydown/ui/tour.py
 msgid "Keep the sample"
-msgstr ""
+msgstr "예제 그대로 두기"
 
 #: laydown/ui/help.py
 msgid "Keyboard"
-msgstr ""
+msgstr "키보드"
 
 #. a ready-made job in the Presets menu
 msgid "Labels, edge to edge"
-msgstr ""
+msgstr "라벨, 빈틈없이"
 
 #. Sheet > Press Sheet, Orientation: one of the choices
 msgid "Landscape"
-msgstr ""
+msgstr "가로"
 
 #: laydown/ui/main_window.py
 #: laydown/ui/tour.py
 msgid "Language"
-msgstr ""
+msgstr "언어"
 
 #: laydown/ui/main_window.py
 msgid "Last job"
-msgstr ""
+msgstr "마지막 작업"
 
 #: laydown/ui/main_window.py
 msgid "Laydown &Unlimited…"
-msgstr ""
+msgstr "Laydown &Unlimited…"
 
 #: laydown/ui/dialogs.py
 msgid "Laydown is open source: anyone can read its code. License: {license}"
-msgstr ""
+msgstr "Laydown은 오픈 소스입니다. 누구나 코드를 읽을 수 있습니다. 라이선스: {license}"
 
 #: laydown/ui/main_window.py
 msgid "Laydown preset"
-msgstr ""
+msgstr "Laydown 프리셋"
 
 #: laydown/ui/tour.py
 msgid "Laydown puts the pages of a PDF on printing sheets: booklets, cards, labels and handouts. Try it with a small sample. It takes about two minutes."
-msgstr ""
+msgstr "Laydown은 PDF 페이지를 인쇄 용지에 배치합니다. 소책자, 명함, 라벨, 유인물을 만들 수 있습니다. 작은 예제로 해 보세요. 2분 정도 걸립니다."
 
 #: laydown/ui/unlimited.py
 msgid "Laydown Unlimited"
-msgstr ""
+msgstr "Laydown Unlimited"
 
 #: laydown/ui/unlimited.py
 msgid "Laydown Unlimited has no daily limit."
-msgstr ""
+msgstr "Laydown Unlimited에는 하루 한도가 없습니다."
 
 #. a tab of the settings (very short)
 #. a part of the tour
 msgid "Layout"
-msgstr ""
+msgstr "배치"
 
 #. Sheet > Margins: the name of a setting
 msgid "Left"
-msgstr ""
+msgstr "왼쪽"
 
 #. page step 'Split spreads', Into: one of the choices
 msgid "Left and right halves"
-msgstr ""
+msgstr "왼쪽과 오른쪽 절반"
 
 #. Layout > Second Side, Sheet turns over: one of the choices
 msgid "Left to right"
-msgstr ""
+msgstr "왼쪽에서 오른쪽"
 
 #. mark 'Crop Marks': the name of a setting
 #. mark 'Folding Marks': the name of a setting
 msgid "Length"
-msgstr ""
+msgstr "길이"
 
 #: laydown/ui/unlimited.py
 msgid "Lifetime"
-msgstr ""
+msgstr "평생"
 
 #. mark 'Crop Marks': the name of a setting
 #. mark 'Gap Crop Marks': the name of a setting
 msgid "Line weight"
-msgstr ""
+msgstr "선 굵기"
 
 #. tour: heading of a step
 msgid "Lines for cutting"
-msgstr ""
+msgstr "자르는 선"
 
 #. tour, 'Bleed': shown once it is done
 msgid "Look at the pink line in the preview: that is the cut. The colour now runs 3 mm past it. The pink line is not printed."
-msgstr ""
+msgstr "미리 보기의 분홍색 선을 보세요. 거기서 자릅니다. 이제 색이 그 선을 3 mm 넘어갑니다. 분홍색 선은 인쇄되지 않습니다."
 
 #. tour: heading of a step
 msgid "Look closer"
-msgstr ""
+msgstr "가까이 보기"
 
 #: laydown/engine/preflight.py
 msgid "Low-resolution images on {pages}: down to {dpi} dpi"
-msgstr ""
+msgstr "{pages}에 해상도가 낮은 그림: 최저 {dpi} dpi"
 
 #: laydown/ui/main_window.py
 msgid "Made {name}, {n} page."
 msgid_plural "Made {name}, {n} pages."
-msgstr[0] ""
+msgstr[0] "{name}을(를) 만들었습니다({n}페이지)."
 
 #. tour: heading of a step
 msgid "Make a booklet"
-msgstr ""
+msgstr "소책자 만들기"
 
 #. Source > Page Box: the name of a setting
 msgid "Make missing bleed"
-msgstr ""
+msgstr "도련 만들기"
 
 #. what 'Scale' does
 msgid "Make pages and everything on them larger or smaller."
-msgstr ""
+msgstr "페이지와 그 안의 모든 것을 크게 또는 작게 합니다."
 
 #. tour: heading of a step
 msgid "Make the PDF"
-msgstr ""
+msgstr "PDF 만들기"
 
 #: laydown/ui/unlimited.py
 msgid "Making the same file again does not count."
-msgstr ""
+msgstr "같은 파일을 다시 만드는 것은 세지 않습니다."
 
 #. Sheet: a heading
 msgid "Margins"
-msgstr ""
+msgstr "여백"
 
 #: laydown/engine/geometry.py
 msgid "Margins/gutters too large for sheet size"
-msgstr ""
+msgstr "여백이나 간격이 용지에 비해 너무 큽니다"
 
 #. a tab of the settings (very short)
 #. Marks > Printer Marks: the name of a setting
 #. a part of the tour
 msgid "Marks"
-msgstr ""
+msgstr "표시"
 
 #. tour, 'Lines for cutting'
 msgid "Marks are printed around the pages. They show where to cut and where to fold."
-msgstr ""
+msgstr "표시는 페이지 둘레에 인쇄되며, 자를 곳과 접을 곳을 알려 줍니다."
 
 #. Source > Page Box, Impose: one of the choices
 msgid "Media Box"
-msgstr ""
+msgstr "용지 상자"
 
 #: laydown/ui/main_window.py
 msgid "Millimetres"
-msgstr ""
+msgstr "밀리미터"
 
 #: laydown/ui/unlimited.py
 msgid "Monthly"
-msgstr ""
+msgstr "월간"
 
 #: laydown/ui/files_panel.py
 msgid "Move this file down"
-msgstr ""
+msgstr "이 파일을 아래로"
 
 #: laydown/ui/files_panel.py
 msgid "Move this file up"
-msgstr ""
+msgstr "이 파일을 위로"
 
 #: laydown/ui/help.py
 #. Layout > Arrangement, the choice: one of the choices
 msgid "N-Up"
-msgstr ""
+msgstr "한 장에 여러 쪽"
 
 #. Layout > Arrangement, the choice: explanation
 msgid "N-Up puts several pages on a sheet in reading order. Booklet orders them so the folded sheets read as a book. Step & Repeat fills each sheet with copies of one page. Cut & Stack deals pages through the pile, so the cut stacks go on top of each other in page order."
-msgstr ""
+msgstr "\"한 장에 여러 쪽\"은 읽는 순서로 여러 페이지를 넣습니다. \"소책자\"는 접으면 책처럼 읽히도록 순서를 정합니다. \"반복 배치\"는 한 페이지로 용지를 채웁니다. \"잘라서 쌓기\"는 더미 깊이를 따라 페이지를 나누어, 자른 더미를 포개면 순서대로 됩니다."
 
 #: laydown/ui/main_window.py
 msgid "Name for the preset:"
-msgstr ""
+msgstr "프리셋 이름:"
 
 #: laydown/engine/preflight.py
 msgid "Neighbouring pages share the gutter between them, and one page's bleed must not print on the next. Widen the gutters to at least twice the bleed, or cut neighbours apart with a single cut and leave the bleed at 0."
-msgstr ""
+msgstr "이웃한 페이지는 사이 간격을 나누어 쓰며, 한쪽의 도련이 다른 쪽에 인쇄되면 안 됩니다. 간격을 도련의 두 배 이상으로 넓히거나, 한 번에 잘라 나누고 도련을 0으로 두세요."
 
 #. Layout > Creep, Compensate: explanation
 msgid "Nested sheets push out at the fore-edge, and trimming the folded stack flush takes more off the inner leaves. This walks each sheet's pages towards the spine to even the margins out."
-msgstr ""
+msgstr "겹쳐 접은 용지는 바깥쪽으로 밀려 나와, 다듬을 때 안쪽 용지가 더 많이 잘립니다. 페이지를 조금씩 책등 쪽으로 옮겨 여백을 고르게 합니다."
 
 #: laydown/ui/tour.py
 msgid "Next"
-msgstr ""
+msgstr "다음"
 
 #: laydown/ui/files_panel.py
 msgid "No file open."
-msgstr ""
+msgstr "열린 파일이 없습니다."
 
 #: laydown/ui/item_list.py
 msgid "No marks: sheets print clean."
-msgstr ""
+msgstr "표시 없음: 용지가 깨끗하게 인쇄됩니다."
 
 #: laydown/ui/item_list.py
 msgid "No steps: pages are used as they are in the file."
-msgstr ""
+msgstr "단계 없음: 파일의 페이지를 그대로 씁니다."
 
 #: laydown/engine/utils.py
 msgid "No valid pages in expression"
-msgstr ""
+msgstr "올바른 페이지가 없습니다"
 
 #: laydown/ui/tour.py
 #: laydown/ui/unlimited.py
 msgid "Not now"
-msgstr ""
+msgstr "나중에"
 
 #: laydown/ui/dialogs.py
 msgid "Nothing to report"
-msgstr ""
+msgstr "알릴 내용이 없습니다"
 
 #. tour, 'Make a booklet': shown once it is done
 msgid "Now page 8 is next to page 1. That is right: print the sheets, fold them in the middle, and all pages are in order. Look how the halves of the sun meet."
-msgstr ""
+msgstr "이제 8페이지가 1페이지 옆에 있습니다. 이게 맞습니다. 인쇄해서 가운데를 접으면 모든 페이지가 순서대로 됩니다. 해의 반쪽이 어떻게 만나는지 보세요."
 
 #. explains the ready-made job 'Tickets, cut and stack'
 msgid "Numbered pages run through the pile: cut it, stack the piles, and they are in order."
-msgstr ""
+msgstr "번호가 있는 페이지가 더미 깊이를 따라 이어집니다. 잘라서 더미를 포개면 순서대로 됩니다."
 
 #. a button or the menu of a text field
 msgid "OK"
-msgstr ""
+msgstr "확인"
 
 #: laydown/ui/preview_panel.py
 msgid "On its side"
-msgstr ""
+msgstr "옆으로 누움"
 
 #: laydown/ui/main_window.py
 msgid "One sheet per row"
-msgstr ""
+msgstr "한 줄에 한 장"
 
 #: laydown/ui/main_window.py
 msgid "Open"
-msgstr ""
+msgstr "열기"
 
 #: laydown/ui/main_window.py
 msgid "Open &Recent"
-msgstr ""
+msgstr "최근 파일 열기(&R)"
 
 #. tour, 'Your files'
 msgid "Open a PDF or pictures here, or drop them on the window. This sample has 8 pages. If you add more files, their pages follow in order."
-msgstr ""
+msgstr "여기서 PDF나 그림을 열거나 창에 끌어다 놓으세요. 이 예제는 8페이지입니다. 파일을 더 추가하면 그 페이지가 차례로 이어집니다."
 
 #: laydown/ui/welcome.py
 msgid "Open a PDF to start"
-msgstr ""
+msgstr "PDF를 열어 시작하세요"
 
 #: laydown/ui/main_window.py
 msgid "Open a preset"
-msgstr ""
+msgstr "프리셋 열기"
 
 #: laydown/ui/main_window.py
 msgid "Open a Preset &File…"
-msgstr ""
+msgstr "프리셋 파일 열기(&F)…"
 
 #: laydown/ui/files_panel.py
 #: laydown/ui/help.py
 msgid "Open files"
-msgstr ""
+msgstr "파일 열기"
 
 #: laydown/ui/welcome.py
 msgid "Open files…"
-msgstr ""
+msgstr "파일 열기…"
 
 #: laydown/engine/preflight.py
 msgid "Open it in Laydown and type its password, or save a copy without one (print-to-PDF or qpdf --decrypt) and load that."
-msgstr ""
+msgstr "Laydown에서 열어 암호를 입력하거나, 암호 없는 사본을 저장해서(PDF로 인쇄 또는 qpdf --decrypt) 불러오세요."
 
 #: laydown/ui/tour.py
 msgid "Open my own file"
-msgstr ""
+msgstr "내 파일 열기"
 
 #. tour, 'Ready-made jobs': what to do now
 msgid "Open Presets and choose a job."
-msgstr ""
+msgstr "\"프리셋\"을 열고 작업을 고르세요."
 
 #: laydown/ui/main_window.py
 msgid "Open Program &Folder"
-msgstr ""
+msgstr "프로그램 폴더 열기(&F)"
 
 #: laydown/ui/main_window.py
 msgid "Open the &Sample"
-msgstr ""
+msgstr "예제 열기(&S)"
 
 #. page step 'Reorder': the name of a setting
 msgid "Order"
-msgstr ""
+msgstr "순서"
 
 #. Layout > Page Range, Pages: explanation
 msgid "Order matters: 5,2 imposes page 5 first."
-msgstr ""
+msgstr "순서가 중요합니다. 5,2는 5페이지를 먼저 놓습니다."
 
 #. Sheet > Press Sheet: the name of a setting
 msgid "Orientation"
-msgstr ""
+msgstr "방향"
 
 #. Layout > Creep: the name of a setting
 msgid "Outer sheet"
-msgstr ""
+msgstr "바깥쪽 용지"
 
 #. Layout > Second Side, Print both sides: explanation
 msgid "Page 2 goes on the back of page 1, page 4 on the back of page 3. Each back is placed exactly behind its front."
-msgstr ""
+msgstr "2페이지는 1페이지 뒤에, 4페이지는 3페이지 뒤에 옵니다. 뒷면은 앞면 바로 뒤에 정확히 놓입니다."
 
 #. Source: a heading
 msgid "Page Box"
-msgstr ""
+msgstr "페이지 상자"
 
 #: laydown/engine/utils.py
 msgid "Page number must be >= 1, got {given}"
-msgstr ""
+msgstr "페이지 번호는 1 이상이어야 합니다(입력: {given})"
 
 #: laydown/engine/preprocessors.py
 msgid "Page order must be 'reverse' or comma-separated page numbers (e.g. '4,3,2,1'), got '{given}'"
-msgstr ""
+msgstr "순서는 \"reverse\" 또는 쉼표로 구분한 페이지 번호(예: \"4,3,2,1\")여야 합니다. 입력: \"{given}\""
 
 #: laydown/engine/preprocessors.py
 msgid "Page order must list every one of the {all} pages exactly once (got {given}). To impose only some pages, use the page range."
-msgstr ""
+msgstr "순서에는 {all}페이지가 모두 한 번씩 있어야 합니다(현재 {given}개). 일부만 쓰려면 페이지 범위를 사용하세요."
 
 #: laydown/engine/preprocessors.py
 msgid "Page order refers to page(s) {numbers}, outside this document (1-{last})"
-msgstr ""
+msgstr "순서의 페이지 {numbers}이(가) 이 문서에 없습니다(1-{last})"
 
 #. Layout: a heading
 msgid "Page Range"
-msgstr ""
+msgstr "페이지 범위"
 
 #: laydown/engine/utils.py
 msgid "Page range expression cannot be empty"
-msgstr ""
+msgstr "페이지 범위는 비워 둘 수 없습니다"
 
 #. Layout > Arrangement: the name of a setting
 msgid "Page size"
-msgstr ""
+msgstr "페이지 크기"
 
 #: laydown/engine/preprocessors.py
 msgid "Page size must be greater than 0, got {width} x {height} mm"
-msgstr ""
+msgstr "페이지 크기는 0보다 커야 합니다(입력: {width} x {height} mm)"
 
 #: laydown/ui/help.py
 #. Source: a heading
 msgid "Page Steps"
-msgstr ""
+msgstr "페이지 단계"
 
 #. tour: heading of a step
 msgid "Page steps"
-msgstr ""
+msgstr "페이지 단계"
 
 #: laydown/engine/preflight.py
 msgid "page {number}"
-msgstr ""
+msgstr "{number}페이지"
 
 #: laydown/ui/preview_panel.py
 msgid "Page {number}"
-msgstr ""
+msgstr "{number}페이지"
 
 #: laydown/engine/utils.py
 msgid "Page {number} exceeds document ({all} pages)"
-msgstr ""
+msgstr "{number}페이지는 문서에 없습니다(전체 {all}페이지)"
 
 #. Layout > Page Range: the name of a setting
 msgid "Pages"
-msgstr ""
+msgstr "페이지"
 
 #: laydown/engine/preflight.py
 msgid "Pages are being enlarged to {percent}% to fill their cell"
-msgstr ""
+msgstr "칸을 채우려고 페이지를 {percent}%로 확대합니다"
 
 #: laydown/engine/preflight.py
 msgid "Pages are being scaled to {percent}% to fit their cell"
-msgstr ""
+msgstr "칸에 넣으려고 페이지를 {percent}%로 줄입니다"
 
 #: laydown/ui/dialogs.py
 msgid "Pages are placed as they are, never turned into pictures, so they print as sharp as the file you opened."
-msgstr ""
+msgstr "페이지는 있는 그대로 배치되고 그림으로 바뀌지 않으므로, 연 파일만큼 선명하게 인쇄됩니다."
 
 #: laydown/engine/preflight.py
 msgid "Pages are placed with their printed contents only; annotations and form field values are dropped. Flatten them into the page contents first (e.g. print-to-PDF) if they must print."
-msgstr ""
+msgstr "페이지의 인쇄 내용만 배치합니다. 주석과 양식 입력은 사라집니다. 인쇄해야 한다면 먼저 페이지에 합치세요(예: PDF로 인쇄)."
 
 #: laydown/ui/files_panel.py
 msgid "Pages of the added files follow the ones already here"
-msgstr ""
+msgstr "추가한 파일의 페이지는 지금 있는 페이지 뒤에 이어집니다"
 
 #. Layout > Arrangement: the name of a setting
 msgid "Pages per sheet"
-msgstr ""
+msgstr "장당 페이지 수"
 
 #: laydown/engine/preflight.py
 msgid "pages {numbers}"
-msgstr ""
+msgstr "{numbers}페이지"
 
 #: laydown/ui/dialogs.py
 msgid "Password needed"
-msgstr ""
+msgstr "암호 필요"
 
 #. mark 'Colour Bar': the name of a setting
 msgid "Patch size"
-msgstr ""
+msgstr "조각 크기"
 
 #: laydown/ui/unlimited.py
 msgid "Pay once. No subscription."
-msgstr ""
+msgstr "한 번만 결제합니다. 구독이 아닙니다."
 
 #: laydown/ui/main_window.py
 #: laydown/ui/panel.py
 msgid "PDF files"
-msgstr ""
+msgstr "PDF 파일"
 
 #: laydown/ui/main_window.py
 msgid "PDFs and images"
-msgstr ""
+msgstr "PDF와 그림"
 
 #. Layout > Booklet, Binding: one of the choices
 msgid "Perfect Bound"
-msgstr ""
+msgstr "무선 제본"
 
 #. a ready-made job in the Presets menu
 msgid "Perfect-bound book on SRA3"
-msgstr ""
+msgstr "SRA3 무선 제본 책"
 
 #. a kind of printer's mark
 msgid "Perforation Marks"
-msgstr ""
+msgstr "절취선 표시"
 
 #: laydown/ui/tour.py
 msgid "Point at any label in the settings to read what it does. You can start this tour again from the Help menu."
-msgstr ""
+msgstr "설정 이름 위에 마우스를 올리면 설명이 나옵니다. \"도움말\" 메뉴에서 둘러보기를 다시 시작할 수 있습니다."
 
 #: laydown/ui/main_window.py
 msgid "Points"
-msgstr ""
+msgstr "포인트"
 
 #. Sheet > Press Sheet, Orientation: one of the choices
 msgid "Portrait"
-msgstr ""
+msgstr "세로"
 
 #: laydown/ui/dialogs.py
 #: laydown/ui/help.py
 msgid "Preflight"
-msgstr ""
+msgstr "점검"
 
 #: laydown/engine/preflight.py
 msgid "Preflight could not inspect this PDF: {problem}"
-msgstr ""
+msgstr "이 PDF를 점검할 수 없습니다: {problem}"
 
 #: laydown/ui/main_window.py
 msgid "Preflight could not run: {problem}"
-msgstr ""
+msgstr "점검을 실행할 수 없습니다: {problem}"
 
 #. Sheet: a heading
 msgid "Press Sheet"
-msgstr ""
+msgstr "인쇄 용지"
 
 #: laydown/ui/main_window.py
 msgid "Print"
-msgstr ""
+msgstr "인쇄"
 
 #. Layout > Second Side: the name of a setting
 msgid "Print both sides"
-msgstr ""
+msgstr "양면 인쇄"
 
 #. tour, 'The paper': shown once it is done
 msgid "Print shops often use SRA3. It is a little larger than A3, so there is room around the pages for cutting."
-msgstr ""
+msgstr "인쇄소에서는 SRA3를 자주 씁니다. A3보다 조금 커서 페이지 둘레에 자를 여유가 있습니다."
 
 #: laydown/ui/main_window.py
 msgid "Print the backs"
-msgstr ""
+msgstr "뒷면 인쇄"
 
 #: laydown/ui/main_window.py
 msgid "Print the fronts"
-msgstr ""
+msgstr "앞면 인쇄"
 
 #: laydown/ui/main_window.py
 msgid "Print the fronts first. Then put the sheets back into the printer, with the empty side to be printed next, choose Print again and print the backs. Try it with one sheet first."
-msgstr ""
+msgstr "먼저 앞면을 인쇄하세요. 그런 다음 빈 면에 인쇄되도록 용지를 프린터에 다시 넣고 \"인쇄\"를 다시 골라 뒷면을 인쇄하세요. 먼저 한 장으로 해 보세요."
 
 #: laydown/ui/help.py
 #: laydown/ui/main_window.py
 msgid "Print the sheets"
-msgstr ""
+msgstr "용지 인쇄"
 
 #: laydown/engine/preflight.py
 msgid "Printable annotations and filled form fields are flattened into the page content; screen-only ones are left out."
-msgstr ""
+msgstr "인쇄할 수 있는 주석과 입력된 양식은 페이지에 합쳐지고, 화면 전용은 빠집니다."
 
 #. mark 'Text Label', Text: explanation
 msgid "Printed at the bottom left. The sheet number is always added."
-msgstr ""
+msgstr "왼쪽 아래에 인쇄됩니다. 용지 번호는 항상 붙습니다."
 
 #: laydown/ui/help.py
 #. Marks: a heading
 msgid "Printer Marks"
-msgstr ""
+msgstr "인쇄용 표시"
 
 #: laydown/ui/help.py
 msgid "Printing on both sides"
-msgstr ""
+msgstr "양면에 인쇄하기"
 
 #: laydown/ui/main_window.py
 msgid "Printing was cancelled."
-msgstr ""
+msgstr "인쇄를 취소했습니다."
 
 #: laydown/ui/main_window.py
 msgid "Printing…"
-msgstr ""
+msgstr "인쇄 중…"
 
 #: laydown/ui/components.py
 msgid "Put this section back to its defaults"
-msgstr ""
+msgstr "이 부분을 처음 값으로 되돌리기"
 
 #: laydown/ui/dialogs.py
 msgid "Puts PDF pages on printing sheets"
-msgstr ""
+msgstr "PDF 페이지를 인쇄 용지에 배치합니다"
 
 #: laydown/ui/main_window.py
 msgid "Re&load"
-msgstr ""
+msgstr "다시 불러오기(&L)"
 
 #: laydown/ui/help.py
 msgid "Read the file again"
-msgstr ""
+msgstr "파일 다시 읽기"
 
 #: laydown/ui/preview_panel.py
 msgid "Reading the file…"
-msgstr ""
+msgstr "파일 읽는 중…"
 
 #: laydown/ui/help.py
 #. tour: heading of a step
 msgid "Ready-made jobs"
-msgstr ""
+msgstr "준비된 작업"
 
 #: laydown/ui/welcome.py
 msgid "Recent"
-msgstr ""
+msgstr "최근 파일"
 
 #: laydown/engine/preflight.py
 msgid "Reduce the margins or gutters, or use a larger sheet."
-msgstr ""
+msgstr "여백이나 간격을 줄이거나 더 큰 용지를 쓰세요."
 
 #. a kind of printer's mark
 msgid "Registration Marks"
-msgstr ""
+msgstr "맞춤 표시"
 
 #: laydown/ui/files_panel.py
 #: laydown/ui/item_list.py
 msgid "Remove {name}"
-msgstr ""
+msgstr "{name} 제거"
 
 #: laydown/ui/unlimited.py
 msgid "Renews every month until you cancel it in your Microsoft account."
-msgstr ""
+msgstr "Microsoft 계정에서 취소할 때까지 매달 갱신됩니다."
 
 #. a change made to the pages before they are laid out
 msgid "Reorder"
-msgstr ""
+msgstr "순서 바꾸기"
 
 #. a change made to the pages before they are laid out
 msgid "Repeat pages"
-msgstr ""
+msgstr "페이지 반복"
 
 #: laydown/ui/main_window.py
 msgid "Replace the preset?"
-msgstr ""
+msgstr "프리셋을 바꿀까요?"
 
 #: laydown/ui/components.py
 msgid "Reset"
-msgstr ""
+msgstr "초기화"
 
 #: laydown/ui/main_window.py
 msgid "Reset &All Settings"
-msgstr ""
+msgstr "모든 설정 초기화(&A)"
 
 #. a change made to the pages before they are laid out
 msgid "Resize to one size"
-msgstr ""
+msgstr "같은 크기로 맞춤"
 
 #. page step 'Reorder', Order: grey hint in the empty field
 msgid "reverse, or 4, 3, 2, 1"
-msgstr ""
+msgstr "reverse 또는 4, 3, 2, 1"
 
 #: laydown/engine/preflight.py
 msgid "RGB images on {pages}"
-msgstr ""
+msgstr "{pages}에 RGB 그림"
 
 #. Sheet > Margins: the name of a setting
 msgid "Right"
-msgstr ""
+msgstr "오른쪽"
 
 #. Layout > Booklet: the name of a setting
 msgid "Right-to-left binding"
-msgstr ""
+msgstr "오른쪽 제본"
 
 #. a change made to the pages before they are laid out
 msgid "Rotate"
-msgstr ""
+msgstr "회전"
 
 #. Layout > Arrangement, Turn pages to fit: explanation
 msgid "Rotate a page a quarter turn when that fills its cell better — landscape artwork on a portrait sheet."
-msgstr ""
+msgstr "90도 돌리면 칸이 더 잘 채워질 때 페이지를 돌립니다. 세로 용지에 가로 그림을 놓는 경우입니다."
 
 #. Layout > Arrangement: the name of a setting
 msgid "Rows"
-msgstr ""
+msgstr "행"
 
 #. Layout > Booklet, Binding: one of the choices
 msgid "Saddle Stitch"
-msgstr ""
+msgstr "중철 제본"
 
 #. Layout > Booklet, Binding: explanation
 msgid "Saddle stitch nests every sheet into one signature and staples the fold. Perfect binding folds fixed-size signatures separately and glues them, which changes the page order."
-msgstr ""
+msgstr "\"중철 제본\"은 모든 용지를 한 묶음으로 겹쳐 접는 선을 스테이플로 찍습니다. \"무선 제본\"은 정해진 장수의 묶음을 따로 접어 풀로 붙이므로 페이지 순서가 달라집니다."
 
 #: laydown/ui/main_window.py
 msgid "Same as the system"
-msgstr ""
+msgstr "시스템과 같게"
 
 #: laydown/ui/main_window.py
 msgid "Save the preset to a file"
-msgstr ""
+msgstr "프리셋을 파일로 저장"
 
 #: laydown/ui/help.py
 #: laydown/ui/main_window.py
 msgid "Save these settings"
-msgstr ""
+msgstr "이 설정 저장"
 
 #: laydown/ui/main_window.py
 msgid "Save to a File…"
-msgstr ""
+msgstr "파일로 저장…"
 
 #: laydown/ui/main_window.py
 msgid "Saved '{name}'. Find it in the Presets menu."
-msgstr ""
+msgstr "\"{name}\"을(를) 저장했습니다. \"프리셋\" 메뉴에 있습니다."
 
 #: laydown/ui/main_window.py
 msgid "Saving…"
-msgstr ""
+msgstr "저장 중…"
 
 #. a change made to the pages before they are laid out
 #. page step 'Scale': the name of a setting
 msgid "Scale"
-msgstr ""
+msgstr "크기 조절"
 
 #. what 'Resize to one size' does
 msgid "Scale every page to fit the same finished size, centred. For files that mix page sizes."
-msgstr ""
+msgstr "모든 페이지를 같은 완성 크기로 맞추고 가운데에 놓습니다. 크기가 섞인 파일에 씁니다."
 
 #: laydown/engine/preprocessors.py
 msgid "Scale factor must be greater than 0, got {given}"
-msgstr ""
+msgstr "배율은 0보다 커야 합니다(입력: {given})"
 
 #. Layout: a heading
 msgid "Second Side"
-msgstr ""
+msgstr "뒷면"
 
 #. a button or the menu of a text field
 msgid "Select All"
-msgstr ""
+msgstr "모두 선택"
 
 #: laydown/ui/main_window.py
 msgid "Sent {n} side to the printer."
 msgid_plural "Sent {n} sides to the printer."
-msgstr[0] ""
+msgstr[0] "{n}면을 프린터로 보냈습니다."
 
 #. tour, 'Bleed': what to do now
 msgid "Set Bleed to 3 mm."
-msgstr ""
+msgstr "\"도련\"을 3 mm로 하세요."
 
 #: laydown/ui/main_window.py
 msgid "Settings of the Last PDF Made"
-msgstr ""
+msgstr "마지막으로 만든 PDF의 설정"
 
 #. a tab of the settings (very short)
 #. a part of the tour
 msgid "Sheet"
-msgstr ""
+msgstr "용지"
 
 #. Layout > Second Side: the name of a setting
 msgid "Sheet turns over"
-msgstr ""
+msgstr "용지 뒤집기"
 
 #: laydown/ui/preview_panel.py
 msgid "Sheet {number}"
-msgstr ""
+msgstr "용지 {number}"
 
 #: laydown/ui/main_window.py
 msgid "Sheet {number} of {all}"
-msgstr ""
+msgstr "용지 {number} / {all}"
 
 #. Layout > Booklet: the name of a setting
 msgid "Sheets per signature"
-msgstr ""
+msgstr "묶음당 장수"
 
 #: laydown/ui/main_window.py
 msgid "Show Cut &Lines"
-msgstr ""
+msgstr "재단선 보기(&L)"
 
 #: laydown/ui/main_window.py
 msgid "Show in folder"
-msgstr ""
+msgstr "폴더에서 보기"
 
 #: laydown/ui/tour.py
 msgid "Show me"
-msgstr ""
+msgstr "보여 주기"
 
 #: laydown/ui/help.py
 msgid "Show or hide page numbers, cut lines, page tops and the pages themselves"
-msgstr ""
+msgstr "페이지 번호, 재단선, 페이지 위쪽, 페이지 자체를 보이거나 숨기기"
 
 #: laydown/ui/main_window.py
 msgid "Show Page &Numbers"
-msgstr ""
+msgstr "페이지 번호 보기(&N)"
 
 #: laydown/ui/main_window.py
 msgid "Show Page &Tops"
-msgstr ""
+msgstr "페이지 위쪽 보기(&T)"
 
 #: laydown/ui/main_window.py
 msgid "Show Page Con&tent"
-msgstr ""
+msgstr "페이지 내용 보기(&T)"
 
 #: laydown/ui/main_window.py
 msgid "Show Saved Presets"
-msgstr ""
+msgstr "저장한 프리셋 보기"
 
 #: laydown/ui/main_window.py
 msgid "Side {number} of {all}"
-msgstr ""
+msgstr "{all}면 중 {number}면"
 
 #. explains the ready-made job 'Perfect-bound book on SRA3'
 msgid "Signatures of 16 pages, gathered and glued."
-msgstr ""
+msgstr "16페이지 묶음을 모아 풀로 붙입니다."
 
 #. Sheet > Press Sheet: the name of a setting
 #. mark 'Text Label': the name of a setting
 msgid "Size"
-msgstr ""
+msgstr "크기"
 
 #: laydown/ui/main_window.py
 msgid "Size on screen, compared with the printed sheet"
-msgstr ""
+msgstr "인쇄한 용지와 비교한 화면 크기"
 
 #: laydown/ui/tour.py
 msgid "Skip"
-msgstr ""
+msgstr "건너뛰기"
 
 #. a tab of the settings (very short)
 #. a part of the tour
 msgid "Source"
-msgstr ""
+msgstr "원본"
 
 #: laydown/engine/source.py
 msgid "Source PDF has no pages"
-msgstr ""
+msgstr "PDF에 페이지가 없습니다"
 
 #. a change made to the pages before they are laid out
 msgid "Split spreads"
-msgstr ""
+msgstr "펼침면 나누기"
 
 #. explains the ready-made job 'Booklet on SRA3, for cutting'
 msgid "Stapled A4 booklet with 3 mm bleed, crop and fold marks."
-msgstr ""
+msgstr "A4 중철 소책자. 도련 3 mm, 재단선과 접기 표시 포함."
 
 #. explains the ready-made job 'Booklet on A3'
 msgid "Stapled booklet from an office printer. Folds to A4."
-msgstr ""
+msgstr "사무용 프린터로 만드는 중철 소책자. 접으면 A4입니다."
 
 #. explains the ready-made job 'Booklet on A4'
 msgid "Stapled booklet from an office printer. Folds to A5."
-msgstr ""
+msgstr "사무용 프린터로 만드는 중철 소책자. 접으면 A5입니다."
 
 #: laydown/ui/tour.py
 msgid "Start the tour"
-msgstr ""
+msgstr "둘러보기 시작"
 
 #: laydown/ui/help.py
 #. Layout > Arrangement, the choice: one of the choices
 msgid "Step & Repeat"
-msgstr ""
+msgstr "반복 배치"
 
 #. tour, 'Cards and labels'
 msgid "Step & Repeat fills the whole sheet with copies of one page. Use it for business cards, postcards and labels."
-msgstr ""
+msgstr "\"반복 배치\"는 한 페이지로 용지 전체를 채웁니다. 명함, 엽서, 라벨에 씁니다."
 
 #. a button or the menu of a text field
 msgid "Step &down"
-msgstr ""
+msgstr "줄이기(&D)"
 
 #: laydown/ui/main_window.py
 msgctxt "in a file name"
 msgid "step and repeat"
-msgstr ""
+msgstr "반복 배치"
 
 #. Source > Page Steps: the name of a setting
 msgid "Steps"
-msgstr ""
+msgstr "단계"
 
 #: laydown/ui/unlimited.py
 msgid "Subscribe"
-msgstr ""
+msgstr "구독"
 
 #. what the mark 'Registration Marks' is for
 msgid "Targets for lining the plates up. Needs margins of 8 mm or more."
-msgstr ""
+msgstr "인쇄판을 맞추는 표적. 여백이 8 mm 이상이어야 합니다."
 
 #. mark 'Text Label': the name of a setting
 msgid "Text"
-msgstr ""
+msgstr "글자"
 
 #. a kind of printer's mark
 msgid "Text Label"
-msgstr ""
+msgstr "글자 표시"
 
 #: laydown/ui/main_window.py
 msgid "Thank you! Laydown is unlimited now."
-msgstr ""
+msgstr "감사합니다! 이제 Laydown을 한도 없이 쓸 수 있습니다."
 
 #: laydown/ui/unlimited.py
 msgid "That did not work, and nothing was charged. Try again later."
-msgstr ""
+msgstr "처리되지 않았고 요금도 청구되지 않았습니다. 나중에 다시 해 보세요."
 
 #: laydown/engine/preflight.py
 msgid "That is the right behaviour for an ordinary PDF. If it was exported for print and should carry a trim box, check the export settings."
-msgstr ""
+msgstr "일반 PDF라면 정상입니다. 인쇄용으로 내보내 재단 상자가 있어야 한다면 내보내기 설정을 확인하세요."
 
 #: laydown/engine/source.py
 msgid "That password does not open '{name}'"
-msgstr ""
+msgstr "이 암호로는 \"{name}\"을(를) 열 수 없습니다"
 
 #: laydown/ui/dialogs.py
 msgid "That password does not open {name}. Try again:"
-msgstr ""
+msgstr "이 암호로는 {name}을(를) 열 수 없습니다. 다시 입력하세요:"
 
 #: laydown/ui/tour.py
 msgid "That's all you need"
-msgstr ""
+msgstr "이제 다 알려 드렸습니다"
 
 #: laydown/engine/preflight.py
 msgid "The bleed is clamped to the artwork that exists, so the cut edge may run out of ink. 'Make missing bleed' (Source) mirrors the edge of the page outwards to fill it."
-msgstr ""
+msgstr "도련은 그림이 있는 곳까지만 생기므로 자른 가장자리에 잉크가 모자랄 수 있습니다. \"도련 만들기\"(원본)가 페이지 가장자리를 바깥으로 비춰 채웁니다."
 
 #: laydown/engine/preflight.py
 msgid "The document could not be read the way the imposition will read it, so nothing else about it could be checked."
-msgstr ""
+msgstr "배치에 필요한 방식으로 문서를 읽을 수 없어 다른 것은 점검하지 못했습니다."
 
 #: laydown/engine/preflight.py
 msgid "The facing page starts right at the fold, so bleed on the spine side is left out. A gutter gives the binder room to mill the spine."
-msgstr ""
+msgstr "옆 페이지가 접는 선에서 바로 시작하므로 책등 쪽 도련은 빠집니다. 간격을 두면 제본할 때 책등을 갈아 낼 여유가 생깁니다."
 
 #: laydown/ui/main_window.py
 msgid "The file changed on disk. Preview updated."
-msgstr ""
+msgstr "파일이 바뀌어 미리 보기를 새로 고쳤습니다."
 
 #. mark 'Crop Marks', Distance: explanation
 #. mark 'Gap Crop Marks', Distance: explanation
 msgid "The gap between the page and the mark."
-msgstr ""
+msgstr "페이지와 표시 사이의 간격입니다."
 
 #. Layout > Creep, Inner sheet: explanation
 msgid "The innermost sheet creeps most; the rest interpolate."
-msgstr ""
+msgstr "가장 안쪽 용지가 가장 많이 움직이고, 나머지는 그 사이 값을 가집니다."
 
 #: laydown/engine/preflight.py
 msgid "The mark is configured to use {path}, but there is no file there, so it is silently skipped at export time."
-msgstr ""
+msgstr "표시가 {path}을(를) 쓰도록 되어 있지만 그곳에 파일이 없어 내보낼 때 건너뜁니다."
 
 #: laydown/engine/preflight.py
 msgid "The mark points at {path}. Laydown does not open files on other computers for marks, so it is skipped at export time."
-msgstr ""
+msgstr "표시가 {path}을(를) 가리킵니다. Laydown은 다른 컴퓨터의 표시 파일을 열지 않으므로 내보낼 때 건너뜁니다."
 
 #: laydown/ui/unlimited.py
 msgid "The Microsoft Store cannot be reached. Check your internet connection and open this window again."
-msgstr ""
+msgstr "Microsoft Store에 연결할 수 없습니다. 인터넷 연결을 확인하고 이 창을 다시 여세요."
 
 #: laydown/ui/unlimited.py
 msgid "The Microsoft Store has no purchase for this account."
-msgstr ""
+msgstr "Microsoft Store에 이 계정의 구매 기록이 없습니다."
 
 #: laydown/engine/preflight.py
 msgid "The page is smaller than its cell or shaped differently. 'As many as fit' (Layout) packs pages of this size as tightly as the sheet allows."
-msgstr ""
+msgstr "페이지가 칸보다 작거나 모양이 다릅니다. \"최대한 많이\"(배치)는 이 크기의 페이지를 용지가 허용하는 만큼 촘촘히 놓습니다."
 
 #: laydown/engine/preflight.py
 msgid "The page range cannot be used: {problem}"
-msgstr ""
+msgstr "페이지 범위를 쓸 수 없습니다: {problem}"
 
 #. tour, 'How many on one sheet': shown once it is done
 msgid "The pages are packed close together. At the bottom you can see how much of the paper is used."
-msgstr ""
+msgstr "페이지가 촘촘히 놓였습니다. 용지를 얼마나 쓰는지 아래에서 볼 수 있습니다."
 
 #: laydown/engine/preflight.py
 msgid "The pages would also fit on a smaller sheet."
-msgstr ""
+msgstr "더 작은 용지에도 들어갑니다."
 
 #. tour: heading of a step
 msgid "The paper"
-msgstr ""
+msgstr "용지"
 
 #: laydown/ui/main_window.py
 msgid "The paper in the printer is smaller than the sheet. Print everything smaller, so that it fits?"
-msgstr ""
+msgstr "프린터의 용지가 배치한 용지보다 작습니다. 들어가도록 모두 줄여서 인쇄할까요?"
 
 #. tour, 'Look closer'
 msgid "The preview is exactly what gets printed. Hold Ctrl and turn the mouse wheel to zoom, and drag to move around."
-msgstr ""
+msgstr "미리 보기는 인쇄 결과와 똑같습니다. Ctrl을 누르고 휠을 돌리면 확대되고, 끌면 이동합니다."
 
 #: laydown/ui/main_window.py
 msgid "The printer did not accept the job."
-msgstr ""
+msgstr "프린터가 작업을 받지 않았습니다."
 
 #: laydown/engine/preflight.py
 msgid "The printer's system will substitute its own version, which can change letter shapes and line breaks. Export the PDF again with fonts embedded."
-msgstr ""
+msgstr "인쇄소의 시스템이 다른 글꼴로 바꾸어 글자 모양과 줄 바꿈이 달라질 수 있습니다. 글꼴을 포함해 PDF를 다시 내보내세요."
 
 #. tour, 'Lines for cutting': shown once it is done
 msgid "The small lines at the corners show where to cut. They are outside the page, so they are gone after cutting."
-msgstr ""
+msgstr "모서리의 짧은 선이 자를 곳을 알려 줍니다. 페이지 바깥에 있어 자르고 나면 없어집니다."
 
 #: laydown/engine/preflight.py
 msgid "The source carries {things} that will be flattened into the output (screen-only ones are left out)"
-msgstr ""
+msgstr "원본에 있는 {things}은(는) 결과에 합쳐집니다(화면 전용은 제외)"
 
 #: laydown/engine/preflight.py
 msgid "The source carries {things} that will not appear in the output"
-msgstr ""
+msgstr "원본에 있는 {things}은(는) 결과에 나오지 않습니다"
 
 #: laydown/engine/preflight.py
 msgid "The source mixes {count} different page sizes"
-msgstr ""
+msgstr "원본에 {count}가지 페이지 크기가 섞여 있습니다"
 
 #: laydown/engine/preflight.py
 msgid "The source PDF has no pages"
-msgstr ""
+msgstr "PDF에 페이지가 없습니다"
 
 #: laydown/engine/preflight.py
 msgid "The source PDF is password-protected and cannot be imposed"
-msgstr ""
+msgstr "PDF가 암호로 보호되어 있어 쓸 수 없습니다"
 
 #: laydown/ui/main_window.py
 msgid "There already is a preset called '{name}'. Replace it?"
-msgstr ""
+msgstr "\"{name}\" 프리셋이 이미 있습니다. 바꿀까요?"
 
 #. tour, 'Page steps'
 msgid "These change the pages before they go on the sheet: turn them, split spreads, repeat them, add blank pages or change the order. You don't need them for most jobs."
-msgstr ""
+msgstr "용지에 놓기 전에 페이지를 바꿉니다. 회전, 펼침면 나누기, 반복, 빈 페이지 추가, 순서 변경 등입니다. 대부분의 작업에는 필요 없습니다."
 
 #: laydown/engine/preflight.py
 msgid "They are too large for their cell at 100%. A larger sheet, smaller margins, or fewer pages per sheet would leave them as they are, which matters if the job has to hold its dimensions."
-msgstr ""
+msgstr "100%로는 칸에 들어가지 않습니다. 더 큰 용지, 더 작은 여백, 또는 장당 페이지 수를 줄이면 그대로 들어갑니다. 치수가 정확해야 할 때 중요합니다."
 
 #: laydown/engine/preflight.py
 msgid "They will be converted to CMYK by whoever prints the job, and bright colours can shift. Laydown passes them through unchanged."
-msgstr ""
+msgstr "인쇄하는 쪽에서 CMYK로 바꾸며 선명한 색이 달라질 수 있습니다. Laydown은 그대로 넘깁니다."
 
 #. tour, 'Make the PDF'
 msgid "This button writes a new PDF for the printer. Your own file is not changed. The button next to it prints right away. If something will go wrong in print, a line above the preview tells you first."
-msgstr ""
+msgstr "이 버튼은 인쇄용 새 PDF를 만듭니다. 내 파일은 바뀌지 않습니다. 옆 버튼은 바로 인쇄합니다. 인쇄에 문제가 생길 것 같으면 미리 보기 위의 한 줄이 먼저 알려 줍니다."
 
 #. tour, 'Make a booklet'
 msgid "This is the most important choice: how the pages go on the sheet. Right now they are in reading order, two on each sheet."
-msgstr ""
+msgstr "가장 중요한 선택입니다. 페이지를 용지에 어떻게 놓을지 정합니다. 지금은 읽는 순서로 한 장에 두 페이지씩 있습니다."
 
 #: laydown/ui/dialogs.py
 msgid "This job looks fine."
-msgstr ""
+msgstr "이 작업은 문제가 없습니다."
 
 #: laydown/ui/render_client.py
 msgid "This PDF cannot be read. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
-msgstr ""
+msgstr "이 PDF를 읽을 수 없습니다. 손상되었을 수 있습니다. PDF 뷰어에서 열어 새 PDF로 인쇄해 보세요."
 
 #: laydown/engine/preflight.py
 msgid "This PDF has no trim box, so the whole page is being imposed"
-msgstr ""
+msgstr "이 PDF에는 재단 상자가 없어 페이지 전체를 씁니다"
 
 #: laydown/ui/render_client.py
 msgid "This PDF stopped the export unexpectedly. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
-msgstr ""
+msgstr "이 PDF 때문에 내보내기가 중단되었습니다. 손상되었을 수 있습니다. PDF 뷰어에서 열어 새 PDF로 인쇄해 보세요."
 
 #: laydown/ui/main_window.py
 msgid "This printer prints on one side at a time."
-msgstr ""
+msgstr "이 프린터는 한 번에 한 면만 인쇄합니다."
 
 #: laydown/ui/render_client.py
 msgid "This sheet could not be drawn"
-msgstr ""
+msgstr "이 용지를 그릴 수 없습니다"
 
 #: laydown/ui/item_list.py
 msgid "This version cannot use it."
-msgstr ""
+msgstr "이 버전에서는 쓸 수 없습니다."
 
 #. a ready-made job in the Presets menu
 msgid "Tickets, cut and stack"
-msgstr ""
+msgstr "티켓, 잘라서 쌓기"
 
 #. what the mark 'Crop Marks' is for
 msgid "Ticks at the corners of every page, where to cut."
-msgstr ""
+msgstr "각 페이지 모서리에서 자를 곳을 알려 주는 짧은 선."
 
 #. what the mark 'Gap Crop Marks' is for
 msgid "Ticks at the sheet's edge, for cuts that run right across."
-msgstr ""
+msgstr "끝에서 끝까지 자르기 위한 용지 가장자리의 짧은 선."
 
 #: laydown/ui/unlimited.py
 msgid "Today's free PDFs are used up"
-msgstr ""
+msgstr "오늘의 무료 PDF를 모두 썼습니다"
 
 #: laydown/ui/unlimited.py
 msgid "Tomorrow you can go on for free."
-msgstr ""
+msgstr "내일 다시 무료로 쓸 수 있습니다."
 
 #. Sheet > Margins: the name of a setting
 msgid "Top"
-msgstr ""
+msgstr "위"
 
 #. page step 'Split spreads', Into: one of the choices
 msgid "Top and bottom halves"
-msgstr ""
+msgstr "위아래 절반"
 
 #. Layout > Second Side, Sheet turns over: one of the choices
 msgid "Top to bottom"
-msgstr ""
+msgstr "위에서 아래"
 
 #: laydown/ui/tour.py
 msgid "Tour of the app"
-msgstr ""
+msgstr "앱 둘러보기"
 
 #. Source > Page Box, Impose: one of the choices
 msgid "Trim Box"
-msgstr ""
+msgstr "재단 상자"
 
 #. a kind of printer's mark
 msgid "Trim Line"
-msgstr ""
+msgstr "재단선"
 
 #: laydown/ui/welcome.py
 msgid "Try the sample"
-msgstr ""
+msgstr "예제 해 보기"
 
 #. what 'Rotate' does
 msgid "Turn every page."
-msgstr ""
+msgstr "모든 페이지를 돌립니다."
 
 #. Layout > Arrangement: the name of a setting
 msgid "Turn pages to fit"
-msgstr ""
+msgstr "돌려서 맞춤"
 
 #: laydown/ui/main_window.py
 msgid "Tutorials and &Reference"
-msgstr ""
+msgstr "사용법과 참고(&R)"
 
 #: laydown/ui/dialogs.py
 msgid "Tutorials and reference"
-msgstr ""
+msgstr "사용법과 참고"
 
 #: laydown/ui/main_window.py
 msgid "Two sheets per row"
-msgstr ""
+msgstr "한 줄에 두 장"
 
 #: laydown/ui/help.py
 msgid "Undo and redo"
-msgstr ""
+msgstr "실행 취소와 다시 실행"
 
 #: laydown/ui/unlimited.py
 msgid "Unlimited"
-msgstr ""
+msgstr "무제한"
 
 #: laydown/ui/preview_panel.py
 msgid "Upside down"
-msgstr ""
+msgstr "거꾸로"
 
 #: laydown/ui/item_list.py
 msgid "Use this one, or keep it for later"
-msgstr ""
+msgstr "사용하거나 나중을 위해 남겨 두기"
 
 #: laydown/ui/tour.py
 msgid "Welcome to Laydown"
-msgstr ""
+msgstr "Laydown에 오신 것을 환영합니다"
 
 #. Source > Page Box, Make missing bleed: explanation
 msgid "Where a page has no artwork past its edge, mirror the edge outwards to make some. It stays vector. Best for backgrounds and photos; check pages with text close to the edge."
-msgstr ""
+msgstr "페이지 가장자리 밖에 그림이 없으면 가장자리를 바깥으로 비춰 만듭니다. 벡터 그대로입니다. 배경과 사진에 가장 좋습니다. 글자가 가장자리에 가까운 페이지는 확인하세요."
 
 #. Source > Page Box, Impose: explanation
 msgid "Which box of the source page is fitted to each cell. Trim is the finished page a press-ready PDF describes; it falls back to the full page when the file carries no boxes."
-msgstr ""
+msgstr "페이지의 어느 상자를 칸에 넣을지 정합니다. 재단 상자는 인쇄용 PDF의 완성된 페이지입니다. 파일에 상자가 없으면 페이지 전체를 씁니다."
 
 #: laydown/ui/help.py
 msgid "Which layout?"
-msgstr ""
+msgstr "어떤 배치?"
 
 #. Sheet > Press Sheet: the name of a setting
 #. mark 'Custom Mark (PDF)': the name of a setting
 #. page step 'Resize to one size': the name of a setting
 msgid "Width"
-msgstr ""
+msgstr "너비"
 
 #: laydown/ui/main_window.py
 msgid "Writing the PDF…"
-msgstr ""
+msgstr "PDF 쓰는 중…"
 
 #: laydown/ui/unlimited.py
 msgid "You can make {n} PDF a day for free, with every feature."
 msgid_plural "You can make {n} PDFs a day for free, with every feature."
-msgstr[0] ""
+msgstr[0] "모든 기능으로 하루에 PDF {n}개를 무료로 만들 수 있습니다."
 
 #. tour: heading of a step
 msgid "Your files"
-msgstr ""
+msgstr "내 파일"
 
 #. what the mark 'Custom Mark (PDF)' is for
 msgid "Your own artwork, printed on every sheet."
-msgstr ""
+msgstr "모든 용지에 인쇄되는 내 그림."
 
 #: laydown/ui/dialogs.py
 msgid "Your PC does all the work. Your files are not uploaded to a server, and there is no account."
-msgstr ""
+msgstr "모든 작업은 이 PC에서 합니다. 파일은 서버에 올라가지 않고 계정도 필요 없습니다."
 
 #: laydown/ui/main_window.py
 msgid "Yours"
-msgstr ""
+msgstr "내 프리셋"
 
 #: laydown/ui/main_window.py
 msgid "Zoom &In"
-msgstr ""
+msgstr "확대(&I)"
 
 #: laydown/ui/main_window.py
 msgid "Zoom &Out"
-msgstr ""
+msgstr "축소(&O)"
 
 #: laydown/ui/main_window.py
 msgid "Zoom in (Ctrl++, or Ctrl and the mouse wheel)"
-msgstr ""
+msgstr "확대(Ctrl++ 또는 Ctrl과 마우스 휠)"
 
 #: laydown/ui/help.py
 msgid "Zoom in and out"
-msgstr ""
+msgstr "확대와 축소"
 
 #: laydown/ui/main_window.py
 msgid "Zoom out"
-msgstr ""
+msgstr "축소"
 
 #: laydown/engine/preflight.py
 msgid "{bleed} mm of bleed is wider than half the gutter, so only {room} mm of it prints where pages meet"
-msgstr ""
+msgstr "도련 {bleed} mm가 간격의 절반보다 넓어 페이지 사이에서는 {room} mm만 인쇄됩니다"
 
 #: laydown/engine/preflight.py
 msgid "{count} more"
-msgstr ""
+msgstr "외 {count}개"
 
 #: laydown/engine/preflight.py
 msgid "{count} pages is an odd number, so the last back is blank"
-msgstr ""
+msgstr "{count}페이지는 홀수라서 마지막 뒷면이 비어 있습니다"
 
 #: laydown/ui/main_window.py
 msgctxt "in a file name"
 msgid "{count}-up"
-msgstr ""
+msgstr "{count}면"
 
 #: laydown/i18n.py
 msgid "{first} and {last}"
-msgstr ""
+msgstr "{first} 및 {last}"
 
 #: laydown/ui/main_window.py
 msgid "{name} and {count} more"
-msgstr ""
+msgstr "{name} 외 {count}개"
 
 #: laydown/ui/dialogs.py
 msgid "{name} is locked. Password:"
-msgstr ""
+msgstr "{name}이(가) 잠겨 있습니다. 암호:"
 
 #: laydown/ui/main_window.py
 msgid "{name}. Ctrl+Z brings the previous settings back."
-msgstr ""
+msgstr "{name}. Ctrl+Z를 누르면 이전 설정으로 돌아갑니다."
 
 #: laydown/engine/preflight.py
 msgid "{n} annotation"
 msgid_plural "{n} annotations"
-msgstr[0] ""
+msgstr[0] "주석 {n}개"
 
 #: laydown/engine/preflight.py
 msgid "{n} form field"
 msgid_plural "{n} form fields"
-msgstr[0] ""
+msgstr[0] "양식 필드 {n}개"
 
 #: laydown/ui/unlimited.py
 msgid "{n} free PDF left today"
 msgid_plural "{n} free PDFs left today"
-msgstr[0] ""
+msgstr[0] "오늘 무료 PDF {n}개 남음"
 
 #: laydown/ui/main_window.py
 msgid "{n} page per side at {size}, {percent}% of the paper used"
 msgid_plural "{n} pages per side at {size}, {percent}% of the paper used"
-msgstr[0] ""
+msgstr[0] "면당 {n}페이지({size}), 용지의 {percent}% 사용"
 
 #: laydown/engine/preflight.py
 msgid "{n} page will be padded to {total} with blanks"
 msgid_plural "{n} pages will be padded to {total} with blanks"
-msgstr[0] ""
+msgstr[0] "{n}페이지를 빈 페이지로 채워 {total}페이지로 만듭니다"
 
 #: laydown/ui/main_window.py
 msgid "{n} preflight note"
 msgid_plural "{n} preflight notes"
-msgstr[0] ""
+msgstr[0] "점검 참고 사항 {n}개"
 
 #: laydown/ui/main_window.py
 msgid "{n} sheet"
 msgid_plural "{n} sheets"
-msgstr[0] ""
+msgstr[0] "{n}장"
 
 #: laydown/ui/main_window.py
 msgid "{n} {paper} sheet"
 msgid_plural "{n} {paper} sheets"
-msgstr[0] ""
+msgstr[0] "{paper} {n}장"
 
 #: laydown/ui/main_window.py
 msgid "{percent}% size"
-msgstr ""
+msgstr "{percent}% 크기"
 
 #: laydown/ui/unlimited.py
 msgid "{price} a month"
-msgstr ""
+msgstr "월 {price}"
 
 #: laydown/ui/main_window.py
 msgid "{sheets}, both sides"
-msgstr ""
+msgstr "{sheets}, 양면"
 
 #: laydown/ui/preview_panel.py
 msgid "{size}, {percent}% of original size"
-msgstr ""
+msgstr "{size}, 원래 크기의 {percent}%"
 
 #: laydown/engine/preflight.py
 msgid "{some} of {all} pages have no trim box, so those pages are imposed whole"
-msgstr ""
+msgstr "{all}페이지 중 {some}페이지에 재단 상자가 없어 그 페이지는 전체를 씁니다"

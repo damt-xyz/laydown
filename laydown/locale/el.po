@@ -8,2023 +8,2025 @@ msgstr ""
 
 #: laydown/ui/main_window.py
 msgid "&About Laydown"
-msgstr ""
+msgstr "&Σχετικά με το Laydown"
 
 #: laydown/ui/main_window.py
 msgid "&Actual Size"
-msgstr ""
+msgstr "Π&ραγματικό μέγεθος"
 
 #: laydown/ui/main_window.py
 msgid "&Add Files…"
-msgstr ""
+msgstr "&Προσθήκη αρχείων…"
 
 #: laydown/ui/main_window.py
 msgid "&Close File"
-msgstr ""
+msgstr "&Κλείσιμο αρχείου"
 
 #. a button or the menu of a text field
 msgid "&Copy"
-msgstr ""
+msgstr "Α&ντιγραφή"
 
 #: laydown/ui/main_window.py
 msgid "&Edit"
-msgstr ""
+msgstr "&Επεξεργασία"
 
 #: laydown/ui/main_window.py
 msgid "&File"
-msgstr ""
+msgstr "&Αρχείο"
 
 #: laydown/ui/main_window.py
 msgid "&Generate PDF…"
-msgstr ""
+msgstr "&Δημιουργία PDF…"
 
 #: laydown/ui/main_window.py
 msgid "&Help"
-msgstr ""
+msgstr "&Βοήθεια"
 
 #. a button or the menu of a text field
 msgid "&No"
-msgstr ""
+msgstr "Ό&χι"
 
 #: laydown/ui/main_window.py
 msgid "&Open…"
-msgstr ""
+msgstr "Ά&νοιγμα…"
 
 #. a button or the menu of a text field
 msgid "&Paste"
-msgstr ""
+msgstr "Επι&κόλληση"
 
 #: laydown/ui/main_window.py
 msgid "&Preflight…"
-msgstr ""
+msgstr "&Προέλεγχος…"
 
 #: laydown/ui/main_window.py
 msgid "&Presets"
-msgstr ""
+msgstr "Π&ρορυθμίσεις"
 
 #: laydown/ui/main_window.py
 msgid "&Print…"
-msgstr ""
+msgstr "&Εκτύπωση…"
 
 #: laydown/ui/main_window.py
 msgid "&Quit"
-msgstr ""
+msgstr "Έ&ξοδος"
 
 #: laydown/ui/main_window.py
 #. a button or the menu of a text field
 msgid "&Redo"
-msgstr ""
+msgstr "&Επανάληψη"
 
 #: laydown/ui/main_window.py
 msgid "&Save These Settings…"
-msgstr ""
+msgstr "&Αποθήκευση αυτών των ρυθμίσεων…"
 
 #. a button or the menu of a text field
 msgid "&Step up"
-msgstr ""
+msgstr "&Αύξηση"
 
 #: laydown/ui/main_window.py
 msgid "&Tour of the App"
-msgstr ""
+msgstr "&Ξενάγηση στην εφαρμογή"
 
 #: laydown/ui/main_window.py
 #. a button or the menu of a text field
 msgid "&Undo"
-msgstr ""
+msgstr "&Αναίρεση"
 
 #: laydown/ui/main_window.py
 msgid "&Units"
-msgstr ""
+msgstr "Μονά&δες"
 
 #: laydown/ui/main_window.py
 msgid "&View"
-msgstr ""
+msgstr "&Προβολή"
 
 #. a button or the menu of a text field
 msgid "&Yes"
-msgstr ""
+msgstr "&Ναι"
 
 #: laydown/engine/preflight.py
 msgid "'Fit to cell' makes small pages larger. 'Actual size' (Layout) keeps them at 100%, which matters if the job has to hold its dimensions."
-msgstr ""
+msgstr "Το «Γέμισμα κελιού» μεγαλώνει τις μικρές σελίδες. Το «Πραγματικό» (Διάταξη) τις κρατάει στο 100%, κάτι που έχει σημασία όταν η δουλειά πρέπει να κρατήσει τις διαστάσεις της."
 
 #. what 'Reorder' does
 msgid "'reverse', or every page number in the new order."
-msgstr ""
+msgstr "'reverse', ή όλους τους αριθμούς σελίδων στη νέα σειρά."
 
 #: laydown/engine/preflight.py
 msgid "'Turn pages to fit' may also help."
-msgstr ""
+msgstr "Μπορεί να βοηθήσει και η «Αυτόματη περιστροφή»."
 
 #: laydown/engine/service.py
 msgid "'{name}' could not be written. It may be open in another program — close it there, or choose another name."
-msgstr ""
+msgstr "Δεν ήταν δυνατή η εγγραφή του «{name}». Ίσως είναι ανοιχτό σε άλλο πρόγραμμα — κλείστε το εκεί ή διαλέξτε άλλο όνομα."
 
 #: laydown/engine/source.py
 msgid "'{name}' is password-protected and cannot be imposed without its password"
-msgstr ""
+msgstr "Το «{name}» προστατεύεται με κωδικό και δεν μπορεί να γίνει μοντάζ χωρίς αυτόν"
 
 #: laydown/i18n.py
 msgctxt "list"
 msgid ", "
-msgstr ""
+msgstr ", "
 
 #. page step 'Insert blank pages', After pages: grey hint in the empty field
 msgid "1, 8  (0 = before the first)"
-msgstr ""
+msgstr "1, 8  (0 = πριν από την πρώτη)"
 
 #. what the mark 'Collating Marks' is for
 msgid "A block that steps down sheet by sheet, so a missing or misplaced one shows."
-msgstr ""
+msgstr "Ένα σημάδι που κατεβαίνει σκαλωτά από φύλλο σε φύλλο, ώστε να φαίνεται αμέσως αν λείπει κάποιο ή μπήκε λάθος."
 
 #. Layout > Booklet, Blanks in the middle: explanation
 msgid "A booklet pads out to a multiple of four. Put the blanks at the centre spread instead of the end, to keep a printed back cover. An odd blank goes just inside the back cover, so every page stays on its own side of the spread."
-msgstr ""
+msgstr "Ένα βιβλιαράκι συμπληρώνεται πάντα σε πολλαπλάσιο του τέσσερα. Βάλτε τις κενές σελίδες στο κεντρικό δισέλιδο αντί για το τέλος, για να κρατήσετε τυπωμένο οπισθόφυλλο. Αν υπάρχει μονή κενή σελίδα, μπαίνει ακριβώς μέσα από το οπισθόφυλλο, ώστε κάθε σελίδα να μείνει στη δική της πλευρά."
 
 #. what the mark 'Perforation Marks' is for
 msgid "A dotted line along the fold of a booklet."
-msgstr ""
+msgstr "Διακεκομμένη γραμμή κατά μήκος της δίπλωσης ενός βιβλιαρακίου."
 
 #: laydown/engine/preflight.py
 msgid "A folded sheet always carries four pages. Use 'Blanks in the middle' to keep a printed back cover."
-msgstr ""
+msgstr "Ένα διπλωμένο φύλλο έχει πάντα τέσσερις σελίδες. Χρησιμοποιήστε την επιλογή «Κενές στη μέση» για να κρατήσετε τυπωμένο οπισθόφυλλο."
 
 #: laydown/engine/preflight.py
 msgid "A mark PDF that is not readable as a PDF with pages is silently skipped at export time."
-msgstr ""
+msgstr "Ένα σημάδι PDF που δεν διαβάζεται ως PDF με σελίδες παραλείπεται σιωπηρά κατά την εξαγωγή."
 
 #: laydown/engine/preflight.py
 msgid "A page without a trim box falls back to its crop box, which is the right behaviour for an ordinary PDF."
-msgstr ""
+msgstr "Μια σελίδα χωρίς πλαίσιο κοπής χρησιμοποιεί το πλαίσιο περικοπής της, κάτι που είναι απολύτως φυσιολογικό για ένα απλό PDF."
 
 #. mark 'Custom Mark (PDF)', Artwork: grey hint in the empty field
 msgid "A PDF on this computer"
-msgstr ""
+msgstr "Ένα PDF σε αυτόν τον υπολογιστή"
 
 #: laydown/engine/preflight.py
 msgid "A preprocessor cannot be applied: {problem}"
-msgstr ""
+msgstr "Δεν μπορεί να εφαρμοστεί ένα βήμα σελίδων: {problem}"
 
 #. what the mark 'Trim Line' is for
 msgid "A thin grey outline around every page."
-msgstr ""
+msgstr "Μια λεπτή γκρι γραμμή γύρω από κάθε σελίδα."
 
 #: laydown/ui/dialogs.py
 msgid "About Laydown"
-msgstr ""
+msgstr "Σχετικά με το Laydown"
 
 #: laydown/engine/preflight.py
 msgid "About {percent}% of each cell is empty"
-msgstr ""
+msgstr "Περίπου το {percent}% κάθε κελιού μένει κενό"
 
 #: laydown/ui/main_window.py
 msgid "actual size"
-msgstr ""
+msgstr "πραγματικό μέγεθος"
 
 #: laydown/ui/main_window.py
 #. Layout > Arrangement, Page size: one of the choices
 msgid "Actual size"
-msgstr ""
+msgstr "Πραγματικό"
 
 #. Layout > Arrangement, Page size: explanation
 msgid "Actual size prints each page at 100%, shrinking it only when it doesn't fit the cell. Fit to cell scales to fill the cell, which enlarges pages smaller than it."
-msgstr ""
+msgstr "Το «Πραγματικό» τυπώνει κάθε σελίδα στο 100% και τη μικραίνει μόνο αν δεν χωράει στο κελί. Το «Γέμισμα κελιού» την κλιμακώνει ώστε να γεμίσει το κελί, μεγαλώνοντας τις μικρότερες σελίδες."
 
 #: laydown/ui/item_list.py
 msgid "Add a mark"
-msgstr ""
+msgstr "Προσθήκη σημαδιού"
 
 #: laydown/ui/item_list.py
 msgid "Add a step"
-msgstr ""
+msgstr "Προσθήκη βήματος"
 
+#: laydown/__main__.py
 #: laydown/ui/files_panel.py
 #: laydown/ui/main_window.py
 msgid "Add files"
-msgstr ""
+msgstr "Προσθήκη αρχείων"
 
 #: laydown/ui/help.py
 msgid "Add files after the open ones, or hold Shift while dropping"
-msgstr ""
+msgstr "Προσθέτει αρχεία μετά τα ανοιχτά, ή κρατήστε πατημένο το Shift ενώ τα σύρετε"
 
 #. page step 'Insert blank pages': the name of a setting
 msgid "After pages"
-msgstr ""
+msgstr "Μετά τις σελίδες"
 
 #: laydown/ui/main_window.py
 msgid "All files"
-msgstr ""
+msgstr "Όλα τα αρχεία"
 
 #. Layout > Page Range, Pages: grey hint in the empty field
 msgid "All pages, or 1-4, 7, 10-12"
-msgstr ""
+msgstr "Όλες οι σελίδες, ή 1-4, 7, 10-12"
 
 #: laydown/ui/help.py
 msgid "All settings"
-msgstr ""
+msgstr "Όλες οι ρυθμίσεις"
 
 #. tour, 'Ready-made jobs': shown once it is done
 msgid "All settings changed at once. Ctrl+Z brings the previous ones back."
-msgstr ""
+msgstr "Όλες οι ρυθμίσεις άλλαξαν ταυτόχρονα. Το Ctrl+Z επαναφέρει τις προηγούμενες."
 
 #. Layout: a heading
 msgid "Arrangement"
-msgstr ""
+msgstr "Μοντάζ"
 
 #. mark 'Custom Mark (PDF)': the name of a setting
 msgid "Artwork"
-msgstr ""
+msgstr "Γραφικό"
 
 #. Layout > Arrangement, Pages per sheet: one of the choices
 msgid "As many as fit"
-msgstr ""
+msgstr "Όσες χωράνε"
 
 #. explains the ready-made job 'Labels, edge to edge'
 msgid "As many as fit on SRA3 with no gaps, one cut between two labels."
-msgstr ""
+msgstr "Όσες χωράνε σε SRA3 χωρίς κενά, με μία κοπή ανάμεσα σε δύο ετικέτες."
 
 #. explains the ready-made job 'Cards and postcards, both sides'
 msgid "As many as fit on SRA3. Page 1 is the front, page 2 the back. Missing bleed is made."
-msgstr ""
+msgstr "Όσες χωράνε σε SRA3. Η σελίδα 1 είναι η μπροστινή όψη, η 2 η πίσω. Το ξάκρισμα που λείπει συμπληρώνεται."
 
 #. Layout > Arrangement, Pages per sheet: explanation
 msgid "As many as fit works the grid out from the page size and packs the pages tightly, separated by the gutters — the way to gang cards and labels."
-msgstr ""
+msgstr "Η επιλογή «Όσες χωράνε» υπολογίζει το πλέγμα από το μέγεθος της σελίδας και τις στριμώχνει όσο γίνεται, αφήνοντας μόνο τα διάκενα — ο ιδανικός τρόπος για μοντάζ σε κάρτες και ετικέτες."
 
 #: laydown/engine/preflight.py
 msgid "Asked for {bleed} mm of bleed but the tightest page only carries {available} mm"
-msgstr ""
+msgstr "Ζητήσατε {bleed} mm ξάκρισμα, αλλά η σελίδα με το λιγότερο διαθέτει μόνο {available} mm"
 
 #: laydown/ui/unlimited.py
 msgid "Asking the Microsoft Store for the prices…"
-msgstr ""
+msgstr "Ανάκτηση τιμών από το Microsoft Store…"
 
 #: laydown/ui/unlimited.py
 msgid "Asks the Microsoft Store again. Use the Microsoft account you bought Laydown with."
-msgstr ""
+msgstr "Ελέγχει ξανά το Microsoft Store. Χρησιμοποιήστε τον λογαριασμό Microsoft με τον οποίο αγοράσατε το Laydown."
 
 #: laydown/ui/tour.py
 msgid "Back"
-msgstr ""
+msgstr "Πίσω"
 
 #. which side of a printed sheet
 msgctxt "side of the sheet"
 msgid "Back"
-msgstr ""
+msgstr "Πίσω όψη"
 
 #. Layout > Gutters: the name of a setting
 msgid "Between columns"
-msgstr ""
+msgstr "Μεταξύ στηλών"
 
 #. Layout > Gutters: the name of a setting
 msgid "Between rows"
-msgstr ""
+msgstr "Μεταξύ γραμμών"
 
 #. Layout > Booklet: the name of a setting
 msgid "Binding"
-msgstr ""
+msgstr "Βιβλιοδεσία"
 
 #: laydown/engine/preprocessors.py
 msgid "Blank pages need page numbers separated by commas (e.g. '0,1,8'), got '{given}'"
-msgstr ""
+msgstr "Οι κενές σελίδες χρειάζονται αριθμούς σελίδων χωρισμένους με κόμμα (π.χ. '0,1,8'), δόθηκε «{given}»"
 
 #. Layout > Booklet: the name of a setting
 msgid "Blanks in the middle"
-msgstr ""
+msgstr "Κενές στη μέση"
 
 #: laydown/ui/help.py
 #. Source > Page Box: the name of a setting
 #. tour: heading of a step
 msgid "Bleed"
-msgstr ""
+msgstr "Ξάκρισμα"
 
 #. Source > Page Box, Impose: one of the choices
 msgid "Bleed Box"
-msgstr ""
+msgstr "Πλαίσιο ξακρίσματος"
 
 #: laydown/ui/help.py
 #. tour, 'Bleed'
 msgid "Bleed is colour that runs past the edge of the page. If a cut is a little off, there is still colour and no white line."
-msgstr ""
+msgstr "Ξάκρισμα είναι το χρώμα που βγαίνει λίγο έξω από το όριο της σελίδας. Αν η κοπή φύγει ελάχιστα, μένει χρώμα και δεν φαίνεται λευκή γραμμή."
 
 #: laydown/engine/preflight.py
 msgid "Bleed stops at the fold"
-msgstr ""
+msgstr "Το ξάκρισμα σταματά στη δίπλωση"
 
 #: laydown/ui/help.py
 #. Layout > Arrangement, the choice: one of the choices
 #. Layout: a heading
 msgid "Booklet"
-msgstr ""
+msgstr "Βιβλιαράκι"
 
 #: laydown/ui/main_window.py
 msgctxt "in a file name"
 msgid "booklet"
-msgstr ""
+msgstr "βιβλιαράκι"
 
 #. a ready-made job in the Presets menu
 msgid "Booklet on A3"
-msgstr ""
+msgstr "Βιβλιαράκι σε A3"
 
 #. a ready-made job in the Presets menu
 msgid "Booklet on A4"
-msgstr ""
+msgstr "Βιβλιαράκι σε A4"
 
 #. a ready-made job in the Presets menu
 msgid "Booklet on SRA3, for cutting"
-msgstr ""
+msgstr "Βιβλιαράκι σε SRA3, για κοπή"
 
 #: laydown/ui/help.py
 msgid "Booklets always use both sides. For other layouts, switch on 'Print both sides'. 'Sheet turns over' has to match your printer. Print one sheet and hold it up to the light. If the back is not exactly behind the front, choose the other setting."
-msgstr ""
+msgstr "Τα βιβλιαράκια τυπώνονται πάντα διπλής όψης. Για άλλες διατάξεις, ενεργοποιήστε την «Εκτύπωση διπλής όψης». Το «Γύρισμα φύλλου» πρέπει να ταιριάζει με τον εκτυπωτή σας. Τυπώστε ένα φύλλο και κρατήστε το στο φως. Αν η πίσω όψη δεν πέφτει ακριβώς πίσω από την μπροστινή, επιλέξτε την άλλη ρύθμιση."
 
 #. tour, 'Ready-made jobs'
 msgid "Booklets, cards, labels, tickets and handouts are already set up in this menu. You can save your own settings here too."
-msgstr ""
+msgstr "Βιβλιαράκια, κάρτες, ετικέτες, εισιτήρια και σημειώσεις είναι ήδη έτοιμα σε αυτό το μενού. Μπορείτε να αποθηκεύσετε εδώ και τις δικές σας ρυθμίσεις."
 
 #. Sheet > Margins: the name of a setting
 msgid "Bottom"
-msgstr ""
+msgstr "Κάτω"
 
 #: laydown/ui/unlimited.py
 msgid "Buy"
-msgstr ""
+msgstr "Αγορά"
 
 #: laydown/ui/main_window.py
 #. a button or the menu of a text field
 msgid "Cancel"
-msgstr ""
+msgstr "Ακύρωση"
 
 #: laydown/ui/main_window.py
 msgid "Cancelled. Nothing was written."
-msgstr ""
+msgstr "Ακυρώθηκε. Δεν γράφτηκε κανένα αρχείο."
 
 #: laydown/engine/preprocessors.py
 msgid "Cannot add a blank after page {number}: this document has {all} pages"
-msgstr ""
+msgstr "Δεν μπορεί να μπει κενή σελίδα μετά τη σελίδα {number}: το έγγραφο έχει {all} σελίδες"
 
 #: laydown/engine/impose.py
 #: laydown/ui/main_window.py
 msgid "Cannot overwrite the source PDF — choose a different output file"
-msgstr ""
+msgstr "Δεν μπορείτε να αντικαταστήσετε το αρχικό PDF — διαλέξτε άλλο αρχείο εξαγωγής"
 
 #. tour: heading of a step
 msgid "Cards and labels"
-msgstr ""
+msgstr "Κάρτες και ετικέτες"
 
 #. a ready-made job in the Presets menu
 msgid "Cards and postcards, both sides"
-msgstr ""
+msgstr "Κάρτες και καρτ ποστάλ, διπλής όψης"
 
 #: laydown/ui/main_window.py
 msgid "Centimetres"
-msgstr ""
+msgstr "Εκατοστά"
 
 #. tour, 'How many on one sheet'
 msgid "Choose a number, or let Laydown work out how many pages have room on the paper."
-msgstr ""
+msgstr "Διαλέξτε έναν αριθμό, ή αφήστε το Laydown να υπολογίσει πόσες σελίδες χωράνε στο χαρτί."
 
 #: laydown/ui/panel.py
 msgid "Choose artwork"
-msgstr ""
+msgstr "Επιλογή γραφικού"
 
 #. tour, 'How many on one sheet': what to do now
 msgid "Choose As many as fit."
-msgstr ""
+msgstr "Επιλέξτε «Όσες χωράνε»."
 
 #. tour, 'The paper': what to do now
 msgid "Choose SRA3."
-msgstr ""
+msgstr "Επιλέξτε SRA3."
 
 #. tour, 'The paper'
 msgid "Choose the paper you print on. The preview always shows it in the right proportions."
-msgstr ""
+msgstr "Διαλέξτε το χαρτί στο οποίο τυπώνετε. Η προεπισκόπηση το δείχνει πάντα στις σωστές αναλογίες."
 
 #: laydown/ui/panel.py
 msgid "Choose…"
-msgstr ""
+msgstr "Επιλογή…"
 
 #: laydown/ui/main_window.py
 msgid "Clear This List"
-msgstr ""
+msgstr "Εκκαθάριση λίστας"
 
 #. tour, 'Lines for cutting': what to do now
 msgid "Click Add a mark and choose Crop Marks."
-msgstr ""
+msgstr "Κάντε κλικ στο «Προσθήκη σημαδιού» και επιλέξτε «Σημάδια κοπής»."
 
 #. tour, 'Make a booklet': what to do now
 msgid "Click Booklet."
-msgstr ""
+msgstr "Κάντε κλικ στο «Βιβλιαράκι»."
 
 #. tour, 'Cards and labels': what to do now
 msgid "Click Step & Repeat."
-msgstr ""
+msgstr "Κάντε κλικ στην «Επανάληψη»."
 
 #. page step 'Rotate': the name of a setting
 msgid "Clockwise"
-msgstr ""
+msgstr "Δεξιόστροφα"
 
 #. a button or the menu of a text field
 msgid "Close"
-msgstr ""
+msgstr "Κλείσιμο"
 
 #: laydown/ui/help.py
 msgid "Close the file"
-msgstr ""
+msgstr "Κλείσιμο αρχείου"
 
 #. a kind of printer's mark
 msgid "Collating Marks"
-msgstr ""
+msgstr "Σημάδια σύνθεσης"
 
 #. a kind of printer's mark
 msgid "Colour Bar"
-msgstr ""
+msgstr "Μπάρα χρωμάτων"
 
 #. Layout > Arrangement: the name of a setting
 msgid "Columns"
-msgstr ""
+msgstr "Στήλες"
 
 #. Layout > Arrangement, Pages per sheet: one of the choices
 msgid "Columns and rows…"
-msgstr ""
+msgstr "Στήλες, γραμμές…"
 
 #. Layout > Creep: the name of a setting
 msgid "Compensate"
-msgstr ""
+msgstr "Αντιστάθμιση"
 
 #: laydown/engine/preprocessors.py
 msgid "Copies must be at least 1, got {given}"
-msgstr ""
+msgstr "Τα αντίτυπα πρέπει να είναι τουλάχιστον 1, δόθηκε {given}"
 
 #. page step 'Repeat pages': the name of a setting
 msgid "Copies of each page"
-msgstr ""
+msgstr "Αντίτυπα κάθε σελίδας"
 
 #. a button or the menu of a text field
 msgid "Copy &Link Location"
-msgstr ""
+msgstr "Αντιγραφή &συνδέσμου"
 
 #: laydown/ui/main_window.py
 msgid "Could not load the last settings"
-msgstr ""
+msgstr "Δεν φορτώθηκαν οι τελευταίες ρυθμίσεις"
 
 #: laydown/ui/main_window.py
 msgid "Could not load the preset"
-msgstr ""
+msgstr "Δεν φορτώθηκε η προρύθμιση"
 
 #: laydown/ui/main_window.py
 msgid "Could not make the sample"
-msgstr ""
+msgstr "Δεν δημιουργήθηκε το δείγμα"
 
 #: laydown/ui/main_window.py
 msgid "Could not save the preset"
-msgstr ""
+msgstr "Δεν αποθηκεύτηκε η προρύθμιση"
 
 #. Layout: a heading
 msgid "Creep"
-msgstr ""
+msgstr "Ολίσθηση"
 
 #. Source > Page Box, Impose: one of the choices
 msgid "Crop Box"
-msgstr ""
+msgstr "Πλαίσιο περικοπής"
 
 #. a kind of printer's mark
 msgid "Crop Marks"
-msgstr ""
+msgstr "Σημάδια κοπής"
 
 #. a button or the menu of a text field
 msgid "Cu&t"
-msgstr ""
+msgstr "Α&ποκοπή"
 
 #. Sheet > Press Sheet, Size: one of the choices
 msgid "Custom"
-msgstr ""
+msgstr "Προσαρμοσμένο"
 
 #. a kind of printer's mark
 msgid "Custom Mark (PDF)"
-msgstr ""
+msgstr "Σημάδι από PDF"
 
 #: laydown/engine/preflight.py
 msgid "Custom mark PDF '{name}' cannot be opened, so the mark will not be drawn"
-msgstr ""
+msgstr "Το σημάδι PDF «{name}» δεν ανοίγει, οπότε δεν θα τυπωθεί"
 
 #: laydown/engine/preflight.py
 msgid "Custom mark PDF '{name}' does not exist, so the mark will not be drawn"
-msgstr ""
+msgstr "Το σημάδι PDF «{name}» δεν υπάρχει, οπότε δεν θα τυπωθεί"
 
 #: laydown/engine/preflight.py
 msgid "Custom mark PDF is on a network location, so it is not used — copy it to this computer"
-msgstr ""
+msgstr "Το σημάδι PDF βρίσκεται στο δίκτυο, οπότε δεν χρησιμοποιείται — αντιγράψτε το σε αυτόν τον υπολογιστή"
 
 #: laydown/ui/help.py
 #. Layout > Arrangement, the choice: one of the choices
 msgid "Cut & Stack"
-msgstr ""
+msgstr "Κοπή και στοίβα"
 
 #: laydown/ui/main_window.py
 msgctxt "in a file name"
 msgid "cut and stack"
-msgstr ""
+msgstr "κοπή και στοίβα"
 
 #. what 'Split spreads' does
 msgid "Cut each page down the middle into two. For PDFs exported or scanned as spreads."
-msgstr ""
+msgstr "Κόβει κάθε σελίδα στη μέση σε δύο. Για PDF που έχουν εξαχθεί ή σαρωθεί ως δισέλιδα."
 
 #. what the mark 'Folding Marks' is for
 msgid "Dashes at the fold of a booklet."
-msgstr ""
+msgstr "Παύλες στη δίπλωση ενός βιβλιαρακίου."
 
 #. a button or the menu of a text field
 msgid "Delete"
-msgstr ""
+msgstr "Διαγραφή"
 
 #: laydown/ui/main_window.py
 msgid "Details"
-msgstr ""
+msgstr "Λεπτομέρειες"
 
 #: laydown/engine/impose.py
 msgid "Directory does not exist: {folder}"
-msgstr ""
+msgstr "Ο φάκελος δεν υπάρχει: {folder}"
 
 #: laydown/ui/dialogs.py
 msgid "Dismiss"
-msgstr ""
+msgstr "Κλείσιμο"
 
 #. mark 'Crop Marks': the name of a setting
 #. mark 'Gap Crop Marks': the name of a setting
 msgid "Distance"
-msgstr ""
+msgstr "Απόσταση"
 
 #: laydown/ui/item_list.py
 msgid "Do this earlier"
-msgstr ""
+msgstr "Μετακίνηση πιο πριν"
 
 #: laydown/ui/item_list.py
 msgid "Do this later"
-msgstr ""
+msgstr "Μετακίνηση πιο μετά"
 
 #. tour, 'Look closer': what to do now
 msgid "Double-click a page."
-msgstr ""
+msgstr "Κάντε διπλό κλικ σε μια σελίδα."
 
 #. tour, 'Look closer': shown once it is done
 msgid "Double-click again to see the whole sheet."
-msgstr ""
+msgstr "Κάντε ξανά διπλό κλικ για να δείτε όλο το φύλλο."
 
 #: laydown/engine/preflight.py
 msgid "Double-sided pages come in pairs: page 1 with page 2 behind it, and so on."
-msgstr ""
+msgstr "Οι σελίδες διπλής όψης πάνε ζευγάρια: η σελίδα 1 με τη σελίδα 2 από πίσω της και ούτω καθεξής."
 
 #: laydown/ui/welcome.py
 msgid "Drop it anywhere in this window, or choose it below. Several files and images work too."
-msgstr ""
+msgstr "Σύρετέ το οπουδήποτε σε αυτό το παράθυρο, ή επιλέξτε το παρακάτω. Δέχεται επίσης πολλά αρχεία και εικόνες."
 
 #: laydown/ui/main_window.py
 msgid "Drop to open. Hold Shift to add to the open file."
-msgstr ""
+msgstr "Αφήστε το εδώ για άνοιγμα. Κρατήστε το Shift για να το προσθέσετε στο ανοιχτό αρχείο."
 
 #: laydown/engine/preflight.py
 msgid "Each page is fitted to its cell individually, so they will not line up."
-msgstr ""
+msgstr "Κάθε σελίδα προσαρμόζεται ξεχωριστά στο κελί της, οπότε δεν θα ευθυγραμμιστούν."
 
 #. what 'Insert blank pages' does
 msgid "Empty pages after the page numbers you list."
-msgstr ""
+msgstr "Κενές σελίδες μετά από τους αριθμούς σελίδων που θα δώσετε."
 
 #: laydown/ui/tour.py
 msgid "End the tour"
-msgstr ""
+msgstr "Τέλος ξενάγησης"
 
 #: laydown/engine/preflight.py
 msgid "Every layout needs at least one page."
-msgstr ""
+msgstr "Κάθε διάταξη χρειάζεται τουλάχιστον μία σελίδα."
 
 #. what 'Repeat pages' does
 msgid "Every page several times in a row: 1, 1, 2, 2."
-msgstr ""
+msgstr "Κάθε σελίδα πολλές φορές στη σειρά: 1, 1, 2, 2."
 
 #. tour, 'Cards and labels': shown once it is done
 msgid "Every sheet now carries one page, many times."
-msgstr ""
+msgstr "Τώρα κάθε φύλλο έχει την ίδια σελίδα, πολλές φορές."
 
 #. Source > Page Box, Bleed: explanation
 msgid "Extra artwork pulled beyond the box and allowed to spill outside the cell, so a slightly off cut still lands on ink."
-msgstr ""
+msgstr "Επιπλέον γραφικό που βγαίνει έξω από το πλαίσιο και το κελί, ώστε αν η κοπή φύγει λίγο να πέφτει πάλι πάνω σε χρώμα."
 
 #. mark 'Text Label', Text: grey hint in the empty field
 msgid "File name and layout"
-msgstr ""
+msgstr "Όνομα αρχείου και διάταξη"
 
 #. what the mark 'Text Label' is for
 msgid "File name and sheet number. Needs a bottom margin of 6 mm or more."
-msgstr ""
+msgstr "Όνομα αρχείου και αριθμός φύλλου. Χρειάζεται κάτω περιθώριο από 6 mm και πάνω."
 
 #: laydown/engine/source.py
 #: laydown/ui/main_window.py
 msgid "File not found: {path}"
-msgstr ""
+msgstr "Το αρχείο δεν βρέθηκε: {path}"
 
+#: laydown/__main__.py
 #: laydown/ui/files_panel.py
 msgid "Files"
-msgstr ""
+msgstr "Αρχεία"
 
 #: laydown/ui/tour.py
 #. a part of the tour
 msgid "Finish"
-msgstr ""
+msgstr "Τέλος"
 
 #: laydown/ui/main_window.py
 msgid "Fit &Width"
-msgstr ""
+msgstr "Προσαρμογή στο &πλάτος"
 
 #: laydown/ui/main_window.py
 msgid "Fit the whole sheet"
-msgstr ""
+msgstr "Ολόκληρο το φύλλο"
 
 #: laydown/ui/main_window.py
 msgid "Fit the width"
-msgstr ""
+msgstr "Προσαρμογή στο πλάτος"
 
 #. Layout > Arrangement, Page size: one of the choices
 msgid "Fit to cell"
-msgstr ""
+msgstr "Γέμισμα κελιού"
 
 #: laydown/ui/main_window.py
 msgid "Fit Whole &Sheet"
-msgstr ""
+msgstr "Ολόκληρο &φύλλο"
 
 #. a kind of printer's mark
 msgid "Folding Marks"
-msgstr ""
+msgstr "Σημάδια διπλώματος"
 
 #: laydown/engine/preflight.py
 msgid "Fonts are not embedded ({fonts}) on {pages}"
-msgstr ""
+msgstr "Μη ενσωματωμένες γραμματοσειρές ({fonts}) — {pages}"
 
 #: laydown/ui/help.py
 msgid "For books and brochures that are folded and stapled or glued."
-msgstr ""
+msgstr "Για βιβλία και έντυπα που διπλώνονται και δένονται με καρφίτσα ή κόλλα."
 
 #: laydown/ui/help.py
 msgid "For business cards, postcards and labels."
-msgstr ""
+msgstr "Για επαγγελματικές κάρτες, καρτ ποστάλ και ετικέτες."
 
 #: laydown/ui/help.py
 msgid "For handouts with several pages on each sheet."
-msgstr ""
+msgstr "Για σημειώσεις και έντυπα με πολλές σελίδες σε κάθε φύλλο."
 
 #. explains the ready-made job 'Handout, 4 slides per page'
 msgid "For presentations and notes, on A4."
-msgstr ""
+msgstr "Για παρουσιάσεις και σημειώσεις, σε A4."
 
 #: laydown/ui/help.py
 msgid "For tickets, pads and numbered forms."
-msgstr ""
+msgstr "Για εισιτήρια, μπλοκ και αριθμημένα έντυπα."
 
 #: laydown/ui/main_window.py
 msgid "Four sheets per row"
-msgstr ""
+msgstr "Τέσσερα φύλλα ανά σειρά"
 
 #. mark 'Custom Mark (PDF)': the name of a setting
 msgid "From the left"
-msgstr ""
+msgstr "Από αριστερά"
 
 #. mark 'Custom Mark (PDF)': the name of a setting
 msgid "From the top"
-msgstr ""
+msgstr "Από πάνω"
 
 #. which side of a printed sheet
 msgctxt "side of the sheet"
 msgid "Front"
-msgstr ""
+msgstr "Μπροστινή όψη"
 
 #. a kind of printer's mark
 msgid "Gap Crop Marks"
-msgstr ""
+msgstr "Σημάδια κοπής άκρων"
 
 #: laydown/ui/help.py
 #: laydown/ui/main_window.py
 msgid "Generate PDF"
-msgstr ""
+msgstr "Δημιουργία PDF"
 
 #. Layout: a heading
 msgid "Gutters"
-msgstr ""
+msgstr "Κενά"
 
 #. a ready-made job in the Presets menu
 msgid "Handout, 4 slides per page"
-msgstr ""
+msgstr "Σημειώσεις, 4 διαφάνειες ανά σελίδα"
 
 #. Sheet > Press Sheet: the name of a setting
 #. page step 'Resize to one size': the name of a setting
 msgid "Height"
-msgstr ""
+msgstr "Ύψος"
 
 #. tour: heading of a step
 msgid "How many on one sheet"
-msgstr ""
+msgstr "Πόσες σε ένα φύλλο"
 
 #. Layout > Second Side, Sheet turns over: explanation
 msgid "How your press or printer turns the sheet for its second side. Left to right is a page turn; top to bottom rolls it over. In a printer dialog, a landscape sheet that turns left to right is 'flip on short edge'. The finished piece is the same either way."
-msgstr ""
+msgstr "Πώς γυρίζει το φύλλο το πιεστήριο ή ο εκτυπωτής για τη δεύτερη όψη. «Αριστερά-δεξιά» είναι σαν να γυρίζετε σελίδα· «Πάνω-κάτω» το αναποδογυρίζει. Στο παράθυρο του εκτυπωτή, ένα οριζόντιο φύλλο που γυρίζει αριστερά-δεξιά είναι «αναστροφή στη μικρή πλευρά». Το τελικό αποτέλεσμα είναι ίδιο."
 
 #: laydown/ui/unlimited.py
 msgid "I have already paid"
-msgstr ""
+msgstr "Έχω ήδη πληρώσει"
 
 #: laydown/ui/help.py
 msgid "If your file has none, 'Make missing bleed' mirrors the edge of the page outwards."
-msgstr ""
+msgstr "Αν το αρχείο σας δεν έχει, το «Συμπλήρωση ξακρίσματος» καθρεφτίζει την άκρη της σελίδας προς τα έξω."
 
 #: laydown/engine/preflight.py
 msgid "Images print soft below about {dpi} dpi; 300 is the usual target. Ask for the original pictures, or place them smaller."
-msgstr ""
+msgstr "Οι εικόνες τυπώνονται θολές κάτω από περίπου {dpi} dpi· συνήθως ζητούνται 300. Ζητήστε τις αρχικές εικόνες ή τοποθετήστε τις μικρότερες."
 
 #. Source > Page Box: the name of a setting
 msgid "Impose"
-msgstr ""
+msgstr "Χρήση πλαισίου"
 
 #: laydown/engine/preflight.py
 msgid "Imposition reads the same page range, so the export will fail the same way."
-msgstr ""
+msgstr "Το μοντάζ διαβάζει το ίδιο εύρος σελίδων, οπότε η εξαγωγή θα αποτύχει με τον ίδιο τρόπο."
 
 #: laydown/engine/preflight.py
 msgid "Imposition runs the same steps on the same pages, so the export will fail the same way."
-msgstr ""
+msgstr "Το μοντάζ εκτελεί τα ίδια βήματα στις ίδιες σελίδες, οπότε η εξαγωγή θα αποτύχει με τον ίδιο τρόπο."
 
 #: laydown/ui/main_window.py
 msgid "Inches"
-msgstr ""
+msgstr "Ίντσες"
 
 #. what the mark 'Colour Bar' is for
 msgid "Ink patches for checking density. Needs a top margin 2 mm larger than a patch."
-msgstr ""
+msgstr "Τετράγωνα μελανιού για έλεγχο πυκνότητας. Το πάνω περιθώριο πρέπει να είναι 2 mm μεγαλύτερο από ένα τετράγωνο."
 
 #. Layout > Creep: the name of a setting
 msgid "Inner sheet"
-msgstr ""
+msgstr "Εσωτερικό φύλλο"
 
 #. a change made to the pages before they are laid out
 msgid "Insert blank pages"
-msgstr ""
+msgstr "Εισαγωγή κενών σελίδων"
 
 #. page step 'Split spreads': the name of a setting
 msgid "Into"
-msgstr ""
+msgstr "Σε"
 
 #: laydown/engine/utils.py
 msgid "Invalid page number: '{given}'"
-msgstr ""
+msgstr "Μη έγκυρος αριθμός σελίδας: «{given}»"
 
 #: laydown/engine/utils.py
 msgid "Invalid page numbers in range: '{given}'"
-msgstr ""
+msgstr "Μη έγκυροι αριθμοί σελίδων στο εύρος: «{given}»"
 
 #: laydown/engine/utils.py
 msgid "Invalid range: '{given}'"
-msgstr ""
+msgstr "Μη έγκυρο εύρος: «{given}»"
 
 #: laydown/ui/tour.py
 msgid "Keep the sample"
-msgstr ""
+msgstr "Να μείνει το δείγμα"
 
 #: laydown/ui/help.py
 msgid "Keyboard"
-msgstr ""
+msgstr "Πληκτρολόγιο"
 
 #. a ready-made job in the Presets menu
 msgid "Labels, edge to edge"
-msgstr ""
+msgstr "Ετικέτες, η μία δίπλα στην άλλη"
 
 #. Sheet > Press Sheet, Orientation: one of the choices
 msgid "Landscape"
-msgstr ""
+msgstr "Οριζόντιος"
 
 #: laydown/ui/main_window.py
 #: laydown/ui/tour.py
 msgid "Language"
-msgstr ""
+msgstr "Γλώσσα"
 
 #: laydown/ui/main_window.py
 msgid "Last job"
-msgstr ""
+msgstr "Τελευταία δουλειά"
 
 #: laydown/ui/main_window.py
 msgid "Laydown &Unlimited…"
-msgstr ""
+msgstr "Laydown &Unlimited…"
 
 #: laydown/ui/dialogs.py
 msgid "Laydown is open source: anyone can read its code. License: {license}"
-msgstr ""
+msgstr "Το Laydown είναι ανοιχτού κώδικα: ο καθένας μπορεί να διαβάσει τον κώδικά του. Άδεια: {license}"
 
 #: laydown/ui/main_window.py
 msgid "Laydown preset"
-msgstr ""
+msgstr "Προρύθμιση Laydown"
 
 #: laydown/ui/tour.py
 msgid "Laydown puts the pages of a PDF on printing sheets: booklets, cards, labels and handouts. Try it with a small sample. It takes about two minutes."
-msgstr ""
+msgstr "Το Laydown τοποθετεί τις σελίδες ενός PDF σε φύλλα εκτύπωσης: βιβλιαράκια, κάρτες, ετικέτες και σημειώσεις. Δοκιμάστε το με ένα μικρό δείγμα. Διαρκεί περίπου δύο λεπτά."
 
 #: laydown/ui/unlimited.py
 msgid "Laydown Unlimited"
-msgstr ""
+msgstr "Laydown Unlimited"
 
 #: laydown/ui/unlimited.py
 msgid "Laydown Unlimited has no daily limit."
-msgstr ""
+msgstr "Το Laydown Unlimited δεν έχει ημερήσιο όριο."
 
 #. a tab of the settings (very short)
 #. a part of the tour
 msgid "Layout"
-msgstr ""
+msgstr "Διάταξη"
 
 #. Sheet > Margins: the name of a setting
 msgid "Left"
-msgstr ""
+msgstr "Αριστερά"
 
 #. page step 'Split spreads', Into: one of the choices
 msgid "Left and right halves"
-msgstr ""
+msgstr "Αριστερό και δεξί μισό"
 
 #. Layout > Second Side, Sheet turns over: one of the choices
 msgid "Left to right"
-msgstr ""
+msgstr "Αριστερά-δεξιά"
 
 #. mark 'Crop Marks': the name of a setting
 #. mark 'Folding Marks': the name of a setting
 msgid "Length"
-msgstr ""
+msgstr "Μήκος"
 
 #: laydown/ui/unlimited.py
 msgid "Lifetime"
-msgstr ""
+msgstr "Για πάντα"
 
 #. mark 'Crop Marks': the name of a setting
 #. mark 'Gap Crop Marks': the name of a setting
 msgid "Line weight"
-msgstr ""
+msgstr "Πάχος γραμμής"
 
 #. tour: heading of a step
 msgid "Lines for cutting"
-msgstr ""
+msgstr "Γραμμές για την κοπή"
 
 #. tour, 'Bleed': shown once it is done
 msgid "Look at the pink line in the preview: that is the cut. The colour now runs 3 mm past it. The pink line is not printed."
-msgstr ""
+msgstr "Δείτε τη ροζ γραμμή στην προεπισκόπηση: εκεί γίνεται η κοπή. Το χρώμα τώρα την ξεπερνά κατά 3 mm. Η ροζ γραμμή δεν τυπώνεται."
 
 #. tour: heading of a step
 msgid "Look closer"
-msgstr ""
+msgstr "Δείτε από κοντά"
 
 #: laydown/engine/preflight.py
 msgid "Low-resolution images on {pages}: down to {dpi} dpi"
-msgstr ""
+msgstr "Εικόνες χαμηλής ανάλυσης: {pages}, έως {dpi} dpi"
 
 #: laydown/ui/main_window.py
 msgid "Made {name}, {n} page."
 msgid_plural "Made {name}, {n} pages."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Δημιουργήθηκε το {name}, {n} σελίδα."
+msgstr[1] "Δημιουργήθηκε το {name}, {n} σελίδες."
 
 #. tour: heading of a step
 msgid "Make a booklet"
-msgstr ""
+msgstr "Φτιάξτε ένα βιβλιαράκι"
 
 #. Source > Page Box: the name of a setting
 msgid "Make missing bleed"
-msgstr ""
+msgstr "Συμπλήρωση ξακρίσματος"
 
 #. what 'Scale' does
 msgid "Make pages and everything on them larger or smaller."
-msgstr ""
+msgstr "Μεγαλώνει ή μικραίνει τις σελίδες και ό,τι έχουν μέσα."
 
 #. tour: heading of a step
 msgid "Make the PDF"
-msgstr ""
+msgstr "Φτιάξτε το PDF"
 
 #: laydown/ui/unlimited.py
 msgid "Making the same file again does not count."
-msgstr ""
+msgstr "Αν ξαναφτιάξετε το ίδιο αρχείο, δεν μετράει."
 
 #. Sheet: a heading
 msgid "Margins"
-msgstr ""
+msgstr "Περιθώρια"
 
 #: laydown/engine/geometry.py
 msgid "Margins/gutters too large for sheet size"
-msgstr ""
+msgstr "Τα περιθώρια ή τα κενά είναι πολύ μεγάλα για το φύλλο"
 
 #. a tab of the settings (very short)
 #. Marks > Printer Marks: the name of a setting
 #. a part of the tour
 msgid "Marks"
-msgstr ""
+msgstr "Σημάδια"
 
 #. tour, 'Lines for cutting'
 msgid "Marks are printed around the pages. They show where to cut and where to fold."
-msgstr ""
+msgstr "Τα σημάδια τυπώνονται γύρω από τις σελίδες. Δείχνουν πού να κόψετε και πού να διπλώσετε."
 
 #. Source > Page Box, Impose: one of the choices
 msgid "Media Box"
-msgstr ""
+msgstr "Πλαίσιο μέσου"
 
 #: laydown/ui/main_window.py
 msgid "Millimetres"
-msgstr ""
+msgstr "Χιλιοστά"
 
 #: laydown/ui/unlimited.py
 msgid "Monthly"
-msgstr ""
+msgstr "Μηνιαία"
 
 #: laydown/ui/files_panel.py
 msgid "Move this file down"
-msgstr ""
+msgstr "Μετακίνηση αρχείου κάτω"
 
 #: laydown/ui/files_panel.py
 msgid "Move this file up"
-msgstr ""
+msgstr "Μετακίνηση αρχείου πάνω"
 
 #: laydown/ui/help.py
 #. Layout > Arrangement, the choice: one of the choices
 msgid "N-Up"
-msgstr ""
+msgstr "Πολλές ανά φύλλο"
 
 #. Layout > Arrangement, the choice: explanation
 msgid "N-Up puts several pages on a sheet in reading order. Booklet orders them so the folded sheets read as a book. Step & Repeat fills each sheet with copies of one page. Cut & Stack deals pages through the pile, so the cut stacks go on top of each other in page order."
-msgstr ""
+msgstr "Το «Πολλές ανά φύλλο» βάζει πολλές σελίδες σε ένα φύλλο με τη σειρά ανάγνωσης. Το «Βιβλιαράκι» τις βάζει έτσι ώστε τα διπλωμένα φύλλα να διαβάζονται σαν βιβλίο. Η «Επανάληψη» γεμίζει κάθε φύλλο με αντίγραφα μίας σελίδας. Το «Κοπή & στοίβα» μοιράζει τις σελίδες σε βάθος, ώστε οι κομμένες στοίβες να μπαίνουν η μία πάνω στην άλλη με τη σειρά."
 
 #: laydown/ui/main_window.py
 msgid "Name for the preset:"
-msgstr ""
+msgstr "Όνομα προρύθμισης:"
 
 #: laydown/engine/preflight.py
 msgid "Neighbouring pages share the gutter between them, and one page's bleed must not print on the next. Widen the gutters to at least twice the bleed, or cut neighbours apart with a single cut and leave the bleed at 0."
-msgstr ""
+msgstr "Οι γειτονικές σελίδες μοιράζονται το κενό ανάμεσά τους και το ξάκρισμα της μίας δεν πρέπει να τυπωθεί πάνω στην άλλη. Κάντε τα κενά τουλάχιστον διπλάσια από το ξάκρισμα ή χωρίστε τις σελίδες με μία κοπή και αφήστε το ξάκρισμα στο 0."
 
 #. Layout > Creep, Compensate: explanation
 msgid "Nested sheets push out at the fore-edge, and trimming the folded stack flush takes more off the inner leaves. This walks each sheet's pages towards the spine to even the margins out."
-msgstr ""
+msgstr "Τα φύλλα που μπαίνουν το ένα μέσα στο άλλο βγαίνουν προς τα έξω και η κοπή αφαιρεί περισσότερο από τα εσωτερικά. Αυτό μετακινεί σταδιακά τις σελίδες προς τη ράχη, ώστε τα περιθώρια να μένουν ίσα."
 
 #: laydown/ui/tour.py
 msgid "Next"
-msgstr ""
+msgstr "Επόμενο"
 
 #: laydown/ui/files_panel.py
 msgid "No file open."
-msgstr ""
+msgstr "Δεν υπάρχει ανοιχτό αρχείο."
 
 #: laydown/ui/item_list.py
 msgid "No marks: sheets print clean."
-msgstr ""
+msgstr "Χωρίς σημάδια: τα φύλλα τυπώνονται καθαρά."
 
 #: laydown/ui/item_list.py
 msgid "No steps: pages are used as they are in the file."
-msgstr ""
+msgstr "Χωρίς βήματα: οι σελίδες μπαίνουν όπως είναι στο αρχείο."
 
 #: laydown/engine/utils.py
 msgid "No valid pages in expression"
-msgstr ""
+msgstr "Δεν υπάρχουν έγκυρες σελίδες στην έκφραση"
 
 #: laydown/ui/tour.py
 #: laydown/ui/unlimited.py
 msgid "Not now"
-msgstr ""
+msgstr "Όχι τώρα"
 
 #: laydown/ui/dialogs.py
 msgid "Nothing to report"
-msgstr ""
+msgstr "Καμία παρατήρηση"
 
 #. tour, 'Make a booklet': shown once it is done
 msgid "Now page 8 is next to page 1. That is right: print the sheets, fold them in the middle, and all pages are in order. Look how the halves of the sun meet."
-msgstr ""
+msgstr "Τώρα η σελίδα 8 είναι δίπλα στη σελίδα 1. Έτσι πρέπει: τυπώστε τα φύλλα, διπλώστε τα στη μέση και όλες οι σελίδες είναι στη σειρά. Δείτε πώς ενώνονται τα μισά του ήλιου."
 
 #. explains the ready-made job 'Tickets, cut and stack'
 msgid "Numbered pages run through the pile: cut it, stack the piles, and they are in order."
-msgstr ""
+msgstr "Οι αριθμημένες σελίδες πάνε σε βάθος στη στοίβα: κόψτε τη, βάλτε τις στοίβες τη μία πάνω στην άλλη και είναι στη σειρά."
 
 #. a button or the menu of a text field
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 #: laydown/ui/preview_panel.py
 msgid "On its side"
-msgstr ""
+msgstr "Στο πλάι"
 
 #: laydown/ui/main_window.py
 msgid "One sheet per row"
-msgstr ""
+msgstr "Ένα φύλλο ανά σειρά"
 
 #: laydown/ui/main_window.py
 msgid "Open"
-msgstr ""
+msgstr "Άνοιγμα"
 
 #: laydown/ui/main_window.py
 msgid "Open &Recent"
-msgstr ""
+msgstr "Άνοιγμα &πρόσφατων"
 
 #. tour, 'Your files'
 msgid "Open a PDF or pictures here, or drop them on the window. This sample has 8 pages. If you add more files, their pages follow in order."
-msgstr ""
+msgstr "Ανοίξτε εδώ ένα PDF ή εικόνες ή σύρετέ τα στο παράθυρο. Αυτό το δείγμα έχει 8 σελίδες. Αν προσθέσετε κι άλλα αρχεία, οι σελίδες τους ακολουθούν με τη σειρά."
 
 #: laydown/ui/welcome.py
 msgid "Open a PDF to start"
-msgstr ""
+msgstr "Ανοίξτε ένα PDF για να ξεκινήσετε"
 
 #: laydown/ui/main_window.py
 msgid "Open a preset"
-msgstr ""
+msgstr "Άνοιγμα προρύθμισης"
 
 #: laydown/ui/main_window.py
 msgid "Open a Preset &File…"
-msgstr ""
+msgstr "Άνοιγμα &αρχείου προρύθμισης…"
 
 #: laydown/ui/files_panel.py
 #: laydown/ui/help.py
 msgid "Open files"
-msgstr ""
+msgstr "Άνοιγμα αρχείων"
 
 #: laydown/ui/welcome.py
 msgid "Open files…"
-msgstr ""
+msgstr "Άνοιγμα αρχείων…"
 
 #: laydown/engine/preflight.py
 msgid "Open it in Laydown and type its password, or save a copy without one (print-to-PDF or qpdf --decrypt) and load that."
-msgstr ""
+msgstr "Ανοίξτε το στο Laydown και πληκτρολογήστε τον κωδικό του ή αποθηκεύστε αντίγραφο χωρίς κωδικό (εκτύπωση σε PDF ή qpdf --decrypt) και φορτώστε εκείνο."
 
 #: laydown/ui/tour.py
 msgid "Open my own file"
-msgstr ""
+msgstr "Άνοιγμα δικού μου αρχείου"
 
 #. tour, 'Ready-made jobs': what to do now
 msgid "Open Presets and choose a job."
-msgstr ""
+msgstr "Ανοίξτε τις «Προρυθμίσεις» και επιλέξτε μια δουλειά."
 
 #: laydown/ui/main_window.py
 msgid "Open Program &Folder"
-msgstr ""
+msgstr "Άνοιγμα &φακέλου προγράμματος"
 
 #: laydown/ui/main_window.py
 msgid "Open the &Sample"
-msgstr ""
+msgstr "Άνοιγμα &δείγματος"
 
 #. page step 'Reorder': the name of a setting
 msgid "Order"
-msgstr ""
+msgstr "Σειρά"
 
 #. Layout > Page Range, Pages: explanation
 msgid "Order matters: 5,2 imposes page 5 first."
-msgstr ""
+msgstr "Η σειρά μετράει: το 5,2 βάζει πρώτα τη σελίδα 5."
 
 #. Sheet > Press Sheet: the name of a setting
 msgid "Orientation"
-msgstr ""
+msgstr "Προσανατολισμός"
 
 #. Layout > Creep: the name of a setting
 msgid "Outer sheet"
-msgstr ""
+msgstr "Εξωτερικό φύλλο"
 
 #. Layout > Second Side, Print both sides: explanation
 msgid "Page 2 goes on the back of page 1, page 4 on the back of page 3. Each back is placed exactly behind its front."
-msgstr ""
+msgstr "Η σελίδα 2 μπαίνει πίσω από τη σελίδα 1, η σελίδα 4 πίσω από τη σελίδα 3. Κάθε πίσω όψη μπαίνει ακριβώς πίσω από τη μπροστινή της."
 
 #. Source: a heading
 msgid "Page Box"
-msgstr ""
+msgstr "Πλαίσιο σελίδας"
 
 #: laydown/engine/utils.py
 msgid "Page number must be >= 1, got {given}"
-msgstr ""
+msgstr "Ο αριθμός σελίδας πρέπει να είναι τουλάχιστον 1, όχι {given}"
 
 #: laydown/engine/preprocessors.py
 msgid "Page order must be 'reverse' or comma-separated page numbers (e.g. '4,3,2,1'), got '{given}'"
-msgstr ""
+msgstr "Η σειρά πρέπει να είναι «reverse» ή αριθμοί σελίδων με κόμμα (π.χ. «4,3,2,1»), όχι «{given}»"
 
 #: laydown/engine/preprocessors.py
 msgid "Page order must list every one of the {all} pages exactly once (got {given}). To impose only some pages, use the page range."
-msgstr ""
+msgstr "Η σειρά πρέπει να έχει καθεμία από τις {all} σελίδες ακριβώς μία φορά (δόθηκαν {given}). Για μερικές μόνο σελίδες, χρησιμοποιήστε το εύρος σελίδων."
 
 #: laydown/engine/preprocessors.py
 msgid "Page order refers to page(s) {numbers}, outside this document (1-{last})"
-msgstr ""
+msgstr "Η σειρά αναφέρει σελίδες ({numbers}) που δεν υπάρχουν στο έγγραφο (1-{last})"
 
 #. Layout: a heading
 msgid "Page Range"
-msgstr ""
+msgstr "Εύρος σελίδων"
 
 #: laydown/engine/utils.py
 msgid "Page range expression cannot be empty"
-msgstr ""
+msgstr "Το εύρος σελίδων δεν μπορεί να είναι κενό"
 
 #. Layout > Arrangement: the name of a setting
 msgid "Page size"
-msgstr ""
+msgstr "Μέγεθος σελίδας"
 
 #: laydown/engine/preprocessors.py
 msgid "Page size must be greater than 0, got {width} x {height} mm"
-msgstr ""
+msgstr "Το μέγεθος σελίδας πρέπει να είναι πάνω από 0, όχι {width} x {height} mm"
 
 #: laydown/ui/help.py
 #. Source: a heading
 msgid "Page Steps"
-msgstr ""
+msgstr "Βήματα σελίδων"
 
 #. tour: heading of a step
 msgid "Page steps"
-msgstr ""
+msgstr "Βήματα σελίδων"
 
 #: laydown/engine/preflight.py
 msgid "page {number}"
-msgstr ""
+msgstr "σελίδα {number}"
 
 #: laydown/ui/preview_panel.py
 msgid "Page {number}"
-msgstr ""
+msgstr "Σελίδα {number}"
 
 #: laydown/engine/utils.py
 msgid "Page {number} exceeds document ({all} pages)"
-msgstr ""
+msgstr "Η σελίδα {number} ξεπερνά το έγγραφο ({all} σελίδες)"
 
 #. Layout > Page Range: the name of a setting
 msgid "Pages"
-msgstr ""
+msgstr "Σελίδες"
 
 #: laydown/engine/preflight.py
 msgid "Pages are being enlarged to {percent}% to fill their cell"
-msgstr ""
+msgstr "Οι σελίδες μεγεθύνονται στο {percent}% για να γεμίσουν το κελί τους"
 
 #: laydown/engine/preflight.py
 msgid "Pages are being scaled to {percent}% to fit their cell"
-msgstr ""
+msgstr "Οι σελίδες μικραίνουν στο {percent}% για να χωρέσουν στο κελί τους"
 
 #: laydown/ui/dialogs.py
 msgid "Pages are placed as they are, never turned into pictures, so they print as sharp as the file you opened."
-msgstr ""
+msgstr "Οι σελίδες τοποθετούνται όπως είναι, δεν γίνονται ποτέ εικόνες, και τυπώνονται τόσο καθαρά όσο το αρχείο που ανοίξατε."
 
 #: laydown/engine/preflight.py
 msgid "Pages are placed with their printed contents only; annotations and form field values are dropped. Flatten them into the page contents first (e.g. print-to-PDF) if they must print."
-msgstr ""
+msgstr "Οι σελίδες τοποθετούνται μόνο με το τυπωμένο περιεχόμενό τους· σχόλια και πεδία φόρμας χάνονται. Αν πρέπει να τυπωθούν, ενσωματώστε τα πρώτα στη σελίδα (π.χ. με εκτύπωση σε PDF)."
 
 #: laydown/ui/files_panel.py
 msgid "Pages of the added files follow the ones already here"
-msgstr ""
+msgstr "Οι σελίδες των νέων αρχείων ακολουθούν αυτές που είναι ήδη εδώ"
 
 #. Layout > Arrangement: the name of a setting
 msgid "Pages per sheet"
-msgstr ""
+msgstr "Σελίδες ανά φύλλο"
 
 #: laydown/engine/preflight.py
 msgid "pages {numbers}"
-msgstr ""
+msgstr "σελίδες {numbers}"
 
 #: laydown/ui/dialogs.py
 msgid "Password needed"
-msgstr ""
+msgstr "Χρειάζεται κωδικός"
 
 #. mark 'Colour Bar': the name of a setting
 msgid "Patch size"
-msgstr ""
+msgstr "Μέγεθος τετραγώνου"
 
 #: laydown/ui/unlimited.py
 msgid "Pay once. No subscription."
-msgstr ""
+msgstr "Πληρώνετε μία φορά. Χωρίς συνδρομή."
 
 #: laydown/ui/main_window.py
 #: laydown/ui/panel.py
 msgid "PDF files"
-msgstr ""
+msgstr "Αρχεία PDF"
 
 #: laydown/ui/main_window.py
 msgid "PDFs and images"
-msgstr ""
+msgstr "PDF και εικόνες"
 
 #. Layout > Booklet, Binding: one of the choices
 msgid "Perfect Bound"
-msgstr ""
+msgstr "Κολλητή"
 
 #. a ready-made job in the Presets menu
 msgid "Perfect-bound book on SRA3"
-msgstr ""
+msgstr "Κολλητό βιβλίο σε SRA3"
 
 #. a kind of printer's mark
 msgid "Perforation Marks"
-msgstr ""
+msgstr "Σημάδια διάτρησης"
 
 #: laydown/ui/tour.py
 msgid "Point at any label in the settings to read what it does. You can start this tour again from the Help menu."
-msgstr ""
+msgstr "Δείξτε με το ποντίκι οποιοδήποτε όνομα στις ρυθμίσεις για να διαβάσετε τι κάνει. Μπορείτε να ξαναδείτε την ξενάγηση από το μενού Βοήθεια."
 
 #: laydown/ui/main_window.py
 msgid "Points"
-msgstr ""
+msgstr "Στιγμές"
 
 #. Sheet > Press Sheet, Orientation: one of the choices
 msgid "Portrait"
-msgstr ""
+msgstr "Κατακόρυφος"
 
 #: laydown/ui/dialogs.py
 #: laydown/ui/help.py
 msgid "Preflight"
-msgstr ""
+msgstr "Προέλεγχος"
 
 #: laydown/engine/preflight.py
 msgid "Preflight could not inspect this PDF: {problem}"
-msgstr ""
+msgstr "Ο προέλεγχος δεν μπόρεσε να ελέγξει αυτό το PDF: {problem}"
 
 #: laydown/ui/main_window.py
 msgid "Preflight could not run: {problem}"
-msgstr ""
+msgstr "Ο προέλεγχος δεν μπόρεσε να εκτελεστεί: {problem}"
 
 #. Sheet: a heading
 msgid "Press Sheet"
-msgstr ""
+msgstr "Φύλλο εκτύπωσης"
 
 #: laydown/ui/main_window.py
 msgid "Print"
-msgstr ""
+msgstr "Εκτύπωση"
 
 #. Layout > Second Side: the name of a setting
 msgid "Print both sides"
-msgstr ""
+msgstr "Εκτύπωση διπλής όψης"
 
 #. tour, 'The paper': shown once it is done
 msgid "Print shops often use SRA3. It is a little larger than A3, so there is room around the pages for cutting."
-msgstr ""
+msgstr "Τα τυπογραφεία χρησιμοποιούν συχνά το SRA3. Είναι λίγο μεγαλύτερο από το A3, οπότε υπάρχει χώρος για κοπή γύρω από τις σελίδες."
 
 #: laydown/ui/main_window.py
 msgid "Print the backs"
-msgstr ""
+msgstr "Τύπωμα πίσω όψεων"
 
 #: laydown/ui/main_window.py
 msgid "Print the fronts"
-msgstr ""
+msgstr "Τύπωμα μπροστινών όψεων"
 
 #: laydown/ui/main_window.py
 msgid "Print the fronts first. Then put the sheets back into the printer, with the empty side to be printed next, choose Print again and print the backs. Try it with one sheet first."
-msgstr ""
+msgstr "Τυπώστε πρώτα τις μπροστινές όψεις. Μετά βάλτε τα φύλλα ξανά στον εκτυπωτή, με την κενή όψη να τυπωθεί, επιλέξτε πάλι «Εκτύπωση» και τυπώστε τις πίσω όψεις. Δοκιμάστε πρώτα με ένα φύλλο."
 
 #: laydown/ui/help.py
 #: laydown/ui/main_window.py
 msgid "Print the sheets"
-msgstr ""
+msgstr "Εκτύπωση των φύλλων"
 
 #: laydown/engine/preflight.py
 msgid "Printable annotations and filled form fields are flattened into the page content; screen-only ones are left out."
-msgstr ""
+msgstr "Τα εκτυπώσιμα σχόλια και τα συμπληρωμένα πεδία φόρμας ενσωματώνονται στη σελίδα· όσα είναι μόνο για την οθόνη παραλείπονται."
 
 #. mark 'Text Label', Text: explanation
 msgid "Printed at the bottom left. The sheet number is always added."
-msgstr ""
+msgstr "Τυπώνεται κάτω αριστερά. Ο αριθμός φύλλου προστίθεται πάντα."
 
 #: laydown/ui/help.py
 #. Marks: a heading
 msgid "Printer Marks"
-msgstr ""
+msgstr "Σημάδια εκτύπωσης"
 
 #: laydown/ui/help.py
 msgid "Printing on both sides"
-msgstr ""
+msgstr "Εκτύπωση και στις δύο όψεις"
 
 #: laydown/ui/main_window.py
 msgid "Printing was cancelled."
-msgstr ""
+msgstr "Η εκτύπωση ακυρώθηκε."
 
 #: laydown/ui/main_window.py
 msgid "Printing…"
-msgstr ""
+msgstr "Εκτύπωση…"
 
 #: laydown/ui/components.py
 msgid "Put this section back to its defaults"
-msgstr ""
+msgstr "Επαναφορά αυτής της ενότητας στις αρχικές τιμές"
 
 #: laydown/ui/dialogs.py
 msgid "Puts PDF pages on printing sheets"
-msgstr ""
+msgstr "Τοποθετεί σελίδες PDF σε φύλλα εκτύπωσης"
 
 #: laydown/ui/main_window.py
 msgid "Re&load"
-msgstr ""
+msgstr "&Επαναφόρτωση"
 
 #: laydown/ui/help.py
 msgid "Read the file again"
-msgstr ""
+msgstr "Διαβάζει ξανά το αρχείο"
 
 #: laydown/ui/preview_panel.py
 msgid "Reading the file…"
-msgstr ""
+msgstr "Ανάγνωση αρχείου…"
 
 #: laydown/ui/help.py
 #. tour: heading of a step
 msgid "Ready-made jobs"
-msgstr ""
+msgstr "Έτοιμες δουλειές"
 
 #: laydown/ui/welcome.py
 msgid "Recent"
-msgstr ""
+msgstr "Πρόσφατα"
 
 #: laydown/engine/preflight.py
 msgid "Reduce the margins or gutters, or use a larger sheet."
-msgstr ""
+msgstr "Μικρύνετε τα περιθώρια ή τα κενά ή χρησιμοποιήστε μεγαλύτερο φύλλο."
 
 #. a kind of printer's mark
 msgid "Registration Marks"
-msgstr ""
+msgstr "Σημάδια σύμπτωσης"
 
 #: laydown/ui/files_panel.py
 #: laydown/ui/item_list.py
 msgid "Remove {name}"
-msgstr ""
+msgstr "Αφαίρεση: {name}"
 
 #: laydown/ui/unlimited.py
 msgid "Renews every month until you cancel it in your Microsoft account."
-msgstr ""
+msgstr "Ανανεώνεται κάθε μήνα μέχρι να την ακυρώσετε στον λογαριασμό σας Microsoft."
 
 #. a change made to the pages before they are laid out
 msgid "Reorder"
-msgstr ""
+msgstr "Αλλαγή σειράς"
 
 #. a change made to the pages before they are laid out
 msgid "Repeat pages"
-msgstr ""
+msgstr "Επανάληψη σελίδων"
 
 #: laydown/ui/main_window.py
 msgid "Replace the preset?"
-msgstr ""
+msgstr "Αντικατάσταση της προρύθμισης;"
 
 #: laydown/ui/components.py
 msgid "Reset"
-msgstr ""
+msgstr "Επαναφορά"
 
 #: laydown/ui/main_window.py
 msgid "Reset &All Settings"
-msgstr ""
+msgstr "Επαναφορά &όλων των ρυθμίσεων"
 
 #. a change made to the pages before they are laid out
 msgid "Resize to one size"
-msgstr ""
+msgstr "Ίδιο μέγεθος για όλες"
 
 #. page step 'Reorder', Order: grey hint in the empty field
 msgid "reverse, or 4, 3, 2, 1"
-msgstr ""
+msgstr "reverse ή 4, 3, 2, 1"
 
 #: laydown/engine/preflight.py
 msgid "RGB images on {pages}"
-msgstr ""
+msgstr "Εικόνες RGB: {pages}"
 
 #. Sheet > Margins: the name of a setting
 msgid "Right"
-msgstr ""
+msgstr "Δεξιά"
 
 #. Layout > Booklet: the name of a setting
 msgid "Right-to-left binding"
-msgstr ""
+msgstr "Βιβλιοδεσία από δεξιά"
 
 #. a change made to the pages before they are laid out
 msgid "Rotate"
-msgstr ""
+msgstr "Περιστροφή"
 
 #. Layout > Arrangement, Turn pages to fit: explanation
 msgid "Rotate a page a quarter turn when that fills its cell better — landscape artwork on a portrait sheet."
-msgstr ""
+msgstr "Γυρίζει τη σελίδα κατά ένα τέταρτο όταν έτσι γεμίζει καλύτερα το κελί της: οριζόντιο γραφικό σε κατακόρυφο φύλλο."
 
 #. Layout > Arrangement: the name of a setting
 msgid "Rows"
-msgstr ""
+msgstr "Γραμμές"
 
 #. Layout > Booklet, Binding: one of the choices
 msgid "Saddle Stitch"
-msgstr ""
+msgstr "Καρφίτσα στη ράχη"
 
 #. Layout > Booklet, Binding: explanation
 msgid "Saddle stitch nests every sheet into one signature and staples the fold. Perfect binding folds fixed-size signatures separately and glues them, which changes the page order."
-msgstr ""
+msgstr "Η «Καρφίτσα στη ράχη» βάζει όλα τα φύλλα το ένα μέσα στο άλλο και τα συρράπτει στη δίπλωση. Η «Κολλητή» διπλώνει χωριστά δεκαεξασέλιδα σταθερού μεγέθους και τα κολλάει, κάτι που αλλάζει τη σειρά των σελίδων."
 
 #: laydown/ui/main_window.py
 msgid "Same as the system"
-msgstr ""
+msgstr "Όπως το σύστημα"
 
 #: laydown/ui/main_window.py
 msgid "Save the preset to a file"
-msgstr ""
+msgstr "Αποθήκευση προρύθμισης σε αρχείο"
 
 #: laydown/ui/help.py
 #: laydown/ui/main_window.py
 msgid "Save these settings"
-msgstr ""
+msgstr "Αποθήκευση αυτών των ρυθμίσεων"
 
 #: laydown/ui/main_window.py
 msgid "Save to a File…"
-msgstr ""
+msgstr "Αποθήκευση σε αρχείο…"
 
 #: laydown/ui/main_window.py
 msgid "Saved '{name}'. Find it in the Presets menu."
-msgstr ""
+msgstr "Αποθηκεύτηκε το «{name}». Θα το βρείτε στο μενού «Προρυθμίσεις»."
 
 #: laydown/ui/main_window.py
 msgid "Saving…"
-msgstr ""
+msgstr "Αποθήκευση…"
 
 #. a change made to the pages before they are laid out
 #. page step 'Scale': the name of a setting
 msgid "Scale"
-msgstr ""
+msgstr "Κλίμακα"
 
 #. what 'Resize to one size' does
 msgid "Scale every page to fit the same finished size, centred. For files that mix page sizes."
-msgstr ""
+msgstr "Φέρνει όλες τις σελίδες στο ίδιο τελικό μέγεθος, κεντραρισμένες. Για αρχεία με διαφορετικά μεγέθη σελίδων."
 
 #: laydown/engine/preprocessors.py
 msgid "Scale factor must be greater than 0, got {given}"
-msgstr ""
+msgstr "Ο συντελεστής κλίμακας πρέπει να είναι πάνω από 0, όχι {given}"
 
 #. Layout: a heading
 msgid "Second Side"
-msgstr ""
+msgstr "Δεύτερη όψη"
 
 #. a button or the menu of a text field
 msgid "Select All"
-msgstr ""
+msgstr "Επιλογή όλων"
 
 #: laydown/ui/main_window.py
 msgid "Sent {n} side to the printer."
 msgid_plural "Sent {n} sides to the printer."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Στάλθηκε {n} όψη στον εκτυπωτή."
+msgstr[1] "Στάλθηκαν {n} όψεις στον εκτυπωτή."
 
 #. tour, 'Bleed': what to do now
 msgid "Set Bleed to 3 mm."
-msgstr ""
+msgstr "Βάλτε το ξάκρισμα στα 3 mm."
 
 #: laydown/ui/main_window.py
 msgid "Settings of the Last PDF Made"
-msgstr ""
+msgstr "Ρυθμίσεις του τελευταίου PDF"
 
 #. a tab of the settings (very short)
 #. a part of the tour
 msgid "Sheet"
-msgstr ""
+msgstr "Φύλλο"
 
 #. Layout > Second Side: the name of a setting
 msgid "Sheet turns over"
-msgstr ""
+msgstr "Γύρισμα φύλλου"
 
 #: laydown/ui/preview_panel.py
 msgid "Sheet {number}"
-msgstr ""
+msgstr "Φύλλο {number}"
 
 #: laydown/ui/main_window.py
 msgid "Sheet {number} of {all}"
-msgstr ""
+msgstr "Φύλλο {number} από {all}"
 
 #. Layout > Booklet: the name of a setting
 msgid "Sheets per signature"
-msgstr ""
+msgstr "Φύλλα ανά τεύχος"
 
 #: laydown/ui/main_window.py
 msgid "Show Cut &Lines"
-msgstr ""
+msgstr "Εμφάνιση &γραμμών κοπής"
 
 #: laydown/ui/main_window.py
 msgid "Show in folder"
-msgstr ""
+msgstr "Εμφάνιση στον φάκελο"
 
 #: laydown/ui/tour.py
 msgid "Show me"
-msgstr ""
+msgstr "Δείξε μου"
 
 #: laydown/ui/help.py
 msgid "Show or hide page numbers, cut lines, page tops and the pages themselves"
-msgstr ""
+msgstr "Εμφάνιση ή απόκρυψη αριθμών, γραμμών κοπής, πάνω πλευράς και των ίδιων των σελίδων"
 
 #: laydown/ui/main_window.py
 msgid "Show Page &Numbers"
-msgstr ""
+msgstr "Εμφάνιση &αριθμών σελίδων"
 
 #: laydown/ui/main_window.py
 msgid "Show Page &Tops"
-msgstr ""
+msgstr "Εμφάνιση &πάνω πλευράς"
 
 #: laydown/ui/main_window.py
 msgid "Show Page Con&tent"
-msgstr ""
+msgstr "Εμφάνιση &περιεχομένου σελίδων"
 
 #: laydown/ui/main_window.py
 msgid "Show Saved Presets"
-msgstr ""
+msgstr "Εμφάνιση αποθηκευμένων προρυθμίσεων"
 
 #: laydown/ui/main_window.py
 msgid "Side {number} of {all}"
-msgstr ""
+msgstr "Όψη {number} από {all}"
 
 #. explains the ready-made job 'Perfect-bound book on SRA3'
 msgid "Signatures of 16 pages, gathered and glued."
-msgstr ""
+msgstr "Τεύχη 16 σελίδων, συγκεντρωμένα και κολλημένα."
 
 #. Sheet > Press Sheet: the name of a setting
 #. mark 'Text Label': the name of a setting
 msgid "Size"
-msgstr ""
+msgstr "Μέγεθος"
 
 #: laydown/ui/main_window.py
 msgid "Size on screen, compared with the printed sheet"
-msgstr ""
+msgstr "Μέγεθος στην οθόνη σε σχέση με το τυπωμένο φύλλο"
 
 #: laydown/ui/tour.py
 msgid "Skip"
-msgstr ""
+msgstr "Παράλειψη"
 
 #. a tab of the settings (very short)
 #. a part of the tour
 msgid "Source"
-msgstr ""
+msgstr "Αρχείο"
 
 #: laydown/engine/source.py
 msgid "Source PDF has no pages"
-msgstr ""
+msgstr "Το αρχικό PDF δεν έχει σελίδες"
 
 #. a change made to the pages before they are laid out
 msgid "Split spreads"
-msgstr ""
+msgstr "Χωρισμός δισέλιδων"
 
 #. explains the ready-made job 'Booklet on SRA3, for cutting'
 msgid "Stapled A4 booklet with 3 mm bleed, crop and fold marks."
-msgstr ""
+msgstr "Συρραμμένο βιβλιαράκι A4 με ξάκρισμα 3 mm, σημάδια κοπής και δίπλωσης."
 
 #. explains the ready-made job 'Booklet on A3'
 msgid "Stapled booklet from an office printer. Folds to A4."
-msgstr ""
+msgstr "Συρραμμένο βιβλιαράκι από εκτυπωτή γραφείου. Διπλώνει σε A4."
 
 #. explains the ready-made job 'Booklet on A4'
 msgid "Stapled booklet from an office printer. Folds to A5."
-msgstr ""
+msgstr "Συρραμμένο βιβλιαράκι από εκτυπωτή γραφείου. Διπλώνει σε A5."
 
 #: laydown/ui/tour.py
 msgid "Start the tour"
-msgstr ""
+msgstr "Έναρξη ξενάγησης"
 
 #: laydown/ui/help.py
 #. Layout > Arrangement, the choice: one of the choices
 msgid "Step & Repeat"
-msgstr ""
+msgstr "Επανάληψη"
 
 #. tour, 'Cards and labels'
 msgid "Step & Repeat fills the whole sheet with copies of one page. Use it for business cards, postcards and labels."
-msgstr ""
+msgstr "Η «Επανάληψη» γεμίζει όλο το φύλλο με αντίγραφα μίας σελίδας. Χρησιμοποιήστε τη για επαγγελματικές κάρτες, καρτ ποστάλ και ετικέτες."
 
 #. a button or the menu of a text field
 msgid "Step &down"
-msgstr ""
+msgstr "Ένα βήμα &κάτω"
 
 #: laydown/ui/main_window.py
 msgctxt "in a file name"
 msgid "step and repeat"
-msgstr ""
+msgstr "επανάληψη"
 
 #. Source > Page Steps: the name of a setting
 msgid "Steps"
-msgstr ""
+msgstr "Βήματα"
 
 #: laydown/ui/unlimited.py
 msgid "Subscribe"
-msgstr ""
+msgstr "Συνδρομή"
 
 #. what the mark 'Registration Marks' is for
 msgid "Targets for lining the plates up. Needs margins of 8 mm or more."
-msgstr ""
+msgstr "Στόχοι για την ευθυγράμμιση των τσίγκων. Χρειάζονται περιθώρια τουλάχιστον 8 mm."
 
 #. mark 'Text Label': the name of a setting
 msgid "Text"
-msgstr ""
+msgstr "Κείμενο"
 
 #. a kind of printer's mark
 msgid "Text Label"
-msgstr ""
+msgstr "Ετικέτα κειμένου"
 
 #: laydown/ui/main_window.py
 msgid "Thank you! Laydown is unlimited now."
-msgstr ""
+msgstr "Ευχαριστούμε! Το Laydown είναι πλέον χωρίς όριο."
 
 #: laydown/ui/unlimited.py
 msgid "That did not work, and nothing was charged. Try again later."
-msgstr ""
+msgstr "Δεν ολοκληρώθηκε και δεν χρεωθήκατε. Δοκιμάστε αργότερα."
 
 #: laydown/engine/preflight.py
 msgid "That is the right behaviour for an ordinary PDF. If it was exported for print and should carry a trim box, check the export settings."
-msgstr ""
+msgstr "Αυτό είναι σωστό για ένα συνηθισμένο PDF. Αν εξήχθη για τυπογραφείο και θα έπρεπε να έχει πλαίσιο τελικού μεγέθους, ελέγξτε τις ρυθμίσεις εξαγωγής."
 
 #: laydown/engine/source.py
 msgid "That password does not open '{name}'"
-msgstr ""
+msgstr "Αυτός ο κωδικός δεν ανοίγει το «{name}»"
 
 #: laydown/ui/dialogs.py
 msgid "That password does not open {name}. Try again:"
-msgstr ""
+msgstr "Αυτός ο κωδικός δεν ανοίγει το {name}. Δοκιμάστε ξανά:"
 
 #: laydown/ui/tour.py
 msgid "That's all you need"
-msgstr ""
+msgstr "Αυτά χρειάζεται να ξέρετε"
 
 #: laydown/engine/preflight.py
 msgid "The bleed is clamped to the artwork that exists, so the cut edge may run out of ink. 'Make missing bleed' (Source) mirrors the edge of the page outwards to fill it."
-msgstr ""
+msgstr "Το ξάκρισμα περιορίζεται στο γραφικό που υπάρχει, οπότε στην άκρη της κοπής μπορεί να λείπει χρώμα. Το «Συμπλήρωση ξακρίσματος» (Αρχείο) καθρεφτίζει την άκρη της σελίδας προς τα έξω για να το γεμίσει."
 
 #: laydown/engine/preflight.py
 msgid "The document could not be read the way the imposition will read it, so nothing else about it could be checked."
-msgstr ""
+msgstr "Το έγγραφο δεν διαβάστηκε όπως το χρειάζεται το μοντάζ, οπότε δεν ελέγχθηκε τίποτα άλλο."
 
 #: laydown/engine/preflight.py
 msgid "The facing page starts right at the fold, so bleed on the spine side is left out. A gutter gives the binder room to mill the spine."
-msgstr ""
+msgstr "Η απέναντι σελίδα αρχίζει ακριβώς στη δίπλωση, οπότε το ξάκρισμα στην πλευρά της ράχης παραλείπεται. Ένα κενό δίνει στον βιβλιοδέτη χώρο να φρεζάρει τη ράχη."
 
 #: laydown/ui/main_window.py
 msgid "The file changed on disk. Preview updated."
-msgstr ""
+msgstr "Το αρχείο άλλαξε στον δίσκο. Η προεπισκόπηση ενημερώθηκε."
 
 #. mark 'Crop Marks', Distance: explanation
 #. mark 'Gap Crop Marks', Distance: explanation
 msgid "The gap between the page and the mark."
-msgstr ""
+msgstr "Το κενό ανάμεσα στη σελίδα και στο σημάδι."
 
 #. Layout > Creep, Inner sheet: explanation
 msgid "The innermost sheet creeps most; the rest interpolate."
-msgstr ""
+msgstr "Το πιο εσωτερικό φύλλο μετακινείται περισσότερο· τα άλλα παίρνουν ενδιάμεσες τιμές."
 
 #: laydown/engine/preflight.py
 msgid "The mark is configured to use {path}, but there is no file there, so it is silently skipped at export time."
-msgstr ""
+msgstr "Το σημάδι χρησιμοποιεί το {path}, αλλά εκεί δεν υπάρχει αρχείο, οπότε παραλείπεται στην εξαγωγή."
 
 #: laydown/engine/preflight.py
 msgid "The mark points at {path}. Laydown does not open files on other computers for marks, so it is skipped at export time."
-msgstr ""
+msgstr "Το σημάδι δείχνει στο {path}. Το Laydown δεν ανοίγει αρχεία από άλλους υπολογιστές για σημάδια, οπότε παραλείπεται στην εξαγωγή."
 
 #: laydown/ui/unlimited.py
 msgid "The Microsoft Store cannot be reached. Check your internet connection and open this window again."
-msgstr ""
+msgstr "Δεν υπάρχει σύνδεση με το Microsoft Store. Ελέγξτε το ίντερνετ και ανοίξτε ξανά αυτό το παράθυρο."
 
 #: laydown/ui/unlimited.py
 msgid "The Microsoft Store has no purchase for this account."
-msgstr ""
+msgstr "Το Microsoft Store δεν έχει αγορά για αυτόν τον λογαριασμό."
 
 #: laydown/engine/preflight.py
 msgid "The page is smaller than its cell or shaped differently. 'As many as fit' (Layout) packs pages of this size as tightly as the sheet allows."
-msgstr ""
+msgstr "Η σελίδα είναι μικρότερη από το κελί της ή έχει άλλο σχήμα. Το «Όσες χωράνε» (Διάταξη) βάζει σελίδες αυτού του μεγέθους όσο πιο πυκνά επιτρέπει το φύλλο."
 
 #: laydown/engine/preflight.py
 msgid "The page range cannot be used: {problem}"
-msgstr ""
+msgstr "Το εύρος σελίδων δεν μπορεί να χρησιμοποιηθεί: {problem}"
 
 #. tour, 'How many on one sheet': shown once it is done
 msgid "The pages are packed close together. At the bottom you can see how much of the paper is used."
-msgstr ""
+msgstr "Οι σελίδες μπαίνουν κοντά η μία στην άλλη. Κάτω βλέπετε πόσο από το χαρτί χρησιμοποιείται."
 
 #: laydown/engine/preflight.py
 msgid "The pages would also fit on a smaller sheet."
-msgstr ""
+msgstr "Οι σελίδες θα χωρούσαν και σε μικρότερο φύλλο."
 
 #. tour: heading of a step
 msgid "The paper"
-msgstr ""
+msgstr "Το χαρτί"
 
 #: laydown/ui/main_window.py
 msgid "The paper in the printer is smaller than the sheet. Print everything smaller, so that it fits?"
-msgstr ""
+msgstr "Το χαρτί στον εκτυπωτή είναι μικρότερο από το φύλλο. Να τυπωθούν όλα μικρότερα για να χωρέσουν;"
 
 #. tour, 'Look closer'
 msgid "The preview is exactly what gets printed. Hold Ctrl and turn the mouse wheel to zoom, and drag to move around."
-msgstr ""
+msgstr "Η προεπισκόπηση δείχνει ακριβώς αυτό που θα τυπωθεί. Κρατήστε το Ctrl και γυρίστε τη ροδέλα για ζουμ, σύρετε για μετακίνηση."
 
 #: laydown/ui/main_window.py
 msgid "The printer did not accept the job."
-msgstr ""
+msgstr "Ο εκτυπωτής δεν δέχτηκε την εργασία."
 
 #: laydown/engine/preflight.py
 msgid "The printer's system will substitute its own version, which can change letter shapes and line breaks. Export the PDF again with fonts embedded."
-msgstr ""
+msgstr "Το σύστημα του τυπογραφείου θα βάλει άλλη γραμματοσειρά και μπορεί να αλλάξουν γράμματα και αλλαγές γραμμής. Εξαγάγετε ξανά το PDF με ενσωματωμένες γραμματοσειρές."
 
 #. tour, 'Lines for cutting': shown once it is done
 msgid "The small lines at the corners show where to cut. They are outside the page, so they are gone after cutting."
-msgstr ""
+msgstr "Οι μικρές γραμμές στις γωνίες δείχνουν πού να κόψετε. Είναι έξω από τη σελίδα, άρα μετά την κοπή χάνονται."
 
 #: laydown/engine/preflight.py
 msgid "The source carries {things} that will be flattened into the output (screen-only ones are left out)"
-msgstr ""
+msgstr "Το αρχείο έχει {things} που θα ενσωματωθούν στο αποτέλεσμα (όσα είναι μόνο για την οθόνη παραλείπονται)"
 
 #: laydown/engine/preflight.py
 msgid "The source carries {things} that will not appear in the output"
-msgstr ""
+msgstr "Το αρχείο έχει {things} που δεν θα εμφανιστούν στο αποτέλεσμα"
 
 #: laydown/engine/preflight.py
 msgid "The source mixes {count} different page sizes"
-msgstr ""
+msgstr "Το αρχείο έχει {count} διαφορετικά μεγέθη σελίδας"
 
 #: laydown/engine/preflight.py
 msgid "The source PDF has no pages"
-msgstr ""
+msgstr "Το PDF δεν έχει σελίδες"
 
 #: laydown/engine/preflight.py
 msgid "The source PDF is password-protected and cannot be imposed"
-msgstr ""
+msgstr "Το PDF προστατεύεται με κωδικό και δεν μπορεί να χρησιμοποιηθεί"
 
 #: laydown/ui/main_window.py
 msgid "There already is a preset called '{name}'. Replace it?"
-msgstr ""
+msgstr "Υπάρχει ήδη προρύθμιση με όνομα «{name}». Να αντικατασταθεί;"
 
 #. tour, 'Page steps'
 msgid "These change the pages before they go on the sheet: turn them, split spreads, repeat them, add blank pages or change the order. You don't need them for most jobs."
-msgstr ""
+msgstr "Αλλάζουν τις σελίδες πριν μπουν στο φύλλο: τις γυρίζουν, χωρίζουν δισέλιδα, τις επαναλαμβάνουν, προσθέτουν κενές ή αλλάζουν τη σειρά. Για τις περισσότερες δουλειές δεν τα χρειάζεστε."
 
 #: laydown/engine/preflight.py
 msgid "They are too large for their cell at 100%. A larger sheet, smaller margins, or fewer pages per sheet would leave them as they are, which matters if the job has to hold its dimensions."
-msgstr ""
+msgstr "Στο 100% είναι πολύ μεγάλες για το κελί τους. Με μεγαλύτερο φύλλο, μικρότερα περιθώρια ή λιγότερες σελίδες ανά φύλλο θα έμεναν όπως είναι. Αυτό έχει σημασία αν η δουλειά πρέπει να κρατήσει τις διαστάσεις της."
 
 #: laydown/engine/preflight.py
 msgid "They will be converted to CMYK by whoever prints the job, and bright colours can shift. Laydown passes them through unchanged."
-msgstr ""
+msgstr "Όποιος τυπώσει τη δουλειά θα τις μετατρέψει σε CMYK και τα έντονα χρώματα μπορεί να αλλάξουν. Το Laydown τις αφήνει όπως είναι."
 
 #. tour, 'Make the PDF'
 msgid "This button writes a new PDF for the printer. Your own file is not changed. The button next to it prints right away. If something will go wrong in print, a line above the preview tells you first."
-msgstr ""
+msgstr "Αυτό το κουμπί φτιάχνει νέο PDF για τον εκτυπωτή. Το δικό σας αρχείο δεν αλλάζει. Το διπλανό κουμπί τυπώνει αμέσως. Αν κάτι δεν θα βγει σωστά στην εκτύπωση, μια γραμμή πάνω από την προεπισκόπηση σας ειδοποιεί πρώτα."
 
 #. tour, 'Make a booklet'
 msgid "This is the most important choice: how the pages go on the sheet. Right now they are in reading order, two on each sheet."
-msgstr ""
+msgstr "Αυτή είναι η πιο σημαντική επιλογή: πώς μπαίνουν οι σελίδες στο φύλλο. Τώρα είναι με τη σειρά ανάγνωσης, δύο σε κάθε φύλλο."
 
 #: laydown/ui/dialogs.py
 msgid "This job looks fine."
-msgstr ""
+msgstr "Αυτή η δουλειά φαίνεται εντάξει."
 
 #: laydown/ui/render_client.py
 msgid "This PDF cannot be read. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
-msgstr ""
+msgstr "Αυτό το PDF δεν διαβάζεται. Μάλλον είναι κατεστραμμένο: ανοίξτε το σε πρόγραμμα PDF και τυπώστε το σε νέο PDF."
 
 #: laydown/engine/preflight.py
 msgid "This PDF has no trim box, so the whole page is being imposed"
-msgstr ""
+msgstr "Αυτό το PDF δεν έχει πλαίσιο τελικού μεγέθους, οπότε χρησιμοποιείται ολόκληρη η σελίδα"
 
 #: laydown/ui/render_client.py
 msgid "This PDF stopped the export unexpectedly. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
-msgstr ""
+msgstr "Αυτό το PDF σταμάτησε απρόσμενα την εξαγωγή. Μάλλον είναι κατεστραμμένο: ανοίξτε το σε πρόγραμμα PDF και τυπώστε το σε νέο PDF."
 
 #: laydown/ui/main_window.py
 msgid "This printer prints on one side at a time."
-msgstr ""
+msgstr "Αυτός ο εκτυπωτής τυπώνει μία όψη τη φορά."
 
 #: laydown/ui/render_client.py
 msgid "This sheet could not be drawn"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η σχεδίαση του φύλλου"
 
 #: laydown/ui/item_list.py
 msgid "This version cannot use it."
-msgstr ""
+msgstr "Αυτή η έκδοση δεν μπορεί να το χρησιμοποιήσει."
 
 #. a ready-made job in the Presets menu
 msgid "Tickets, cut and stack"
-msgstr ""
+msgstr "Εισιτήρια, κοπή και στοίβα"
 
 #. what the mark 'Crop Marks' is for
 msgid "Ticks at the corners of every page, where to cut."
-msgstr ""
+msgstr "Μικρές γραμμές στις γωνίες κάθε σελίδας, εκεί που γίνεται η κοπή."
 
 #. what the mark 'Gap Crop Marks' is for
 msgid "Ticks at the sheet's edge, for cuts that run right across."
-msgstr ""
+msgstr "Μικρές γραμμές στην άκρη του φύλλου, για κοπές από άκρη σε άκρη."
 
 #: laydown/ui/unlimited.py
 msgid "Today's free PDFs are used up"
-msgstr ""
+msgstr "Τα δωρεάν PDF για σήμερα τελείωσαν"
 
 #: laydown/ui/unlimited.py
 msgid "Tomorrow you can go on for free."
-msgstr ""
+msgstr "Αύριο μπορείτε να συνεχίσετε δωρεάν."
 
 #. Sheet > Margins: the name of a setting
 msgid "Top"
-msgstr ""
+msgstr "Πάνω"
 
 #. page step 'Split spreads', Into: one of the choices
 msgid "Top and bottom halves"
-msgstr ""
+msgstr "Πάνω και κάτω μισό"
 
 #. Layout > Second Side, Sheet turns over: one of the choices
 msgid "Top to bottom"
-msgstr ""
+msgstr "Πάνω-κάτω"
 
 #: laydown/ui/tour.py
 msgid "Tour of the app"
-msgstr ""
+msgstr "Ξενάγηση στην εφαρμογή"
 
 #. Source > Page Box, Impose: one of the choices
 msgid "Trim Box"
-msgstr ""
+msgstr "Τελικό μέγεθος (TrimBox)"
 
 #. a kind of printer's mark
 msgid "Trim Line"
-msgstr ""
+msgstr "Γραμμή κοπής"
 
 #: laydown/ui/welcome.py
 msgid "Try the sample"
-msgstr ""
+msgstr "Δοκιμή με δείγμα"
 
 #. what 'Rotate' does
 msgid "Turn every page."
-msgstr ""
+msgstr "Γυρίζει όλες τις σελίδες."
 
 #. Layout > Arrangement: the name of a setting
 msgid "Turn pages to fit"
-msgstr ""
+msgstr "Αυτόματη περιστροφή"
 
 #: laydown/ui/main_window.py
 msgid "Tutorials and &Reference"
-msgstr ""
+msgstr "Οδηγός και &αναφορά"
 
 #: laydown/ui/dialogs.py
 msgid "Tutorials and reference"
-msgstr ""
+msgstr "Οδηγός και αναφορά"
 
 #: laydown/ui/main_window.py
 msgid "Two sheets per row"
-msgstr ""
+msgstr "Δύο φύλλα ανά σειρά"
 
 #: laydown/ui/help.py
 msgid "Undo and redo"
-msgstr ""
+msgstr "Αναίρεση και επανάληψη"
 
 #: laydown/ui/unlimited.py
 msgid "Unlimited"
-msgstr ""
+msgstr "Χωρίς όριο"
 
 #: laydown/ui/preview_panel.py
 msgid "Upside down"
-msgstr ""
+msgstr "Ανάποδα"
 
 #: laydown/ui/item_list.py
 msgid "Use this one, or keep it for later"
-msgstr ""
+msgstr "Χρήση τώρα ή φύλαξη για αργότερα"
 
 #: laydown/ui/tour.py
 msgid "Welcome to Laydown"
-msgstr ""
+msgstr "Καλώς ήρθατε στο Laydown"
 
 #. Source > Page Box, Make missing bleed: explanation
 msgid "Where a page has no artwork past its edge, mirror the edge outwards to make some. It stays vector. Best for backgrounds and photos; check pages with text close to the edge."
-msgstr ""
+msgstr "Όπου η σελίδα δεν έχει γραφικό πέρα από την άκρη της, η άκρη καθρεφτίζεται προς τα έξω. Μένει διανυσματικό. Ιδανικό για φόντα και φωτογραφίες· ελέγξτε σελίδες με κείμενο κοντά στην άκρη."
 
 #. Source > Page Box, Impose: explanation
 msgid "Which box of the source page is fitted to each cell. Trim is the finished page a press-ready PDF describes; it falls back to the full page when the file carries no boxes."
-msgstr ""
+msgstr "Ποιο πλαίσιο της αρχικής σελίδας μπαίνει σε κάθε κελί. Το τελικό μέγεθος είναι η έτοιμη σελίδα ενός PDF για τυπογραφείο· αν το αρχείο δεν έχει πλαίσια, χρησιμοποιείται ολόκληρη η σελίδα."
 
 #: laydown/ui/help.py
 msgid "Which layout?"
-msgstr ""
+msgstr "Ποια διάταξη;"
 
 #. Sheet > Press Sheet: the name of a setting
 #. mark 'Custom Mark (PDF)': the name of a setting
 #. page step 'Resize to one size': the name of a setting
 msgid "Width"
-msgstr ""
+msgstr "Πλάτος"
 
 #: laydown/ui/main_window.py
 msgid "Writing the PDF…"
-msgstr ""
+msgstr "Εγγραφή του PDF…"
 
 #: laydown/ui/unlimited.py
 msgid "You can make {n} PDF a day for free, with every feature."
 msgid_plural "You can make {n} PDFs a day for free, with every feature."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Μπορείτε να φτιάχνετε {n} PDF την ημέρα δωρεάν, με όλες τις λειτουργίες."
+msgstr[1] "Μπορείτε να φτιάχνετε {n} PDF την ημέρα δωρεάν, με όλες τις λειτουργίες."
 
 #. tour: heading of a step
 msgid "Your files"
-msgstr ""
+msgstr "Τα αρχεία σας"
 
 #. what the mark 'Custom Mark (PDF)' is for
 msgid "Your own artwork, printed on every sheet."
-msgstr ""
+msgstr "Το δικό σας γραφικό, τυπωμένο σε κάθε φύλλο."
 
 #: laydown/ui/dialogs.py
 msgid "Your PC does all the work. Your files are not uploaded to a server, and there is no account."
-msgstr ""
+msgstr "Όλη τη δουλειά την κάνει ο υπολογιστής σας. Τα αρχεία σας δεν ανεβαίνουν σε διακομιστή και δεν χρειάζεται λογαριασμός."
 
 #: laydown/ui/main_window.py
 msgid "Yours"
-msgstr ""
+msgstr "Δικές σας"
 
 #: laydown/ui/main_window.py
 msgid "Zoom &In"
-msgstr ""
+msgstr "&Μεγέθυνση"
 
 #: laydown/ui/main_window.py
 msgid "Zoom &Out"
-msgstr ""
+msgstr "&Σμίκρυνση"
 
 #: laydown/ui/main_window.py
 msgid "Zoom in (Ctrl++, or Ctrl and the mouse wheel)"
-msgstr ""
+msgstr "Μεγέθυνση (Ctrl++ ή Ctrl και ροδέλα ποντικιού)"
 
 #: laydown/ui/help.py
 msgid "Zoom in and out"
-msgstr ""
+msgstr "Μεγέθυνση και σμίκρυνση"
 
 #: laydown/ui/main_window.py
 msgid "Zoom out"
-msgstr ""
+msgstr "Σμίκρυνση"
 
 #: laydown/engine/preflight.py
 msgid "{bleed} mm of bleed is wider than half the gutter, so only {room} mm of it prints where pages meet"
-msgstr ""
+msgstr "Ξάκρισμα {bleed} mm είναι περισσότερο από το μισό κενό, οπότε ανάμεσα στις σελίδες τυπώνονται μόνο {room} mm"
 
 #: laydown/engine/preflight.py
 msgid "{count} more"
-msgstr ""
+msgstr "άλλες {count}"
 
 #: laydown/engine/preflight.py
 msgid "{count} pages is an odd number, so the last back is blank"
-msgstr ""
+msgstr "Οι {count} σελίδες είναι μονός αριθμός, οπότε η τελευταία πίσω όψη μένει κενή"
 
 #: laydown/ui/main_window.py
 msgctxt "in a file name"
 msgid "{count}-up"
-msgstr ""
+msgstr "{count} ανά φύλλο"
 
 #: laydown/i18n.py
 msgid "{first} and {last}"
-msgstr ""
+msgstr "{first} και {last}"
 
 #: laydown/ui/main_window.py
 msgid "{name} and {count} more"
-msgstr ""
+msgstr "{name} και άλλα {count}"
 
 #: laydown/ui/dialogs.py
 msgid "{name} is locked. Password:"
-msgstr ""
+msgstr "Το {name} είναι κλειδωμένο. Κωδικός:"
 
 #: laydown/ui/main_window.py
 msgid "{name}. Ctrl+Z brings the previous settings back."
-msgstr ""
+msgstr "{name}. Το Ctrl+Z επαναφέρει τις προηγούμενες ρυθμίσεις."
 
 #: laydown/engine/preflight.py
 msgid "{n} annotation"
 msgid_plural "{n} annotations"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} σχόλιο"
+msgstr[1] "{n} σχόλια"
 
 #: laydown/engine/preflight.py
 msgid "{n} form field"
 msgid_plural "{n} form fields"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} πεδίο φόρμας"
+msgstr[1] "{n} πεδία φόρμας"
 
 #: laydown/ui/unlimited.py
 msgid "{n} free PDF left today"
 msgid_plural "{n} free PDFs left today"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Απομένει {n} δωρεάν PDF σήμερα"
+msgstr[1] "Απομένουν {n} δωρεάν PDF σήμερα"
 
 #: laydown/ui/main_window.py
 msgid "{n} page per side at {size}, {percent}% of the paper used"
 msgid_plural "{n} pages per side at {size}, {percent}% of the paper used"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} σελίδα ανά όψη ({size}), χρήση {percent}% του χαρτιού"
+msgstr[1] "{n} σελίδες ανά όψη ({size}), χρήση {percent}% του χαρτιού"
 
 #: laydown/engine/preflight.py
 msgid "{n} page will be padded to {total} with blanks"
 msgid_plural "{n} pages will be padded to {total} with blanks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} σελίδα θα συμπληρωθεί σε {total} με κενές"
+msgstr[1] "{n} σελίδες θα συμπληρωθούν σε {total} με κενές"
 
 #: laydown/ui/main_window.py
 msgid "{n} preflight note"
 msgid_plural "{n} preflight notes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} σημείωση προελέγχου"
+msgstr[1] "{n} σημειώσεις προελέγχου"
 
 #: laydown/ui/main_window.py
 msgid "{n} sheet"
 msgid_plural "{n} sheets"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} φύλλο"
+msgstr[1] "{n} φύλλα"
 
 #: laydown/ui/main_window.py
 msgid "{n} {paper} sheet"
 msgid_plural "{n} {paper} sheets"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} φύλλο {paper}"
+msgstr[1] "{n} φύλλα {paper}"
 
 #: laydown/ui/main_window.py
 msgid "{percent}% size"
-msgstr ""
+msgstr "μέγεθος {percent}%"
 
 #: laydown/ui/unlimited.py
 msgid "{price} a month"
-msgstr ""
+msgstr "{price} τον μήνα"
 
 #: laydown/ui/main_window.py
 msgid "{sheets}, both sides"
-msgstr ""
+msgstr "{sheets}, διπλής όψης"
 
 #: laydown/ui/preview_panel.py
 msgid "{size}, {percent}% of original size"
-msgstr ""
+msgstr "{size}, {percent}% του αρχικού μεγέθους"
 
 #: laydown/engine/preflight.py
 msgid "{some} of {all} pages have no trim box, so those pages are imposed whole"
-msgstr ""
+msgstr "{some} από τις {all} σελίδες δεν έχουν πλαίσιο τελικού μεγέθους, οπότε χρησιμοποιούνται ολόκληρες"

@@ -198,6 +198,7 @@ msgstr "Dodaj oznaku"
 msgid "Add a step"
 msgstr "Dodaj korak"
 
+#: laydown/__main__.py
 #: laydown/ui/files_panel.py
 #: laydown/ui/main_window.py
 msgid "Add files"
@@ -624,6 +625,7 @@ msgstr "Naziv datoteke i broj arka. Zahtijeva donju marginu od 6 mm ili više."
 msgid "File not found: {path}"
 msgstr "Datoteka nije pronađena: {path}"
 
+#: laydown/__main__.py
 #: laydown/ui/files_panel.py
 msgid "Files"
 msgstr "Datoteke"
