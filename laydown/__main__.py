@@ -103,7 +103,10 @@ def run_smoke() -> int:
         from laydown.engine.impose import impose
         from laydown.engine.utils import mm_to_pt
 
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            # A self-check must not touch the user's own settings or recent files.
+            os.environ["LAYDOWN_SETTINGS_FILE"] = os.path.join(tmp, "settings.ini")
+
             # 1. a sample source, built rather than bundled so nothing can go stale
             src = os.path.join(tmp, "sample.pdf")
             doc = fitz.open()

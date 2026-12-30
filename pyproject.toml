@@ -41,3 +41,6 @@ version = {attr = "laydown.__version__"}
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_functions = ["test_*"]
+# CLAUDE.md / GEMINI.md can be WSL symlinks, which Windows cannot stat: without this,
+# collection dies with WinError 1920 before a single test runs.
+addopts = "--ignore-glob=*.md"

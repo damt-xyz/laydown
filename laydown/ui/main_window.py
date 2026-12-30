@@ -15,7 +15,7 @@ import traceback
 import webbrowser
 from typing import Optional
 
-from PyQt6.QtCore import QSize, QSettings, Qt, QThread, pyqtSignal
+from PyQt6.QtCore import QSize, Qt, QThread, pyqtSignal
 from PyQt6.QtGui import (
     QAction, QActionGroup, QDragEnterEvent, QDropEvent, QIcon, QKeySequence,
 )
@@ -39,6 +39,7 @@ from laydown.ui.panel import SchemaTab, ValueStore
 from laydown.ui.preprocessors_tab import PreprocessorsTab
 from laydown.ui.preview_panel import SheetCanvas
 from laydown.ui.schema import SCHEMA
+from laydown.ui.settings import app_settings, read_list
 
 _LOG = logging.getLogger(__name__)
 
@@ -237,7 +238,7 @@ class MainWindow(QMainWindow):
         self._findings: list = []
         self._recent: list[str] = []
         self._progress: Optional[QProgressDialog] = None
-        self._settings = QSettings("Laydown", "Laydown")
+        self._settings = app_settings()
 
         self._store = ValueStore(self)
         self._store.changed.connect(self._on_values_changed)
@@ -733,8 +734,8 @@ class MainWindow(QMainWindow):
     # ── recent ───────────────────────────────────
 
     def _load_recent(self):
-        raw = self._settings.value("recent_files", [])
-        self._recent = [f for f in (raw or []) if os.path.isfile(f)]
+        self._recent = [f for f in read_list(self._settings, "recent_files")
+                        if os.path.isfile(f)]
 
     def _add_recent(self, path: str):
         path = os.path.normpath(path)

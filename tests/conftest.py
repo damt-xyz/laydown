@@ -1,5 +1,14 @@
 """Pytest fixtures. The bench-harness machinery itself lives in tests/helpers.py."""
 
+import os
+import tempfile
+
+# Before anything can build a MainWindow: the tests must never read or write the
+# settings of the person running them (on Windows that is their real registry).
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+os.environ["LAYDOWN_SETTINGS_FILE"] = os.path.join(
+    tempfile.mkdtemp(prefix="laydown-tests-"), "settings.ini")
+
 import pytest
 
 from tests.helpers import make_source_pdf
