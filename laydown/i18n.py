@@ -29,7 +29,6 @@ LANGUAGES: Tuple[Language, ...] = (
     Language("ar", "العربية", "Arabic"),
     Language("bg", "Български", "Bulgarian"),
     Language("bn", "বাংলা", "Bengali"),
-    Language("bs", "Bosanski", "Bosnian"),
     Language("cs", "Čeština", "Czech"),
     Language("de", "Deutsch", "German"),
     Language("el", "Ελληνικά", "Greek"),
@@ -42,15 +41,17 @@ LANGUAGES: Tuple[Language, ...] = (
     Language("ja", "日本語", "Japanese"),
     Language("ko", "한국어", "Korean"),
     Language("mk", "Македонски", "Macedonian"),
+    Language("nl", "Nederlands", "Dutch"),
+    Language("pl", "Polski", "Polish"),
     Language("pt", "Português", "Portuguese", "pt_BR"),
     Language("ro", "Română", "Romanian"),
     Language("ru", "Русский", "Russian"),
     Language("sk", "Slovenčina", "Slovak"),
     Language("sl", "Slovenščina", "Slovenian"),
     Language("sq", "Shqip", "Albanian"),
-    Language("sr", "Српски", "Serbian (Cyrillic)", "sr_Cyrl_RS"),
-    Language("sr-Latn", "Srpski", "Serbian (Latin)", "sr_Latn_RS"),
+    Language("sr", "Srpski", "Serbian", "sr_Latn_RS"),
     Language("tr", "Türkçe", "Turkish"),
+    Language("uk", "Українська", "Ukrainian"),
     Language("ur", "اردو", "Urdu"),
     Language("zh", "简体中文", "Chinese (Simplified)", "zh_CN"),
 )
@@ -173,12 +174,9 @@ def is_right_to_left() -> bool:
 def best_match(tags: Iterable[str]) -> str:
     """The language for a system that asks for *tags*, like ``['de-AT', 'en-GB']``."""
     for tag in tags:
-        parts = tag.replace("_", "-").split("-")
-        base, rest = parts[0].lower(), {p.lower() for p in parts[1:]}
-        if base == "sr":
-            # Montenegro writes Latin; so does anyone who says so.
-            return "sr-Latn" if rest & {"latn", "me"} else "sr"
-        base = {"cnr": "sr-Latn", "sh": "sr-Latn", "in": "id"}.get(base, base)
+        base = tag.replace("_", "-").split("-")[0].lower()
+        # Close enough to be read without effort: Montenegrin, Bosnian. And an old code.
+        base = {"cnr": "sr", "sh": "sr", "bs": "hr", "in": "id"}.get(base, base)
         if base in BY_CODE:
             return base
     return "en"

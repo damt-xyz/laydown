@@ -120,6 +120,8 @@ class PreviewService:
         self._ink_reported = False
         self._export: Optional[Tuple[Project, str]] = None
         self._cancel_export = False
+        self._print: Optional[Tuple[Project, float, List[int]]] = None
+        self._next_side = False
         self._running = True
 
     # ── the loop ─────────────────────────────────
@@ -141,7 +143,7 @@ class PreviewService:
             self._forget_document()
 
     def _has_work(self) -> bool:
-        return bool(self._export or self._project or self._wants or self._check_due
+        return bool(self._export or self._print or self._project or self._wants or self._check_due
                     or self._inspecting())
 
     def _inspecting(self) -> bool:
@@ -165,6 +167,11 @@ class PreviewService:
         elif kind == "export":
             self._export = message[1:]
             self._cancel_export = False
+        elif kind == "print":
+            self._print = message[1:]
+            self._cancel_export = False
+        elif kind == "next_side":
+            self._next_side = True
         elif kind == "cancel_export":
             self._cancel_export = True
         elif kind == "quit":
@@ -174,6 +181,8 @@ class PreviewService:
         """One unit of work, the most urgent first."""
         if self._export:
             self._run_export()
+        elif self._print:
+            self._run_print()
         elif self._project is not None:
             self._plan()
         elif self._wants and self._job is not None:
@@ -306,6 +315,36 @@ class PreviewService:
             self._conn.send(("export_failed", "", True))
         except Exception as exc:
             self._conn.send(("export_failed", explain(exc, path), False))
+        self._after_another_job()
+
+    def _run_print(self) -> None:
+        """
+        Every side as a picture, one at a time: the next is drawn once the printer has
+        taken the last. A single one can be 150 MB.
+        """
+        (project, scale, sides), self._print = self._print, None
+        try:
+            job = Job(project, self._prepare(project))
+            for index in sides:
+                with fitz.open() as doc:
+                    job.draw_sheet(index, doc)
+                    pix = doc[0].get_pixmap(
+                        matrix=fitz.Matrix(scale, scale), colorspace=fitz.csRGB, alpha=0)
+                self._next_side = False
+                self._conn.send(("print_side", pix.width, pix.height, pix.stride, pix.samples))
+                del pix
+                while not self._next_side and not self._cancel_export and self._running:
+                    self._handle(self._conn.recv())
+                if self._cancel_export or not self._running:
+                    raise _Cancelled()
+            self._conn.send(("print_done", "", False))
+        except _Cancelled:
+            self._conn.send(("print_done", "", True))
+        except Exception as exc:
+            self._conn.send(("print_done", str(exc), False))
+        self._after_another_job()
+
+    def _after_another_job(self) -> None:
         # Preparing may have replaced the document the current job was drawn from.
         if self._job is not None and self._job.prepared is not self._prepared:
             self._forget_sheets()

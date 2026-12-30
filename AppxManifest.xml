@@ -30,7 +30,6 @@
     <Resource Language="ar-sa" />
     <Resource Language="bg-bg" />
     <Resource Language="bn-bd" />
-    <Resource Language="bs-latn-ba" />
     <Resource Language="cs-cz" />
     <Resource Language="de-de" />
     <Resource Language="el-gr" />
@@ -43,15 +42,17 @@
     <Resource Language="ja-jp" />
     <Resource Language="ko-kr" />
     <Resource Language="mk-mk" />
+    <Resource Language="nl-nl" />
+    <Resource Language="pl-pl" />
     <Resource Language="pt-br" />
     <Resource Language="ro-ro" />
     <Resource Language="ru-ru" />
     <Resource Language="sk-sk" />
     <Resource Language="sl-si" />
     <Resource Language="sq-al" />
-    <Resource Language="sr-cyrl-rs" />
     <Resource Language="sr-latn-rs" />
     <Resource Language="tr-tr" />
+    <Resource Language="uk-ua" />
     <Resource Language="ur-pk" />
     <Resource Language="zh-hans-cn" />
   </Resources>

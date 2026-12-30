@@ -35,6 +35,8 @@ class RenderClient(QObject):
     export_progress = pyqtSignal(int, int)
     export_done = pyqtSignal(int, str)
     export_failed = pyqtSignal(str, bool)        # message, cancelled
+    print_side = pyqtSignal(int, int, int, object)   # width, height, stride, RGB
+    print_done = pyqtSignal(str, bool)           # what went wrong, cancelled
     _message = pyqtSignal(int, object)           # epoch, raw message, onto the GUI thread
 
     def __init__(self, parent=None):
@@ -49,6 +51,7 @@ class RenderClient(QObject):
         self._drawing: Optional[int] = None
         self._bad_sheets: set = set()
         self._exporting = False
+        self._printing = False
         self._crashes: List[float] = []
         self._message.connect(self._on_message)
 
@@ -149,6 +152,14 @@ class RenderClient(QObject):
         self._exporting = True
         self._send(("export", project, path))
 
+    def print_sides(self, project: Project, scale: float, sides: List[int]) -> None:
+        """Every one of *sides* as a picture. Ask for the next with ``next_side``."""
+        self._exporting = self._printing = True
+        self._send(("print", project, scale, sides))
+
+    def next_side(self) -> None:
+        self._send(("next_side",))
+
     def cancel_export(self) -> None:
         if self._exporting:
             self._send(("cancel_export",))
@@ -189,6 +200,11 @@ class RenderClient(QObject):
         elif kind == "export_failed":
             self._exporting = False
             self.export_failed.emit(*rest)
+        elif kind == "print_side":
+            self.print_side.emit(*rest)
+        elif kind == "print_done":
+            self._exporting = self._printing = False
+            self.print_done.emit(*rest)
 
     def _on_crash(self) -> None:
         """The process is gone without being asked to go: MuPDF crashed on something."""
@@ -199,8 +215,8 @@ class RenderClient(QObject):
         self._crashes = [t for t in self._crashes if now - t < 60] + [now]
 
         if self._exporting:
-            self._exporting = False
-            self.export_failed.emit(
+            was_printing, self._exporting, self._printing = self._printing, False, False
+            (self.print_done if was_printing else self.export_failed).emit(
                 tr("This PDF stopped the export unexpectedly. It is probably damaged: try "
                    "opening it in a PDF reader and printing it to a new PDF."), False)
         if self._project is None:

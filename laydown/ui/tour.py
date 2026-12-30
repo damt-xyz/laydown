@@ -25,7 +25,7 @@ from PyQt6.QtWidgets import (
 from laydown.engine.data_model import LayoutType, MarkType, NUP_AS_MANY_AS_FIT
 from laydown.i18n import LANGUAGES, language, tr
 from laydown.ui import theme as t
-from laydown.ui.components import icon_button
+from laydown.ui.components import fit_height, icon_button
 from laydown.ui.hero import Hero, wants_motion
 from laydown.ui.icons import lucide
 from laydown.ui.language import families
@@ -201,8 +201,9 @@ STEPS: Tuple[Step, ...] = (
         show=lambda w: w._presets_menu.actions()[0].trigger()),
     Step(
         4, "Make the PDF",
-        "This button writes a new PDF, ready to print. Your own file is not changed. If "
-        "something will go wrong in print, a line above the preview tells you first.",
+        "This button writes a new PDF for the printer. Your own file is not changed. The button "
+        "next to it prints right away. If something will go wrong in print, a line above the "
+        "preview tells you first.",
         lambda w: w._generate),
 )
 
@@ -339,13 +340,7 @@ class TourCard(QFrame):
             self.task_box.setStyleSheet(
                 f"#task {{ background: {t.SURFACE}; border: 1px solid"
                 f" {t.ACCENT if done else t.BORDER}; border-radius: {t.RADIUS_MD}px; }}")
-        self.adjust()
-
-    def adjust(self) -> None:
-        """As high as its text needs at this width."""
-        self.layout().activate()
-        self.resize(_CARD_W, max(self.layout().heightForWidth(_CARD_W), self.sizeHint().height())
-                    if self.layout().hasHeightForWidth() else self.sizeHint().height())
+        fit_height(self)
 
 
 class WelcomeCard(QFrame):
@@ -412,7 +407,7 @@ class DoneCard(QFrame):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setObjectName("done")
-        self.setFixedWidth(400)
+        self.setFixedWidth(440)
         self.setStyleSheet(
             f"#done {{ background: {t.RAISED}; border: 1px solid {t.BORDER};"
             f" border-radius: {t.RADIUS_XL}px; }}")
@@ -656,7 +651,7 @@ class Tour(QWidget):
         """Put the cards where they belong, and let clicks through where there is light."""
         for middle in (self.welcome, self.farewell):
             if middle.isVisible() or middle is self.welcome and self._index < 0:
-                middle.adjustSize()
+                fit_height(middle)
                 middle.move((self.width() - middle.width()) // 2,
                             max(0, (self.height() - middle.height()) // 2))
         if self._index < 0 or self._index >= len(STEPS):
@@ -664,7 +659,7 @@ class Tour(QWidget):
             self.update()
             return
 
-        self.card.adjust()
+        fit_height(self.card)
         self.card.move(self._card_place())
         window = QRegion(self.rect())
         open_ = QRegion(self._canvas_rect())

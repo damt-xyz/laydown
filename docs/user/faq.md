@@ -7,7 +7,8 @@ buying it supports development. The GitHub downloads and the source code are fre
 
 ## Does it upload my documents?
 
-No. It never connects to the internet. It opens your file, writes a new one, and that's the whole story.
+No. Your files are never uploaded to a server. The version from the Microsoft Store asks Windows about your purchase and
+the prices; the builds from GitHub use no internet at all.
 
 ## Will my pages lose quality?
 
@@ -29,6 +30,16 @@ a thin booklet you can ignore it.
 Your printer turns the sheet the other way. Change **Sheet turns over** under Layout ▸ Second Side and print one sheet
 to check. For a landscape sheet, "flip on short edge" in a printer dialog means left to right, and "flip on long edge"
 means top to bottom.
+
+## My printer only prints on one side
+
+Click the printer button and choose **Print the fronts**. Put the sheets back into the printer with the empty side to be
+printed next, print again and choose **Print the backs**. Which way round the paper goes in depends on the printer, so
+try it with one sheet first.
+
+## Can I change the language?
+
+Yes: **View ▸ Language**. By default Laydown speaks the language of your system.
 
 ## Can it do work-and-turn?
 

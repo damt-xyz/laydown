@@ -96,6 +96,7 @@ class Segmented(QWidget):
                 f"QPushButton:checked {{ background: {t.SEGMENT_ON}; color: {t.FG}; }}"
                 f"QPushButton[keyboardFocus=\"true\"] {{ border: 1px solid {t.ACCENT}; }}"
             )
+            button.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
             self._group.addButton(button, index)
             row.addWidget(button, 1)
         self._group.idClicked.connect(
@@ -144,7 +145,8 @@ class Tiles(QWidget):
             button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
             button.setCheckable(True)
             button.setCursor(Qt.CursorShape.PointingHandCursor)
-            button.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+            # A long word in some language must not make the whole column wider.
+            button.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
             button.setFixedHeight(40)
             button.setStyleSheet(
                 f"QToolButton {{ background: {t.INPUT_BG}; border: 1px solid {t.BORDER};"
@@ -238,8 +240,8 @@ class SectionHeader(QWidget):
         self._title = QLabel(title)
         self._title.setStyleSheet(
             f"color: {t.FG}; font-size: {t.TEXT_SM}px; font-weight: 600;")
-        row.addWidget(self._title)
-        row.addStretch(1)
+        self._title.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        row.addWidget(self._title, 1)
 
         self._reset = QPushButton(tr("Reset"))
         self._reset.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -297,6 +299,22 @@ class SectionHeader(QWidget):
         return self._expanded
 
 
+def fit_height(widget: QWidget) -> None:
+    """
+    Make a card of fixed width exactly as high as its text needs.
+
+    Qt only learns about a changed text inside a frame inside the card once it gets round
+    to it, and until then answers with the old height. So everything is asked afresh.
+    """
+    for child in (*widget.findChildren(QWidget), widget):
+        if child.layout() is not None:
+            child.layout().invalidate()
+    layout = widget.layout()
+    height = (layout.totalHeightForWidth(widget.width()) if layout.hasHeightForWidth()
+              else layout.totalSizeHint().height())
+    widget.resize(widget.width(), height)
+
+
 class FieldRow(QWidget):
     """A labelled control. The label sits above, so long labels never squeeze the field."""
 
@@ -309,8 +327,8 @@ class FieldRow(QWidget):
         if label:
             caption = QLabel(label)
             caption.setStyleSheet(f"color: {t.FG_MUTED}; font-size: {t.TEXT_XS}px;")
-            if description:
-                caption.setToolTip(description)
+            caption.setToolTip(description or label)
+            caption.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
             column.addWidget(caption)
         column.addWidget(widget)
         if description:

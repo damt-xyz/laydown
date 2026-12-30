@@ -40,6 +40,8 @@ sheet of labels. It runs on your own computer and uploads nothing.
   compensation for thicker booklets.
 - **Cards, labels and tickets.** As many as fit on the sheet, both sides lined up, with bleed made for files that have
   none.
+- **Print, or save a PDF.** Straight to the printer at real size, with the paper set to turn over on the right edge.
+- **29 languages** and a two-minute tour that runs in the app itself.
 - **Your marks, your way.** Crop, gap crop, registration, fold, perforation and collating marks, a colour bar, text
   labels, and custom marks from any PDF.
 - **A command line too.** Impose a PDF, a folder or a hot folder from a script, with the same engine and presets.
@@ -72,7 +74,7 @@ removal.
 1. Open a PDF: the button, `Ctrl+O`, or drag it onto the window.
 2. Pick your sheet size and how many pages go on it.
 3. Check the preview. That is your printed sheet.
-4. Click **Generate PDF** and send the file to the printer.
+4. Click **Generate PDF**, or print the sheets straight away.
 
 ## Documentation
 
@@ -87,6 +89,8 @@ removal.
 ## Contributing
 
 - Issues and pull requests are welcome.
+- You speak one of the languages better than our translation does?
+  [Translations](docs/development/translations.md) says how to correct it.
 - Every change needs passing tests and a [CHANGELOG](CHANGELOG.md) entry. The engine (`laydown/engine/`) must stay
   free of Qt so it can be tested on its own.
 - [Build from source](docs/development/build-from-source.md) has the steps; project conventions are in

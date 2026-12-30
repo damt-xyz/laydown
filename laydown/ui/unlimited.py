@@ -9,6 +9,7 @@ from PyQt6.QtWidgets import (
 
 from laydown.i18n import tr, trn
 from laydown.ui import theme as t
+from laydown.ui.components import fit_height
 from laydown.ui.icons import lucide
 from laydown.ui.shop import FREE_PER_DAY, DailyLimit, Offer, Purchase
 
@@ -117,7 +118,7 @@ class UnlimitedDialog(QDialog):
             f"color: {t.DESTRUCTIVE if problem else t.FG_MUTED}; font-size: {t.TEXT_SM}px;"
             + (f" padding-top: {t.SPACE_4}px;" if self.cards else ""))
         self._note.setVisible(bool(text))
-        self.adjustSize()
+        fit_height(self)
 
     def _on_offers(self, offers: List[Offer]) -> None:
         for offer in sorted(offers, key=lambda o: o.monthly):
@@ -125,6 +126,7 @@ class UnlimitedDialog(QDialog):
             card.chosen.connect(self._buy)
             self.cards.append(card)
             self._offers.addWidget(card, 1)
+            card.show()                     # or it does not count when the height is worked out
         self._say("" if offers else tr(
             "The Microsoft Store cannot be reached. Check your internet connection and open "
             "this window again."), problem=not offers)

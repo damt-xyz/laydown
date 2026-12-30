@@ -107,13 +107,14 @@ class TestComingAndGoing:
         assert window._files == [] and window._view.currentWidget() is window._start_page
 
     def test_the_sample_can_be_kept(self, window):
+        recent = list(window._recent)
         window.start_tour()
         window._tour.begin()
         window._tour.go(len(STEPS))
         assert window._tour.farewell.isVisible()
         window._tour.farewell.keep.emit()
         assert [os.path.basename(f) for f in window._files] == ["Laydown sample.pdf"]
-        assert window._recent == [], "the sample is no recent file"
+        assert window._recent == recent, "the sample is no recent file"
 
 
 class TestMovingPicture:

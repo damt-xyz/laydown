@@ -1,0 +1,2041 @@
+# Laydown, Slovak
+# Copyright 2026 damt.xyz and contributors. AGPL-3.0-only.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sk\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#: laydown/ui/main_window.py
+msgid "&About Laydown"
+msgstr "&O programe Laydown"
+
+#: laydown/ui/main_window.py
+msgid "&Actual Size"
+msgstr "&Skutočná veľkosť"
+
+#: laydown/ui/main_window.py
+msgid "&Add Files…"
+msgstr "Pri&dať súbory…"
+
+#: laydown/ui/main_window.py
+msgid "&Close File"
+msgstr "Zav&rieť súbor"
+
+#. a button or the menu of a text field
+msgid "&Copy"
+msgstr "&Kopírovať"
+
+#: laydown/ui/main_window.py
+msgid "&Edit"
+msgstr "Úpr&avy"
+
+#: laydown/ui/main_window.py
+msgid "&File"
+msgstr "&Súbor"
+
+#: laydown/ui/main_window.py
+msgid "&Generate PDF…"
+msgstr "&Vytvoriť PDF…"
+
+#: laydown/ui/main_window.py
+msgid "&Help"
+msgstr "&Pomocník"
+
+#. a button or the menu of a text field
+msgid "&No"
+msgstr "&Nie"
+
+#: laydown/ui/main_window.py
+msgid "&Open…"
+msgstr "&Otvoriť…"
+
+#. a button or the menu of a text field
+msgid "&Paste"
+msgstr "&Prilepiť"
+
+#: laydown/ui/main_window.py
+msgid "&Preflight…"
+msgstr "&Kontrola…"
+
+#: laydown/ui/main_window.py
+msgid "&Presets"
+msgstr "P&redvoľby"
+
+#: laydown/ui/main_window.py
+msgid "&Print…"
+msgstr "&Tlačiť…"
+
+#: laydown/ui/main_window.py
+msgid "&Quit"
+msgstr "&Ukončiť"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "&Redo"
+msgstr "&Znova"
+
+#: laydown/ui/main_window.py
+msgid "&Save These Settings…"
+msgstr "&Uložiť tieto nastavenia…"
+
+#. a button or the menu of a text field
+msgid "&Step up"
+msgstr "O krok &hore"
+
+#: laydown/ui/main_window.py
+msgid "&Tour of the App"
+msgstr "&Prehliadka programu"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "&Undo"
+msgstr "&Späť"
+
+#: laydown/ui/main_window.py
+msgid "&Units"
+msgstr "&Jednotky"
+
+#: laydown/ui/main_window.py
+msgid "&View"
+msgstr "&Zobrazenie"
+
+#. a button or the menu of a text field
+msgid "&Yes"
+msgstr "&Áno"
+
+#: laydown/engine/preflight.py
+msgid "'Fit to cell' makes small pages larger. 'Actual size' (Layout) keeps them at 100%, which matters if the job has to hold its dimensions."
+msgstr "„Vyplniť bunku“ zväčší menšie strany. „Skutočná veľkosť“ (Rozloženie) ich nechá na 100 %, čo je dôležité, ak musia presne sedieť rozmery."
+
+#. what 'Reorder' does
+msgid "'reverse', or every page number in the new order."
+msgstr "Napíšte 'reverse', alebo všetky čísla strán v novom poradí."
+
+#: laydown/engine/preflight.py
+msgid "'Turn pages to fit' may also help."
+msgstr "Pomôcť môže aj „Otočiť strany podľa bunky“."
+
+#: laydown/engine/service.py
+msgid "'{name}' could not be written. It may be open in another program — close it there, or choose another name."
+msgstr "Súbor „{name}“ sa nepodarilo zapísať. Možno je otvorený v inom programe — zatvorte ho tam, alebo zvoľte iný názov."
+
+#: laydown/engine/source.py
+msgid "'{name}' is password-protected and cannot be imposed without its password"
+msgstr "Súbor „{name}“ je chránený heslom a bez hesla ho nemožno vyradiť"
+
+#: laydown/i18n.py
+msgctxt "list"
+msgid ", "
+msgstr ", "
+
+#. page step 'Insert blank pages', After pages: grey hint in the empty field
+msgid "1, 8  (0 = before the first)"
+msgstr "1, 8  (0 = pred prvú)"
+
+#. what the mark 'Collating Marks' is for
+msgid "A block that steps down sheet by sheet, so a missing or misplaced one shows."
+msgstr "Obdĺžnik, ktorý sa na každom hárku posunie nižšie, takže chýbajúci alebo prehodený hárok hneď vidno."
+
+#. Layout > Booklet, Blanks in the middle: explanation
+msgid "A booklet pads out to a multiple of four. Put the blanks at the centre spread instead of the end, to keep a printed back cover. An odd blank goes just inside the back cover, so every page stays on its own side of the spread."
+msgstr "Brožúra sa vždy dopĺňa na násobok štyroch strán. Vložením prázdnych strán do stredu namiesto na koniec zostane zadná obálka potlačená. Nepárna prázdna strana ide tesne pred zadnú obálku, aby každá strana zostala na svojej polovici dvojstrany."
+
+#. what the mark 'Perforation Marks' is for
+msgid "A dotted line along the fold of a booklet."
+msgstr "Bodkovaná čiara pozdĺž lomu brožúry."
+
+#: laydown/engine/preflight.py
+msgid "A folded sheet always carries four pages. Use 'Blanks in the middle' to keep a printed back cover."
+msgstr "Poskladaný hárok má vždy štyri strany. Zapnite „Prázdne strany v strede“, aby zadná obálka zostala potlačená."
+
+#: laydown/engine/preflight.py
+msgid "A mark PDF that is not readable as a PDF with pages is silently skipped at export time."
+msgstr "PDF značky, ktoré nemožno načítať ako PDF so stranami, sa pri exporte ticho vynechá."
+
+#: laydown/engine/preflight.py
+msgid "A page without a trim box falls back to its crop box, which is the right behaviour for an ordinary PDF."
+msgstr "Strana bez čistého formátu (TrimBox) použije výrez (CropBox), čo je pri bežnom PDF v poriadku."
+
+#. mark 'Custom Mark (PDF)', Artwork: grey hint in the empty field
+msgid "A PDF on this computer"
+msgstr "PDF v tomto počítači"
+
+#: laydown/engine/preflight.py
+msgid "A preprocessor cannot be applied: {problem}"
+msgstr "Úpravu strán nemožno použiť: {problem}"
+
+#. what the mark 'Trim Line' is for
+msgid "A thin grey outline around every page."
+msgstr "Tenký sivý obrys okolo každej strany."
+
+#: laydown/ui/dialogs.py
+msgid "About Laydown"
+msgstr "O programe Laydown"
+
+#: laydown/engine/preflight.py
+msgid "About {percent}% of each cell is empty"
+msgstr "Asi {percent} % každej bunky zostáva prázdnych"
+
+#: laydown/ui/main_window.py
+msgid "actual size"
+msgstr "skutočná veľkosť"
+
+#: laydown/ui/main_window.py
+#. Layout > Arrangement, Page size: one of the choices
+msgid "Actual size"
+msgstr "Skutočná veľkosť"
+
+#. Layout > Arrangement, Page size: explanation
+msgid "Actual size prints each page at 100%, shrinking it only when it doesn't fit the cell. Fit to cell scales to fill the cell, which enlarges pages smaller than it."
+msgstr "„Skutočná veľkosť“ vytlačí každú stranu na 100 % a zmenší ju len vtedy, ak sa nezmestí do bunky. „Vyplniť bunku“ zmení mierku tak, aby strana vyplnila celú bunku, takže menšie strany zväčší."
+
+#: laydown/ui/item_list.py
+msgid "Add a mark"
+msgstr "Pridať značku"
+
+#: laydown/ui/item_list.py
+msgid "Add a step"
+msgstr "Pridať krok"
+
+#: laydown/ui/files_panel.py
+#: laydown/ui/main_window.py
+msgid "Add files"
+msgstr "Pridať súbory"
+
+#: laydown/ui/help.py
+msgid "Add files after the open ones, or hold Shift while dropping"
+msgstr "Pridať súbory za už otvorené, alebo pri pretiahnutí podržať Shift"
+
+#. page step 'Insert blank pages': the name of a setting
+msgid "After pages"
+msgstr "Za strany"
+
+#: laydown/ui/main_window.py
+msgid "All files"
+msgstr "Všetky súbory"
+
+#. Layout > Page Range, Pages: grey hint in the empty field
+msgid "All pages, or 1-4, 7, 10-12"
+msgstr "Všetky strany, alebo 1-4, 7, 10-12"
+
+#: laydown/ui/help.py
+msgid "All settings"
+msgstr "Všetky nastavenia"
+
+#. tour, 'Ready-made jobs': shown once it is done
+msgid "All settings changed at once. Ctrl+Z brings the previous ones back."
+msgstr "Všetky nastavenia sa zmenili naraz. Skratka Ctrl+Z vráti predchádzajúce."
+
+#. Layout: a heading
+msgid "Arrangement"
+msgstr "Usporiadanie"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "Artwork"
+msgstr "Grafika"
+
+#. Layout > Arrangement, Pages per sheet: one of the choices
+msgid "As many as fit"
+msgstr "Koľko sa zmestí"
+
+#. explains the ready-made job 'Labels, edge to edge'
+msgid "As many as fit on SRA3 with no gaps, one cut between two labels."
+msgstr "Koľko sa zmestí na SRA3 bez medzier, jeden rez medzi dvoma štítkami."
+
+#. explains the ready-made job 'Cards and postcards, both sides'
+msgid "As many as fit on SRA3. Page 1 is the front, page 2 the back. Missing bleed is made."
+msgstr "Koľko sa zmestí na SRA3. Strana 1 je líc, strana 2 rub. Chýbajúca spadávka sa doplní."
+
+#. Layout > Arrangement, Pages per sheet: explanation
+msgid "As many as fit works the grid out from the page size and packs the pages tightly, separated by the gutters — the way to gang cards and labels."
+msgstr "„Koľko sa zmestí“ vypočíta mriežku z veľkosti strany a naskladá strany tesne vedľa seba s nastavenými medzerami — ideálne na vizitky a štítky."
+
+#: laydown/engine/preflight.py
+msgid "Asked for {bleed} mm of bleed but the tightest page only carries {available} mm"
+msgstr "Nastavili ste spadávku {bleed} mm, ale strana s najmenším presahom má len {available} mm"
+
+#: laydown/ui/unlimited.py
+msgid "Asking the Microsoft Store for the prices…"
+msgstr "Zisťujú sa ceny v Microsoft Store…"
+
+#: laydown/ui/unlimited.py
+msgid "Asks the Microsoft Store again. Use the Microsoft account you bought Laydown with."
+msgstr "Znova sa opýta obchodu Microsoft Store. Použite účet Microsoft, ktorým ste si Laydown kúpili."
+
+#: laydown/ui/tour.py
+msgid "Back"
+msgstr "Späť"
+
+#. which side of a printed sheet
+msgctxt "side of the sheet"
+msgid "Back"
+msgstr "Rub"
+
+#. Layout > Gutters: the name of a setting
+msgid "Between columns"
+msgstr "Medzi stĺpcami"
+
+#. Layout > Gutters: the name of a setting
+msgid "Between rows"
+msgstr "Medzi riadkami"
+
+#. Layout > Booklet: the name of a setting
+msgid "Binding"
+msgstr "Väzba"
+
+#: laydown/engine/preprocessors.py
+msgid "Blank pages need page numbers separated by commas (e.g. '0,1,8'), got '{given}'"
+msgstr "Prázdne strany vyžadujú čísla strán oddelené čiarkami (napr. „0,1,8“), zadané: „{given}“"
+
+#. Layout > Booklet: the name of a setting
+msgid "Blanks in the middle"
+msgstr "Prázdne strany v strede"
+
+#: laydown/ui/help.py
+#. Source > Page Box: the name of a setting
+#. tour: heading of a step
+msgid "Bleed"
+msgstr "Spadávka"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Bleed Box"
+msgstr "Spadávka (BleedBox)"
+
+#: laydown/ui/help.py
+#. tour, 'Bleed'
+msgid "Bleed is colour that runs past the edge of the page. If a cut is a little off, there is still colour and no white line."
+msgstr "Spadávka je farba, ktorá presahuje za okraj strany. Ak rez ujde o kúsok vedľa, stále tam bude farba a nevznikne biely pásik."
+
+#: laydown/engine/preflight.py
+msgid "Bleed stops at the fold"
+msgstr "Spadávka sa končí pri lome"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+#. Layout: a heading
+msgid "Booklet"
+msgstr "Brožúra"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "booklet"
+msgstr "brožúra"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on A3"
+msgstr "Brožúra na A3"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on A4"
+msgstr "Brožúra na A4"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on SRA3, for cutting"
+msgstr "Brožúra na SRA3, na orez"
+
+#: laydown/ui/help.py
+msgid "Booklets always use both sides. For other layouts, switch on 'Print both sides'. 'Sheet turns over' has to match your printer. Print one sheet and hold it up to the light. If the back is not exactly behind the front, choose the other setting."
+msgstr "Brožúry sa vždy tlačia obojstranne. Pri ostatných rozloženiach zapnite „Tlačiť obojstranne“. „Otáčanie hárka“ musí sedieť s vašou tlačiarňou. Vytlačte jeden hárok a pozrite sa naň proti svetlu. Ak rub nesedí presne za lícom, vyberte druhú možnosť."
+
+#. tour, 'Ready-made jobs'
+msgid "Booklets, cards, labels, tickets and handouts are already set up in this menu. You can save your own settings here too."
+msgstr "Brožúry, vizitky, štítky, vstupenky aj podklady sú v tejto ponuke už pripravené. Môžete si sem uložiť aj vlastné nastavenia."
+
+#. Sheet > Margins: the name of a setting
+msgid "Bottom"
+msgstr "Dolný"
+
+#: laydown/ui/unlimited.py
+msgid "Buy"
+msgstr "Kúpiť"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "Cancel"
+msgstr "Zrušiť"
+
+#: laydown/ui/main_window.py
+msgid "Cancelled. Nothing was written."
+msgstr "Zrušené. Nič sa neuložilo."
+
+#: laydown/engine/preprocessors.py
+msgid "Cannot add a blank after page {number}: this document has {all} pages"
+msgstr "Prázdnu stranu nemožno vložiť za stranu {number} (počet strán v dokumente: {all})"
+
+#: laydown/engine/impose.py
+#: laydown/ui/main_window.py
+msgid "Cannot overwrite the source PDF — choose a different output file"
+msgstr "Zdrojové PDF nemožno prepísať — vyberte iný výstupný súbor"
+
+#. tour: heading of a step
+msgid "Cards and labels"
+msgstr "Vizitky a štítky"
+
+#. a ready-made job in the Presets menu
+msgid "Cards and postcards, both sides"
+msgstr "Vizitky a pohľadnice, obojstranne"
+
+#: laydown/ui/main_window.py
+msgid "Centimetres"
+msgstr "Centimetre"
+
+#. tour, 'How many on one sheet'
+msgid "Choose a number, or let Laydown work out how many pages have room on the paper."
+msgstr "Vyberte počet, alebo nechajte Laydown vypočítať, koľko strán sa na papier zmestí."
+
+#: laydown/ui/panel.py
+msgid "Choose artwork"
+msgstr "Vybrať grafiku"
+
+#. tour, 'How many on one sheet': what to do now
+msgid "Choose As many as fit."
+msgstr "Vyberte „Koľko sa zmestí“."
+
+#. tour, 'The paper': what to do now
+msgid "Choose SRA3."
+msgstr "Vyberte SRA3."
+
+#. tour, 'The paper'
+msgid "Choose the paper you print on. The preview always shows it in the right proportions."
+msgstr "Vyberte papier, na ktorý tlačíte. Náhľad ho vždy zobrazuje v presnom pomere strán."
+
+#: laydown/ui/panel.py
+msgid "Choose…"
+msgstr "Vybrať…"
+
+#: laydown/ui/main_window.py
+msgid "Clear This List"
+msgstr "Vymazať tento zoznam"
+
+#. tour, 'Lines for cutting': what to do now
+msgid "Click Add a mark and choose Crop Marks."
+msgstr "Kliknite na „Pridať značku“ a vyberte „Orezové značky“."
+
+#. tour, 'Make a booklet': what to do now
+msgid "Click Booklet."
+msgstr "Kliknite na „Brožúra“."
+
+#. tour, 'Cards and labels': what to do now
+msgid "Click Step & Repeat."
+msgstr "Kliknite na „Násobenie“."
+
+#. page step 'Rotate': the name of a setting
+msgid "Clockwise"
+msgstr "V smere hod. ručičiek"
+
+#. a button or the menu of a text field
+msgid "Close"
+msgstr "Zavrieť"
+
+#: laydown/ui/help.py
+msgid "Close the file"
+msgstr "Zavrieť súbor"
+
+#. a kind of printer's mark
+msgid "Collating Marks"
+msgstr "Znášacie značky"
+
+#. a kind of printer's mark
+msgid "Colour Bar"
+msgstr "Kontrolný pásik"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Columns"
+msgstr "Stĺpce"
+
+#. Layout > Arrangement, Pages per sheet: one of the choices
+msgid "Columns and rows…"
+msgstr "Stĺpce a riadky…"
+
+#. Layout > Creep: the name of a setting
+msgid "Compensate"
+msgstr "Kompenzovať"
+
+#: laydown/engine/preprocessors.py
+msgid "Copies must be at least 1, got {given}"
+msgstr "Počet kópií musí byť aspoň 1, zadané: {given}"
+
+#. page step 'Repeat pages': the name of a setting
+msgid "Copies of each page"
+msgstr "Počet kópií strany"
+
+#. a button or the menu of a text field
+msgid "Copy &Link Location"
+msgstr "Kopírovať adresu &odkazu"
+
+#: laydown/ui/main_window.py
+msgid "Could not load the last settings"
+msgstr "Posledné nastavenia sa nepodarilo načítať"
+
+#: laydown/ui/main_window.py
+msgid "Could not load the preset"
+msgstr "Predvoľbu sa nepodarilo načítať"
+
+#: laydown/ui/main_window.py
+msgid "Could not make the sample"
+msgstr "Ukážku sa nepodarilo vytvoriť"
+
+#: laydown/ui/main_window.py
+msgid "Could not save the preset"
+msgstr "Predvoľbu sa nepodarilo uložiť"
+
+#. Layout: a heading
+msgid "Creep"
+msgstr "Vytláčanie"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Crop Box"
+msgstr "Výrez (CropBox)"
+
+#. a kind of printer's mark
+msgid "Crop Marks"
+msgstr "Orezové značky"
+
+#. a button or the menu of a text field
+msgid "Cu&t"
+msgstr "&Vystrihnúť"
+
+#. Sheet > Press Sheet, Size: one of the choices
+msgid "Custom"
+msgstr "Vlastná"
+
+#. a kind of printer's mark
+msgid "Custom Mark (PDF)"
+msgstr "Vlastná značka (PDF)"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF '{name}' cannot be opened, so the mark will not be drawn"
+msgstr "PDF vlastnej značky „{name}“ sa nedá otvoriť, takže sa značka nevykreslí"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF '{name}' does not exist, so the mark will not be drawn"
+msgstr "PDF vlastnej značky „{name}“ neexistuje, takže sa značka nevykreslí"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF is on a network location, so it is not used — copy it to this computer"
+msgstr "PDF vlastnej značky je v sieti, preto sa nepoužije — skopírujte si ho do tohto počítača"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "Cut & Stack"
+msgstr "Rez a stohovanie"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "cut and stack"
+msgstr "rez a stohovanie"
+
+#. what 'Split spreads' does
+msgid "Cut each page down the middle into two. For PDFs exported or scanned as spreads."
+msgstr "Rozdelí každú stranu v strede na dve. Pre PDF exportované alebo skenované ako dvojstrany."
+
+#. what the mark 'Folding Marks' is for
+msgid "Dashes at the fold of a booklet."
+msgstr "Čiarky v mieste lomu brožúry."
+
+#. a button or the menu of a text field
+msgid "Delete"
+msgstr "Odstrániť"
+
+#: laydown/ui/main_window.py
+msgid "Details"
+msgstr "Podrobnosti"
+
+#: laydown/engine/impose.py
+msgid "Directory does not exist: {folder}"
+msgstr "Priečinok neexistuje: {folder}"
+
+#: laydown/ui/dialogs.py
+msgid "Dismiss"
+msgstr "Zavrieť"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Gap Crop Marks': the name of a setting
+msgid "Distance"
+msgstr "Odsadenie"
+
+#: laydown/ui/item_list.py
+msgid "Do this earlier"
+msgstr "Vykonať skôr"
+
+#: laydown/ui/item_list.py
+msgid "Do this later"
+msgstr "Vykonať neskôr"
+
+#. tour, 'Look closer': what to do now
+msgid "Double-click a page."
+msgstr "Dvakrát kliknite na niektorú stranu."
+
+#. tour, 'Look closer': shown once it is done
+msgid "Double-click again to see the whole sheet."
+msgstr "Ďalším dvojklikom zobrazíte celý hárok."
+
+#: laydown/engine/preflight.py
+msgid "Double-sided pages come in pairs: page 1 with page 2 behind it, and so on."
+msgstr "Obojstranné strany idú v pároch: strana 1 má za sebou stranu 2 a tak ďalej."
+
+#: laydown/ui/welcome.py
+msgid "Drop it anywhere in this window, or choose it below. Several files and images work too."
+msgstr "Pretiahnite ho kamkoľvek do tohto okna, alebo ho vyberte nižšie. Funguje aj viac súborov a obrázkov naraz."
+
+#: laydown/ui/main_window.py
+msgid "Drop to open. Hold Shift to add to the open file."
+msgstr "Pustením otvoríte súbor. Podržaním Shift ho pridáte k otvorenému súboru."
+
+#: laydown/engine/preflight.py
+msgid "Each page is fitted to its cell individually, so they will not line up."
+msgstr "Každá strana sa prispôsobuje svojej bunke zvlášť, takže nebudú zarovnané rovnako."
+
+#. what 'Insert blank pages' does
+msgid "Empty pages after the page numbers you list."
+msgstr "Vloží prázdne strany za zadané čísla strán."
+
+#: laydown/ui/tour.py
+msgid "End the tour"
+msgstr "Ukončiť prehliadku"
+
+#: laydown/engine/preflight.py
+msgid "Every layout needs at least one page."
+msgstr "Každé rozloženie potrebuje aspoň jednu stranu."
+
+#. what 'Repeat pages' does
+msgid "Every page several times in a row: 1, 1, 2, 2."
+msgstr "Zopakuje každú stranu viackrát za sebou: 1, 1, 2, 2."
+
+#. tour, 'Cards and labels': shown once it is done
+msgid "Every sheet now carries one page, many times."
+msgstr "Na každom hárku je teraz tá istá strana viackrát."
+
+#. Source > Page Box, Bleed: explanation
+msgid "Extra artwork pulled beyond the box and allowed to spill outside the cell, so a slightly off cut still lands on ink."
+msgstr "Presah grafiky za okraj oblasti strany, ktorý môže zasahovať mimo bunky, aby aj mierne posunutý rez stále viedol vo farbe."
+
+#. mark 'Text Label', Text: grey hint in the empty field
+msgid "File name and layout"
+msgstr "Názov súboru a rozloženie"
+
+#. what the mark 'Text Label' is for
+msgid "File name and sheet number. Needs a bottom margin of 6 mm or more."
+msgstr "Názov súboru a číslo hárka. Vyžaduje dolný okraj aspoň 6 mm."
+
+#: laydown/engine/source.py
+#: laydown/ui/main_window.py
+msgid "File not found: {path}"
+msgstr "Súbor sa nenašiel: {path}"
+
+#: laydown/ui/files_panel.py
+msgid "Files"
+msgstr "Súbory"
+
+#: laydown/ui/tour.py
+#. a part of the tour
+msgid "Finish"
+msgstr "Záver"
+
+#: laydown/ui/main_window.py
+msgid "Fit &Width"
+msgstr "Prispôsobiť šírk&e"
+
+#: laydown/ui/main_window.py
+msgid "Fit the whole sheet"
+msgstr "Zobraziť celý hárok"
+
+#: laydown/ui/main_window.py
+msgid "Fit the width"
+msgstr "Prispôsobiť šírke"
+
+#. Layout > Arrangement, Page size: one of the choices
+msgid "Fit to cell"
+msgstr "Vyplniť bunku"
+
+#: laydown/ui/main_window.py
+msgid "Fit Whole &Sheet"
+msgstr "Celý &hárok"
+
+#. a kind of printer's mark
+msgid "Folding Marks"
+msgstr "Značky lomu"
+
+#: laydown/engine/preflight.py
+msgid "Fonts are not embedded ({fonts}) on {pages}"
+msgstr "Písma nie sú vložené ({fonts}) — {pages}"
+
+#: laydown/ui/help.py
+msgid "For books and brochures that are folded and stapled or glued."
+msgstr "Na knihy a brožúry, ktoré sa skladajú a zošívajú alebo lepia."
+
+#: laydown/ui/help.py
+msgid "For business cards, postcards and labels."
+msgstr "Na vizitky, pohľadnice a štítky."
+
+#: laydown/ui/help.py
+msgid "For handouts with several pages on each sheet."
+msgstr "Na podklady s viacerými stranami na každom hárku."
+
+#. explains the ready-made job 'Handout, 4 slides per page'
+msgid "For presentations and notes, on A4."
+msgstr "Na prezentácie a poznámky, na A4."
+
+#: laydown/ui/help.py
+msgid "For tickets, pads and numbered forms."
+msgstr "Na vstupenky, bloky a číslované tlačivá."
+
+#: laydown/ui/main_window.py
+msgid "Four sheets per row"
+msgstr "Štyri hárky v riadku"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "From the left"
+msgstr "Zľava"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "From the top"
+msgstr "Zhora"
+
+#. which side of a printed sheet
+msgctxt "side of the sheet"
+msgid "Front"
+msgstr "Líc"
+
+#. a kind of printer's mark
+msgid "Gap Crop Marks"
+msgstr "Okrajové orezové značky"
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Generate PDF"
+msgstr "Vytvoriť PDF"
+
+#. Layout: a heading
+msgid "Gutters"
+msgstr "Medzery"
+
+#. a ready-made job in the Presets menu
+msgid "Handout, 4 slides per page"
+msgstr "Podklady, 4 snímky na stranu"
+
+#. Sheet > Press Sheet: the name of a setting
+#. page step 'Resize to one size': the name of a setting
+msgid "Height"
+msgstr "Výška"
+
+#. tour: heading of a step
+msgid "How many on one sheet"
+msgstr "Koľko na jeden hárok"
+
+#. Layout > Second Side, Sheet turns over: explanation
+msgid "How your press or printer turns the sheet for its second side. Left to right is a page turn; top to bottom rolls it over. In a printer dialog, a landscape sheet that turns left to right is 'flip on short edge'. The finished piece is the same either way."
+msgstr "Ako váš tlačový stroj alebo tlačiareň otáča hárok na druhú stranu. „Zľava doprava“ je ako otáčanie listu v knihe; „Zhora nadol“ ho preklopí cez hornú hranu. V dialógu tlačiarne pri hárku na šírku zodpovedá otáčanie zľava doprava voľbe „prevrátiť po krátkom okraji“. Výsledok je v oboch prípadoch rovnaký."
+
+#: laydown/ui/unlimited.py
+msgid "I have already paid"
+msgstr "Už mám zaplatené"
+
+#: laydown/ui/help.py
+msgid "If your file has none, 'Make missing bleed' mirrors the edge of the page outwards."
+msgstr "Ak ju váš súbor nemá, voľba „Doplniť chýbajúcu spadávku“ zrkadlovo predĺži okraj strany smerom von."
+
+#: laydown/engine/preflight.py
+msgid "Images print soft below about {dpi} dpi; 300 is the usual target. Ask for the original pictures, or place them smaller."
+msgstr "Pod približne {dpi} dpi vyjdú obrázky v tlači mäkko; bežný cieľ je 300 dpi. Vypýtajte si pôvodné fotky, alebo ich umiestnite v menšej veľkosti."
+
+#. Source > Page Box: the name of a setting
+msgid "Impose"
+msgstr "Vyradiť"
+
+#: laydown/engine/preflight.py
+msgid "Imposition reads the same page range, so the export will fail the same way."
+msgstr "Vyradenie používa rovnaký rozsah strán, takže export zlyhá rovnako."
+
+#: laydown/engine/preflight.py
+msgid "Imposition runs the same steps on the same pages, so the export will fail the same way."
+msgstr "Vyradenie použije tie isté kroky na tie isté strany, takže export zlyhá rovnako."
+
+#: laydown/ui/main_window.py
+msgid "Inches"
+msgstr "Palce"
+
+#. what the mark 'Colour Bar' is for
+msgid "Ink patches for checking density. Needs a top margin 2 mm larger than a patch."
+msgstr "Farebné políčka na kontrolu hustoty farby. Vyžaduje horný okraj o 2 mm väčší ako políčko."
+
+#. Layout > Creep: the name of a setting
+msgid "Inner sheet"
+msgstr "Vnútorný hárok"
+
+#. a change made to the pages before they are laid out
+msgid "Insert blank pages"
+msgstr "Vložiť prázdne strany"
+
+#. page step 'Split spreads': the name of a setting
+msgid "Into"
+msgstr "Na"
+
+#: laydown/engine/utils.py
+msgid "Invalid page number: '{given}'"
+msgstr "Neplatné číslo strany: „{given}“"
+
+#: laydown/engine/utils.py
+msgid "Invalid page numbers in range: '{given}'"
+msgstr "Neplatné čísla strán v rozsahu: „{given}“"
+
+#: laydown/engine/utils.py
+msgid "Invalid range: '{given}'"
+msgstr "Neplatný rozsah: „{given}“"
+
+#: laydown/ui/tour.py
+msgid "Keep the sample"
+msgstr "Nechať ukážku"
+
+#: laydown/ui/help.py
+msgid "Keyboard"
+msgstr "Klávesnica"
+
+#. a ready-made job in the Presets menu
+msgid "Labels, edge to edge"
+msgstr "Štítky, tesne vedľa seba"
+
+#. Sheet > Press Sheet, Orientation: one of the choices
+msgid "Landscape"
+msgstr "Na šírku"
+
+#: laydown/ui/main_window.py
+#: laydown/ui/tour.py
+msgid "Language"
+msgstr "Jazyk"
+
+#: laydown/ui/main_window.py
+msgid "Last job"
+msgstr "Posledná úloha"
+
+#: laydown/ui/main_window.py
+msgid "Laydown &Unlimited…"
+msgstr "Laydown Un&limited…"
+
+#: laydown/ui/dialogs.py
+msgid "Laydown is open source: anyone can read its code. License: {license}"
+msgstr "Laydown má otvorený zdrojový kód: ktokoľvek si ho môže pozrieť. Licencia: {license}"
+
+#: laydown/ui/main_window.py
+msgid "Laydown preset"
+msgstr "Predvoľba Laydown"
+
+#: laydown/ui/tour.py
+msgid "Laydown puts the pages of a PDF on printing sheets: booklets, cards, labels and handouts. Try it with a small sample. It takes about two minutes."
+msgstr "Laydown ukladá strany PDF na tlačové hárky: brožúry, vizitky, štítky aj podklady. Vyskúšajte si ho na malej ukážke. Zaberie to asi dve minúty."
+
+#: laydown/ui/unlimited.py
+msgid "Laydown Unlimited"
+msgstr "Laydown Unlimited"
+
+#: laydown/ui/unlimited.py
+msgid "Laydown Unlimited has no daily limit."
+msgstr "Laydown Unlimited nemá žiadny denný limit."
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Layout"
+msgstr "Rozloženie"
+
+#. Sheet > Margins: the name of a setting
+msgid "Left"
+msgstr "Ľavý"
+
+#. page step 'Split spreads', Into: one of the choices
+msgid "Left and right halves"
+msgstr "Ľavú a pravú"
+
+#. Layout > Second Side, Sheet turns over: one of the choices
+msgid "Left to right"
+msgstr "Zľava doprava"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Folding Marks': the name of a setting
+msgid "Length"
+msgstr "Dĺžka"
+
+#: laydown/ui/unlimited.py
+msgid "Lifetime"
+msgstr "Doživotne"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Gap Crop Marks': the name of a setting
+msgid "Line weight"
+msgstr "Hrúbka čiary"
+
+#. tour: heading of a step
+msgid "Lines for cutting"
+msgstr "Čiary na orez"
+
+#. tour, 'Bleed': shown once it is done
+msgid "Look at the pink line in the preview: that is the cut. The colour now runs 3 mm past it. The pink line is not printed."
+msgstr "Pozrite na ružovú čiaru v náhľade: tadiaľ pôjde rez. Farba teraz presahuje 3 mm za ňu. Ružová čiara sa netlačí."
+
+#. tour: heading of a step
+msgid "Look closer"
+msgstr "Pozrite sa bližšie"
+
+#: laydown/engine/preflight.py
+msgid "Low-resolution images on {pages}: down to {dpi} dpi"
+msgstr "Obrázky s nízkym rozlíšením ({pages}): najmenej {dpi} dpi"
+
+#: laydown/ui/main_window.py
+msgid "Made {name}, {n} page."
+msgid_plural "Made {name}, {n} pages."
+msgstr[0] "Vytvorené {name}, {n} strana."
+msgstr[1] "Vytvorené {name}, {n} strany."
+msgstr[2] "Vytvorené {name}, {n} strán."
+
+#. tour: heading of a step
+msgid "Make a booklet"
+msgstr "Vytvorte brožúru"
+
+#. Source > Page Box: the name of a setting
+msgid "Make missing bleed"
+msgstr "Doplniť chýbajúcu spadávku"
+
+#. what 'Scale' does
+msgid "Make pages and everything on them larger or smaller."
+msgstr "Zväčší alebo zmenší strany aj so všetkým ich obsahom."
+
+#. tour: heading of a step
+msgid "Make the PDF"
+msgstr "Vytvorte PDF"
+
+#: laydown/ui/unlimited.py
+msgid "Making the same file again does not count."
+msgstr "Opakované vytvorenie toho istého súboru sa neráta."
+
+#. Sheet: a heading
+msgid "Margins"
+msgstr "Okraje"
+
+#: laydown/engine/geometry.py
+msgid "Margins/gutters too large for sheet size"
+msgstr "Okraje alebo medzery sú pre tento hárok priveľké"
+
+#. a tab of the settings (very short)
+#. Marks > Printer Marks: the name of a setting
+#. a part of the tour
+msgid "Marks"
+msgstr "Značky"
+
+#. tour, 'Lines for cutting'
+msgid "Marks are printed around the pages. They show where to cut and where to fold."
+msgstr "Značky sa tlačia okolo strán. Ukazujú, kde rezať a kde skladať."
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Media Box"
+msgstr "Celý list (MediaBox)"
+
+#: laydown/ui/main_window.py
+msgid "Millimetres"
+msgstr "Milimetre"
+
+#: laydown/ui/unlimited.py
+msgid "Monthly"
+msgstr "Mesačne"
+
+#: laydown/ui/files_panel.py
+msgid "Move this file down"
+msgstr "Posunúť tento súbor nižšie"
+
+#: laydown/ui/files_panel.py
+msgid "Move this file up"
+msgstr "Posunúť tento súbor vyššie"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "N-Up"
+msgstr "Viac strán"
+
+#. Layout > Arrangement, the choice: explanation
+msgid "N-Up puts several pages on a sheet in reading order. Booklet orders them so the folded sheets read as a book. Step & Repeat fills each sheet with copies of one page. Cut & Stack deals pages through the pile, so the cut stacks go on top of each other in page order."
+msgstr "„Viac strán“ uloží na hárok niekoľko strán v poradí čítania. „Brožúra“ ich zoradí tak, aby poskladané hárky tvorili knihu. „Násobenie“ zaplní každý hárok kópiami jednej strany. „Rez a stohovanie“ rozdelí strany cez celú kopu hárkov, takže po rozrezaní stačí stohy položiť na seba a strany sú v poradí."
+
+#: laydown/ui/main_window.py
+msgid "Name for the preset:"
+msgstr "Názov predvoľby:"
+
+#: laydown/engine/preflight.py
+msgid "Neighbouring pages share the gutter between them, and one page's bleed must not print on the next. Widen the gutters to at least twice the bleed, or cut neighbours apart with a single cut and leave the bleed at 0."
+msgstr "Susedné strany sa delia o medzeru medzi sebou a spadávka jednej strany nesmie zasahovať do druhej. Zväčšite medzery aspoň na dvojnásobok spadávky, alebo ich rozdeľte jedným rezom a nechajte spadávku na 0."
+
+#. Layout > Creep, Compensate: explanation
+msgid "Nested sheets push out at the fore-edge, and trimming the folded stack flush takes more off the inner leaves. This walks each sheet's pages towards the spine to even the margins out."
+msgstr "Do seba vložené hárky sa na prednom okraji vytláčajú von a pri orezaní poskladanej brožúry sa z vnútorných listov odreže viac. Táto funkcia posúva strany jednotlivých hárkov smerom k chrbtu, aby okraje zostali rovnaké."
+
+#: laydown/ui/tour.py
+msgid "Next"
+msgstr "Ďalej"
+
+#: laydown/ui/files_panel.py
+msgid "No file open."
+msgstr "Nie je otvorený žiadny súbor."
+
+#: laydown/ui/item_list.py
+msgid "No marks: sheets print clean."
+msgstr "Žiadne značky: hárky sa vytlačia čisto."
+
+#: laydown/ui/item_list.py
+msgid "No steps: pages are used as they are in the file."
+msgstr "Žiadne kroky: strany sa použijú tak, ako sú v súbore."
+
+#: laydown/engine/utils.py
+msgid "No valid pages in expression"
+msgstr "V zápise nie sú žiadne platné strany"
+
+#: laydown/ui/tour.py
+#: laydown/ui/unlimited.py
+msgid "Not now"
+msgstr "Teraz nie"
+
+#: laydown/ui/dialogs.py
+msgid "Nothing to report"
+msgstr "Bez pripomienok"
+
+#. tour, 'Make a booklet': shown once it is done
+msgid "Now page 8 is next to page 1. That is right: print the sheets, fold them in the middle, and all pages are in order. Look how the halves of the sun meet."
+msgstr "Teraz je strana 8 vedľa strany 1. Tak je to správne: vytlačte hárky, preložte ich v strede a všetky strany budú v poradí. Pozrite, ako na seba nadväzujú polovice slnka."
+
+#. explains the ready-made job 'Tickets, cut and stack'
+msgid "Numbered pages run through the pile: cut it, stack the piles, and they are in order."
+msgstr "Číslované strany prechádzajú celou kopou hárkov: rozrežte ju, položte stohy na seba a sú v poradí."
+
+#. a button or the menu of a text field
+msgid "OK"
+msgstr "OK"
+
+#: laydown/ui/preview_panel.py
+msgid "On its side"
+msgstr "Otočená nabok"
+
+#: laydown/ui/main_window.py
+msgid "One sheet per row"
+msgstr "Jeden hárok v riadku"
+
+#: laydown/ui/main_window.py
+msgid "Open"
+msgstr "Otvoriť"
+
+#: laydown/ui/main_window.py
+msgid "Open &Recent"
+msgstr "Otvoriť &nedávne"
+
+#. tour, 'Your files'
+msgid "Open a PDF or pictures here, or drop them on the window. This sample has 8 pages. If you add more files, their pages follow in order."
+msgstr "Tu otvoríte PDF alebo obrázky, prípadne ich stačí pretiahnuť do okna. Táto ukážka má 8 strán. Ak pridáte ďalšie súbory, ich strany sa radia za sebou."
+
+#: laydown/ui/welcome.py
+msgid "Open a PDF to start"
+msgstr "Začnite otvorením PDF"
+
+#: laydown/ui/main_window.py
+msgid "Open a preset"
+msgstr "Otvoriť predvoľbu"
+
+#: laydown/ui/main_window.py
+msgid "Open a Preset &File…"
+msgstr "&Otvoriť súbor predvoľby…"
+
+#: laydown/ui/files_panel.py
+#: laydown/ui/help.py
+msgid "Open files"
+msgstr "Otvoriť súbory"
+
+#: laydown/ui/welcome.py
+msgid "Open files…"
+msgstr "Otvoriť súbory…"
+
+#: laydown/engine/preflight.py
+msgid "Open it in Laydown and type its password, or save a copy without one (print-to-PDF or qpdf --decrypt) and load that."
+msgstr "Otvorte ho v Laydown a zadajte heslo, alebo si uložte kópiu bez hesla (tlačou do PDF alebo cez qpdf --decrypt) a načítajte tú."
+
+#: laydown/ui/tour.py
+msgid "Open my own file"
+msgstr "Otvoriť vlastný súbor"
+
+#. tour, 'Ready-made jobs': what to do now
+msgid "Open Presets and choose a job."
+msgstr "Otvorte „Predvoľby“ a vyberte hotovú úlohu."
+
+#: laydown/ui/main_window.py
+msgid "Open Program &Folder"
+msgstr "Otvoriť p&riečinok programu"
+
+#: laydown/ui/main_window.py
+msgid "Open the &Sample"
+msgstr "Otvoriť &ukážku"
+
+#. page step 'Reorder': the name of a setting
+msgid "Order"
+msgstr "Poradie"
+
+#. Layout > Page Range, Pages: explanation
+msgid "Order matters: 5,2 imposes page 5 first."
+msgstr "Na poradí záleží: 5,2 vyradí stranu 5 ako prvú."
+
+#. Sheet > Press Sheet: the name of a setting
+msgid "Orientation"
+msgstr "Orientácia"
+
+#. Layout > Creep: the name of a setting
+msgid "Outer sheet"
+msgstr "Vonkajší hárok"
+
+#. Layout > Second Side, Print both sides: explanation
+msgid "Page 2 goes on the back of page 1, page 4 on the back of page 3. Each back is placed exactly behind its front."
+msgstr "Strana 2 ide na rub strany 1, strana 4 na rub strany 3. Každý rub je umiestnený presne za svojím lícom."
+
+#. Source: a heading
+msgid "Page Box"
+msgstr "Oblasť strany"
+
+#: laydown/engine/utils.py
+msgid "Page number must be >= 1, got {given}"
+msgstr "Číslo strany musí byť aspoň 1, zadané: {given}"
+
+#: laydown/engine/preprocessors.py
+msgid "Page order must be 'reverse' or comma-separated page numbers (e.g. '4,3,2,1'), got '{given}'"
+msgstr "Poradie strán musí byť 'reverse' alebo čísla strán oddelené čiarkami (napr. „4,3,2,1“), zadané: „{given}“"
+
+#: laydown/engine/preprocessors.py
+msgid "Page order must list every one of the {all} pages exactly once (got {given}). To impose only some pages, use the page range."
+msgstr "Poradie strán musí obsahovať každú stranu dokumentu (celkom {all}) presne raz (zadané: {given}). Ak chcete vyradiť len niektoré strany, použite rozsah strán."
+
+#: laydown/engine/preprocessors.py
+msgid "Page order refers to page(s) {numbers}, outside this document (1-{last})"
+msgstr "Čísla strán v poradí ({numbers}) sú mimo rozsahu tohto dokumentu (1–{last})"
+
+#. Layout: a heading
+msgid "Page Range"
+msgstr "Rozsah strán"
+
+#: laydown/engine/utils.py
+msgid "Page range expression cannot be empty"
+msgstr "Rozsah strán nemôže byť prázdny"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Page size"
+msgstr "Veľkosť strany"
+
+#: laydown/engine/preprocessors.py
+msgid "Page size must be greater than 0, got {width} x {height} mm"
+msgstr "Veľkosť strany musí byť väčšia ako 0, zadané: {width} × {height} mm"
+
+#: laydown/ui/help.py
+#. Source: a heading
+msgid "Page Steps"
+msgstr "Úpravy strán"
+
+#. tour: heading of a step
+msgid "Page steps"
+msgstr "Úpravy strán"
+
+#: laydown/engine/preflight.py
+msgid "page {number}"
+msgstr "strana {number}"
+
+#: laydown/ui/preview_panel.py
+msgid "Page {number}"
+msgstr "Strana {number}"
+
+#: laydown/engine/utils.py
+msgid "Page {number} exceeds document ({all} pages)"
+msgstr "Strana {number} je mimo dokumentu (počet strán: {all})"
+
+#. Layout > Page Range: the name of a setting
+msgid "Pages"
+msgstr "Strany"
+
+#: laydown/engine/preflight.py
+msgid "Pages are being enlarged to {percent}% to fill their cell"
+msgstr "Strany sa zväčšujú na {percent} %, aby vyplnili bunku"
+
+#: laydown/engine/preflight.py
+msgid "Pages are being scaled to {percent}% to fit their cell"
+msgstr "Strany sa zmenšujú na {percent} %, aby sa zmestili do bunky"
+
+#: laydown/ui/dialogs.py
+msgid "Pages are placed as they are, never turned into pictures, so they print as sharp as the file you opened."
+msgstr "Strany sa vkladajú priamo, nikdy sa nemenia na obrázky, takže sa vytlačia rovnako ostro ako v pôvodnom súbore."
+
+#: laydown/engine/preflight.py
+msgid "Pages are placed with their printed contents only; annotations and form field values are dropped. Flatten them into the page contents first (e.g. print-to-PDF) if they must print."
+msgstr "Zo strán sa preberá len samotný obsah na tlač; anotácie a vyplnené hodnoty polí formulára sa vynechajú. Ak sa musia vytlačiť, zlúčte ich najprv do obsahu strany (napr. tlačou do PDF)."
+
+#: laydown/ui/files_panel.py
+msgid "Pages of the added files follow the ones already here"
+msgstr "Strany pridaných súborov nadväzujú na tie, ktoré už sú tu"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Pages per sheet"
+msgstr "Strán na hárok"
+
+#: laydown/engine/preflight.py
+msgid "pages {numbers}"
+msgstr "strany {numbers}"
+
+#: laydown/ui/dialogs.py
+msgid "Password needed"
+msgstr "Vyžaduje sa heslo"
+
+#. mark 'Colour Bar': the name of a setting
+msgid "Patch size"
+msgstr "Veľkosť políčka"
+
+#: laydown/ui/unlimited.py
+msgid "Pay once. No subscription."
+msgstr "Jednorazová platba. Žiadne predplatné."
+
+#: laydown/ui/main_window.py
+#: laydown/ui/panel.py
+msgid "PDF files"
+msgstr "Súbory PDF"
+
+#: laydown/ui/main_window.py
+msgid "PDFs and images"
+msgstr "PDF a obrázky"
+
+#. Layout > Booklet, Binding: one of the choices
+msgid "Perfect Bound"
+msgstr "Lepená väzba (V2)"
+
+#. a ready-made job in the Presets menu
+msgid "Perfect-bound book on SRA3"
+msgstr "Lepená kniha (V2) na SRA3"
+
+#. a kind of printer's mark
+msgid "Perforation Marks"
+msgstr "Perforačné značky"
+
+#: laydown/ui/tour.py
+msgid "Point at any label in the settings to read what it does. You can start this tour again from the Help menu."
+msgstr "Ukážte myšou na ľubovoľný názov nastavenia a zobrazí sa jeho vysvetlenie. Túto prehliadku môžete kedykoľvek spustiť znova v ponuke „Pomocník“."
+
+#: laydown/ui/main_window.py
+msgid "Points"
+msgstr "Body"
+
+#. Sheet > Press Sheet, Orientation: one of the choices
+msgid "Portrait"
+msgstr "Na výšku"
+
+#: laydown/ui/dialogs.py
+#: laydown/ui/help.py
+msgid "Preflight"
+msgstr "Kontrola"
+
+#: laydown/engine/preflight.py
+msgid "Preflight could not inspect this PDF: {problem}"
+msgstr "Kontrola nemohla overiť toto PDF: {problem}"
+
+#: laydown/ui/main_window.py
+msgid "Preflight could not run: {problem}"
+msgstr "Kontrolu sa nepodarilo spustiť: {problem}"
+
+#. Sheet: a heading
+msgid "Press Sheet"
+msgstr "Tlačový hárok"
+
+#: laydown/ui/main_window.py
+msgid "Print"
+msgstr "Tlačiť"
+
+#. Layout > Second Side: the name of a setting
+msgid "Print both sides"
+msgstr "Tlačiť obojstranne"
+
+#. tour, 'The paper': shown once it is done
+msgid "Print shops often use SRA3. It is a little larger than A3, so there is room around the pages for cutting."
+msgstr "Tlačiarne často používajú SRA3. Je o niečo väčší než A3, takže okolo strán zostáva miesto na orez."
+
+#: laydown/ui/main_window.py
+msgid "Print the backs"
+msgstr "Vytlačiť rub"
+
+#: laydown/ui/main_window.py
+msgid "Print the fronts"
+msgstr "Vytlačiť líc"
+
+#: laydown/ui/main_window.py
+msgid "Print the fronts first. Then put the sheets back into the printer, with the empty side to be printed next, choose Print again and print the backs. Try it with one sheet first."
+msgstr "Najprv vytlačte líc. Potom vložte hárky späť do tlačiarne tak, aby sa potlačila prázdna strana, znova zvoľte „Tlačiť“ a vytlačte rub. Najprv to vyskúšajte na jednom hárku."
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Print the sheets"
+msgstr "Vytlačiť hárky"
+
+#: laydown/engine/preflight.py
+msgid "Printable annotations and filled form fields are flattened into the page content; screen-only ones are left out."
+msgstr "Tlačiteľné anotácie a vyplnené polia formulára sa zlúčia do obsahu strany; prvky určené len pre obrazovku sa vynechajú."
+
+#. mark 'Text Label', Text: explanation
+msgid "Printed at the bottom left. The sheet number is always added."
+msgstr "Tlačí sa vľavo dole. Číslo hárka sa pridáva vždy."
+
+#: laydown/ui/help.py
+#. Marks: a heading
+msgid "Printer Marks"
+msgstr "Tlačové značky"
+
+#: laydown/ui/help.py
+msgid "Printing on both sides"
+msgstr "Obojstranná tlač"
+
+#: laydown/ui/main_window.py
+msgid "Printing was cancelled."
+msgstr "Tlač bola zrušená."
+
+#: laydown/ui/main_window.py
+msgid "Printing…"
+msgstr "Tlačí sa…"
+
+#: laydown/ui/components.py
+msgid "Put this section back to its defaults"
+msgstr "Vrátiť túto sekciu na predvolené hodnoty"
+
+#: laydown/ui/dialogs.py
+msgid "Puts PDF pages on printing sheets"
+msgstr "Ukladá strany PDF na tlačové hárky"
+
+#: laydown/ui/main_window.py
+msgid "Re&load"
+msgstr "Načítať &znova"
+
+#: laydown/ui/help.py
+msgid "Read the file again"
+msgstr "Načítať súbor znova"
+
+#: laydown/ui/preview_panel.py
+msgid "Reading the file…"
+msgstr "Načítava sa súbor…"
+
+#: laydown/ui/help.py
+#. tour: heading of a step
+msgid "Ready-made jobs"
+msgstr "Hotové predvoľby"
+
+#: laydown/ui/welcome.py
+msgid "Recent"
+msgstr "Nedávne"
+
+#: laydown/engine/preflight.py
+msgid "Reduce the margins or gutters, or use a larger sheet."
+msgstr "Zmenšite okraje alebo medzery, prípadne použite väčší hárok."
+
+#. a kind of printer's mark
+msgid "Registration Marks"
+msgstr "Sútlačové značky"
+
+#: laydown/ui/files_panel.py
+#: laydown/ui/item_list.py
+msgid "Remove {name}"
+msgstr "Odstrániť {name}"
+
+#: laydown/ui/unlimited.py
+msgid "Renews every month until you cancel it in your Microsoft account."
+msgstr "Obnovuje sa každý mesiac, kým ho nezrušíte vo svojom účte Microsoft."
+
+#. a change made to the pages before they are laid out
+msgid "Reorder"
+msgstr "Zmeniť poradie"
+
+#. a change made to the pages before they are laid out
+msgid "Repeat pages"
+msgstr "Opakovať strany"
+
+#: laydown/ui/main_window.py
+msgid "Replace the preset?"
+msgstr "Nahradiť predvoľbu?"
+
+#: laydown/ui/components.py
+msgid "Reset"
+msgstr "Obnoviť"
+
+#: laydown/ui/main_window.py
+msgid "Reset &All Settings"
+msgstr "Obnoviť &všetky nastavenia"
+
+#. a change made to the pages before they are laid out
+msgid "Resize to one size"
+msgstr "Zjednotiť veľkosť"
+
+#. page step 'Reorder', Order: grey hint in the empty field
+msgid "reverse, or 4, 3, 2, 1"
+msgstr "reverse, alebo 4, 3, 2, 1"
+
+#: laydown/engine/preflight.py
+msgid "RGB images on {pages}"
+msgstr "RGB obrázky ({pages})"
+
+#. Sheet > Margins: the name of a setting
+msgid "Right"
+msgstr "Pravý"
+
+#. Layout > Booklet: the name of a setting
+msgid "Right-to-left binding"
+msgstr "Väzba sprava doľava"
+
+#. a change made to the pages before they are laid out
+msgid "Rotate"
+msgstr "Otočiť"
+
+#. Layout > Arrangement, Turn pages to fit: explanation
+msgid "Rotate a page a quarter turn when that fills its cell better — landscape artwork on a portrait sheet."
+msgstr "Otočí stranu o 90°, ak tak lepšie vyplní svoju bunku — napríklad grafiku na šírku na hárku na výšku."
+
+#. Layout > Arrangement: the name of a setting
+msgid "Rows"
+msgstr "Riadky"
+
+#. Layout > Booklet, Binding: one of the choices
+msgid "Saddle Stitch"
+msgstr "Zošitá brožúra (V1)"
+
+#. Layout > Booklet, Binding: explanation
+msgid "Saddle stitch nests every sheet into one signature and staples the fold. Perfect binding folds fixed-size signatures separately and glues them, which changes the page order."
+msgstr "„Zošitá brožúra (V1)“ vkladá všetky hárky do jednej zložky a zošíva ich v lome. „Lepená väzba (V2)“ skladá zložky s pevným počtom hárkov zvlášť a lepí ich, čím sa mení poradie strán."
+
+#: laydown/ui/main_window.py
+msgid "Same as the system"
+msgstr "Podľa systému"
+
+#: laydown/ui/main_window.py
+msgid "Save the preset to a file"
+msgstr "Uložiť predvoľbu do súboru"
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Save these settings"
+msgstr "Uložiť tieto nastavenia"
+
+#: laydown/ui/main_window.py
+msgid "Save to a File…"
+msgstr "Uložiť do súboru…"
+
+#: laydown/ui/main_window.py
+msgid "Saved '{name}'. Find it in the Presets menu."
+msgstr "Predvoľba „{name}“ je uložená. Nájdete ju v ponuke „Predvoľby“."
+
+#: laydown/ui/main_window.py
+msgid "Saving…"
+msgstr "Ukladá sa…"
+
+#. a change made to the pages before they are laid out
+#. page step 'Scale': the name of a setting
+msgid "Scale"
+msgstr "Mierka"
+
+#. what 'Resize to one size' does
+msgid "Scale every page to fit the same finished size, centred. For files that mix page sizes."
+msgstr "Prispôsobí každú stranu rovnakému výslednému rozmeru a vycentruje ju. Pre súbory s rôznymi veľkosťami strán."
+
+#: laydown/engine/preprocessors.py
+msgid "Scale factor must be greater than 0, got {given}"
+msgstr "Mierka musí byť väčšia ako 0, zadané: {given}"
+
+#. Layout: a heading
+msgid "Second Side"
+msgstr "Druhá strana"
+
+#. a button or the menu of a text field
+msgid "Select All"
+msgstr "Vybrať všetko"
+
+#: laydown/ui/main_window.py
+msgid "Sent {n} side to the printer."
+msgid_plural "Sent {n} sides to the printer."
+msgstr[0] "Do tlačiarne sa odoslala {n} strana."
+msgstr[1] "Do tlačiarne sa odoslali {n} strany."
+msgstr[2] "Do tlačiarne sa odoslalo {n} strán."
+
+#. tour, 'Bleed': what to do now
+msgid "Set Bleed to 3 mm."
+msgstr "Nastavte „Spadávka“ na 3 mm."
+
+#: laydown/ui/main_window.py
+msgid "Settings of the Last PDF Made"
+msgstr "Nastavenia posledného PDF"
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Sheet"
+msgstr "Hárok"
+
+#. Layout > Second Side: the name of a setting
+msgid "Sheet turns over"
+msgstr "Otáčanie hárka"
+
+#: laydown/ui/preview_panel.py
+msgid "Sheet {number}"
+msgstr "Hárok {number}"
+
+#: laydown/ui/main_window.py
+msgid "Sheet {number} of {all}"
+msgstr "Hárok {number} z {all}"
+
+#. Layout > Booklet: the name of a setting
+msgid "Sheets per signature"
+msgstr "Hárkov v zložke"
+
+#: laydown/ui/main_window.py
+msgid "Show Cut &Lines"
+msgstr "Zobraziť čiary &rezu"
+
+#: laydown/ui/main_window.py
+msgid "Show in folder"
+msgstr "Zobraziť v priečinku"
+
+#: laydown/ui/tour.py
+msgid "Show me"
+msgstr "Ukázať"
+
+#: laydown/ui/help.py
+msgid "Show or hide page numbers, cut lines, page tops and the pages themselves"
+msgstr "Zobraziť alebo skryť čísla strán, čiary rezu, vrch strán a samotný obsah strán"
+
+#: laydown/ui/main_window.py
+msgid "Show Page &Numbers"
+msgstr "Zobraziť čís&la strán"
+
+#: laydown/ui/main_window.py
+msgid "Show Page &Tops"
+msgstr "Zobraziť &vrch strán"
+
+#: laydown/ui/main_window.py
+msgid "Show Page Con&tent"
+msgstr "Zobraziť o&bsah strán"
+
+#: laydown/ui/main_window.py
+msgid "Show Saved Presets"
+msgstr "Zobraziť uložené predvoľby"
+
+#: laydown/ui/main_window.py
+msgid "Side {number} of {all}"
+msgstr "Strana {number} z {all}"
+
+#. explains the ready-made job 'Perfect-bound book on SRA3'
+msgid "Signatures of 16 pages, gathered and glued."
+msgstr "Zložky po 16 stranách, zoradené a zlepené."
+
+#. Sheet > Press Sheet: the name of a setting
+#. mark 'Text Label': the name of a setting
+msgid "Size"
+msgstr "Veľkosť"
+
+#: laydown/ui/main_window.py
+msgid "Size on screen, compared with the printed sheet"
+msgstr "Veľkosť na obrazovke v porovnaní s vytlačeným hárkom"
+
+#: laydown/ui/tour.py
+msgid "Skip"
+msgstr "Preskočiť"
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Source"
+msgstr "Zdroj"
+
+#: laydown/engine/source.py
+msgid "Source PDF has no pages"
+msgstr "Zdrojové PDF nemá žiadne strany"
+
+#. a change made to the pages before they are laid out
+msgid "Split spreads"
+msgstr "Rozdeliť dvojstrany"
+
+#. explains the ready-made job 'Booklet on SRA3, for cutting'
+msgid "Stapled A4 booklet with 3 mm bleed, crop and fold marks."
+msgstr "Zošitá brožúra A4 s 3 mm spadávkou, orezovými značkami a značkami lomu."
+
+#. explains the ready-made job 'Booklet on A3'
+msgid "Stapled booklet from an office printer. Folds to A4."
+msgstr "Zošitá brožúra z kancelárskej tlačiarne. Poskladá sa na A4."
+
+#. explains the ready-made job 'Booklet on A4'
+msgid "Stapled booklet from an office printer. Folds to A5."
+msgstr "Zošitá brožúra z kancelárskej tlačiarne. Poskladá sa na A5."
+
+#: laydown/ui/tour.py
+msgid "Start the tour"
+msgstr "Spustiť prehliadku"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "Step & Repeat"
+msgstr "Násobenie"
+
+#. tour, 'Cards and labels'
+msgid "Step & Repeat fills the whole sheet with copies of one page. Use it for business cards, postcards and labels."
+msgstr "Násobenie zaplní celý hárok kópiami jednej strany. Použite ho na vizitky, pohľadnice a štítky."
+
+#. a button or the menu of a text field
+msgid "Step &down"
+msgstr "O krok &dole"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "step and repeat"
+msgstr "násobenie"
+
+#. Source > Page Steps: the name of a setting
+msgid "Steps"
+msgstr "Kroky"
+
+#: laydown/ui/unlimited.py
+msgid "Subscribe"
+msgstr "Predplatiť"
+
+#. what the mark 'Registration Marks' is for
+msgid "Targets for lining the plates up. Needs margins of 8 mm or more."
+msgstr "Zameriavacie krížiky na presnú sútlač farieb. Vyžadujú okraje aspoň 8 mm."
+
+#. mark 'Text Label': the name of a setting
+msgid "Text"
+msgstr "Text"
+
+#. a kind of printer's mark
+msgid "Text Label"
+msgstr "Textový popis"
+
+#: laydown/ui/main_window.py
+msgid "Thank you! Laydown is unlimited now."
+msgstr "Ďakujeme! Laydown je teraz bez obmedzení."
+
+#: laydown/ui/unlimited.py
+msgid "That did not work, and nothing was charged. Try again later."
+msgstr "Nepodarilo sa to a nič sa vám nezaúčtovalo. Skúste to znova neskôr."
+
+#: laydown/engine/preflight.py
+msgid "That is the right behaviour for an ordinary PDF. If it was exported for print and should carry a trim box, check the export settings."
+msgstr "Pri bežnom PDF je to v poriadku. Ak bolo exportované na tlač a malo by obsahovať čistý formát (TrimBox), skontrolujte nastavenia exportu."
+
+#: laydown/engine/source.py
+msgid "That password does not open '{name}'"
+msgstr "Toto heslo neotvorí súbor „{name}“"
+
+#: laydown/ui/dialogs.py
+msgid "That password does not open {name}. Try again:"
+msgstr "Toto heslo neotvorí súbor {name}. Skúste to znova:"
+
+#: laydown/ui/tour.py
+msgid "That's all you need"
+msgstr "To je všetko, čo potrebujete"
+
+#: laydown/engine/preflight.py
+msgid "The bleed is clamped to the artwork that exists, so the cut edge may run out of ink. 'Make missing bleed' (Source) mirrors the edge of the page outwards to fill it."
+msgstr "Spadávka sa obmedzí len na existujúcu grafiku, takže pri reze môže chýbať farba. „Doplniť chýbajúcu spadávku“ (Zdroj) zrkadlovo predĺži okraj strany von a priestor vyplní."
+
+#: laydown/engine/preflight.py
+msgid "The document could not be read the way the imposition will read it, so nothing else about it could be checked."
+msgstr "Dokument sa nepodarilo načítať spôsobom, akým ho bude čítať vyradenie, takže sa v ňom nedalo skontrolovať nič ďalšie."
+
+#: laydown/engine/preflight.py
+msgid "The facing page starts right at the fold, so bleed on the spine side is left out. A gutter gives the binder room to mill the spine."
+msgstr "Protiľahlá strana začína hneď pri lome, preto sa spadávka na strane chrbta vynecháva. Medzera dáva kníhviazačovi priestor na frézovanie chrbta."
+
+#: laydown/ui/main_window.py
+msgid "The file changed on disk. Preview updated."
+msgstr "Súbor sa na disku zmenil. Náhľad bol aktualizovaný."
+
+#. mark 'Crop Marks', Distance: explanation
+#. mark 'Gap Crop Marks', Distance: explanation
+msgid "The gap between the page and the mark."
+msgstr "Medzera medzi stranou a značkou."
+
+#. Layout > Creep, Inner sheet: explanation
+msgid "The innermost sheet creeps most; the rest interpolate."
+msgstr "Najvnútornejší hárok sa vytláča najviac; ostatné sa dopočítajú plynulo medzi nimi."
+
+#: laydown/engine/preflight.py
+msgid "The mark is configured to use {path}, but there is no file there, so it is silently skipped at export time."
+msgstr "Značka má nastavenú cestu {path}, ale žiadny súbor tam nie je, preto sa pri exporte ticho vynechá."
+
+#: laydown/engine/preflight.py
+msgid "The mark points at {path}. Laydown does not open files on other computers for marks, so it is skipped at export time."
+msgstr "Značka odkazuje na {path}. Laydown pre značky neotvára súbory z iných počítačov, preto sa pri exporte vynechá."
+
+#: laydown/ui/unlimited.py
+msgid "The Microsoft Store cannot be reached. Check your internet connection and open this window again."
+msgstr "S obchodom Microsoft Store sa nedá spojiť. Skontrolujte pripojenie k internetu a otvorte toto okno znova."
+
+#: laydown/ui/unlimited.py
+msgid "The Microsoft Store has no purchase for this account."
+msgstr "Microsoft Store neeviduje pre tento účet žiadny nákup."
+
+#: laydown/engine/preflight.py
+msgid "The page is smaller than its cell or shaped differently. 'As many as fit' (Layout) packs pages of this size as tightly as the sheet allows."
+msgstr "Strana je menšia ako bunka alebo má iný pomer strán. „Koľko sa zmestí“ (Rozloženie) naskladá strany tejto veľkosti na hárok tak tesne, ako sa len dá."
+
+#: laydown/engine/preflight.py
+msgid "The page range cannot be used: {problem}"
+msgstr "Rozsah strán nemožno použiť: {problem}"
+
+#. tour, 'How many on one sheet': shown once it is done
+msgid "The pages are packed close together. At the bottom you can see how much of the paper is used."
+msgstr "Strany sú naskladané tesne vedľa seba. Dole vidíte, aká časť papiera je využitá."
+
+#: laydown/engine/preflight.py
+msgid "The pages would also fit on a smaller sheet."
+msgstr "Strany by sa zmestili aj na menší hárok."
+
+#. tour: heading of a step
+msgid "The paper"
+msgstr "Papier"
+
+#: laydown/ui/main_window.py
+msgid "The paper in the printer is smaller than the sheet. Print everything smaller, so that it fits?"
+msgstr "Papier v tlačiarni je menší ako hárok. Vytlačiť všetko menšie, aby sa to zmestilo?"
+
+#. tour, 'Look closer'
+msgid "The preview is exactly what gets printed. Hold Ctrl and turn the mouse wheel to zoom, and drag to move around."
+msgstr "Náhľad ukazuje presne to, čo sa vytlačí. Podržte Ctrl a otáčajte kolieskom myši na priblíženie, ťahaním sa posúvate."
+
+#: laydown/ui/main_window.py
+msgid "The printer did not accept the job."
+msgstr "Tlačiareň neprijala tlačovú úlohu."
+
+#: laydown/engine/preflight.py
+msgid "The printer's system will substitute its own version, which can change letter shapes and line breaks. Export the PDF again with fonts embedded."
+msgstr "Tlačový systém ich nahradí vlastnými písmami, čo môže zmeniť tvar znakov aj zalamovanie riadkov. Exportujte PDF znova s vloženými písmami."
+
+#. tour, 'Lines for cutting': shown once it is done
+msgid "The small lines at the corners show where to cut. They are outside the page, so they are gone after cutting."
+msgstr "Malé čiarky v rohoch ukazujú, kde rezať. Sú mimo strany, takže po orezaní zmiznú."
+
+#: laydown/engine/preflight.py
+msgid "The source carries {things} that will be flattened into the output (screen-only ones are left out)"
+msgstr "V zdroji sú prvky na zlúčenie do výstupu: {things} (prvky len pre obrazovku sa vynechajú)"
+
+#: laydown/engine/preflight.py
+msgid "The source carries {things} that will not appear in the output"
+msgstr "V zdroji sú prvky, ktoré sa vo výstupe nezobrazia: {things}"
+
+#: laydown/engine/preflight.py
+msgid "The source mixes {count} different page sizes"
+msgstr "V zdroji sa miešajú rôzne veľkosti strán (počet: {count})"
+
+#: laydown/engine/preflight.py
+msgid "The source PDF has no pages"
+msgstr "Zdrojové PDF nemá žiadne strany"
+
+#: laydown/engine/preflight.py
+msgid "The source PDF is password-protected and cannot be imposed"
+msgstr "Zdrojové PDF je chránené heslom a nedá sa vyradiť"
+
+#: laydown/ui/main_window.py
+msgid "There already is a preset called '{name}'. Replace it?"
+msgstr "Predvoľba s názvom „{name}“ už existuje. Nahradiť ju?"
+
+#. tour, 'Page steps'
+msgid "These change the pages before they go on the sheet: turn them, split spreads, repeat them, add blank pages or change the order. You don't need them for most jobs."
+msgstr "Tieto kroky upravia strany skôr, než pôjdu na hárok: otočia ich, rozdelia dvojstrany, zopakujú ich, pridajú prázdne strany alebo zmenia poradie. Pri väčšine úloh ich nepotrebujete."
+
+#: laydown/engine/preflight.py
+msgid "They are too large for their cell at 100%. A larger sheet, smaller margins, or fewer pages per sheet would leave them as they are, which matters if the job has to hold its dimensions."
+msgstr "Pri 100 % sú pre svoju bunku priveľké. Väčší hárok, menšie okraje alebo menej strán na hárok ich nechajú v pôvodnej veľkosti, čo je dôležité, ak musia presne sedieť rozmery."
+
+#: laydown/engine/preflight.py
+msgid "They will be converted to CMYK by whoever prints the job, and bright colours can shift. Laydown passes them through unchanged."
+msgstr "Pri tlači sa prevedú do CMYK a jasné farby sa môžu posunúť. Laydown ich necháva bez zmeny."
+
+#. tour, 'Make the PDF'
+msgid "This button writes a new PDF for the printer. Your own file is not changed. The button next to it prints right away. If something will go wrong in print, a line above the preview tells you first."
+msgstr "Toto tlačidlo vytvorí nové PDF na tlač. Váš pôvodný súbor zostane nezmenený. Tlačidlo vedľa tlačí hneď. Ak v tlači hrozí nejaký problém, riadok nad náhľadom vás vopred upozorní."
+
+#. tour, 'Make a booklet'
+msgid "This is the most important choice: how the pages go on the sheet. Right now they are in reading order, two on each sheet."
+msgstr "Toto je najdôležitejšia voľba: ako sa strany uložia na hárok. Teraz sú v poradí čítania, dve na každom hárku."
+
+#: laydown/ui/dialogs.py
+msgid "This job looks fine."
+msgstr "Táto úloha vyzerá v poriadku."
+
+#: laydown/ui/render_client.py
+msgid "This PDF cannot be read. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
+msgstr "Toto PDF sa nedá načítať. Pravdepodobne je poškodené: skúste ho otvoriť v prehliadači PDF a vytlačiť do nového PDF."
+
+#: laydown/engine/preflight.py
+msgid "This PDF has no trim box, so the whole page is being imposed"
+msgstr "Toto PDF nemá čistý formát (TrimBox), preto sa vyraďuje celá strana"
+
+#: laydown/ui/render_client.py
+msgid "This PDF stopped the export unexpectedly. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
+msgstr "Toto PDF nečakane zastavilo export. Pravdepodobne je poškodené: skúste ho otvoriť v prehliadači PDF a vytlačiť do nového PDF."
+
+#: laydown/ui/main_window.py
+msgid "This printer prints on one side at a time."
+msgstr "Táto tlačiareň tlačí naraz len na jednu stranu."
+
+#: laydown/ui/render_client.py
+msgid "This sheet could not be drawn"
+msgstr "Tento hárok sa nepodarilo vykresliť"
+
+#: laydown/ui/item_list.py
+msgid "This version cannot use it."
+msgstr "Táto verzia to nedokáže použiť."
+
+#. a ready-made job in the Presets menu
+msgid "Tickets, cut and stack"
+msgstr "Vstupenky, rez a stohovanie"
+
+#. what the mark 'Crop Marks' is for
+msgid "Ticks at the corners of every page, where to cut."
+msgstr "Značky v rohoch každej strany, ktoré ukazujú miesta rezu."
+
+#. what the mark 'Gap Crop Marks' is for
+msgid "Ticks at the sheet's edge, for cuts that run right across."
+msgstr "Značky na okraji hárka pre priebežné rezy cez celý hárok."
+
+#: laydown/ui/unlimited.py
+msgid "Today's free PDFs are used up"
+msgstr "Dnešné bezplatné PDF sú vyčerpané"
+
+#: laydown/ui/unlimited.py
+msgid "Tomorrow you can go on for free."
+msgstr "Zajtra môžete pokračovať znova zadarmo."
+
+#. Sheet > Margins: the name of a setting
+msgid "Top"
+msgstr "Horný"
+
+#. page step 'Split spreads', Into: one of the choices
+msgid "Top and bottom halves"
+msgstr "Hornú a dolnú"
+
+#. Layout > Second Side, Sheet turns over: one of the choices
+msgid "Top to bottom"
+msgstr "Zhora nadol"
+
+#: laydown/ui/tour.py
+msgid "Tour of the app"
+msgstr "Prehliadka programu"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Trim Box"
+msgstr "Čistý formát (TrimBox)"
+
+#. a kind of printer's mark
+msgid "Trim Line"
+msgstr "Orezová čiara"
+
+#: laydown/ui/welcome.py
+msgid "Try the sample"
+msgstr "Vyskúšať ukážku"
+
+#. what 'Rotate' does
+msgid "Turn every page."
+msgstr "Otočí každú stranu."
+
+#. Layout > Arrangement: the name of a setting
+msgid "Turn pages to fit"
+msgstr "Otočiť strany podľa bunky"
+
+#: laydown/ui/main_window.py
+msgid "Tutorials and &Reference"
+msgstr "&Návody a príručka"
+
+#: laydown/ui/dialogs.py
+msgid "Tutorials and reference"
+msgstr "Návody a príručka"
+
+#: laydown/ui/main_window.py
+msgid "Two sheets per row"
+msgstr "Dva hárky v riadku"
+
+#: laydown/ui/help.py
+msgid "Undo and redo"
+msgstr "Späť a znova"
+
+#: laydown/ui/unlimited.py
+msgid "Unlimited"
+msgstr "Bez obmedzení"
+
+#: laydown/ui/preview_panel.py
+msgid "Upside down"
+msgstr "Dolu hlavou"
+
+#: laydown/ui/item_list.py
+msgid "Use this one, or keep it for later"
+msgstr "Použiť teraz, alebo si to nechať na neskôr"
+
+#: laydown/ui/tour.py
+msgid "Welcome to Laydown"
+msgstr "Vitajte v Laydown"
+
+#. Source > Page Box, Make missing bleed: explanation
+msgid "Where a page has no artwork past its edge, mirror the edge outwards to make some. It stays vector. Best for backgrounds and photos; check pages with text close to the edge."
+msgstr "Kde strana nemá grafiku za okrajom, zrkadlovo predĺži okraj smerom von. Zostane vo vektoroch. Najlepšie funguje pri pozadiach a fotkách; pri stranách s textom blízko okraja výsledok skontrolujte."
+
+#. Source > Page Box, Impose: explanation
+msgid "Which box of the source page is fitted to each cell. Trim is the finished page a press-ready PDF describes; it falls back to the full page when the file carries no boxes."
+msgstr "Ktorá oblasť zdrojovej strany sa vloží do bunky. Čistý formát (TrimBox) je výsledný rozmer v tlačovom PDF; ak súbor žiadne oblasti neobsahuje, použije sa celá strana."
+
+#: laydown/ui/help.py
+msgid "Which layout?"
+msgstr "Ktoré rozloženie?"
+
+#. Sheet > Press Sheet: the name of a setting
+#. mark 'Custom Mark (PDF)': the name of a setting
+#. page step 'Resize to one size': the name of a setting
+msgid "Width"
+msgstr "Šírka"
+
+#: laydown/ui/main_window.py
+msgid "Writing the PDF…"
+msgstr "Zapisuje sa PDF…"
+
+#: laydown/ui/unlimited.py
+msgid "You can make {n} PDF a day for free, with every feature."
+msgid_plural "You can make {n} PDFs a day for free, with every feature."
+msgstr[0] "Denne môžete zadarmo vytvoriť {n} PDF so všetkými funkciami."
+msgstr[1] "Denne môžete zadarmo vytvoriť {n} PDF so všetkými funkciami."
+msgstr[2] "Denne môžete zadarmo vytvoriť {n} PDF so všetkými funkciami."
+
+#. tour: heading of a step
+msgid "Your files"
+msgstr "Vaše súbory"
+
+#. what the mark 'Custom Mark (PDF)' is for
+msgid "Your own artwork, printed on every sheet."
+msgstr "Vaša vlastná grafika vytlačená na každom hárku."
+
+#: laydown/ui/dialogs.py
+msgid "Your PC does all the work. Your files are not uploaded to a server, and there is no account."
+msgstr "Všetku prácu robí váš počítač. Súbory sa nikam nenahrávajú a nepotrebujete žiadny účet."
+
+#: laydown/ui/main_window.py
+msgid "Yours"
+msgstr "Vaše"
+
+#: laydown/ui/main_window.py
+msgid "Zoom &In"
+msgstr "&Priblížiť"
+
+#: laydown/ui/main_window.py
+msgid "Zoom &Out"
+msgstr "&Oddialiť"
+
+#: laydown/ui/main_window.py
+msgid "Zoom in (Ctrl++, or Ctrl and the mouse wheel)"
+msgstr "Priblížiť (Ctrl++, alebo Ctrl a koliesko myši)"
+
+#: laydown/ui/help.py
+msgid "Zoom in and out"
+msgstr "Priblížiť a oddialiť"
+
+#: laydown/ui/main_window.py
+msgid "Zoom out"
+msgstr "Oddialiť"
+
+#: laydown/engine/preflight.py
+msgid "{bleed} mm of bleed is wider than half the gutter, so only {room} mm of it prints where pages meet"
+msgstr "Spadávka {bleed} mm je širšia než polovica medzery, takže v mieste styku strán sa vytlačí len {room} mm"
+
+#: laydown/engine/preflight.py
+msgid "{count} more"
+msgstr "ešte {count}"
+
+#: laydown/engine/preflight.py
+msgid "{count} pages is an odd number, so the last back is blank"
+msgstr "Počet strán ({count}) je nepárny, takže posledný rub zostane prázdny"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "{count}-up"
+msgstr "{count} na hárok"
+
+#: laydown/i18n.py
+msgid "{first} and {last}"
+msgstr "{first} a {last}"
+
+#: laydown/ui/main_window.py
+msgid "{name} and {count} more"
+msgstr "{name} a ešte {count}"
+
+#: laydown/ui/dialogs.py
+msgid "{name} is locked. Password:"
+msgstr "Súbor {name} je zamknutý. Heslo:"
+
+#: laydown/ui/main_window.py
+msgid "{name}. Ctrl+Z brings the previous settings back."
+msgstr "{name}. Skratka Ctrl+Z vráti predchádzajúce nastavenia."
+
+#: laydown/engine/preflight.py
+msgid "{n} annotation"
+msgid_plural "{n} annotations"
+msgstr[0] "{n} anotácia"
+msgstr[1] "{n} anotácie"
+msgstr[2] "{n} anotácií"
+
+#: laydown/engine/preflight.py
+msgid "{n} form field"
+msgid_plural "{n} form fields"
+msgstr[0] "{n} pole formulára"
+msgstr[1] "{n} polia formulára"
+msgstr[2] "{n} polí formulára"
+
+#: laydown/ui/unlimited.py
+msgid "{n} free PDF left today"
+msgid_plural "{n} free PDFs left today"
+msgstr[0] "Dnes zostáva {n} bezplatné PDF"
+msgstr[1] "Dnes zostávajú {n} bezplatné PDF"
+msgstr[2] "Dnes zostáva {n} bezplatných PDF"
+
+#: laydown/ui/main_window.py
+msgid "{n} page per side at {size}, {percent}% of the paper used"
+msgid_plural "{n} pages per side at {size}, {percent}% of the paper used"
+msgstr[0] "{n} strana na jednu stranu hárka ({size}), využitie papiera {percent} %"
+msgstr[1] "{n} strany na jednu stranu hárka ({size}), využitie papiera {percent} %"
+msgstr[2] "{n} strán na jednu stranu hárka ({size}), využitie papiera {percent} %"
+
+#: laydown/engine/preflight.py
+msgid "{n} page will be padded to {total} with blanks"
+msgid_plural "{n} pages will be padded to {total} with blanks"
+msgstr[0] "{n} strana sa doplní prázdnymi stranami na {total}"
+msgstr[1] "{n} strany sa doplnia prázdnymi stranami na {total}"
+msgstr[2] "{n} strán sa doplní prázdnymi stranami na {total}"
+
+#: laydown/ui/main_window.py
+msgid "{n} preflight note"
+msgid_plural "{n} preflight notes"
+msgstr[0] "{n} poznámka z kontroly"
+msgstr[1] "{n} poznámky z kontroly"
+msgstr[2] "{n} poznámok z kontroly"
+
+#: laydown/ui/main_window.py
+msgid "{n} sheet"
+msgid_plural "{n} sheets"
+msgstr[0] "{n} hárok"
+msgstr[1] "{n} hárky"
+msgstr[2] "{n} hárkov"
+
+#: laydown/ui/main_window.py
+msgid "{n} {paper} sheet"
+msgid_plural "{n} {paper} sheets"
+msgstr[0] "{n} hárok {paper}"
+msgstr[1] "{n} hárky {paper}"
+msgstr[2] "{n} hárkov {paper}"
+
+#: laydown/ui/main_window.py
+msgid "{percent}% size"
+msgstr "veľkosť {percent} %"
+
+#: laydown/ui/unlimited.py
+msgid "{price} a month"
+msgstr "{price} mesačne"
+
+#: laydown/ui/main_window.py
+msgid "{sheets}, both sides"
+msgstr "{sheets}, obojstranne"
+
+#: laydown/ui/preview_panel.py
+msgid "{size}, {percent}% of original size"
+msgstr "{size}, {percent} % pôvodnej veľkosti"
+
+#: laydown/engine/preflight.py
+msgid "{some} of {all} pages have no trim box, so those pages are imposed whole"
+msgstr "Časť strán ({some} z {all}) nemá čistý formát (TrimBox), preto sa tieto strany vyraďujú celé"

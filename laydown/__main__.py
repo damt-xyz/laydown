@@ -178,6 +178,16 @@ def run_smoke() -> int:
             result.close()
             done.append("verified sheet count, sheet size and placed content")
 
+            # 3b. every language is there and can be read
+            from laydown.i18n import LANGUAGES, set_language, tr
+            for entry in LANGUAGES:
+                if set_language(entry.code) != entry.code:
+                    raise AssertionError(f"no translation for {entry.english}")
+                if entry.code != "en" and tr("Files") == tr("Add files"):
+                    raise AssertionError(f"the {entry.english} translation is empty")
+            set_language("en")
+            done.append(f"read {len(LANGUAGES)} languages")
+
             # 4. the real window, offscreen
             from PyQt6.QtWidgets import QApplication
 
@@ -186,6 +196,13 @@ def run_smoke() -> int:
             app = QApplication.instance() or QApplication([])
             win = MainWindow()
             win.show()
+            from laydown.ui.hero import page_pictures
+            from laydown.ui.shop import edition
+            if not page_pictures():
+                raise AssertionError("the pictures of the start page are missing")
+            if (edition() == "store") != (win._limit is not None):
+                raise AssertionError(f"edition '{edition()}' without its shop, or with one")
+            done.append(f"edition: {edition()}")
             win.load_pdf(src)
             built = win.build_project()
             if os.path.normpath(built.source_pdf_path) != os.path.normpath(src):

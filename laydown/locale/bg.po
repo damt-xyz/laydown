@@ -1,0 +1,2030 @@
+# Laydown, Bulgarian
+# Copyright 2026 damt.xyz and contributors. AGPL-3.0-only.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bg\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#: laydown/ui/main_window.py
+msgid "&About Laydown"
+msgstr "&За Laydown"
+
+#: laydown/ui/main_window.py
+msgid "&Actual Size"
+msgstr "&Реален размер"
+
+#: laydown/ui/main_window.py
+msgid "&Add Files…"
+msgstr "&Добавяне на файлове…"
+
+#: laydown/ui/main_window.py
+msgid "&Close File"
+msgstr "&Затваряне на файла"
+
+#. a button or the menu of a text field
+msgid "&Copy"
+msgstr "&Копиране"
+
+#: laydown/ui/main_window.py
+msgid "&Edit"
+msgstr "&Редактиране"
+
+#: laydown/ui/main_window.py
+msgid "&File"
+msgstr "&Файл"
+
+#: laydown/ui/main_window.py
+msgid "&Generate PDF…"
+msgstr "&Създаване на PDF…"
+
+#: laydown/ui/main_window.py
+msgid "&Help"
+msgstr "&Помощ"
+
+#. a button or the menu of a text field
+msgid "&No"
+msgstr "&Не"
+
+#: laydown/ui/main_window.py
+msgid "&Open…"
+msgstr "&Отваряне…"
+
+#. a button or the menu of a text field
+msgid "&Paste"
+msgstr "&Поставяне"
+
+#: laydown/ui/main_window.py
+msgid "&Preflight…"
+msgstr "Про&верка…"
+
+#: laydown/ui/main_window.py
+msgid "&Presets"
+msgstr "&Шаблони"
+
+#: laydown/ui/main_window.py
+msgid "&Print…"
+msgstr "&Печат…"
+
+#: laydown/ui/main_window.py
+msgid "&Quit"
+msgstr "&Изход"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "&Redo"
+msgstr "Пов&таряне"
+
+#: laydown/ui/main_window.py
+msgid "&Save These Settings…"
+msgstr "&Запазване на настройките…"
+
+#. a button or the menu of a text field
+msgid "&Step up"
+msgstr "Стъпка на&горе"
+
+#: laydown/ui/main_window.py
+msgid "&Tour of the App"
+msgstr "&Обиколка на програмата"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "&Undo"
+msgstr "&Отмяна"
+
+#: laydown/ui/main_window.py
+msgid "&Units"
+msgstr "&Единици"
+
+#: laydown/ui/main_window.py
+msgid "&View"
+msgstr "&Изглед"
+
+#. a button or the menu of a text field
+msgid "&Yes"
+msgstr "&Да"
+
+#: laydown/engine/preflight.py
+msgid "'Fit to cell' makes small pages larger. 'Actual size' (Layout) keeps them at 100%, which matters if the job has to hold its dimensions."
+msgstr "„Побиране в клетка“ увеличава малките страници. „Реален размер“ (Подредба) ги запазва на 100%, което е важно, ако размерите трябва да са точни."
+
+#. what 'Reorder' does
+msgid "'reverse', or every page number in the new order."
+msgstr "„reverse“ или номерата на всички страници в новия ред."
+
+#: laydown/engine/preflight.py
+msgid "'Turn pages to fit' may also help."
+msgstr "Може да помогне и „Завъртане за побиране“."
+
+#: laydown/engine/service.py
+msgid "'{name}' could not be written. It may be open in another program — close it there, or choose another name."
+msgstr "„{name}“ не можа да бъде записан. Може би е отворен в друга програма — затворете го там или изберете друго име."
+
+#: laydown/engine/source.py
+msgid "'{name}' is password-protected and cannot be imposed without its password"
+msgstr "„{name}“ е защитен с парола и не може да се подреди без нея"
+
+#: laydown/i18n.py
+msgctxt "list"
+msgid ", "
+msgstr ", "
+
+#. page step 'Insert blank pages', After pages: grey hint in the empty field
+msgid "1, 8  (0 = before the first)"
+msgstr "1, 8  (0 = преди първата)"
+
+#. what the mark 'Collating Marks' is for
+msgid "A block that steps down sheet by sheet, so a missing or misplaced one shows."
+msgstr "Квадратче, което се измества стъпаловидно с всеки лист, за да личи, ако някой липсва или е разменен."
+
+#. Layout > Booklet, Blanks in the middle: explanation
+msgid "A booklet pads out to a multiple of four. Put the blanks at the centre spread instead of the end, to keep a printed back cover. An odd blank goes just inside the back cover, so every page stays on its own side of the spread."
+msgstr "Брошурата се допълва до кратен на 4 брой страници. Сложете празните в средния разтвор вместо в края, за да запазите отпечатаната задна корица. Една нечетна празна страница отива точно преди задната корица, за да остане всяка страница от своята страна на разтвора."
+
+#. what the mark 'Perforation Marks' is for
+msgid "A dotted line along the fold of a booklet."
+msgstr "Пунктирана линия по сгъвката на брошурата."
+
+#: laydown/engine/preflight.py
+msgid "A folded sheet always carries four pages. Use 'Blanks in the middle' to keep a printed back cover."
+msgstr "Сгънатият лист винаги има четири страници. Използвайте „Празни в средата“, за да запазите отпечатаната задна корица."
+
+#: laydown/engine/preflight.py
+msgid "A mark PDF that is not readable as a PDF with pages is silently skipped at export time."
+msgstr "PDF файл за маркер, който не може да се прочете като PDF със страници, се пропуска без предупреждение при експорт."
+
+#: laydown/engine/preflight.py
+msgid "A page without a trim box falls back to its crop box, which is the right behaviour for an ordinary PDF."
+msgstr "Страница без обрязан формат (TrimBox) използва видимия формат (CropBox) — това е нормално за обикновен PDF."
+
+#. mark 'Custom Mark (PDF)', Artwork: grey hint in the empty field
+msgid "A PDF on this computer"
+msgstr "PDF файл на този компютър"
+
+#: laydown/engine/preflight.py
+msgid "A preprocessor cannot be applied: {problem}"
+msgstr "Не може да се приложи стъпка: {problem}"
+
+#. what the mark 'Trim Line' is for
+msgid "A thin grey outline around every page."
+msgstr "Тънък сив контур около всяка страница."
+
+#: laydown/ui/dialogs.py
+msgid "About Laydown"
+msgstr "За Laydown"
+
+#: laydown/engine/preflight.py
+msgid "About {percent}% of each cell is empty"
+msgstr "Около {percent}% от всяка клетка остават празни"
+
+#: laydown/ui/main_window.py
+msgid "actual size"
+msgstr "реален размер"
+
+#: laydown/ui/main_window.py
+#. Layout > Arrangement, Page size: one of the choices
+msgid "Actual size"
+msgstr "Реален размер"
+
+#. Layout > Arrangement, Page size: explanation
+msgid "Actual size prints each page at 100%, shrinking it only when it doesn't fit the cell. Fit to cell scales to fill the cell, which enlarges pages smaller than it."
+msgstr "„Реален размер“ печата всяка страница на 100% и я намалява само ако не се побира в клетката. „Побиране в клетка“ мащабира до запълване на клетката, което увеличава по-малките страници."
+
+#: laydown/ui/item_list.py
+msgid "Add a mark"
+msgstr "Добавяне на маркер"
+
+#: laydown/ui/item_list.py
+msgid "Add a step"
+msgstr "Добавяне на стъпка"
+
+#: laydown/ui/files_panel.py
+#: laydown/ui/main_window.py
+msgid "Add files"
+msgstr "Добавяне на файлове"
+
+#: laydown/ui/help.py
+msgid "Add files after the open ones, or hold Shift while dropping"
+msgstr "Добавяне на файлове след отворените, или задръжте Shift при пускане"
+
+#. page step 'Insert blank pages': the name of a setting
+msgid "After pages"
+msgstr "След страници"
+
+#: laydown/ui/main_window.py
+msgid "All files"
+msgstr "Всички файлове"
+
+#. Layout > Page Range, Pages: grey hint in the empty field
+msgid "All pages, or 1-4, 7, 10-12"
+msgstr "Всички страници или 1-4, 7, 10-12"
+
+#: laydown/ui/help.py
+msgid "All settings"
+msgstr "Всички настройки"
+
+#. tour, 'Ready-made jobs': shown once it is done
+msgid "All settings changed at once. Ctrl+Z brings the previous ones back."
+msgstr "Всички настройки се смениха наведнъж. Ctrl+Z връща предишните."
+
+#. Layout: a heading
+msgid "Arrangement"
+msgstr "Разположение"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "Artwork"
+msgstr "Графика"
+
+#. Layout > Arrangement, Pages per sheet: one of the choices
+msgid "As many as fit"
+msgstr "Колкото се съберат"
+
+#. explains the ready-made job 'Labels, edge to edge'
+msgid "As many as fit on SRA3 with no gaps, one cut between two labels."
+msgstr "Колкото се съберат на SRA3 без разстояния, с един срез между два етикета."
+
+#. explains the ready-made job 'Cards and postcards, both sides'
+msgid "As many as fit on SRA3. Page 1 is the front, page 2 the back. Missing bleed is made."
+msgstr "Колкото се съберат на SRA3. Страница 1 е лице, страница 2 е гръб. Липсващото наддаване се създава."
+
+#. Layout > Arrangement, Pages per sheet: explanation
+msgid "As many as fit works the grid out from the page size and packs the pages tightly, separated by the gutters — the way to gang cards and labels."
+msgstr "„Колкото се съберат“ изчислява мрежата според размера на страницата и нарежда страниците плътно, разделени само от разстоянията — така се монтират визитки и етикети."
+
+#: laydown/engine/preflight.py
+msgid "Asked for {bleed} mm of bleed but the tightest page only carries {available} mm"
+msgstr "Зададени са {bleed} mm наддаване, но страницата с най-малко наддаване има само {available} mm"
+
+#: laydown/ui/unlimited.py
+msgid "Asking the Microsoft Store for the prices…"
+msgstr "Зареждане на цените от Microsoft Store…"
+
+#: laydown/ui/unlimited.py
+msgid "Asks the Microsoft Store again. Use the Microsoft account you bought Laydown with."
+msgstr "Проверява отново в Microsoft Store. Използвайте Microsoft акаунта, с който сте купили Laydown."
+
+#: laydown/ui/tour.py
+msgid "Back"
+msgstr "Назад"
+
+#. which side of a printed sheet
+msgctxt "side of the sheet"
+msgid "Back"
+msgstr "Гръб"
+
+#. Layout > Gutters: the name of a setting
+msgid "Between columns"
+msgstr "Между колоните"
+
+#. Layout > Gutters: the name of a setting
+msgid "Between rows"
+msgstr "Между редовете"
+
+#. Layout > Booklet: the name of a setting
+msgid "Binding"
+msgstr "Подвързване"
+
+#: laydown/engine/preprocessors.py
+msgid "Blank pages need page numbers separated by commas (e.g. '0,1,8'), got '{given}'"
+msgstr "За празни страници въведете номера, разделени със запетая (напр. „0,1,8“), а не „{given}“"
+
+#. Layout > Booklet: the name of a setting
+msgid "Blanks in the middle"
+msgstr "Празни в средата"
+
+#: laydown/ui/help.py
+#. Source > Page Box: the name of a setting
+#. tour: heading of a step
+msgid "Bleed"
+msgstr "Наддаване"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Bleed Box"
+msgstr "Формат с наддаване"
+
+#: laydown/ui/help.py
+#. tour, 'Bleed'
+msgid "Bleed is colour that runs past the edge of the page. If a cut is a little off, there is still colour and no white line."
+msgstr "Наддаването (bleed) е цвят, който излиза извън ръба на страницата. Ако срезът се измести леко, пак има цвят и не остава бяла ивица."
+
+#: laydown/engine/preflight.py
+msgid "Bleed stops at the fold"
+msgstr "Наддаването спира до сгъвката"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+#. Layout: a heading
+msgid "Booklet"
+msgstr "Брошура"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "booklet"
+msgstr "брошура"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on A3"
+msgstr "Брошура на A3"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on A4"
+msgstr "Брошура на A4"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on SRA3, for cutting"
+msgstr "Брошура на SRA3, за рязане"
+
+#: laydown/ui/help.py
+msgid "Booklets always use both sides. For other layouts, switch on 'Print both sides'. 'Sheet turns over' has to match your printer. Print one sheet and hold it up to the light. If the back is not exactly behind the front, choose the other setting."
+msgstr "Брошурите винаги са двустранни. За другите подредби включете „Двустранен печат“. „Обръщане на листа“ трябва да съвпада с принтера ви. Отпечатайте един лист и го погледнете срещу светлината. Ако гърбът не съвпада точно с лицето, изберете другата настройка."
+
+#. tour, 'Ready-made jobs'
+msgid "Booklets, cards, labels, tickets and handouts are already set up in this menu. You can save your own settings here too."
+msgstr "Брошури, визитки, етикети, билети и материали за раздаване вече са настроени в това меню. Тук можете да запазвате и собствени настройки."
+
+#. Sheet > Margins: the name of a setting
+msgid "Bottom"
+msgstr "Долу"
+
+#: laydown/ui/unlimited.py
+msgid "Buy"
+msgstr "Купуване"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "Cancel"
+msgstr "Отказ"
+
+#: laydown/ui/main_window.py
+msgid "Cancelled. Nothing was written."
+msgstr "Отменено. Нищо не е записано."
+
+#: laydown/engine/preprocessors.py
+msgid "Cannot add a blank after page {number}: this document has {all} pages"
+msgstr "Не може да се добави празна след страница {number}: документът има {all} страници"
+
+#: laydown/engine/impose.py
+#: laydown/ui/main_window.py
+msgid "Cannot overwrite the source PDF — choose a different output file"
+msgstr "Не може да се презапише оригиналният PDF — изберете друг файл за запис"
+
+#. tour: heading of a step
+msgid "Cards and labels"
+msgstr "Визитки и етикети"
+
+#. a ready-made job in the Presets menu
+msgid "Cards and postcards, both sides"
+msgstr "Визитки и картички, двустранно"
+
+#: laydown/ui/main_window.py
+msgid "Centimetres"
+msgstr "Сантиметри"
+
+#. tour, 'How many on one sheet'
+msgid "Choose a number, or let Laydown work out how many pages have room on the paper."
+msgstr "Изберете брой или оставете Laydown сам да пресметне колко страници се събират на листа."
+
+#: laydown/ui/panel.py
+msgid "Choose artwork"
+msgstr "Избор на графика"
+
+#. tour, 'How many on one sheet': what to do now
+msgid "Choose As many as fit."
+msgstr "Изберете „Колкото се съберат“."
+
+#. tour, 'The paper': what to do now
+msgid "Choose SRA3."
+msgstr "Изберете SRA3."
+
+#. tour, 'The paper'
+msgid "Choose the paper you print on. The preview always shows it in the right proportions."
+msgstr "Изберете хартията, на която печатате. Прегледът винаги я показва в точните пропорции."
+
+#: laydown/ui/panel.py
+msgid "Choose…"
+msgstr "Избор…"
+
+#: laydown/ui/main_window.py
+msgid "Clear This List"
+msgstr "Изчистване на списъка"
+
+#. tour, 'Lines for cutting': what to do now
+msgid "Click Add a mark and choose Crop Marks."
+msgstr "Натиснете „Добавяне на маркер“ и изберете „Маркери за рязане“."
+
+#. tour, 'Make a booklet': what to do now
+msgid "Click Booklet."
+msgstr "Натиснете „Брошура“."
+
+#. tour, 'Cards and labels': what to do now
+msgid "Click Step & Repeat."
+msgstr "Натиснете „Размножаване“."
+
+#. page step 'Rotate': the name of a setting
+msgid "Clockwise"
+msgstr "По часовниковата стрелка"
+
+#. a button or the menu of a text field
+msgid "Close"
+msgstr "Затваряне"
+
+#: laydown/ui/help.py
+msgid "Close the file"
+msgstr "Затваряне на файла"
+
+#. a kind of printer's mark
+msgid "Collating Marks"
+msgstr "Маркери за подбиране"
+
+#. a kind of printer's mark
+msgid "Colour Bar"
+msgstr "Цветна скала"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Columns"
+msgstr "Колони"
+
+#. Layout > Arrangement, Pages per sheet: one of the choices
+msgid "Columns and rows…"
+msgstr "Колони и редове…"
+
+#. Layout > Creep: the name of a setting
+msgid "Compensate"
+msgstr "Компенсация"
+
+#: laydown/engine/preprocessors.py
+msgid "Copies must be at least 1, got {given}"
+msgstr "Броят копия трябва да е поне 1, а не {given}"
+
+#. page step 'Repeat pages': the name of a setting
+msgid "Copies of each page"
+msgstr "Копия от всяка страница"
+
+#. a button or the menu of a text field
+msgid "Copy &Link Location"
+msgstr "Копиране на &връзката"
+
+#: laydown/ui/main_window.py
+msgid "Could not load the last settings"
+msgstr "Последните настройки не можаха да се заредят"
+
+#: laydown/ui/main_window.py
+msgid "Could not load the preset"
+msgstr "Шаблонът не можа да се зареди"
+
+#: laydown/ui/main_window.py
+msgid "Could not make the sample"
+msgstr "Примерът не можа да бъде създаден"
+
+#: laydown/ui/main_window.py
+msgid "Could not save the preset"
+msgstr "Шаблонът не можа да се запази"
+
+#. Layout: a heading
+msgid "Creep"
+msgstr "Избутване"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Crop Box"
+msgstr "Видим формат"
+
+#. a kind of printer's mark
+msgid "Crop Marks"
+msgstr "Маркери за рязане"
+
+#. a button or the menu of a text field
+msgid "Cu&t"
+msgstr "Из&рязване"
+
+#. Sheet > Press Sheet, Size: one of the choices
+msgid "Custom"
+msgstr "По избор"
+
+#. a kind of printer's mark
+msgid "Custom Mark (PDF)"
+msgstr "Собствен маркер (PDF)"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF '{name}' cannot be opened, so the mark will not be drawn"
+msgstr "PDF файлът за собствен маркер „{name}“ не може да се отвори, затова маркерът няма да се отпечата"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF '{name}' does not exist, so the mark will not be drawn"
+msgstr "PDF файлът за собствен маркер „{name}“ не съществува, затова маркерът няма да се отпечата"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF is on a network location, so it is not used — copy it to this computer"
+msgstr "PDF файлът за собствен маркер е в мрежата и не се ползва — копирайте го на този компютър"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "Cut & Stack"
+msgstr "Изрежи и подреди"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "cut and stack"
+msgstr "рязане и подреждане"
+
+#. what 'Split spreads' does
+msgid "Cut each page down the middle into two. For PDFs exported or scanned as spreads."
+msgstr "Разрязва всяка страница по средата на две. За PDF файлове, експортирани или сканирани като разтвори."
+
+#. what the mark 'Folding Marks' is for
+msgid "Dashes at the fold of a booklet."
+msgstr "Чертички по сгъвката на брошурата."
+
+#. a button or the menu of a text field
+msgid "Delete"
+msgstr "Изтриване"
+
+#: laydown/ui/main_window.py
+msgid "Details"
+msgstr "Подробности"
+
+#: laydown/engine/impose.py
+msgid "Directory does not exist: {folder}"
+msgstr "Папката не съществува: {folder}"
+
+#: laydown/ui/dialogs.py
+msgid "Dismiss"
+msgstr "Затваряне"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Gap Crop Marks': the name of a setting
+msgid "Distance"
+msgstr "Отстояние"
+
+#: laydown/ui/item_list.py
+msgid "Do this earlier"
+msgstr "Изпълняване по-рано"
+
+#: laydown/ui/item_list.py
+msgid "Do this later"
+msgstr "Изпълняване по-късно"
+
+#. tour, 'Look closer': what to do now
+msgid "Double-click a page."
+msgstr "Щракнете два пъти върху страница."
+
+#. tour, 'Look closer': shown once it is done
+msgid "Double-click again to see the whole sheet."
+msgstr "Щракнете два пъти отново, за да видите целия лист."
+
+#: laydown/engine/preflight.py
+msgid "Double-sided pages come in pairs: page 1 with page 2 behind it, and so on."
+msgstr "Двустранните страници вървят по двойки: страница 1 със страница 2 на гърба ѝ и така нататък."
+
+#: laydown/ui/welcome.py
+msgid "Drop it anywhere in this window, or choose it below. Several files and images work too."
+msgstr "Пуснете го някъде в този прозорец или го изберете отдолу. Работи и с няколко файла или изображения."
+
+#: laydown/ui/main_window.py
+msgid "Drop to open. Hold Shift to add to the open file."
+msgstr "Пуснете тук, за да отворите. Задръжте Shift, за да добавите към отворения файл."
+
+#: laydown/engine/preflight.py
+msgid "Each page is fitted to its cell individually, so they will not line up."
+msgstr "Всяка страница се побира в клетката си поотделно, така че няма да са подравнени."
+
+#. what 'Insert blank pages' does
+msgid "Empty pages after the page numbers you list."
+msgstr "Празни страници след посочените номера на страници."
+
+#: laydown/ui/tour.py
+msgid "End the tour"
+msgstr "Край на обиколката"
+
+#: laydown/engine/preflight.py
+msgid "Every layout needs at least one page."
+msgstr "Всяка подредба изисква поне една страница."
+
+#. what 'Repeat pages' does
+msgid "Every page several times in a row: 1, 1, 2, 2."
+msgstr "Всяка страница по няколко пъти подред: 1, 1, 2, 2."
+
+#. tour, 'Cards and labels': shown once it is done
+msgid "Every sheet now carries one page, many times."
+msgstr "Всеки лист вече съдържа една страница многократно."
+
+#. Source > Page Box, Bleed: explanation
+msgid "Extra artwork pulled beyond the box and allowed to spill outside the cell, so a slightly off cut still lands on ink."
+msgstr "Допълнителна графика извън формата на страницата, която излиза леко от клетката, за да попадне и леко изместен срез върху цвят."
+
+#. mark 'Text Label', Text: grey hint in the empty field
+msgid "File name and layout"
+msgstr "Име на файла и подредба"
+
+#. what the mark 'Text Label' is for
+msgid "File name and sheet number. Needs a bottom margin of 6 mm or more."
+msgstr "Име на файла и номер на листа. Изисква долно поле поне 6 mm."
+
+#: laydown/engine/source.py
+#: laydown/ui/main_window.py
+msgid "File not found: {path}"
+msgstr "Файлът не е намерен: {path}"
+
+#: laydown/ui/files_panel.py
+msgid "Files"
+msgstr "Файлове"
+
+#: laydown/ui/tour.py
+#. a part of the tour
+msgid "Finish"
+msgstr "Завършване"
+
+#: laydown/ui/main_window.py
+msgid "Fit &Width"
+msgstr "По &ширина"
+
+#: laydown/ui/main_window.py
+msgid "Fit the whole sheet"
+msgstr "Побиране на целия лист"
+
+#: laydown/ui/main_window.py
+msgid "Fit the width"
+msgstr "Побиране по ширина"
+
+#. Layout > Arrangement, Page size: one of the choices
+msgid "Fit to cell"
+msgstr "Побиране в клетка"
+
+#: laydown/ui/main_window.py
+msgid "Fit Whole &Sheet"
+msgstr "Целият &лист"
+
+#. a kind of printer's mark
+msgid "Folding Marks"
+msgstr "Маркери за сгъване"
+
+#: laydown/engine/preflight.py
+msgid "Fonts are not embedded ({fonts}) on {pages}"
+msgstr "Невградени шрифтове ({fonts}) на {pages}"
+
+#: laydown/ui/help.py
+msgid "For books and brochures that are folded and stapled or glued."
+msgstr "За книги и брошури, които се сгъват и шият с телчета или лепят."
+
+#: laydown/ui/help.py
+msgid "For business cards, postcards and labels."
+msgstr "За визитки, картички и етикети."
+
+#: laydown/ui/help.py
+msgid "For handouts with several pages on each sheet."
+msgstr "За материали с по няколко страници на лист."
+
+#. explains the ready-made job 'Handout, 4 slides per page'
+msgid "For presentations and notes, on A4."
+msgstr "За презентации и записки, на A4."
+
+#: laydown/ui/help.py
+msgid "For tickets, pads and numbered forms."
+msgstr "За билети, кочани и номерирани бланки."
+
+#: laydown/ui/main_window.py
+msgid "Four sheets per row"
+msgstr "По четири листа на ред"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "From the left"
+msgstr "Отляво"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "From the top"
+msgstr "Отгоре"
+
+#. which side of a printed sheet
+msgctxt "side of the sheet"
+msgid "Front"
+msgstr "Лице"
+
+#. a kind of printer's mark
+msgid "Gap Crop Marks"
+msgstr "Маркери за рязане по ръба"
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Generate PDF"
+msgstr "Създаване на PDF"
+
+#. Layout: a heading
+msgid "Gutters"
+msgstr "Разстояния"
+
+#. a ready-made job in the Presets menu
+msgid "Handout, 4 slides per page"
+msgstr "Материали, 4 слайда на лист"
+
+#. Sheet > Press Sheet: the name of a setting
+#. page step 'Resize to one size': the name of a setting
+msgid "Height"
+msgstr "Височина"
+
+#. tour: heading of a step
+msgid "How many on one sheet"
+msgstr "Колко на един лист"
+
+#. Layout > Second Side, Sheet turns over: explanation
+msgid "How your press or printer turns the sheet for its second side. Left to right is a page turn; top to bottom rolls it over. In a printer dialog, a landscape sheet that turns left to right is 'flip on short edge'. The finished piece is the same either way."
+msgstr "Как машината или принтерът обръща листа за втората страна. „Отляво надясно“ е като прелистване; „Отгоре надолу“ го превърта през горния ръб. В прозореца за печат хоризонтален лист с обръщане отляво надясно е „обръщане по късия край“. Готовото изделие е еднакво и в двата случая."
+
+#: laydown/ui/unlimited.py
+msgid "I have already paid"
+msgstr "Вече платих"
+
+#: laydown/ui/help.py
+msgid "If your file has none, 'Make missing bleed' mirrors the edge of the page outwards."
+msgstr "Ако файлът ви няма наддаване, „Създай липсващо наддаване“ огледално продължава ръба на страницата навън."
+
+#: laydown/engine/preflight.py
+msgid "Images print soft below about {dpi} dpi; 300 is the usual target. Ask for the original pictures, or place them smaller."
+msgstr "Изображенията излизат меки под около {dpi} dpi; обичайната цел е 300 dpi. Поискайте оригиналните снимки или ги сложете по-малки."
+
+#. Source > Page Box: the name of a setting
+msgid "Impose"
+msgstr "Нареждане по"
+
+#: laydown/engine/preflight.py
+msgid "Imposition reads the same page range, so the export will fail the same way."
+msgstr "При подреждането се чете същият обхват страници, така че експортът ще се провали по същия начин."
+
+#: laydown/engine/preflight.py
+msgid "Imposition runs the same steps on the same pages, so the export will fail the same way."
+msgstr "При подреждането се изпълняват същите стъпки върху същите страници, така че експортът ще се провали по същия начин."
+
+#: laydown/ui/main_window.py
+msgid "Inches"
+msgstr "Инчове"
+
+#. what the mark 'Colour Bar' is for
+msgid "Ink patches for checking density. Needs a top margin 2 mm larger than a patch."
+msgstr "Цветни квадратчета за проверка на плътността на мастилото. Изисква горно поле с 2 mm по-голямо от квадратчето."
+
+#. Layout > Creep: the name of a setting
+msgid "Inner sheet"
+msgstr "Вътрешен лист"
+
+#. a change made to the pages before they are laid out
+msgid "Insert blank pages"
+msgstr "Вмъкване на празни страници"
+
+#. page step 'Split spreads': the name of a setting
+msgid "Into"
+msgstr "На"
+
+#: laydown/engine/utils.py
+msgid "Invalid page number: '{given}'"
+msgstr "Невалиден номер на страница: „{given}“"
+
+#: laydown/engine/utils.py
+msgid "Invalid page numbers in range: '{given}'"
+msgstr "Невалидни номера на страници в обхвата: „{given}“"
+
+#: laydown/engine/utils.py
+msgid "Invalid range: '{given}'"
+msgstr "Невалиден обхват: „{given}“"
+
+#: laydown/ui/tour.py
+msgid "Keep the sample"
+msgstr "Продължаване с примера"
+
+#: laydown/ui/help.py
+msgid "Keyboard"
+msgstr "Клавиатура"
+
+#. a ready-made job in the Presets menu
+msgid "Labels, edge to edge"
+msgstr "Етикети, край до край"
+
+#. Sheet > Press Sheet, Orientation: one of the choices
+msgid "Landscape"
+msgstr "Хоризонтална"
+
+#: laydown/ui/main_window.py
+#: laydown/ui/tour.py
+msgid "Language"
+msgstr "Език"
+
+#: laydown/ui/main_window.py
+msgid "Last job"
+msgstr "Последна задача"
+
+#: laydown/ui/main_window.py
+msgid "Laydown &Unlimited…"
+msgstr "Laydown &без ограничения…"
+
+#: laydown/ui/dialogs.py
+msgid "Laydown is open source: anyone can read its code. License: {license}"
+msgstr "Laydown е с отворен код: всеки може да го прегледа. Лиценз: {license}"
+
+#: laydown/ui/main_window.py
+msgid "Laydown preset"
+msgstr "Шаблон за Laydown"
+
+#: laydown/ui/tour.py
+msgid "Laydown puts the pages of a PDF on printing sheets: booklets, cards, labels and handouts. Try it with a small sample. It takes about two minutes."
+msgstr "Laydown подрежда страниците на PDF върху печатни листове: брошури, визитки, етикети и материали. Пробвайте с кратък пример — отнема около две минути."
+
+#: laydown/ui/unlimited.py
+msgid "Laydown Unlimited"
+msgstr "Laydown без ограничения"
+
+#: laydown/ui/unlimited.py
+msgid "Laydown Unlimited has no daily limit."
+msgstr "Laydown без ограничения няма дневен лимит."
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Layout"
+msgstr "Подредба"
+
+#. Sheet > Margins: the name of a setting
+msgid "Left"
+msgstr "Ляво"
+
+#. page step 'Split spreads', Into: one of the choices
+msgid "Left and right halves"
+msgstr "Лява и дясна част"
+
+#. Layout > Second Side, Sheet turns over: one of the choices
+msgid "Left to right"
+msgstr "Отляво надясно"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Folding Marks': the name of a setting
+msgid "Length"
+msgstr "Дължина"
+
+#: laydown/ui/unlimited.py
+msgid "Lifetime"
+msgstr "Завинаги"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Gap Crop Marks': the name of a setting
+msgid "Line weight"
+msgstr "Дебелина на линията"
+
+#. tour: heading of a step
+msgid "Lines for cutting"
+msgstr "Линии за рязане"
+
+#. tour, 'Bleed': shown once it is done
+msgid "Look at the pink line in the preview: that is the cut. The colour now runs 3 mm past it. The pink line is not printed."
+msgstr "Погледнете розовата линия в прегледа: там е срезът. Цветът вече излиза 3 mm извън нея. Розовата линия не се печата."
+
+#. tour: heading of a step
+msgid "Look closer"
+msgstr "Погледнете отблизо"
+
+#: laydown/engine/preflight.py
+msgid "Low-resolution images on {pages}: down to {dpi} dpi"
+msgstr "Изображения с ниска резолюция на {pages}: до {dpi} dpi"
+
+#: laydown/ui/main_window.py
+msgid "Made {name}, {n} page."
+msgid_plural "Made {name}, {n} pages."
+msgstr[0] "Създаден е {name}, {n} страница."
+msgstr[1] "Създаден е {name}, {n} страници."
+
+#. tour: heading of a step
+msgid "Make a booklet"
+msgstr "Направете брошура"
+
+#. Source > Page Box: the name of a setting
+msgid "Make missing bleed"
+msgstr "Създай липсващо наддаване"
+
+#. what 'Scale' does
+msgid "Make pages and everything on them larger or smaller."
+msgstr "Увеличава или намалява страниците и всичко върху тях."
+
+#. tour: heading of a step
+msgid "Make the PDF"
+msgstr "Създайте PDF"
+
+#: laydown/ui/unlimited.py
+msgid "Making the same file again does not count."
+msgstr "Повторното създаване на същия файл не се брои."
+
+#. Sheet: a heading
+msgid "Margins"
+msgstr "Полета"
+
+#: laydown/engine/geometry.py
+msgid "Margins/gutters too large for sheet size"
+msgstr "Полетата или разстоянията са твърде големи за размера на листа"
+
+#. a tab of the settings (very short)
+#. Marks > Printer Marks: the name of a setting
+#. a part of the tour
+msgid "Marks"
+msgstr "Маркери"
+
+#. tour, 'Lines for cutting'
+msgid "Marks are printed around the pages. They show where to cut and where to fold."
+msgstr "Маркерите се печатат около страниците. Те показват къде да се реже и къде да се сгъва."
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Media Box"
+msgstr "Пълен формат"
+
+#: laydown/ui/main_window.py
+msgid "Millimetres"
+msgstr "Милиметри"
+
+#: laydown/ui/unlimited.py
+msgid "Monthly"
+msgstr "Месечно"
+
+#: laydown/ui/files_panel.py
+msgid "Move this file down"
+msgstr "Преместване на файла надолу"
+
+#: laydown/ui/files_panel.py
+msgid "Move this file up"
+msgstr "Преместване на файла нагоре"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "N-Up"
+msgstr "Няколко на лист"
+
+#. Layout > Arrangement, the choice: explanation
+msgid "N-Up puts several pages on a sheet in reading order. Booklet orders them so the folded sheets read as a book. Step & Repeat fills each sheet with copies of one page. Cut & Stack deals pages through the pile, so the cut stacks go on top of each other in page order."
+msgstr "„Няколко на лист“ слага по няколко страници на лист по ред на четене. „Брошура“ ги подрежда така, че сгънатите листове да се четат като книга. „Размножаване“ пълни всеки лист с копия на една страница. „Изрежи и подреди“ разпределя страниците в дълбочина, така че след рязане купчинките се слагат една върху друга и страниците са подред."
+
+#: laydown/ui/main_window.py
+msgid "Name for the preset:"
+msgstr "Име на шаблона:"
+
+#: laydown/engine/preflight.py
+msgid "Neighbouring pages share the gutter between them, and one page's bleed must not print on the next. Widen the gutters to at least twice the bleed, or cut neighbours apart with a single cut and leave the bleed at 0."
+msgstr "Съседните страници делят разстоянието помежду си и наддаването на едната не трябва да стъпва върху другата. Увеличете разстоянията поне двойно на наддаването или режете страниците с един общ срез и оставете наддаването на 0."
+
+#. Layout > Creep, Compensate: explanation
+msgid "Nested sheets push out at the fore-edge, and trimming the folded stack flush takes more off the inner leaves. This walks each sheet's pages towards the spine to even the margins out."
+msgstr "При сгънатите един в друг листове вътрешните излизат напред и обрязването отнема повече от тях. Тази настройка измества страниците постепенно към гърба, за да останат полетата равни."
+
+#: laydown/ui/tour.py
+msgid "Next"
+msgstr "Напред"
+
+#: laydown/ui/files_panel.py
+msgid "No file open."
+msgstr "Няма отворен файл."
+
+#: laydown/ui/item_list.py
+msgid "No marks: sheets print clean."
+msgstr "Няма маркери: листовете се печатат чисти."
+
+#: laydown/ui/item_list.py
+msgid "No steps: pages are used as they are in the file."
+msgstr "Няма стъпки: страниците се ползват такива, каквито са във файла."
+
+#: laydown/engine/utils.py
+msgid "No valid pages in expression"
+msgstr "Няма валидни страници в израза"
+
+#: laydown/ui/tour.py
+#: laydown/ui/unlimited.py
+msgid "Not now"
+msgstr "Не сега"
+
+#: laydown/ui/dialogs.py
+msgid "Nothing to report"
+msgstr "Няма забележки"
+
+#. tour, 'Make a booklet': shown once it is done
+msgid "Now page 8 is next to page 1. That is right: print the sheets, fold them in the middle, and all pages are in order. Look how the halves of the sun meet."
+msgstr "Сега страница 8 е до страница 1. Така трябва: отпечатайте листовете, сгънете ги по средата и всички страници са подред. Вижте как двете половини на слънцето се събират."
+
+#. explains the ready-made job 'Tickets, cut and stack'
+msgid "Numbered pages run through the pile: cut it, stack the piles, and they are in order."
+msgstr "Номерираните страници минават през тестето: режете го, слагате купчинките една върху друга и номерата са подред."
+
+#. a button or the menu of a text field
+msgid "OK"
+msgstr "ОК"
+
+#: laydown/ui/preview_panel.py
+msgid "On its side"
+msgstr "Настрани"
+
+#: laydown/ui/main_window.py
+msgid "One sheet per row"
+msgstr "По един лист на ред"
+
+#: laydown/ui/main_window.py
+msgid "Open"
+msgstr "Отваряне"
+
+#: laydown/ui/main_window.py
+msgid "Open &Recent"
+msgstr "Отваряне на пос&ледни"
+
+#. tour, 'Your files'
+msgid "Open a PDF or pictures here, or drop them on the window. This sample has 8 pages. If you add more files, their pages follow in order."
+msgstr "Отворете PDF или снимки тук, или ги пуснете в прозореца. Този пример има 8 страници. Ако добавите още файлове, страниците им следват подред."
+
+#: laydown/ui/welcome.py
+msgid "Open a PDF to start"
+msgstr "Отворете PDF, за да започнете"
+
+#: laydown/ui/main_window.py
+msgid "Open a preset"
+msgstr "Отваряне на шаблон"
+
+#: laydown/ui/main_window.py
+msgid "Open a Preset &File…"
+msgstr "Отваряне на &файл с шаблон…"
+
+#: laydown/ui/files_panel.py
+#: laydown/ui/help.py
+msgid "Open files"
+msgstr "Отваряне на файлове"
+
+#: laydown/ui/welcome.py
+msgid "Open files…"
+msgstr "Отваряне на файлове…"
+
+#: laydown/engine/preflight.py
+msgid "Open it in Laydown and type its password, or save a copy without one (print-to-PDF or qpdf --decrypt) and load that."
+msgstr "Отворете го в Laydown и въведете паролата му, или запишете копие без парола (печат към PDF или qpdf --decrypt) и заредете него."
+
+#: laydown/ui/tour.py
+msgid "Open my own file"
+msgstr "Отваряне на мой файл"
+
+#. tour, 'Ready-made jobs': what to do now
+msgid "Open Presets and choose a job."
+msgstr "Отворете „Шаблони“ и изберете задача."
+
+#: laydown/ui/main_window.py
+msgid "Open Program &Folder"
+msgstr "Папка на про&грамата"
+
+#: laydown/ui/main_window.py
+msgid "Open the &Sample"
+msgstr "Отваряне на &примера"
+
+#. page step 'Reorder': the name of a setting
+msgid "Order"
+msgstr "Ред"
+
+#. Layout > Page Range, Pages: explanation
+msgid "Order matters: 5,2 imposes page 5 first."
+msgstr "Редът има значение: 5,2 слага първо страница 5."
+
+#. Sheet > Press Sheet: the name of a setting
+msgid "Orientation"
+msgstr "Ориентация"
+
+#. Layout > Creep: the name of a setting
+msgid "Outer sheet"
+msgstr "Външен лист"
+
+#. Layout > Second Side, Print both sides: explanation
+msgid "Page 2 goes on the back of page 1, page 4 on the back of page 3. Each back is placed exactly behind its front."
+msgstr "Страница 2 отива на гърба на страница 1, страница 4 — на гърба на страница 3. Всеки гръб застава точно зад лицето си."
+
+#. Source: a heading
+msgid "Page Box"
+msgstr "Формат на страницата"
+
+#: laydown/engine/utils.py
+msgid "Page number must be >= 1, got {given}"
+msgstr "Номерът на страницата трябва да е >= 1, а не {given}"
+
+#: laydown/engine/preprocessors.py
+msgid "Page order must be 'reverse' or comma-separated page numbers (e.g. '4,3,2,1'), got '{given}'"
+msgstr "Редът на страниците трябва да е „reverse“ или номера, разделени със запетая (напр. „4,3,2,1“), а не „{given}“"
+
+#: laydown/engine/preprocessors.py
+msgid "Page order must list every one of the {all} pages exactly once (got {given}). To impose only some pages, use the page range."
+msgstr "Редът трябва да съдържа всяка от всички {all} страници точно по веднъж (получено: {given}). За да подредите само част от страниците, използвайте „Обхват на страниците“."
+
+#: laydown/engine/preprocessors.py
+msgid "Page order refers to page(s) {numbers}, outside this document (1-{last})"
+msgstr "В реда има номера {numbers}, които са извън документа (1–{last})"
+
+#. Layout: a heading
+msgid "Page Range"
+msgstr "Обхват на страниците"
+
+#: laydown/engine/utils.py
+msgid "Page range expression cannot be empty"
+msgstr "Обхватът на страниците не може да е празен"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Page size"
+msgstr "Размер на страницата"
+
+#: laydown/engine/preprocessors.py
+msgid "Page size must be greater than 0, got {width} x {height} mm"
+msgstr "Размерът на страницата трябва да е по-голям от 0, а не {width} × {height} mm"
+
+#: laydown/ui/help.py
+#. Source: a heading
+msgid "Page Steps"
+msgstr "Стъпки за страниците"
+
+#. tour: heading of a step
+msgid "Page steps"
+msgstr "Стъпки за страниците"
+
+#: laydown/engine/preflight.py
+msgid "page {number}"
+msgstr "страница {number}"
+
+#: laydown/ui/preview_panel.py
+msgid "Page {number}"
+msgstr "Страница {number}"
+
+#: laydown/engine/utils.py
+msgid "Page {number} exceeds document ({all} pages)"
+msgstr "Страница {number} е извън документа ({all} страници)"
+
+#. Layout > Page Range: the name of a setting
+msgid "Pages"
+msgstr "Страници"
+
+#: laydown/engine/preflight.py
+msgid "Pages are being enlarged to {percent}% to fill their cell"
+msgstr "Страниците се увеличават до {percent}%, за да запълнят клетката си"
+
+#: laydown/engine/preflight.py
+msgid "Pages are being scaled to {percent}% to fit their cell"
+msgstr "Страниците се мащабират на {percent}%, за да се поберат в клетката си"
+
+#: laydown/ui/dialogs.py
+msgid "Pages are placed as they are, never turned into pictures, so they print as sharp as the file you opened."
+msgstr "Страниците се поставят такива, каквито са, без да се превръщат в картинки — печатат се толкова рязко, колкото в оригиналния файл."
+
+#: laydown/engine/preflight.py
+msgid "Pages are placed with their printed contents only; annotations and form field values are dropped. Flatten them into the page contents first (e.g. print-to-PDF) if they must print."
+msgstr "Поставя се само печатното съдържание на страниците; анотациите и попълнените полета отпадат. Ако трябва да се печатат, първо ги слейте със страницата (напр. чрез печат към PDF)."
+
+#: laydown/ui/files_panel.py
+msgid "Pages of the added files follow the ones already here"
+msgstr "Страниците на добавените файлове следват вече отворените"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Pages per sheet"
+msgstr "Страници на лист"
+
+#: laydown/engine/preflight.py
+msgid "pages {numbers}"
+msgstr "страници {numbers}"
+
+#: laydown/ui/dialogs.py
+msgid "Password needed"
+msgstr "Изисква се парола"
+
+#. mark 'Colour Bar': the name of a setting
+msgid "Patch size"
+msgstr "Размер на квадратче"
+
+#: laydown/ui/unlimited.py
+msgid "Pay once. No subscription."
+msgstr "Плащате веднъж. Без абонамент."
+
+#: laydown/ui/main_window.py
+#: laydown/ui/panel.py
+msgid "PDF files"
+msgstr "PDF файлове"
+
+#: laydown/ui/main_window.py
+msgid "PDFs and images"
+msgstr "PDF и изображения"
+
+#. Layout > Booklet, Binding: one of the choices
+msgid "Perfect Bound"
+msgstr "Лепена подвързия"
+
+#. a ready-made job in the Presets menu
+msgid "Perfect-bound book on SRA3"
+msgstr "Лепена книга на SRA3"
+
+#. a kind of printer's mark
+msgid "Perforation Marks"
+msgstr "Маркери за перфорация"
+
+#: laydown/ui/tour.py
+msgid "Point at any label in the settings to read what it does. You can start this tour again from the Help menu."
+msgstr "Посочете с мишката който и да е надпис в настройките, за да прочетете какво прави. Можете да пуснете тази обиколка отново от менюто „Помощ“."
+
+#: laydown/ui/main_window.py
+msgid "Points"
+msgstr "Пунктове"
+
+#. Sheet > Press Sheet, Orientation: one of the choices
+msgid "Portrait"
+msgstr "Вертикална"
+
+#: laydown/ui/dialogs.py
+#: laydown/ui/help.py
+msgid "Preflight"
+msgstr "Проверка"
+
+#: laydown/engine/preflight.py
+msgid "Preflight could not inspect this PDF: {problem}"
+msgstr "Проверката не можа да прочете този PDF: {problem}"
+
+#: laydown/ui/main_window.py
+msgid "Preflight could not run: {problem}"
+msgstr "Проверката не можа да се изпълни: {problem}"
+
+#. Sheet: a heading
+msgid "Press Sheet"
+msgstr "Печатен лист"
+
+#: laydown/ui/main_window.py
+msgid "Print"
+msgstr "Печат"
+
+#. Layout > Second Side: the name of a setting
+msgid "Print both sides"
+msgstr "Двустранен печат"
+
+#. tour, 'The paper': shown once it is done
+msgid "Print shops often use SRA3. It is a little larger than A3, so there is room around the pages for cutting."
+msgstr "Печатниците често ползват SRA3. Малко по-голям е от A3, за да има място около страниците за рязане."
+
+#: laydown/ui/main_window.py
+msgid "Print the backs"
+msgstr "Печат на гърбовете"
+
+#: laydown/ui/main_window.py
+msgid "Print the fronts"
+msgstr "Печат на лицата"
+
+#: laydown/ui/main_window.py
+msgid "Print the fronts first. Then put the sheets back into the printer, with the empty side to be printed next, choose Print again and print the backs. Try it with one sheet first."
+msgstr "Първо отпечатайте лицата. После върнете листовете в принтера така, че да печата върху празната страна, изберете отново „Печат“ и отпечатайте гърбовете. Пробвайте първо с един лист."
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Print the sheets"
+msgstr "Печат на листовете"
+
+#: laydown/engine/preflight.py
+msgid "Printable annotations and filled form fields are flattened into the page content; screen-only ones are left out."
+msgstr "Анотациите за печат и попълнените полета се сливат със съдържанието на страницата; екранните се пропускат."
+
+#. mark 'Text Label', Text: explanation
+msgid "Printed at the bottom left. The sheet number is always added."
+msgstr "Печата се долу вляво. Номерът на листа се добавя винаги."
+
+#: laydown/ui/help.py
+#. Marks: a heading
+msgid "Printer Marks"
+msgstr "Печатни маркери"
+
+#: laydown/ui/help.py
+msgid "Printing on both sides"
+msgstr "Двустранен печат"
+
+#: laydown/ui/main_window.py
+msgid "Printing was cancelled."
+msgstr "Печатът беше отменен."
+
+#: laydown/ui/main_window.py
+msgid "Printing…"
+msgstr "Печатане…"
+
+#: laydown/ui/components.py
+msgid "Put this section back to its defaults"
+msgstr "Връщане на настройките по подразбиране за този раздел"
+
+#: laydown/ui/dialogs.py
+msgid "Puts PDF pages on printing sheets"
+msgstr "Подрежда PDF страници върху печатни листове"
+
+#: laydown/ui/main_window.py
+msgid "Re&load"
+msgstr "Преза&реждане"
+
+#: laydown/ui/help.py
+msgid "Read the file again"
+msgstr "Повторно прочитане на файла"
+
+#: laydown/ui/preview_panel.py
+msgid "Reading the file…"
+msgstr "Четене на файла…"
+
+#: laydown/ui/help.py
+#. tour: heading of a step
+msgid "Ready-made jobs"
+msgstr "Готови задачи"
+
+#: laydown/ui/welcome.py
+msgid "Recent"
+msgstr "Последни"
+
+#: laydown/engine/preflight.py
+msgid "Reduce the margins or gutters, or use a larger sheet."
+msgstr "Намалете полетата или разстоянията, или изберете по-голям лист."
+
+#. a kind of printer's mark
+msgid "Registration Marks"
+msgstr "Маркери за паса"
+
+#: laydown/ui/files_panel.py
+#: laydown/ui/item_list.py
+msgid "Remove {name}"
+msgstr "Премахване на {name}"
+
+#: laydown/ui/unlimited.py
+msgid "Renews every month until you cancel it in your Microsoft account."
+msgstr "Подновява се всеки месец, докато не го прекратите в Microsoft акаунта си."
+
+#. a change made to the pages before they are laid out
+msgid "Reorder"
+msgstr "Пренареждане"
+
+#. a change made to the pages before they are laid out
+msgid "Repeat pages"
+msgstr "Повтаряне на страници"
+
+#: laydown/ui/main_window.py
+msgid "Replace the preset?"
+msgstr "Да се замени ли шаблонът?"
+
+#: laydown/ui/components.py
+msgid "Reset"
+msgstr "Нулиране"
+
+#: laydown/ui/main_window.py
+msgid "Reset &All Settings"
+msgstr "Нулиране на &всички настройки"
+
+#. a change made to the pages before they are laid out
+msgid "Resize to one size"
+msgstr "Уеднаквяване на размера"
+
+#. page step 'Reorder', Order: grey hint in the empty field
+msgid "reverse, or 4, 3, 2, 1"
+msgstr "reverse или 4, 3, 2, 1"
+
+#: laydown/engine/preflight.py
+msgid "RGB images on {pages}"
+msgstr "RGB изображения на {pages}"
+
+#. Sheet > Margins: the name of a setting
+msgid "Right"
+msgstr "Дясно"
+
+#. Layout > Booklet: the name of a setting
+msgid "Right-to-left binding"
+msgstr "Подвързия отдясно наляво"
+
+#. a change made to the pages before they are laid out
+msgid "Rotate"
+msgstr "Завъртане"
+
+#. Layout > Arrangement, Turn pages to fit: explanation
+msgid "Rotate a page a quarter turn when that fills its cell better — landscape artwork on a portrait sheet."
+msgstr "Завърта страницата на 90°, когато така запълва клетката по-добре — например хоризонтална страница върху вертикален лист."
+
+#. Layout > Arrangement: the name of a setting
+msgid "Rows"
+msgstr "Редове"
+
+#. Layout > Booklet, Binding: one of the choices
+msgid "Saddle Stitch"
+msgstr "Шиене с телчета"
+
+#. Layout > Booklet, Binding: explanation
+msgid "Saddle stitch nests every sheet into one signature and staples the fold. Perfect binding folds fixed-size signatures separately and glues them, which changes the page order."
+msgstr "При „Шиене с телчета“ всички листове влизат един в друг в една кола и се шият по сгъвката. При „Лепена подвързия“ отделните коли с фиксиран брой листове се сгъват поотделно и се лепят, което променя реда на страниците."
+
+#: laydown/ui/main_window.py
+msgid "Same as the system"
+msgstr "Като системата"
+
+#: laydown/ui/main_window.py
+msgid "Save the preset to a file"
+msgstr "Запазване на шаблона във файл"
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Save these settings"
+msgstr "Запазване на настройките"
+
+#: laydown/ui/main_window.py
+msgid "Save to a File…"
+msgstr "Запазване във файл…"
+
+#: laydown/ui/main_window.py
+msgid "Saved '{name}'. Find it in the Presets menu."
+msgstr "Запазен е „{name}“. Ще го намерите в менюто „Шаблони“."
+
+#: laydown/ui/main_window.py
+msgid "Saving…"
+msgstr "Запазване…"
+
+#. a change made to the pages before they are laid out
+#. page step 'Scale': the name of a setting
+msgid "Scale"
+msgstr "Мащаб"
+
+#. what 'Resize to one size' does
+msgid "Scale every page to fit the same finished size, centred. For files that mix page sizes."
+msgstr "Мащабира всяка страница центрирано до един и същ готов размер. За файлове със смесени размери на страниците."
+
+#: laydown/engine/preprocessors.py
+msgid "Scale factor must be greater than 0, got {given}"
+msgstr "Мащабът трябва да е по-голям от 0, а не {given}"
+
+#. Layout: a heading
+msgid "Second Side"
+msgstr "Втора страна"
+
+#. a button or the menu of a text field
+msgid "Select All"
+msgstr "Избиране на всичко"
+
+#: laydown/ui/main_window.py
+msgid "Sent {n} side to the printer."
+msgid_plural "Sent {n} sides to the printer."
+msgstr[0] "Изпратена е {n} страна към принтера."
+msgstr[1] "Изпратени са {n} страни към принтера."
+
+#. tour, 'Bleed': what to do now
+msgid "Set Bleed to 3 mm."
+msgstr "Задайте „Наддаване“ на 3 mm."
+
+#: laydown/ui/main_window.py
+msgid "Settings of the Last PDF Made"
+msgstr "Настройки на последния PDF"
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Sheet"
+msgstr "Лист"
+
+#. Layout > Second Side: the name of a setting
+msgid "Sheet turns over"
+msgstr "Обръщане на листа"
+
+#: laydown/ui/preview_panel.py
+msgid "Sheet {number}"
+msgstr "Лист {number}"
+
+#: laydown/ui/main_window.py
+msgid "Sheet {number} of {all}"
+msgstr "Лист {number} от {all}"
+
+#. Layout > Booklet: the name of a setting
+msgid "Sheets per signature"
+msgstr "Листа в кола"
+
+#: laydown/ui/main_window.py
+msgid "Show Cut &Lines"
+msgstr "Линии за р&язане"
+
+#: laydown/ui/main_window.py
+msgid "Show in folder"
+msgstr "Показване в папката"
+
+#: laydown/ui/tour.py
+msgid "Show me"
+msgstr "Покажете ми"
+
+#: laydown/ui/help.py
+msgid "Show or hide page numbers, cut lines, page tops and the pages themselves"
+msgstr "Показване или скриване на номерата на страниците, линиите за рязане, горната част и съдържанието на страниците"
+
+#: laydown/ui/main_window.py
+msgid "Show Page &Numbers"
+msgstr "Но&мера на страниците"
+
+#: laydown/ui/main_window.py
+msgid "Show Page &Tops"
+msgstr "&Горна част на страниците"
+
+#: laydown/ui/main_window.py
+msgid "Show Page Con&tent"
+msgstr "&Съдържание на страниците"
+
+#: laydown/ui/main_window.py
+msgid "Show Saved Presets"
+msgstr "Показване на запазените шаблони"
+
+#: laydown/ui/main_window.py
+msgid "Side {number} of {all}"
+msgstr "Страна {number} от {all}"
+
+#. explains the ready-made job 'Perfect-bound book on SRA3'
+msgid "Signatures of 16 pages, gathered and glued."
+msgstr "Коли по 16 страници, подбрани и залепени."
+
+#. Sheet > Press Sheet: the name of a setting
+#. mark 'Text Label': the name of a setting
+msgid "Size"
+msgstr "Размер"
+
+#: laydown/ui/main_window.py
+msgid "Size on screen, compared with the printed sheet"
+msgstr "Размер на екрана спрямо отпечатания лист"
+
+#: laydown/ui/tour.py
+msgid "Skip"
+msgstr "Пропускане"
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Source"
+msgstr "Източник"
+
+#: laydown/engine/source.py
+msgid "Source PDF has no pages"
+msgstr "Оригиналният PDF няма страници"
+
+#. a change made to the pages before they are laid out
+msgid "Split spreads"
+msgstr "Разделяне на разтвори"
+
+#. explains the ready-made job 'Booklet on SRA3, for cutting'
+msgid "Stapled A4 booklet with 3 mm bleed, crop and fold marks."
+msgstr "Брошура A4 с телчета, 3 mm наддаване, маркери за рязане и сгъване."
+
+#. explains the ready-made job 'Booklet on A3'
+msgid "Stapled booklet from an office printer. Folds to A4."
+msgstr "Брошура с телчета от офисен принтер. Сгъва се до A4."
+
+#. explains the ready-made job 'Booklet on A4'
+msgid "Stapled booklet from an office printer. Folds to A5."
+msgstr "Брошура с телчета от офисен принтер. Сгъва се до A5."
+
+#: laydown/ui/tour.py
+msgid "Start the tour"
+msgstr "Започнете обиколката"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "Step & Repeat"
+msgstr "Размножаване"
+
+#. tour, 'Cards and labels'
+msgid "Step & Repeat fills the whole sheet with copies of one page. Use it for business cards, postcards and labels."
+msgstr "„Размножаване“ пълни целия лист с копия на една страница. Използвайте го за визитки, картички и етикети."
+
+#. a button or the menu of a text field
+msgid "Step &down"
+msgstr "Стъпка на&долу"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "step and repeat"
+msgstr "размножаване"
+
+#. Source > Page Steps: the name of a setting
+msgid "Steps"
+msgstr "Стъпки"
+
+#: laydown/ui/unlimited.py
+msgid "Subscribe"
+msgstr "Абониране"
+
+#. what the mark 'Registration Marks' is for
+msgid "Targets for lining the plates up. Needs margins of 8 mm or more."
+msgstr "Прицели за пасиране на плаките. Изисква полета поне 8 mm."
+
+#. mark 'Text Label': the name of a setting
+msgid "Text"
+msgstr "Текст"
+
+#. a kind of printer's mark
+msgid "Text Label"
+msgstr "Текстов надпис"
+
+#: laydown/ui/main_window.py
+msgid "Thank you! Laydown is unlimited now."
+msgstr "Благодарим! Laydown вече е без ограничения."
+
+#: laydown/ui/unlimited.py
+msgid "That did not work, and nothing was charged. Try again later."
+msgstr "Не се получи и нищо не е таксувано. Опитайте отново по-късно."
+
+#: laydown/engine/preflight.py
+msgid "That is the right behaviour for an ordinary PDF. If it was exported for print and should carry a trim box, check the export settings."
+msgstr "Това е нормално за обикновен PDF. Ако файлът е експортиран за печат и трябва да има обрязан формат (TrimBox), проверете настройките за експорт."
+
+#: laydown/engine/source.py
+msgid "That password does not open '{name}'"
+msgstr "Тази парола не отваря „{name}“"
+
+#: laydown/ui/dialogs.py
+msgid "That password does not open {name}. Try again:"
+msgstr "Тази парола не отваря {name}. Опитайте пак:"
+
+#: laydown/ui/tour.py
+msgid "That's all you need"
+msgstr "Това е всичко, което ви трябва"
+
+#: laydown/engine/preflight.py
+msgid "The bleed is clamped to the artwork that exists, so the cut edge may run out of ink. 'Make missing bleed' (Source) mirrors the edge of the page outwards to fill it."
+msgstr "Наддаването се ограничава до наличната графика, затова при рязане може да не стигне цвят. „Създай липсващо наддаване“ (Източник) огледално продължава ръба на страницата навън, за да го запълни."
+
+#: laydown/engine/preflight.py
+msgid "The document could not be read the way the imposition will read it, so nothing else about it could be checked."
+msgstr "Документът не можа да бъде прочетен така, както ще го чете подреждането, затова не можа да се провери нищо друго."
+
+#: laydown/engine/preflight.py
+msgid "The facing page starts right at the fold, so bleed on the spine side is left out. A gutter gives the binder room to mill the spine."
+msgstr "Съседната страница започва точно от сгъвката, затова наддаването откъм гърба се пропуска. Разстоянието дава на книговезеца запас за фрезоване на гърба."
+
+#: laydown/ui/main_window.py
+msgid "The file changed on disk. Preview updated."
+msgstr "Файлът е променен на диска. Прегледът е обновен."
+
+#. mark 'Crop Marks', Distance: explanation
+#. mark 'Gap Crop Marks', Distance: explanation
+msgid "The gap between the page and the mark."
+msgstr "Разстоянието между страницата и маркера."
+
+#. Layout > Creep, Inner sheet: explanation
+msgid "The innermost sheet creeps most; the rest interpolate."
+msgstr "Най-вътрешният лист се избутва най-много; останалите се разпределят равномерно."
+
+#: laydown/engine/preflight.py
+msgid "The mark is configured to use {path}, but there is no file there, so it is silently skipped at export time."
+msgstr "Маркерът е настроен да ползва {path}, но там няма такъв файл, затова се пропуска без предупреждение при експорт."
+
+#: laydown/engine/preflight.py
+msgid "The mark points at {path}. Laydown does not open files on other computers for marks, so it is skipped at export time."
+msgstr "Маркерът сочи към {path}. Laydown не отваря файлове на други компютри за маркери, затова се пропуска при експорт."
+
+#: laydown/ui/unlimited.py
+msgid "The Microsoft Store cannot be reached. Check your internet connection and open this window again."
+msgstr "Няма връзка с Microsoft Store. Проверете интернет връзката си и отворете този прозорец отново."
+
+#: laydown/ui/unlimited.py
+msgid "The Microsoft Store has no purchase for this account."
+msgstr "В Microsoft Store няма покупка за този акаунт."
+
+#: laydown/engine/preflight.py
+msgid "The page is smaller than its cell or shaped differently. 'As many as fit' (Layout) packs pages of this size as tightly as the sheet allows."
+msgstr "Страницата е по-малка от клетката си или с други пропорции. „Колкото се съберат“ (Подредба) нарежда страници с този размер толкова плътно, колкото позволява листът."
+
+#: laydown/engine/preflight.py
+msgid "The page range cannot be used: {problem}"
+msgstr "Обхватът на страниците не може да се използва: {problem}"
+
+#. tour, 'How many on one sheet': shown once it is done
+msgid "The pages are packed close together. At the bottom you can see how much of the paper is used."
+msgstr "Страниците са наредени плътно една до друга. Отдолу се вижда колко от хартията е използвана."
+
+#: laydown/engine/preflight.py
+msgid "The pages would also fit on a smaller sheet."
+msgstr "Страниците биха се побрали и на по-малък лист."
+
+#. tour: heading of a step
+msgid "The paper"
+msgstr "Хартията"
+
+#: laydown/ui/main_window.py
+msgid "The paper in the printer is smaller than the sheet. Print everything smaller, so that it fits?"
+msgstr "Хартията в принтера е по-малка от листа. Да се намали ли всичко, за да се побере?"
+
+#. tour, 'Look closer'
+msgid "The preview is exactly what gets printed. Hold Ctrl and turn the mouse wheel to zoom, and drag to move around."
+msgstr "Прегледът показва точно това, което ще се отпечата. Задръжте Ctrl и завъртете колелцето на мишката за мащабиране, а с влачене се движете по листа."
+
+#: laydown/ui/main_window.py
+msgid "The printer did not accept the job."
+msgstr "Принтерът не прие задачата за печат."
+
+#: laydown/engine/preflight.py
+msgid "The printer's system will substitute its own version, which can change letter shapes and line breaks. Export the PDF again with fonts embedded."
+msgstr "Системата на печатницата ще замести шрифта със свой, което може да промени буквите и пренасянето на редовете. Експортирайте PDF отново с вградени шрифтове."
+
+#. tour, 'Lines for cutting': shown once it is done
+msgid "The small lines at the corners show where to cut. They are outside the page, so they are gone after cutting."
+msgstr "Малките чертички в ъглите показват къде да се реже. Те са извън страницата, така че след рязането изчезват."
+
+#: laydown/engine/preflight.py
+msgid "The source carries {things} that will be flattened into the output (screen-only ones are left out)"
+msgstr "В източника има {things}. Елементите за печат се сливат със страницата, а екранните се пропускат"
+
+#: laydown/engine/preflight.py
+msgid "The source carries {things} that will not appear in the output"
+msgstr "В източника има {things}. Тези елементи няма да излязат в готовия PDF"
+
+#: laydown/engine/preflight.py
+msgid "The source mixes {count} different page sizes"
+msgstr "В източника са смесени {count} различни размера на страниците"
+
+#: laydown/engine/preflight.py
+msgid "The source PDF has no pages"
+msgstr "Оригиналният PDF няма страници"
+
+#: laydown/engine/preflight.py
+msgid "The source PDF is password-protected and cannot be imposed"
+msgstr "Оригиналният PDF е защитен с парола и не може да се подреди"
+
+#: laydown/ui/main_window.py
+msgid "There already is a preset called '{name}'. Replace it?"
+msgstr "Вече има шаблон „{name}“. Да се замени ли?"
+
+#. tour, 'Page steps'
+msgid "These change the pages before they go on the sheet: turn them, split spreads, repeat them, add blank pages or change the order. You don't need them for most jobs."
+msgstr "Те променят страниците преди да отидат на листа: завъртат ги, разделят разтвори, повтарят страници, вмъкват празни или сменят реда. За повечето задачи не са нужни."
+
+#: laydown/engine/preflight.py
+msgid "They are too large for their cell at 100%. A larger sheet, smaller margins, or fewer pages per sheet would leave them as they are, which matters if the job has to hold its dimensions."
+msgstr "Твърде големи са за клетката си на 100%. По-голям лист, по-малки полета или по-малко страници на лист ще ги запазят без промяна — важно, ако размерите трябва да са точни."
+
+#: laydown/engine/preflight.py
+msgid "They will be converted to CMYK by whoever prints the job, and bright colours can shift. Laydown passes them through unchanged."
+msgstr "В печатницата ще бъдат преобразувани в CMYK и ярките цветове може да се променят. Laydown ги оставя без промяна."
+
+#. tour, 'Make the PDF'
+msgid "This button writes a new PDF for the printer. Your own file is not changed. The button next to it prints right away. If something will go wrong in print, a line above the preview tells you first."
+msgstr "Този бутон записва нов PDF за печат. Вашият файл остава непроменен. Бутонът до него печата веднага. Ако има проблем за печат, ред над прегледа ще ви предупреди предварително."
+
+#. tour, 'Make a booklet'
+msgid "This is the most important choice: how the pages go on the sheet. Right now they are in reading order, two on each sheet."
+msgstr "Това е най-важният избор: как страниците да се подредят на листа. Сега са по ред на четене, по две на лист."
+
+#: laydown/ui/dialogs.py
+msgid "This job looks fine."
+msgstr "Задачата изглежда наред."
+
+#: laydown/ui/render_client.py
+msgid "This PDF cannot be read. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
+msgstr "Този PDF не може да се прочете. Вероятно е повреден — опитайте да го отворите в програма за PDF и да го отпечатате в нов PDF."
+
+#: laydown/engine/preflight.py
+msgid "This PDF has no trim box, so the whole page is being imposed"
+msgstr "Този PDF няма обрязан формат (TrimBox), затова се подрежда цялата страница"
+
+#: laydown/ui/render_client.py
+msgid "This PDF stopped the export unexpectedly. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
+msgstr "Този PDF прекъсна експорта неочаквано. Вероятно е повреден — опитайте да го отворите в програма за PDF и да го отпечатате в нов PDF."
+
+#: laydown/ui/main_window.py
+msgid "This printer prints on one side at a time."
+msgstr "Този принтер печата само от едната страна."
+
+#: laydown/ui/render_client.py
+msgid "This sheet could not be drawn"
+msgstr "Този лист не можа да се изобрази"
+
+#: laydown/ui/item_list.py
+msgid "This version cannot use it."
+msgstr "Тази версия не може да го използва."
+
+#. a ready-made job in the Presets menu
+msgid "Tickets, cut and stack"
+msgstr "Билети, рязане и подреждане"
+
+#. what the mark 'Crop Marks' is for
+msgid "Ticks at the corners of every page, where to cut."
+msgstr "Чертички в ъглите на всяка страница — показват къде се реже."
+
+#. what the mark 'Gap Crop Marks' is for
+msgid "Ticks at the sheet's edge, for cuts that run right across."
+msgstr "Чертички по ръба на листа — за срезове през целия лист."
+
+#: laydown/ui/unlimited.py
+msgid "Today's free PDFs are used up"
+msgstr "Безплатните PDF файлове за днес свършиха"
+
+#: laydown/ui/unlimited.py
+msgid "Tomorrow you can go on for free."
+msgstr "Утре можете да продължите безплатно."
+
+#. Sheet > Margins: the name of a setting
+msgid "Top"
+msgstr "Горе"
+
+#. page step 'Split spreads', Into: one of the choices
+msgid "Top and bottom halves"
+msgstr "Горна и долна част"
+
+#. Layout > Second Side, Sheet turns over: one of the choices
+msgid "Top to bottom"
+msgstr "Отгоре надолу"
+
+#: laydown/ui/tour.py
+msgid "Tour of the app"
+msgstr "Обиколка на програмата"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Trim Box"
+msgstr "Обрязан формат"
+
+#. a kind of printer's mark
+msgid "Trim Line"
+msgstr "Линия на обрязване"
+
+#: laydown/ui/welcome.py
+msgid "Try the sample"
+msgstr "Пробвайте примера"
+
+#. what 'Rotate' does
+msgid "Turn every page."
+msgstr "Завърта всяка страница."
+
+#. Layout > Arrangement: the name of a setting
+msgid "Turn pages to fit"
+msgstr "Завъртане за побиране"
+
+#: laydown/ui/main_window.py
+msgid "Tutorials and &Reference"
+msgstr "&Ръководство и справка"
+
+#: laydown/ui/dialogs.py
+msgid "Tutorials and reference"
+msgstr "Ръководство и справка"
+
+#: laydown/ui/main_window.py
+msgid "Two sheets per row"
+msgstr "По два листа на ред"
+
+#: laydown/ui/help.py
+msgid "Undo and redo"
+msgstr "Отмяна и повтаряне"
+
+#: laydown/ui/unlimited.py
+msgid "Unlimited"
+msgstr "Без ограничения"
+
+#: laydown/ui/preview_panel.py
+msgid "Upside down"
+msgstr "Надолу с главата"
+
+#: laydown/ui/item_list.py
+msgid "Use this one, or keep it for later"
+msgstr "Включете или оставете за по-късно"
+
+#: laydown/ui/tour.py
+msgid "Welcome to Laydown"
+msgstr "Добре дошли в Laydown"
+
+#. Source > Page Box, Make missing bleed: explanation
+msgid "Where a page has no artwork past its edge, mirror the edge outwards to make some. It stays vector. Best for backgrounds and photos; check pages with text close to the edge."
+msgstr "Когато страницата няма графика извън ръба си, той се отразява огледално навън. Остава векторно. Подходящо е за фонове и снимки; проверете страниците с текст близо до ръба."
+
+#. Source > Page Box, Impose: explanation
+msgid "Which box of the source page is fitted to each cell. Trim is the finished page a press-ready PDF describes; it falls back to the full page when the file carries no boxes."
+msgstr "Кой формат от оригиналната страница да се побере в клетката. „Обрязан формат“ (TrimBox) е готовият размер при PDF за печат; ако файлът няма зададени формати, се ползва цялата страница."
+
+#: laydown/ui/help.py
+msgid "Which layout?"
+msgstr "Коя подредба?"
+
+#. Sheet > Press Sheet: the name of a setting
+#. mark 'Custom Mark (PDF)': the name of a setting
+#. page step 'Resize to one size': the name of a setting
+msgid "Width"
+msgstr "Ширина"
+
+#: laydown/ui/main_window.py
+msgid "Writing the PDF…"
+msgstr "Записване на PDF…"
+
+#: laydown/ui/unlimited.py
+msgid "You can make {n} PDF a day for free, with every feature."
+msgid_plural "You can make {n} PDFs a day for free, with every feature."
+msgstr[0] "Можете да правите по {n} безплатен PDF файл на ден с всички функции."
+msgstr[1] "Можете да правите по {n} безплатни PDF файла на ден с всички функции."
+
+#. tour: heading of a step
+msgid "Your files"
+msgstr "Вашите файлове"
+
+#. what the mark 'Custom Mark (PDF)' is for
+msgid "Your own artwork, printed on every sheet."
+msgstr "Ваша графика, отпечатана на всеки лист."
+
+#: laydown/ui/dialogs.py
+msgid "Your PC does all the work. Your files are not uploaded to a server, and there is no account."
+msgstr "Компютърът ви върши цялата работа. Файловете ви не се качват на сървър и не е нужен акаунт."
+
+#: laydown/ui/main_window.py
+msgid "Yours"
+msgstr "Ваши"
+
+#: laydown/ui/main_window.py
+msgid "Zoom &In"
+msgstr "&Увеличаване"
+
+#: laydown/ui/main_window.py
+msgid "Zoom &Out"
+msgstr "&Намаляване"
+
+#: laydown/ui/main_window.py
+msgid "Zoom in (Ctrl++, or Ctrl and the mouse wheel)"
+msgstr "Увеличаване (Ctrl++ или Ctrl и колелцето на мишката)"
+
+#: laydown/ui/help.py
+msgid "Zoom in and out"
+msgstr "Увеличаване и намаляване"
+
+#: laydown/ui/main_window.py
+msgid "Zoom out"
+msgstr "Намаляване"
+
+#: laydown/engine/preflight.py
+msgid "{bleed} mm of bleed is wider than half the gutter, so only {room} mm of it prints where pages meet"
+msgstr "Наддаването от {bleed} mm е по-широко от половината разстояние, затова между страниците се печатат само {room} mm"
+
+#: laydown/engine/preflight.py
+msgid "{count} more"
+msgstr "още {count}"
+
+#: laydown/engine/preflight.py
+msgid "{count} pages is an odd number, so the last back is blank"
+msgstr "{count} страници е нечетен брой, затова последният гръб остава празен"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "{count}-up"
+msgstr "{count} на лист"
+
+#: laydown/i18n.py
+msgid "{first} and {last}"
+msgstr "{first} и {last}"
+
+#: laydown/ui/main_window.py
+msgid "{name} and {count} more"
+msgstr "{name} и още {count}"
+
+#: laydown/ui/dialogs.py
+msgid "{name} is locked. Password:"
+msgstr "{name} е заключен. Парола:"
+
+#: laydown/ui/main_window.py
+msgid "{name}. Ctrl+Z brings the previous settings back."
+msgstr "{name}. Ctrl+Z връща предишните настройки."
+
+#: laydown/engine/preflight.py
+msgid "{n} annotation"
+msgid_plural "{n} annotations"
+msgstr[0] "{n} анотация"
+msgstr[1] "{n} анотации"
+
+#: laydown/engine/preflight.py
+msgid "{n} form field"
+msgid_plural "{n} form fields"
+msgstr[0] "{n} поле за попълване"
+msgstr[1] "{n} полета за попълване"
+
+#: laydown/ui/unlimited.py
+msgid "{n} free PDF left today"
+msgid_plural "{n} free PDFs left today"
+msgstr[0] "Остава {n} безплатен PDF файл днес"
+msgstr[1] "Остават {n} безплатни PDF файла днес"
+
+#: laydown/ui/main_window.py
+msgid "{n} page per side at {size}, {percent}% of the paper used"
+msgid_plural "{n} pages per side at {size}, {percent}% of the paper used"
+msgstr[0] "{n} страница на страна, {size}, {percent}% от хартията"
+msgstr[1] "{n} страници на страна, {size}, {percent}% от хартията"
+
+#: laydown/engine/preflight.py
+msgid "{n} page will be padded to {total} with blanks"
+msgid_plural "{n} pages will be padded to {total} with blanks"
+msgstr[0] "{n} страница ще бъде допълнена с празни до {total}"
+msgstr[1] "{n} страници ще бъдат допълнени с празни до {total}"
+
+#: laydown/ui/main_window.py
+msgid "{n} preflight note"
+msgid_plural "{n} preflight notes"
+msgstr[0] "{n} забележка от проверката"
+msgstr[1] "{n} забележки от проверката"
+
+#: laydown/ui/main_window.py
+msgid "{n} sheet"
+msgid_plural "{n} sheets"
+msgstr[0] "{n} лист"
+msgstr[1] "{n} листа"
+
+#: laydown/ui/main_window.py
+msgid "{n} {paper} sheet"
+msgid_plural "{n} {paper} sheets"
+msgstr[0] "{n} лист {paper}"
+msgstr[1] "{n} листа {paper}"
+
+#: laydown/ui/main_window.py
+msgid "{percent}% size"
+msgstr "{percent}% размер"
+
+#: laydown/ui/unlimited.py
+msgid "{price} a month"
+msgstr "{price} на месец"
+
+#: laydown/ui/main_window.py
+msgid "{sheets}, both sides"
+msgstr "{sheets}, двустранно"
+
+#: laydown/ui/preview_panel.py
+msgid "{size}, {percent}% of original size"
+msgstr "{size}, {percent}% от оригиналния размер"
+
+#: laydown/engine/preflight.py
+msgid "{some} of {all} pages have no trim box, so those pages are imposed whole"
+msgstr "{some} от {all} страници нямат обрязан формат (TrimBox), затова се подреждат цели"

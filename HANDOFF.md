@@ -4,7 +4,8 @@ Everything a person (or agent) needs to pick this project up. For *why* the code
 way it is, read `AGENTS.md` then `docs/ai/START_HERE.md`; this file is the operational state —
 what's shipped, what's pending, and how to move each piece forward.
 
-_Last updated: 2026-12-30, at version 0.4.7. **0.4.8 is on `feature/0.4.8`, not merged and not pushed.** The
+_Last updated: 2026-12-30, at version 0.4.7. **0.4.8 is in `dev` (pull request #1); languages, tour, printing and
+the Store edition are on `feature/languages-tour-store`.** The
 workspace moved from `D:\Vibe Coding\laydown` to `C:\Vibe Coding\laydown` that day._
 
 ---
@@ -175,7 +176,7 @@ pytest                         # the full suite, no display needed
 
 - **Microsoft Store review** — waiting (§3). When it lands, react per §3.
 - **Store version catch-up** — after 0.4.1 approves, submit a 0.4.6+ Store update.
-- **0.4.8** — try it (`..\try\Laydown\Laydown.exe`), merge `feature/0.4.8` into `dev`, release.
+- **0.4.8** — see `ROADMAP.md`. The Store change-over (new price, trial, add-on) has its own order: `docs/store/SUBMISSION.md`, section 4.
 - **ROADMAP backlog** — Work-and-turn/tumble stays out until a pressman validates it.
 - **Signing** — the self-signed model means a one-time trust step per user on the GitHub MSIX. A
   paid code-signing cert (or the Store, once live) removes it. Not urgent.

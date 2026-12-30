@@ -15,6 +15,7 @@ Laydown lays PDF pages out on printing sheets: N-up layouts, booklets and printe
 ## For contributors
 
 - [Build from source](development/build-from-source.md): run from source, tests and the smoke check
+- [Translations](development/translations.md): correct one, or add a language
 - [Project conventions](../AGENTS.md)
 - [Licensing](../LICENSING.md)
 - [Changelog](../CHANGELOG.md) and [roadmap](../ROADMAP.md)

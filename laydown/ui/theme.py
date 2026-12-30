@@ -281,10 +281,10 @@ QPushButton:disabled {{ color: {FG_FAINT}; background: {mix(INPUT_BG, BG, 0.5)};
                         border-color: {BORDER_SOFT}; }}
 QPushButton[keyboardFocus="true"] {{ border-color: {FG}; }}
 QPushButton[accent="true"] {{ background: {ACCENT}; color: {ACCENT_FG}; border: none;
-                             font-weight: 600; padding: 7px 16px; }}
+                             font-weight: 600; padding: 6px 16px; }}
 QPushButton[accent="true"]:hover {{ background: {ACCENT_HOVER}; }}
 QPushButton[accent="true"]:pressed {{ background: {ACCENT_PRESS}; }}
-QPushButton[accent="true"][keyboardFocus="true"] {{ border: 1px solid {FG}; padding: 6px 15px; }}
+QPushButton[accent="true"][keyboardFocus="true"] {{ border: 1px solid {FG}; padding: 5px 15px; }}
 QPushButton[accent="true"]:disabled {{ background: {mix(INPUT_BG, BG, 0.5)}; color: {FG_FAINT}; }}
 
 /* checkable */

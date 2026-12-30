@@ -74,3 +74,22 @@
   copies tuck 0.04 mm under the page so no pale line shows at the cut.
 - **No object streams in the output** (`use_objstms`), though they are smaller: they need PDF 1.5, and
   older RIPs do not read it.
+
+## 2026-12-30 — languages, tour, printing, Store edition
+
+- **Plain .po files read by 60 lines of our own**, no Qt Linguist and no compiled catalogues. The engine words its findings
+  too and must not import Qt, and a translator can edit a .po file with anything. English is the key.
+- **The schema stays English.** `panel.py` translates while it builds; `tools/translations.py` collects from the declared
+  data, so a new setting cannot be forgotten.
+- **A change of language rebuilds the window** instead of retranslating it: hundreds of texts, and for Arabic and Urdu the
+  layout too. Files, settings and undo stay.
+- **Fonts are named per script** (`language.py`). Left alone, Windows searches every installed font for the first Chinese or
+  Hindi letter: seconds on a designer's PC.
+- **The tour covers the window with a mask that has holes**, rather than sending events around: what is lit is the real
+  control, and what is covered cannot be clicked. Its card stays in the settings column so the preview is always free.
+- **The sample has no words**, because it would need 29 versions. Its pictures cross facing pages.
+- **A booklet page goes to the fold, not to the middle of its half** (`Placement.towards`).
+- **Printing sends pictures at up to 400 dpi**, drawn by the preview service one side at a time. Vector output through the
+  printer driver would need a second renderer; a PDF for a print shop is what Generate PDF is for.
+- **The Store decides nothing by default.** Only a clear "not paid" limits anything; every error, and every other build,
+  is unlimited. A job is its file paths, so correcting a file and making it again is free.

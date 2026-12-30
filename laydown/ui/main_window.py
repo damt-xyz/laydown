@@ -247,6 +247,8 @@ class MainWindow(QMainWindow):
         file_menu.addSeparator()
         self._act_generate = act(file_menu, "generate", tr("&Generate PDF…"), self._on_export,
                                  "Ctrl+G", enabled=False)
+        self._act_print = act(file_menu, "printer", tr("&Print…"), self._on_print, "Ctrl+P",
+                              enabled=False)
         file_menu.addSeparator()
         act(file_menu, "quit", tr("&Quit"), self.close, "Ctrl+Q")
 
@@ -638,7 +640,20 @@ class MainWindow(QMainWindow):
         self._generate.setMinimumHeight(36)
         self._generate.setCursor(Qt.CursorShape.PointingHandCursor)
         self._generate.clicked.connect(self._on_export)
-        column.addWidget(self._generate)
+        self._print_button = QPushButton()
+        self._print_button.setIcon(lucide("printer", 18, t.FG))
+        self._print_button.setIconSize(QSize(18, 18))
+        self._print_button.setToolTip(tr("Print the sheets") + " (Ctrl+P)")
+        self._print_button.setAccessibleName(tr("Print the sheets"))
+        self._print_button.setFixedSize(44, 36)
+        self._print_button.setEnabled(False)
+        self._print_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._print_button.clicked.connect(self._on_print)
+        actions = QHBoxLayout()
+        actions.setSpacing(t.SPACE_3)
+        actions.addWidget(self._generate, 1)
+        actions.addWidget(self._print_button)
+        column.addLayout(actions)
         self._limit_line = LimitLine()
         self._limit_line.wanted.connect(self._offer_unlimited)
         column.addWidget(self._limit_line)
@@ -703,10 +718,15 @@ class MainWindow(QMainWindow):
     def _on_plan(self, plan: Optional[PlanInfo]) -> None:
         self._plan = plan
         self._reload_tries = 0 if plan else self._reload_tries
-        self._act_generate.setEnabled(plan is not None)
-        self._generate.setEnabled(plan is not None and not self._canvas.client.is_exporting)
+        self._enable_making()
         self._update_summary()
         self._update_view_readout()
+
+    def _enable_making(self) -> None:
+        ready = self._plan is not None and not self._canvas.client.is_exporting
+        for control in (self._generate, self._print_button, self._act_generate,
+                        self._act_print):
+            control.setEnabled(ready)
 
     def _update_summary(self) -> None:
         plan = self._plan
@@ -1109,8 +1129,8 @@ class MainWindow(QMainWindow):
         self._progress.setMinimumDuration(400)   # most jobs are done before it would show
         self._progress.setAutoReset(False)
         self._progress.canceled.connect(self._canvas.client.cancel_export)
-        self._generate.setEnabled(False)
         self._canvas.client.export(self.build_project(), path)
+        self._enable_making()
         return True
 
     def _on_export_progress(self, current, total):
@@ -1127,7 +1147,7 @@ class MainWindow(QMainWindow):
             progress.canceled.disconnect()
             progress.close()
             progress.deleteLater()
-        self._generate.setEnabled(self._plan is not None)
+        self._enable_making()
 
     def _on_export_done(self, sides, path):
         self._close_progress()
@@ -1146,6 +1166,94 @@ class MainWindow(QMainWindow):
             self._status.showMessage(tr("Cancelled. Nothing was written."), 6000)
         else:
             self._notice.show_notice(message, icon="error", colour=t.DESTRUCTIVE)
+
+    # ── printing ─────────────────────────────────
+
+    def _on_print(self) -> None:
+        if not self._files or self._plan is None or self._canvas.client.is_exporting:
+            return
+        if not self._may_make():
+            return
+        from PyQt6.QtPrintSupport import QPrinter     # loads the printer drivers: only now
+
+        from laydown.ui import printing
+
+        plan, project = self._plan, self.build_project()
+        printer = QPrinter(QPrinter.PrinterMode.HighResolution)
+        printer.setDocName(self.suggested_name().removesuffix(".pdf"))
+        printing.set_up(printer, plan, project)
+        if not printing.ask(printer, plan, self):
+            return
+        shrink = False
+        if printing.too_small(printer, plan):
+            shrink = QMessageBox.question(
+                self, tr("Print"),
+                tr("The paper in the printer is smaller than the sheet. Print everything "
+                   "smaller, so that it fits?")) == QMessageBox.StandardButton.Yes
+            if not shrink:
+                return
+        only = ""
+        if plan.sides > plan.sheets and not printing.prints_both_sides(printer):
+            only = self._ask_which_sides()
+            if only is None:
+                return
+        self.print_on(printer, printing.chosen_sides(printer, plan, only), shrink)
+
+    def _ask_which_sides(self) -> Optional[str]:
+        """For a printer that cannot turn the paper over by itself. None is "cancel"."""
+        box = QMessageBox(self)
+        box.setWindowTitle(tr("Print"))
+        box.setText(tr("This printer prints on one side at a time."))
+        box.setInformativeText(tr(
+            "Print the fronts first. Then put the sheets back into the printer, with the empty "
+            "side to be printed next, choose Print again and print the backs. Try it with one "
+            "sheet first."))
+        fronts = box.addButton(tr("Print the fronts"), QMessageBox.ButtonRole.AcceptRole)
+        backs = box.addButton(tr("Print the backs"), QMessageBox.ButtonRole.AcceptRole)
+        box.addButton(QMessageBox.StandardButton.Cancel)
+        box.exec()
+        return {fronts: "Front", backs: "Back"}.get(box.clickedButton())
+
+    def print_on(self, printer, sides: List[int], shrink: bool = False) -> None:
+        from laydown.ui.printing import PrintRun
+
+        if not sides or self._plan is None:
+            return
+        self._notice.hide()
+        self._progress = QProgressDialog(tr("Printing…"), tr("Cancel"), 0, len(sides), self)
+        self._progress.setWindowTitle(tr("Print"))
+        self._progress.setWindowModality(Qt.WindowModality.WindowModal)
+        self._progress.setMinimumDuration(400)
+        self._progress.setAutoReset(False)
+        run = PrintRun(self._canvas.client, printer, self._plan, self.build_project(), sides,
+                       shrink, self)
+        self._progress.canceled.connect(run.cancel)
+        run.progress.connect(self._on_print_progress)
+        run.finished.connect(self._on_printed)
+        run.finished.connect(run.deleteLater)
+        self._enable_making()
+
+    def _on_print_progress(self, done: int, total: int) -> None:
+        if self._progress is not None:
+            self._progress.setMaximum(total)
+            self._progress.setValue(done)
+            self._progress.setLabelText(
+                tr("Side {number} of {all}", number=number(done), all=number(total)))
+
+    def _on_printed(self, sides: int, problem: str, cancelled: bool) -> None:
+        self._close_progress()
+        if cancelled:
+            self._status.showMessage(tr("Printing was cancelled."), 6000)
+        elif problem or not sides:
+            self._notice.show_notice(
+                problem or tr("The printer did not accept the job."), icon="error",
+                colour=t.DESTRUCTIVE)
+        else:
+            if self._limit is not None and not self._is_sample():
+                self._limit.count(job_name(self._files))
+            self._notice.show_notice(
+                trn("Sent {n} side to the printer.", "Sent {n} sides to the printer.", sides),
+                icon="printer", seconds=10)
 
     @staticmethod
     def _open_path(path: str) -> None:

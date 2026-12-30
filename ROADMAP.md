@@ -7,20 +7,23 @@ starts (`_refs/ai-full-build-recipe.md` §4). Sizes: **S** ≈ a session, **M** 
 Laydown stays in **0.4.x while it is in beta** — every release is the next 0.4 patch; anything
 bigger is "later 0.4.x", not a new minor version.
 
-## 0.4.8 — written, waiting for the owner to try it
-On branch `feature/0.4.8` (2026-12-30); what is in it: `CHANGELOG.md` [Unreleased]. Both owner requirements are done:
-- **First-launch onboarding** — a start page with a built-in sample booklet, and a five-step guide on the very first
-  start (Help ▸ Quick Guide brings it back).
-- **One window only** — a second start hands its files to the running window and exits.
+## 0.4.8 — in `dev` and in review
+The rebuild is merged into `dev`. Languages, the tour, direct printing, the Store's free version and the new Store listing
+are on `feature/languages-tour-store`. What is in it: `CHANGELOG.md` [Unreleased]. The owner's requirements are done:
+- **Interactive onboarding** (2026-10-17 and 2026-12-30): `ui/tour.py`, pointing at the real controls one by one.
+- **One window only.**
+- **Many languages** (2026-10-16): the owner's first wave plus Arabic, Hindi, Bengali, Urdu and Indonesian. Serbian in Latin
+  letters only, and no separate Bosnian. Made by AI, checked by machine; native speakers welcome.
+- **3 PDFs a day free, $3.99 a month or $29.99 once** in the Microsoft Store: `docs/store/SUBMISSION.md`, section 4.
 
-Left for the release itself: version bump, changelog heading, new README and Store screenshots, and the website's feature
-list. Check the packaged build on macOS and Linux in CI: the preview is now a second process, which `--smoke` tests.
+Left for the release itself: version bump, changelog heading, README screenshots, the website's feature list and price, and
+the Store's own tests with a real account. **Not tried on paper yet:** a booklet from a printer that prints both sides.
 
-## Ideas from 0.4.8, not started
-- **Printing straight from the app** (today: export, then print from a PDF reader).
+## Ideas, not started
 - **How many sheets for a quantity**: "500 cards" → 24 sheets, next to the job summary.
 - **Numbering** for tickets: 0001, 0002 … placed as a mark, for jobs without a numbered PDF.
 - **Booklets two-up**: several small booklets on one large sheet.
+- **A light look**, like Eqho and Vecto have.
 
 ## Distribution — after 0.4.8 (owner 2026-10-17)
 - **winget listing** like Eqho's `damt.Eqho`: new-package PR to microsoft/winget-pkgs as `damt.Laydown`
@@ -28,14 +31,6 @@ list. Check the packaged build on macOS and Linux in CI: the preview is now a se
   Windows doesn't trust, so winget can't install it → list the portable ZIP (`zip` + nested `portable`) or sign the
   MSIX with a trusted certificate first. Validate with `winget validate`, test-install, submit; later versions =
   small update PRs (can be automated in CI).
-
-## 0.4.9 — the app in many languages (owner 2026-10-16)
-- **Interface languages:** move every UI text (window, menus, buttons, tips, onboarding, messages, installer/Store
-  strings) into translation files; follow the Windows display language, with a language picker in onboarding and
-  settings. Same plan as Eqho and Laydown/Vecto, shared word list where possible.
-- Wave 1 languages: **main** — English, German, Spanish, French, Italian, Portuguese, Dutch, Polish, Russian, Ukrainian, Turkish, Japanese, Chinese (Simplified), Korean; **Balkan** — Macedonian, Serbian (Latin only), Croatian, Slovenian, Bulgarian, Albanian, Romanian, Greek (no separate Bosnian: Serbian and Croatian cover it); **Central Europe** — Czech, Slovak. Later waves: as many more as quality allows (owner: "as huge as it can be").
-- Translations by AI workers first, native-speaker review welcome; right-to-left languages only after the layout is
-  checked for them. Store listings can be localized per language in Partner Center afterwards.
 
 ## 0.4.7 — released 2026-10-15
 - **Sharp preview on HiDPI displays** — full resolution at 150–200 % Windows scaling (done on `dev`).
@@ -216,7 +211,3 @@ Each item lands with a bench test, and only then does its schema control come ba
 - **Cloning IW's feature list.** It's the source of the promises the UI can't keep. Take its domain
   model and its one-engine-many-front-ends architecture; leave Shuffle, the barcode zoo, the
   licensing machinery, and the Acrobat plugin.
-
-## Later — to iron out (owner 2026-10-17)
-- **Guided first-run tour** (owner 2026-10-17, to iron out later): the onboarding opens as a popup first, then
-  points at the app's main controls one by one ("this is where…") — same approach in Eqho, Vecto and Laydown.
