@@ -21,7 +21,7 @@ from PyQt6.QtWidgets import (
 )
 
 from laydown.engine.data_model import (
-    MarkItem, MarkType, PreprocessorStep, PreprocessorType,
+    MarkItem, MarkType, PreprocessorStep,
 )
 from laydown.engine.utils import Unit
 from laydown.i18n import tr

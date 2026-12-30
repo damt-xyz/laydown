@@ -53,6 +53,9 @@ $stageDir = "$root\build\msix_stage"
 $portableName = "Laydown-$version-windows-$arch-portable"
 
 # -- 1. PyInstaller -----------------------------------
+# The Store edition asks the Microsoft Store for the licence and has the daily limit; every
+# other build is the free one. Laydown.spec reads this and leaves edition.txt in the bundle.
+$env:LAYDOWN_EDITION = if ($Store) { "store" } else { "" }
 if (-not $SkipPyInstaller) {
     Write-Host "`n--- PyInstaller ---" -ForegroundColor Cyan
     & $python -m PyInstaller Laydown.spec --noconfirm --distpath dist --workpath build
@@ -61,8 +64,15 @@ if (-not $SkipPyInstaller) {
 if (-not (Test-Path "$outDir\Laydown\Laydown.exe")) {
     Write-Error "No bundle at dist\Laydown -- run without -SkipPyInstaller"
 }
+# A free bundle in the Store would give everything away; a Store bundle outside of it would
+# count exports for a shop that is not there.
+$isStoreBundle = Test-Path "$outDir\Laydown\_internal\laydown\edition.txt"
+if ($isStoreBundle -ne [bool]$Store) {
+    Write-Error "dist\Laydown is the wrong edition (Store: $isStoreBundle) -- run without -SkipPyInstaller"
+}
 
-# -- 2. Portable ZIP ----------------------------------
+# -- 2. Portable ZIP (not from the Store edition) -----
+if (-not $Store) {
 Write-Host "`n--- Portable ZIP ---" -ForegroundColor Cyan
 $portableDir = "$outDir\$portableName"
 if (Test-Path $portableDir) { Remove-Item $portableDir -Recurse -Force }
@@ -85,6 +95,7 @@ $zipPath = "$outDir\$portableName.zip"
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 Compress-Archive -Path "$portableDir\*" -DestinationPath $zipPath
 Write-Host "[ok] $zipPath" -ForegroundColor Green
+}
 
 # -- 3. MSIX (64-bit only) ----------------------------
 if ($SkipMsix -or $arch -eq "x86") {

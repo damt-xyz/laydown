@@ -49,8 +49,10 @@ from laydown.ui.presets import dumps, load_preset, loads, save_preset
 from laydown.ui.preview_panel import SheetCanvas
 from laydown.ui.schema import SCHEMA, defaults
 from laydown.ui.settings import app_settings, data_dir, presets_dir, read_bool, read_list
+from laydown.ui.shop import DailyLimit, job_name, open_shop
 from laydown.ui.templates import TEMPLATES, preset_path, saved_presets
 from laydown.ui.tour import Tour
+from laydown.ui.unlimited import LimitLine, UnlimitedDialog
 from laydown.ui.welcome import StartPage
 
 _LOG = logging.getLogger(__name__)
@@ -175,6 +177,10 @@ class MainWindow(QMainWindow):
         self._tour: Optional[Tour] = None
         self._before_tour: Optional[tuple] = None
         self._settings = app_settings()
+        shop = open_shop(int(self.winId()), self)
+        self._limit = DailyLimit(shop, parent=self) if shop else None
+        if self._limit:
+            self._limit.changed.connect(self._show_limit)
 
         self._watcher = QFileSystemWatcher(self)
         self._watcher.fileChanged.connect(self._on_file_changed)
@@ -299,6 +305,8 @@ class MainWindow(QMainWindow):
         act(help_menu, "tutorials", tr("Tutorials and &Reference"), self._on_tutorials, "F1")
         act(help_menu, "preflight", tr("&Preflight…"), self._show_preflight_details, "F7")
         help_menu.addSeparator()
+        if self._limit is not None:
+            act(help_menu, "infinity", tr("Laydown &Unlimited…"), self._offer_unlimited)
         act(help_menu, "sysdir", tr("Open Program &Folder"), self._on_sysdir)
         act(help_menu, "about", tr("&About Laydown"), self._on_about)
         self._rebuild_recent()
@@ -631,7 +639,35 @@ class MainWindow(QMainWindow):
         self._generate.setCursor(Qt.CursorShape.PointingHandCursor)
         self._generate.clicked.connect(self._on_export)
         column.addWidget(self._generate)
+        self._limit_line = LimitLine()
+        self._limit_line.wanted.connect(self._offer_unlimited)
+        column.addWidget(self._limit_line)
+        self._show_limit()
         return footer
+
+    # ── the free version's limit (Microsoft Store only) ──
+
+    def _show_limit(self) -> None:
+        if hasattr(self, "_limit_line"):
+            self._limit_line.show_limit(self._limit)
+
+    def _offer_unlimited(self, used_up: bool = False) -> bool:
+        """Show the prices. True once it is paid for."""
+        if not UnlimitedDialog(self._limit, self, used_up).exec():
+            return False
+        self._notice.show_notice(tr("Thank you! Laydown is unlimited now."), icon="infinity",
+                                 seconds=10)
+        return True
+
+    def _may_make(self) -> bool:
+        """Whether this job can be made now. Offers a way if not."""
+        if self._limit is None or self._is_sample() or self._limit.allows(job_name(self._files)):
+            return True
+        return self._offer_unlimited(used_up=True)
+
+    def _is_sample(self) -> bool:
+        return bool(self._files) and all(
+            is_same_file(os.path.dirname(path), data_dir()) for path in self._files)
 
     # ── the product ──────────────────────────────
 
@@ -1044,7 +1080,7 @@ class MainWindow(QMainWindow):
         return f"{base}, {kind}{'' if sheet == 'Custom' else f', {sheet}'}.pdf"
 
     def _on_export(self):
-        if not self._files or self._plan is None:
+        if not self._files or self._plan is None or not self._may_make():
             return
         folder = self._start_folder("export_folder") or os.path.dirname(self._source_path)
         path, _ = QFileDialog.getSaveFileName(
@@ -1095,6 +1131,8 @@ class MainWindow(QMainWindow):
 
     def _on_export_done(self, sides, path):
         self._close_progress()
+        if self._limit is not None and not self._is_sample():
+            self._limit.count(job_name(self._files))
         self._settings.setValue("last_job", dumps(self._store.values()))
         self._notice.show_notice(
             trn("Made {name}, {n} page.", "Made {name}, {n} pages.", sides,
@@ -1226,4 +1264,6 @@ class MainWindow(QMainWindow):
         self._settings.sync()
         self._reload.stop()
         self._canvas.cleanup()
+        if self._limit is not None:
+            self._limit.shop.close()
         super().closeEvent(event)

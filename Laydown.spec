@@ -20,6 +20,18 @@ from laydown import __version__  # noqa: E402
 IS_WIN = sys.platform == "win32"
 IS_MAC = sys.platform == "darwin"
 
+# The Microsoft Store edition (packaging/windows/build.ps1 -Store) is the only one that can
+# sell anything. It says so in a file beside the program; see laydown/ui/shop.py.
+IS_STORE = IS_WIN and os.environ.get("LAYDOWN_EDITION") == "store"
+store_files, store_imports = [], []
+if IS_STORE:
+    os.makedirs("build", exist_ok=True)
+    with open("build/edition.txt", "w", encoding="ascii") as note:
+        note.write("store")
+    store_files = [("build/edition.txt", "laydown")]
+    store_imports = ["winrt.runtime.interop", "winrt.windows.services.store",
+                     "winrt.windows.foundation", "winrt.windows.foundation.collections"]
+
 # Windows wants .ico, macOS wants .icns, Linux ships the PNGs and uses a .desktop file.
 if IS_WIN:
     icon = "assets/icons/laydown.ico"
@@ -33,10 +45,11 @@ a = Analysis(
     ["laydown/__main__.py"],
     pathex=[],
     binaries=[],
-    datas=[("assets/icons", "assets/icons")],
+    datas=[("assets/icons", "assets/icons"), ("laydown/locale/*.po", "laydown/locale"),
+           ("laydown/pictures", "laydown/pictures"), *store_files],
     # Only what the app imports. Collecting every PyQt6 submodule used to pull in Qt's
     # QML, PDF, multimedia and database engines: twice the download, none of it used.
-    hiddenimports=["fitz", "PyQt6.QtSvg", "PyQt6.QtNetwork"],
+    hiddenimports=["fitz", "PyQt6.QtSvg", "PyQt6.QtNetwork", *store_imports],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
@@ -79,8 +92,9 @@ exe = EXE(
 
 # A windowed Windows program has no console to print to, so the command line gets an
 # executable of its own. It is the same program and shares every file with the other one.
+# Not in the Store edition: nobody finds it inside a Store package, and it has no limit.
 programs = [exe]
-if IS_WIN:
+if IS_WIN and not IS_STORE:
     programs.append(EXE(
         pyz,
         a.scripts,
