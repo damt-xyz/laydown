@@ -9,6 +9,8 @@ from laydown import __version__
 
 os.environ.setdefault("QT_LOGGING_RULES", "qt.qpa.fonts.warning=false")
 
+_CLI_COMMANDS = ("impose", "batch", "preflight", "templates", "settings")
+
 
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
@@ -233,7 +235,7 @@ def main(argv=None) -> int:
     multiprocessing.freeze_support()
 
     effective_argv = sys.argv[1:] if argv is None else list(argv)
-    if effective_argv and effective_argv[0] in ("impose", "preflight"):
+    if effective_argv and effective_argv[0] in _CLI_COMMANDS:
         from laydown.cli import main as cli_main
         return cli_main(effective_argv)
 

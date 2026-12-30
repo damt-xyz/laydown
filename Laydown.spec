@@ -14,8 +14,6 @@ and output names come from laydown/__init__.py.
 import os
 import sys
 
-from PyInstaller.utils.hooks import collect_submodules
-
 sys.path.insert(0, os.path.abspath("."))
 from laydown import __version__  # noqa: E402
 
@@ -36,7 +34,9 @@ a = Analysis(
     pathex=[],
     binaries=[],
     datas=[("assets/icons", "assets/icons")],
-    hiddenimports=["fitz", "fitz.fitz", *collect_submodules("PyQt6")],
+    # Only what the app imports. Collecting every PyQt6 submodule used to pull in Qt's
+    # QML, PDF, multimedia and database engines: twice the download, none of it used.
+    hiddenimports=["fitz", "PyQt6.QtSvg", "PyQt6.QtNetwork"],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
@@ -48,6 +48,8 @@ a = Analysis(
         "PyQt6.QtQml", "PyQt6.Qt3DCore", "PyQt6.QtMultimedia", "PyQt6.QtBluetooth",
         "PyQt6.QtCharts", "PyQt6.QtDataVisualization", "PyQt6.QtSql",
         "PyQt6.QtTest", "PyQt6.QtNetworkAuth", "PyQt6.QtPositioning",
+        "PyQt6.QtPdf", "PyQt6.QtPdfWidgets", "PyQt6.QtDesigner", "PyQt6.QtHelp",
+        "PyQt6.QtOpenGL", "PyQt6.QtOpenGLWidgets", "PyQt6.QtDBus", "PyQt6.QtPrintSupport",
     ],
     noarchive=False,
     optimize=0,
@@ -75,8 +77,25 @@ exe = EXE(
     icon=icon,
 )
 
+# A windowed Windows program has no console to print to, so the command line gets an
+# executable of its own. It is the same program and shares every file with the other one.
+programs = [exe]
+if IS_WIN:
+    programs.append(EXE(
+        pyz,
+        a.scripts,
+        [],
+        exclude_binaries=True,
+        name="laydown-cli",
+        debug=False,
+        strip=False,
+        upx=False,
+        console=True,
+        icon=icon,
+    ))
+
 coll = COLLECT(
-    exe,
+    *programs,
     a.binaries,
     a.datas,
     strip=False,

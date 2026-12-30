@@ -14,7 +14,6 @@ from laydown.engine.data_model import (
     BookletMode, LayoutType, MarkItem, MarkType, NUP_AS_MANY_AS_FIT, Orientation,
     PageScaling,
 )
-from laydown.ui.settings import presets_dir
 
 _EXTENSION = ".laydown.json"
 
@@ -82,6 +81,8 @@ TEMPLATES: Tuple[Template, ...] = (
 
 def saved_presets() -> List[Tuple[str, str]]:
     """[(name, path)] of the presets saved in the app, alphabetically."""
+    from laydown.ui.settings import presets_dir  # needs Qt, which the command line avoids
+
     folder = presets_dir()
     found = [(name[:-len(_EXTENSION)], os.path.join(folder, name))
              for name in os.listdir(folder) if name.endswith(_EXTENSION)]
@@ -90,5 +91,7 @@ def saved_presets() -> List[Tuple[str, str]]:
 
 def preset_path(name: str) -> str:
     """Where a preset called *name* is kept. Characters no file system likes become '-'."""
+    from laydown.ui.settings import presets_dir
+
     safe = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "-", name).strip(" .") or "Preset"
     return os.path.join(presets_dir(), safe[:80] + _EXTENSION)
