@@ -87,10 +87,10 @@ class TestWiredIntoTheWindow:
             blank = img.pixelColor(2, 2).lightness()
             # The icon only: the offscreen platform may have no fonts, and then draws
             # the name as a row of boxes with a gap after the last one.
-            xs = [x for x in range(width) for y in range(4, min(30, height))
+            xs = [x for x in range(width) for y in range(4, min(27, height))
                   if abs(img.pixelColor(x, y).lightness() - blank) > 60]
             assert xs, f"tab {i} drew nothing"
-            offset = (min(xs) + max(xs)) / 2 - width / 2
+            offset = (min(xs) + max(xs) + 1) / 2 - width / 2
             assert abs(offset) < 2, f"tab {i} off-centre by {offset:.1f}px"
         w.close()
 
