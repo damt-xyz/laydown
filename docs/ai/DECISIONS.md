@@ -8,9 +8,9 @@
 - **Engine/UI split with a shared dataclass model** (`laydown/engine/data_model.py`).
   The engine imports no Qt. UI tabs each expose a `get_*()` that assembles the `Project`.
   Rationale: headless testability + the engine could later back a CLI/batch mode.
-- **Preview = render the real imposed PDF** — the preview canvas imposes to a temp PDF and
-  rasterizes that, so the preview is the actual output, not a simulation. (Caveat: overlay
-  cell geometry is computed separately — see GOTCHAS.)
+- **Preview = the real imposition** — every sheet on screen is drawn by the same `Job.draw_sheet`
+  that export uses, so the preview is the actual output, not a simulation. Overlays are painted
+  from the placement that call reports, never from geometry worked out a second time.
 - **MSIX + portable ZIP, no third-party installer** — packaging uses only the free Windows
   10 SDK (`makeappx`, `signtool`) via `build_msix.ps1`. Inno Setup was removed.
 - **AGPL-3.0-only** license (relicensed after 0.2.0; see LICENSING.md).
@@ -50,3 +50,27 @@
   upgrade and the old cert trust doesn't carry over; the GitHub Pages URL moved (no redirect);
   repo URL redirects via GitHub. Old releases keep their PressReady artifact names — renaming
   published binaries would lie about what they are.
+
+## 2026-12-30 — 0.4.8, the preview service
+
+- **All PDF work happens in a child process** (`engine/service.py`), one per window, over a
+  `multiprocessing` pipe. PyMuPDF holds the interpreter lock while it works, so a QThread froze the
+  window for as long as a page took to draw, and a file that crashed MuPDF took the app with it.
+  Export and preflight use the same process because it already has the document open.
+- **The window says what it wants now; the service does one small thing at a time** and looks at the
+  pipe in between. There is no queue to cancel: a new list replaces the old one. The `acked` count in
+  `want` keeps pictures that are still in the pipe from being drawn twice.
+- **The prepared document is kept across settings changes** (`source.prepare_key`). Layout, sheet and
+  mark changes reuse it; only files, page steps and made bleed need a new one.
+- **A setting that is not visible does not act** (`schema.effective`). Its value is kept, so switching
+  layouts and back loses nothing, but the job sees the default.
+- **Job settings start at their defaults on every launch.** Window, unit and view are remembered; creep
+  left on from last week's book is not. "Settings of the Last PDF Made" (Presets) brings them back.
+- **Double-sided output describes the finished piece.** Backs are planned as if the sheet turned like a
+  page; for a sheet that tumbles, the whole side is turned by 180 degrees. Pages laid on their side go
+  the other way round on the back (270, not 90), or front and back would be head to foot.
+- **"As many as fit" makes cells the size of the page**; every other grid divides the printable area.
+- **Missing bleed is mirrored, not stretched**: reflecting keeps the artwork at its size and vector. The
+  copies tuck 0.04 mm under the page so no pale line shows at the cut.
+- **No object streams in the output** (`use_objstms`), though they are smaller: they need PDF 1.5, and
+  older RIPs do not read it.

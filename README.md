@@ -34,13 +34,15 @@ sheet of labels. It runs on your own computer and uploads nothing.
   past the cut line. Ordinary PDFs work too.
 - **The preview is the sheet.** The preview is drawn from the real imposition, and the pink outlines are the cut
   lines the job will use.
-- **It speaks up early.** Preflight warns about margins that don't fit, a missing trim box or pages being shrunk,
-  while you can still fix it.
+- **It speaks up early.** Preflight warns about margins that don't fit, pages being shrunk, missing bleed, soft images
+  and fonts that are not embedded, while you can still fix it.
 - **Booklets that fold right.** Saddle stitch or perfect binding, page order worked out for you, and creep
   compensation for thicker booklets.
+- **Cards, labels and tickets.** As many as fit on the sheet, both sides lined up, with bleed made for files that have
+  none.
 - **Your marks, your way.** Crop, gap crop, registration, fold, perforation and collating marks, a colour bar, text
   labels, and custom marks from any PDF.
-- **A command line too.** Impose or preflight a PDF from a script, with the same engine and presets.
+- **A command line too.** Impose a PDF, a folder or a hot folder from a script, with the same engine and presets.
 
 <p align="center">
   <picture>

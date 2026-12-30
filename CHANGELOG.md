@@ -4,6 +4,83 @@ All notable changes to Laydown (formerly PressReady) are documented here.
 
 ---
 
+## [Unreleased] — planned as 0.4.8
+
+A much faster preview, layouts for cards, labels and tickets, and a proper first start.
+
+### Faster and steadier
+
+- **The preview draws only what is on screen, in a process of its own.** Measured on the same files and
+  computer, 0.4.7 → now: a 600-page book appears after 0.21 s (was 3.5 s); a changed setting shows after
+  0.13 s (was 3.3 s); switching page numbers or cut lines is instant (was 2.9 s); memory for that book is
+  165 MB (was 2.1 GB). Heavy pages no longer freeze the window, and a damaged PDF that crashes the PDF
+  engine can no longer take the app with it: the sheet is marked and the rest carries on.
+- **Large exports finish sooner.** A 2,000-page booklet takes about 5 s instead of 15 s.
+- **Zoom in as far as you like** (Ctrl and the mouse wheel, around the pointer) and it stays sharp. Drag to
+  move around, double-click to look closer.
+- **Two crashes fixed**: one while the preview was drawing page numbers, one while closing the app.
+- **Starts faster**, above all on computers with many fonts installed.
+
+### New layouts
+
+- **As many as fit** works the grid out from the page size and packs the pages at the gutter distance,
+  upright or on their side, whichever holds more. **Columns and rows** sets any other grid.
+- **Step & Repeat** fills each sheet with copies of one page: cards, labels, stickers.
+- **Cut & Stack** deals the pages through the pile, so the cut stacks go on top of each other in order:
+  tickets, pads, numbered forms.
+- **Print both sides**: page 2 goes exactly behind page 1. **Sheet turns over** says whether your printer
+  or press turns the sheet left to right or top to bottom; it works for booklets too, so a printer that
+  can only flip on the long edge can now make one.
+- More sheet sizes: A6, A1, A0, B4, B3, B2, 12 × 18 in and 13 × 19 in.
+
+### Files
+
+- **Several files at once**, joined in order, and **images** (PNG, JPEG, TIFF, BMP) next to PDFs.
+- **Locked PDFs** ask for their password instead of being refused.
+- **A file that changes on disk is read again** by itself, and Laydown no longer keeps it locked, so you can
+  save over it from your design program.
+- **Make missing bleed** mirrors the edge of the page outwards where a file has none. It stays vector.
+- **New page steps**: split spreads, resize to one size, repeat pages, insert blank pages.
+
+### Checks before printing
+
+- Preflight now looks at the artwork: **low-resolution images** (at the size they will print), **fonts that
+  are not embedded**, and RGB images.
+- It no longer warns that bleed prints across a booklet's fold; it has not done so since 0.4.6.
+
+### Easier to use
+
+- **A start page**, a **five-step guide** on the first start, and a **sample booklet** to try things on.
+- **Presets menu** with ready-made jobs (booklets, cards, labels, tickets, handouts), your own saved
+  presets, and the settings of the last PDF you made.
+- **One window**: starting Laydown again, or opening a PDF with it, uses the window that is already open.
+- The footer says **what the job comes to**: sheets, pages per side, size, and how much paper is used.
+- Marks and steps can be switched off without removing them, and line weight and patch size can be set.
+- After an export you can open the file or its folder. Suggested file names say what was made.
+- The window remembers its size, the unit and the view. Job settings start fresh every time on purpose.
+
+### Command line
+
+- `laydown batch` imposes a whole folder, or watches one (`--watch`). `--template` starts from a ready-made
+  job; `laydown templates` and `laydown settings` list what there is. Several sources make one job.
+- The Windows download includes `laydown-cli.exe`, so the command line works without Python.
+
+### Fixed
+
+- **Changing a mark or a page step did nothing visible.** The new crop-mark length was used by the export,
+  but the preview, preflight and undo never heard about it.
+- **Reset put the value back but left the old number in the field.**
+- **Crop marks no longer print on the neighbouring page** when the gutter is narrower than the marks.
+- **Booklets with different left and right margins** had their fold in a different place on the back.
+- **Bleed was cut off next to a neighbour even with bare paper in between.**
+- **Show Page Tops** ignored rotation; it now points at the page's real top edge.
+- The display unit was saved but never read; keyboard focus was never visible; scrolling the settings with
+  the mouse wheel changed the values under the pointer; settings that were hidden still shaped the job.
+
+### For contributors
+
+- The test suite no longer writes to the settings of whoever runs it, and it runs on Windows.
+
 ## [0.4.7] — 2026-10-15
 
 Sharper preview, safer presets and print-shop sheet sizes.

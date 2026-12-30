@@ -7,7 +7,7 @@ buying it supports development. The GitHub downloads and the source code are fre
 
 ## Does it upload my documents?
 
-No. There is no network code in it at all. It opens your file, writes a new one, and that's the whole story.
+No. It never connects to the internet. It opens your file, writes a new one, and that's the whole story.
 
 ## Will my pages lose quality?
 
@@ -23,6 +23,12 @@ If your PDF has no boxes, it uses the whole page.
 When you nest folded sheets inside each other, the inner pages stick out further at the open edge. Trimming the stack
 flush takes more off them, so their margins end up narrower. Creep compensation nudges the pages to even that out. On
 a thin booklet you can ignore it.
+
+## The backs don't line up with the fronts
+
+Your printer turns the sheet the other way. Change **Sheet turns over** under Layout ▸ Second Side and print one sheet
+to check. For a landscape sheet, "flip on short edge" in a printer dialog means left to right, and "flip on long edge"
+means top to bottom.
 
 ## Can it do work-and-turn?
 

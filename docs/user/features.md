@@ -6,20 +6,30 @@
 
 ## Layouts
 
-- **N-up:** 1, 2, 4, 6, 8, 9 or 16 pages per sheet, or set rows × columns yourself.
+- **N-up:** 1, 2, 4, 6, 8, 9 or 16 pages per sheet, your own columns and rows, or **as many as fit**: Laydown works
+  out the grid from the page size and packs the pages at the gutter distance.
+- **Step & Repeat:** each sheet filled with copies of one page, for cards, labels and stickers.
+- **Cut & Stack:** pages dealt through the pile, so after cutting, the stacks go on top of each other in order. For
+  tickets, pads and numbered forms.
+- **Both sides:** page 2 lands exactly behind page 1, whichever way your printer or press turns the sheet. Booklets
+  can be set up for printers that only flip on the long edge.
 - **Booklets:** saddle stitch (nested and stapled through the fold) or perfect binding (signatures folded separately
   and glued). The page order is worked out for you.
 - **Creep compensation:** folded booklets push out at the open edge and lose margin on the inner pages; Laydown can
   shift the pages to compensate.
 - **Right-to-left** binding, blank-page placement, gutters and page ranges.
 - **Turn pages to fit:** landscape artwork on a portrait sheet, without editing the file.
-- **Sheet sizes** include the A sizes and the SRA press sheets (SRA4, SRA3, SRA2), or any custom size.
+- **Sheet sizes** include A6 to A0, B4 to B2, the SRA press sheets (SRA4, SRA3, SRA2), Letter, Legal, Tabloid,
+  12 × 18 and 13 × 19 inch, or any custom size.
 
 ## Source pages
 
+- PDFs and images (PNG, JPEG, TIFF, BMP), one or several, joined in the order you choose. Locked PDFs ask for their
+  password. When a file changes on disk, the preview updates by itself.
 - Choose which box gets imposed: trim, bleed, crop or media.
 - Pull bleed past the cut line so a slightly-off cut still lands on ink.
-- Rotate, scale or reorder pages before they are laid out.
+- **Make missing bleed:** where a page has none, its edge is mirrored outwards. It stays vector.
+- Rotate, scale, resize, reorder, repeat or split pages and insert blanks before they are laid out.
 - Pages are embedded as vectors, never re-rendered, so the output is as sharp as the input.
 
 ## Marks
@@ -31,8 +41,10 @@
 
 ## Working with it
 
-- Undo and redo, per-section reset, and presets you can save and reload for a repeat job.
+- Ready-made jobs in the Presets menu, and your own presets for a repeat job.
+- Undo and redo, and a reset for each section.
 - Millimetres, centimetres, inches or points.
-- Preflight warnings before you export.
-- A sharp preview on high-resolution screens.
-- A [command line](command-line.md) for scripts, using the same engine and presets.
+- Preflight before you export: margins that don't fit, pages being shrunk, too little bleed, low-resolution images,
+  fonts that are not embedded.
+- A preview that stays quick on books of any length and sharp at any zoom.
+- A [command line](command-line.md) for scripts, whole folders and hot folders, using the same engine and presets.

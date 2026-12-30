@@ -4,7 +4,8 @@ Everything a person (or agent) needs to pick this project up. For *why* the code
 way it is, read `AGENTS.md` then `docs/ai/START_HERE.md`; this file is the operational state —
 what's shipped, what's pending, and how to move each piece forward.
 
-_Last updated: 2026-10-15, at version 0.4.7._
+_Last updated: 2026-12-30, at version 0.4.7. **0.4.8 is on `feature/0.4.8`, not merged and not pushed.** The
+workspace moved from `D:\Vibe Coding\laydown` to `C:\Vibe Coding\laydown` that day._
 
 ---
 
@@ -141,7 +142,8 @@ python -m laydown preflight SRC.pdf [--preset ...] [--set ...] [--json]  # headl
 pytest                         # the full suite, no display needed
 ```
 
-- **WSL note:** the venv is `~/.venvs/laydown` (D: has no room). The GUI *shows* only on a real
+- **Windows:** the venv is `C:\Vibe Coding\laydown\venv`; run the suite with `pytest -n 12` (about 20 s).
+- **WSL note:** the venv is `~/.venvs/laydown`. The GUI *shows* only on a real
   desktop, but the window can be *constructed* headless (`QT_QPA_PLATFORM=offscreen`), which is how
   `--smoke` and the UI tests run. Screenshots for review are grabbed offscreen the same way.
 - **Pushing from WSL:** credentials live on the Windows side — `cmd.exe /c "git push origin dev"`.
@@ -173,7 +175,7 @@ pytest                         # the full suite, no display needed
 
 - **Microsoft Store review** — waiting (§3). When it lands, react per §3.
 - **Store version catch-up** — after 0.4.1 approves, submit a 0.4.6+ Store update.
-- **ROADMAP backlog** — Step & Repeat / Cut Stack layouts, a headless CLI (the engine is already
-  Qt-free for it), more marks/units. Work-and-turn/tumble stays out until a pressman validates it.
+- **0.4.8** — try it (`..\try\Laydown\Laydown.exe`), merge `feature/0.4.8` into `dev`, release.
+- **ROADMAP backlog** — Work-and-turn/tumble stays out until a pressman validates it.
 - **Signing** — the self-signed model means a one-time trust step per user on the GitHub MSIX. A
   paid code-signing cert (or the Store, once live) removes it. Not urgent.
