@@ -6,7 +6,8 @@ All notable changes to Laydown (formerly PressReady) are documented here.
 
 ## [Unreleased] — planned as 0.4.8
 
-A much faster preview, layouts for cards, labels and tickets, and a proper first start.
+A much faster preview, layouts for cards, labels and tickets, 29 languages, a tour that runs in the app itself, and
+printing without a detour.
 
 ### Wrong output, fixed
 
@@ -15,6 +16,9 @@ A much faster preview, layouts for cards, labels and tickets, and a proper first
   failed. Every combination of crop, rotation and page origin is now compared pixel by pixel with what a
   PDF reader shows (`tests/test_page_space.py`). **0.4.7 and earlier are affected**: check jobs made from
   cropped PDFs.
+- **Booklet pages meet at the fold.** Pages smaller than half the sheet were centred in their half, so the folded
+  booklet had a white strip down the inside of every page. **0.4.7 and earlier are affected.** Booklets whose pages
+  fill the sheet were always right.
 - **Crop marks no longer print on the neighbouring page** when the gutter is narrower than the marks.
 - **Booklets with different left and right margins** had their fold in a different place on the back.
 - **Bleed was cut off next to a neighbour even with bare paper in between.**
@@ -61,7 +65,19 @@ A much faster preview, layouts for cards, labels and tickets, and a proper first
 
 ### Easier to use
 
-- **A start page**, a **five-step guide** on the first start, and a **sample booklet** to try things on.
+- **A tour in the app itself.** It opens a sample, lights up one real button or field at a time and asks you to use it;
+  the preview shows what that did. Eleven short steps through all four tabs, or jump to the part you want. "Show me"
+  does a step for you. What was open before comes back afterwards. Help ▸ Tour of the App.
+- **29 languages**: Albanian, Arabic, Bengali, Bulgarian, Chinese (Simplified), Croatian, Czech, Dutch, English, French,
+  German, Greek, Hindi, Indonesian, Italian, Japanese, Korean, Macedonian, Polish, Portuguese, Romanian, Russian,
+  Serbian, Slovak, Slovenian, Spanish, Turkish, Ukrainian and Urdu. Laydown starts in the language of your system;
+  View ▸ Language changes it at once. In Arabic and Urdu the whole window reads from right to left. Numbers are
+  typed the way your language writes them. How to correct or add a language: `docs/development/translations.md`.
+- **Print directly** (Ctrl+P, or the button beside Generate PDF). Sheets come out at their real size. For double-sided
+  jobs the printer is set to turn the paper over on the right edge, which is where booklets go wrong; a printer that
+  only prints one side at a time gets the fronts and the backs separately.
+- **A start page** that shows what Laydown does, and a new **sample booklet** without words: its pictures run across
+  facing pages, so you see the halves come together.
 - **Presets menu** with ready-made jobs (booklets, cards, labels, tickets, handouts), your own saved
   presets, and the settings of the last PDF you made.
 - **One window**: starting Laydown again, or opening a PDF with it, uses the window that is already open.
@@ -69,6 +85,12 @@ A much faster preview, layouts for cards, labels and tickets, and a proper first
 - Marks and steps can be switched off without removing them, and line weight and patch size can be set.
 - After an export you can open the file or its folder. Suggested file names say what was made.
 - The window remembers its size, the unit and the view. Job settings start fresh every time on purpose.
+
+### Microsoft Store
+
+- **Free for three PDFs a day**, with every feature; making the same file again does not count, and neither does the
+  sample. **Laydown Unlimited** has no limit: once for good, or by the month. Whoever has bought Laydown before has it
+  already. The builds on GitHub have no limit and nothing to buy.
 
 ### Command line
 

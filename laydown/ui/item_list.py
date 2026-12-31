@@ -21,9 +21,10 @@ from PyQt6.QtWidgets import (
 )
 
 from laydown.engine.data_model import (
-    MarkItem, MarkType, PreprocessorStep, PreprocessorType,
+    MarkItem, MarkType, PreprocessorStep,
 )
 from laydown.engine.utils import Unit
+from laydown.i18n import tr
 from laydown.ui import theme as t
 from laydown.ui.components import Elided, Switch, icon_button
 from laydown.ui.icons import lucide
@@ -91,7 +92,7 @@ class ItemCard(QFrame):
         row.addWidget(self._title, 1)
         self.switch = Switch()
         self.switch.setChecked(item.enabled)
-        self.switch.setToolTip("Use this one, or keep it for later")
+        self.switch.setToolTip(tr("Use this one, or keep it for later"))
         self.switch.toggled.connect(lambda on: self.values.set("enabled", bool(on)))
         row.addWidget(self.switch)
         column.addWidget(self._header)
@@ -109,14 +110,14 @@ class ItemCard(QFrame):
         tools = QHBoxLayout()
         tools.setSpacing(0)
         if movable:
-            up, down = icon_button("arrow_up", "Do this earlier"), icon_button(
-                "arrow_down", "Do this later")
+            up, down = icon_button("arrow_up", tr("Do this earlier")), icon_button(
+                "arrow_down", tr("Do this later"))
             up.clicked.connect(lambda: self.move_requested.emit(-1))
             down.clicked.connect(lambda: self.move_requested.emit(1))
             tools.addWidget(up)
             tools.addWidget(down)
         tools.addStretch(1)
-        self.remove = icon_button("trash", f"Remove {title.lower()}")
+        self.remove = icon_button("trash", tr("Remove {name}", name=title))
         self.remove.clicked.connect(self.remove_requested)
         tools.addWidget(self.remove)
         body.addLayout(tools)
@@ -221,7 +222,7 @@ class ItemListEditor(QWidget):
         self.cards = []
         for index, item in enumerate(items):
             name, note, controls = self._catalogue.get(
-                self._kind(item), (self._kind(item).value, "This version cannot use it.", ()))
+                self._kind(item), (self._kind(item).value, tr("This version cannot use it."), ()))
             card = ItemCard(copy.copy(item), name, note, controls, self._unit, self._movable)
             card.changed.connect(lambda target, c=card: self._on_edit(c, target))
             card.remove_requested.connect(lambda c=card: self._remove(c))
@@ -266,14 +267,14 @@ class ItemListEditor(QWidget):
 def marks_editor(parent: Optional[QWidget] = None) -> ItemListEditor:
     return ItemListEditor(
         MarkItem, "mark_type",
-        [(kind, kind.value, MARK_NOTES[kind], MARK_CONTROLS[kind]) for kind in MarkType],
-        "Add a mark", "No marks: sheets print clean.", movable=False, parent=parent)
+        [(kind, tr(kind.value), tr(MARK_NOTES[kind]), MARK_CONTROLS[kind]) for kind in MarkType],
+        tr("Add a mark"), tr("No marks: sheets print clean."), movable=False, parent=parent)
 
 
 def steps_editor(parent: Optional[QWidget] = None) -> ItemListEditor:
     return ItemListEditor(
         PreprocessorStep, "type",
-        [(kind, STEP_NAMES[kind], STEP_NOTES[kind], controls)
+        [(kind, tr(STEP_NAMES[kind]), tr(STEP_NOTES[kind]), controls)
          for kind, controls in STEP_CONTROLS.items()],
-        "Add a step", "No steps: pages are used as they are in the file.",
+        tr("Add a step"), tr("No steps: pages are used as they are in the file."),
         movable=True, parent=parent)

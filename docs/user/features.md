@@ -41,6 +41,9 @@
 
 ## Working with it
 
+- **Print directly** at real size, with both sides set up for your printer, or save a new PDF.
+- 29 languages; the window reads from right to left in Arabic and Urdu.
+- A tour of the app in the app, with a sample (Help ▸ Tour of the App).
 - Ready-made jobs in the Presets menu, and your own presets for a repeat job.
 - Undo and redo, and a reset for each section.
 - Millimetres, centimetres, inches or points.

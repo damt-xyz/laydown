@@ -24,7 +24,9 @@ from laydown.engine.data_model import Project
 from laydown.engine.impose import ImposeResult, PlacedPage
 from laydown.engine.service import PlanInfo, Request, SheetImage
 from laydown.engine.utils import Unit, pt_to_mm
+from laydown.i18n import number as written, tr
 from laydown.ui import theme as t
+from laydown.ui.language import families
 from laydown.ui.render_client import RenderClient
 
 #: Pictures kept for scrolling back, across the whole job.
@@ -457,6 +459,34 @@ class SheetCanvas(QAbstractScrollArea):
         row = index // self._cols()
         self.verticalScrollBar().setValue(round(row * self._row_pitch()))
 
+    def look_at(self, index: int, x: float, y: float, span: float) -> bool:
+        """
+        Bring a spot of a side to the middle. *x* and *y* go from 0 to 1 across the sheet;
+        *span* is how much of its width to show. False if there is nothing to show yet.
+        """
+        if self._plan is None:
+            return False
+        self.go_to_side(min(index, self._plan.sides - 1))
+        rect = self._sheet_rect(min(index, self._plan.sides - 1))
+        spot = QPointF(rect.x() + x * rect.width(), rect.y() + y * rect.height())
+        middle = QPointF(self.viewport().rect().center())
+        self._scroll_by(spot.x() - middle.x(), spot.y() - middle.y())
+        rect = self._sheet_rect(min(index, self._plan.sides - 1))
+        spot = QPointF(rect.x() + x * rect.width(), rect.y() + y * rect.height())
+        self._zoom_to(self.viewport().width() / (span * self._plan.width), spot)
+        rect = self._sheet_rect(min(index, self._plan.sides - 1))
+        self._scroll_by(rect.x() + x * rect.width() - middle.x(),
+                        rect.y() + y * rect.height() - middle.y())
+        return True
+
+    def look_at_corner(self, span: float) -> bool:
+        """The top left corner of the first page, where cuts, bleed and marks meet."""
+        placed = self._placed.get(0)
+        if self._plan is None or not placed or self._generation != self.client.generation:
+            return False
+        first = min(placed, key=lambda page: (page.trim.y0, page.trim.x0)).trim
+        return self.look_at(0, first.x0 / self._plan.width, first.y0 / self._plan.height, span)
+
     # ── painting ─────────────────────────────────
 
     def paintEvent(self, _event) -> None:
@@ -471,7 +501,7 @@ class SheetCanvas(QAbstractScrollArea):
             self._paint_sheet(painter, index)
 
     def _paint_message(self, painter: QPainter) -> None:
-        text = self._message or ("Reading the file…" if self._project is not None else "")
+        text = self._message or (tr("Reading the file…") if self._project is not None else "")
         painter.setPen(QColor(t.DESTRUCTIVE if self._message else t.FG_MUTED))
         painter.setFont(_font(t.TEXT_MD))
         area = self.viewport().rect().adjusted(80, 0, -80, 0)
@@ -502,7 +532,8 @@ class SheetCanvas(QAbstractScrollArea):
         painter.restore()
 
         number, side = self._plan.labels[index]
-        label = f"Sheet {number}" + (f"  ·  {side}" if side else "")
+        label = tr("Sheet {number}", number=number) + (
+            f"  ·  {tr(side, 'side of the sheet')}" if side else "")
         painter.setPen(QColor(t.FG_FAINT))
         painter.setFont(_font(t.TEXT_2XS))
         painter.drawText(QRectF(rect.x(), rect.bottom(), rect.width(), _LABEL_H),
@@ -631,11 +662,13 @@ class SheetCanvas(QAbstractScrollArea):
         if page.rotate % 180:
             w, h = h, w
         size = " × ".join(
-            f"{self.unit.from_mm(pt_to_mm(v)):.{max(0, self.unit.decimals - 1)}f}" for v in (w, h))
-        lines = [f"Page {page.page_number}", f"{size} {self.unit.value}, "
-                 f"{page.scale * 100:.0f}% of original size"]
+            written(self.unit.from_mm(pt_to_mm(v)), max(0, self.unit.decimals - 1))
+            for v in (w, h))
+        lines = [tr("Page {number}", number=page.page_number),
+                 tr("{size}, {percent}% of original size",
+                    size=f"{size} {self.unit.value}", percent=written(page.scale * 100))]
         if page.rotate:
-            lines.append({90: "On its side", 180: "Upside down", 270: "On its side"}[page.rotate])
+            lines.append(tr("Upside down") if page.rotate == 180 else tr("On its side"))
         return "\n".join(lines)
 
     def wheelEvent(self, event) -> None:
@@ -697,7 +730,8 @@ class SheetCanvas(QAbstractScrollArea):
 
 
 def _font(pixels: float, weight=QFont.Weight.Normal) -> QFont:
-    font = QFont(t.FONT_FAMILY)
+    font = QFont()
+    font.setFamilies(families())
     font.setPixelSize(max(1, round(pixels)))
     font.setWeight(weight)
     return font

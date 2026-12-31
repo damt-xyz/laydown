@@ -9,13 +9,14 @@ import pytest
 
 from laydown.engine.data_model import (
     Project, LayoutSettings, LayoutType, SheetSettings, Orientation, BookletMode,
-    PageScaling,
+    PageScaling, SheetTurn,
 )
 from laydown.engine.geometry import (
     booklet_page_order, grid_for, padded_slots, signature_groups, creep_shift_pt,
 )
-from laydown.engine.impose import impose, impose_detailed
-from laydown.engine.utils import mm_to_pt
+from laydown.engine.impose import Job, impose, impose_detailed
+from laydown.engine.source import prepare
+from laydown.engine.utils import mm_to_pt, pt_to_mm
 
 from tests.helpers import page_token, corner_token, word_centers
 
@@ -339,3 +340,35 @@ class TestCreep:
         project.layout = booklet_layout(creep_enabled=False, creep_inner_mm=3.0)
         placed = impose_detailed(project, out_path()).placed
         assert placed[6][0].trim.x0 == pytest.approx(placed[0][0].trim.x0)
+
+
+class TestBookletPagesMeetAtTheFold:
+    """
+    A page smaller than half the sheet used to be centred in its half. Folded, such a
+    booklet has a white strip down the inside of every page.
+    """
+
+    @pytest.mark.parametrize("mode", list(BookletMode))
+    @pytest.mark.parametrize("turn", list(SheetTurn))
+    def test_small_pages_touch_the_fold_on_both_sides(self, source_pdf, mode, turn):
+        project = Project(source_pdf_path=source_pdf(n_pages=8, w_mm=148, h_mm=210))
+        project.sheet.preset, project.sheet.orientation = "A3", Orientation.LANDSCAPE
+        project.sheet.margin_left_mm, project.sheet.margin_right_mm = 5, 25
+        project.layout.layout_type = LayoutType.BOOKLET
+        project.layout.booklet_mode, project.layout.sheet_turn = mode, turn
+        with prepare(project) as prepared:
+            job = Job(project, prepared)
+            for index, sheet in enumerate(job.plan):
+                left, right = sorted((p.trim for *_, p in job.place(index)), key=lambda r: r.x0)
+                assert left.x1 == pytest.approx(sheet.fold_x, abs=0.01)
+                assert right.x0 == pytest.approx(sheet.fold_x, abs=0.01)
+                assert pt_to_mm(left.width) == pytest.approx(148, abs=0.1)
+
+    def test_a_gutter_keeps_them_apart_evenly(self, source_pdf):
+        project = Project(source_pdf_path=source_pdf(n_pages=4, w_mm=148, h_mm=210))
+        project.layout.layout_type, project.layout.gutter_h_mm = LayoutType.BOOKLET, 8
+        with prepare(project) as prepared:
+            job = Job(project, prepared)
+            left, right = sorted((p.trim for *_, p in job.place(0)), key=lambda r: r.x0)
+            assert pt_to_mm(right.x0 - left.x1) == pytest.approx(8, abs=0.01)
+            assert left.x1 + right.x0 == pytest.approx(2 * job.plan[0].fold_x, abs=0.01)

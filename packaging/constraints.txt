@@ -22,3 +22,7 @@ pyinstaller==6.21.0
 pytest==9.1.1
 pytest-qt==4.5.0
 pytest-xdist==3.9.0
+winrt-runtime==3.2.1
+winrt-Windows.Foundation==3.2.1
+winrt-Windows.Foundation.Collections==3.2.1
+winrt-Windows.Services.Store==3.2.1

@@ -35,10 +35,27 @@ def out_path(tmp_path):
 # ── the window and its preview service ───────────────
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture(scope="session", autouse=True)
 def qapp_():
-    from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    """
+    The one QApplication, there before the first test and until after the last. Anything that
+    makes its own (a test file, the self-check that test_cli runs) takes it down when it is
+    done, and under a second one PyQt no longer hears that Qt has destroyed something: it
+    hands out dead objects, and a test far away crashes now and then.
+    """
+    from PyQt6 import sip
+    from PyQt6.QtWidgets import QApplication, QMainWindow
+    app = QApplication([])
+    yield app
+    window = QMainWindow()
+    bar = window.menuBar()
+    sip.delete(window)
+    assert QApplication.instance() is app and sip.isdeleted(bar), "there was a second QApplication"
+
+
+@pytest.fixture
+def app(qapp_):
+    return qapp_
 
 
 @pytest.fixture

@@ -14,18 +14,13 @@ import pytest
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import fitz
-from PyQt6.QtWidgets import QApplication, QFileDialog
+from PyQt6.QtWidgets import QFileDialog
 
 from laydown.engine.preflight import Severity
 from laydown.ui.main_window import MainWindow
 from laydown.ui.panel import ValueStore
 from laydown.ui.presets import load_preset, save_preset
 from tests.helpers import make_source_pdf
-
-
-@pytest.fixture(scope="module")
-def app():
-    return QApplication.instance() or QApplication([])
 
 
 class TestPreflightErrors:
@@ -48,7 +43,7 @@ class TestPreflightErrors:
         path.write_bytes(b"this is not a PDF")
         window.load_pdf(str(path))
         wait_for(lambda: window._canvas._message, "the message")
-        assert window._preflight_bar.isVisible()
+        wait_for(window._preflight_bar.isVisible, "the line above the preview")
         assert not window._generate.isEnabled()
 
     def test_a_file_that_is_gone_is_dropped_from_recent(self, window):

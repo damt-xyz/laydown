@@ -3,7 +3,7 @@
 ## What this is
 Laydown — a desktop app for **PDF imposition** (laying out source pages on press sheets
 for commercial printing). Python 3.10+, PyQt6 UI, PyMuPDF (fitz) engine. Runs on Windows,
-macOS and Linux. Released version **0.4.7**; 0.4.8 is on `feature/0.4.8`. Licence: AGPL-3.0 source
+macOS and Linux. Released version **0.4.7**; 0.4.8 is in `dev`. Licence: AGPL-3.0 source
 (bundles include PyMuPDF and PyQt6, see `NOTICE`).
 
 ## Operational state → `HANDOFF.md`
@@ -11,8 +11,7 @@ For what's shipped and what's pending — GitHub releases (0.4.7, all platforms)
 **Microsoft Store submission** — read `HANDOFF.md` at the repo root. It has the Store identity, the release/signing procedure, and the next steps.
 
 ## Current priority
-**0.4.8** (`CHANGELOG.md` [Unreleased]) is written and tested on the branch `feature/0.4.8`; the owner
-tries it, then it goes to `dev` and gets released. After that: `ROADMAP.md`.
+**0.4.8** (`CHANGELOG.md` [Unreleased]): what is left before its release is at the top of `ROADMAP.md`.
 
 **Renamed from PressReady to Laydown at 0.4.0** (Fujifilm ships "Revoria XMF PressReady" in
 this exact industry). Releases 0.2.0/0.3.0 on the release page carry the old name — history,
@@ -26,6 +25,9 @@ Two things to know before changing anything:
   defect; don't route around it.
 - **Settings UI is declared, not written.** Add a schema entry in `ui/schema.py`; don't
   hand-build controls. Marks and page steps too: `MARK_CONTROLS` / `STEP_CONTROLS`.
+- **Every text the user sees goes through `tr()`** (`laydown/i18n.py`), written in English. Then run
+  `python tools/translations.py update` and fill in what is new; a missing translation fails the tests.
+  `docs/development/translations.md`.
 - **The window never touches a PDF.** Everything goes through `engine/service.py`, which runs in a
   child process. See DECISIONS, 2026-12-30.
 
@@ -48,7 +50,8 @@ once all platforms pass (no partial releases). The website deploys from `main`.
   process the window talks to.
 - `laydown/ui/` — `schema.py` (what the panel offers), `panel.py` (renders it), `item_list.py`
   (marks and steps), `preview_panel.py` (the canvas), `render_client.py` (its end of the pipe),
-  `main_window.py`, `welcome.py` (start page, guide), `templates.py`, `theme.py` (every colour).
+  `main_window.py`, `welcome.py` (start page), `hero.py` (its moving picture), `tour.py`, `printing.py`,
+  `language.py`, `shop.py` and `unlimited.py` (Store edition), `templates.py`, `theme.py` (every colour).
 - `laydown/cli.py` — the command line; must never import Qt (a test checks).
 - `site/` — the Astro website. `packaging/` — the installers.
 - Everything else structural: ask CodeGraph (`codegraph explore "..."`), don't crawl.

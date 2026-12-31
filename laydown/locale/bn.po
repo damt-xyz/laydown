@@ -1,0 +1,2032 @@
+# Laydown, Bengali
+# Copyright 2026 damt.xyz and contributors. AGPL-3.0-only.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bn\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#: laydown/ui/main_window.py
+msgid "&About Laydown"
+msgstr "Laydown সম্পর্কে (&A)"
+
+#: laydown/ui/main_window.py
+msgid "&Actual Size"
+msgstr "আসল মাপ (&A)"
+
+#: laydown/ui/main_window.py
+msgid "&Add Files…"
+msgstr "ফাইল যোগ করুন (&A)…"
+
+#: laydown/ui/main_window.py
+msgid "&Close File"
+msgstr "ফাইল বন্ধ করুন (&C)"
+
+#. a button or the menu of a text field
+msgid "&Copy"
+msgstr "কপি (&C)"
+
+#: laydown/ui/main_window.py
+msgid "&Edit"
+msgstr "সম্পাদনা (&E)"
+
+#: laydown/ui/main_window.py
+msgid "&File"
+msgstr "ফাইল (&F)"
+
+#: laydown/ui/main_window.py
+msgid "&Generate PDF…"
+msgstr "PDF তৈরি করুন (&G)…"
+
+#: laydown/ui/main_window.py
+msgid "&Help"
+msgstr "সাহায্য (&H)"
+
+#. a button or the menu of a text field
+msgid "&No"
+msgstr "না (&N)"
+
+#: laydown/ui/main_window.py
+msgid "&Open…"
+msgstr "খুলুন (&O)…"
+
+#. a button or the menu of a text field
+msgid "&Paste"
+msgstr "পেস্ট (&P)"
+
+#: laydown/ui/main_window.py
+msgid "&Preflight…"
+msgstr "যাচাই (&P)…"
+
+#: laydown/ui/main_window.py
+msgid "&Presets"
+msgstr "প্রিসেট (&P)"
+
+#: laydown/ui/main_window.py
+msgid "&Print…"
+msgstr "প্রিন্ট (&P)…"
+
+#: laydown/ui/main_window.py
+msgid "&Quit"
+msgstr "বেরিয়ে যান (&Q)"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "&Redo"
+msgstr "আবার করুন (&R)"
+
+#: laydown/ui/main_window.py
+msgid "&Save These Settings…"
+msgstr "এই সেটিং সংরক্ষণ করুন (&S)…"
+
+#. a button or the menu of a text field
+msgid "&Step up"
+msgstr "বাড়ান (&S)"
+
+#: laydown/ui/main_window.py
+msgid "&Tour of the App"
+msgstr "অ্যাপ ঘুরে দেখুন (&T)"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "&Undo"
+msgstr "ফিরিয়ে নিন (&U)"
+
+#: laydown/ui/main_window.py
+msgid "&Units"
+msgstr "একক (&U)"
+
+#: laydown/ui/main_window.py
+msgid "&View"
+msgstr "দৃশ্য (&V)"
+
+#. a button or the menu of a text field
+msgid "&Yes"
+msgstr "হ্যাঁ (&Y)"
+
+#: laydown/engine/preflight.py
+msgid "'Fit to cell' makes small pages larger. 'Actual size' (Layout) keeps them at 100%, which matters if the job has to hold its dimensions."
+msgstr "\"ঘরে মানানসই\" ছোট পৃষ্ঠা বড় করে। \"আসল মাপ\" (বিন্যাস) 100%-এ রাখে, মাপ ঠিক রাখতে হলে এটা জরুরি।"
+
+#. what 'Reorder' does
+msgid "'reverse', or every page number in the new order."
+msgstr "\"reverse\", অথবা নতুন ক্রমে সব পৃষ্ঠা নম্বর।"
+
+#: laydown/engine/preflight.py
+msgid "'Turn pages to fit' may also help."
+msgstr "\"ঘুরিয়ে মানানসই\" চালু করলেও কাজ হতে পারে।"
+
+#: laydown/engine/service.py
+msgid "'{name}' could not be written. It may be open in another program — close it there, or choose another name."
+msgstr "\"{name}\" লেখা যায়নি। হয়তো অন্য প্রোগ্রামে খোলা আছে: সেখানে বন্ধ করুন বা অন্য নাম দিন।"
+
+#: laydown/engine/source.py
+msgid "'{name}' is password-protected and cannot be imposed without its password"
+msgstr "\"{name}\" পাসওয়ার্ড দিয়ে সুরক্ষিত, পাসওয়ার্ড ছাড়া ব্যবহার করা যায় না"
+
+#: laydown/i18n.py
+msgctxt "list"
+msgid ", "
+msgstr ", "
+
+#. page step 'Insert blank pages', After pages: grey hint in the empty field
+msgid "1, 8  (0 = before the first)"
+msgstr "1, 8 (0 = প্রথমটির আগে)"
+
+#. what the mark 'Collating Marks' is for
+msgid "A block that steps down sheet by sheet, so a missing or misplaced one shows."
+msgstr "একটি ঘর যা প্রতি শিটে একটু নামে, তাই কোনো শিট বাদ গেলে বা ভুল জায়গায় থাকলে বোঝা যায়।"
+
+#. Layout > Booklet, Blanks in the middle: explanation
+msgid "A booklet pads out to a multiple of four. Put the blanks at the centre spread instead of the end, to keep a printed back cover. An odd blank goes just inside the back cover, so every page stays on its own side of the spread."
+msgstr "বুকলেটের পৃষ্ঠা চারের গুণিতকে পূর্ণ করা হয়। পেছনের মলাট ছাপা রাখতে ফাঁকা পৃষ্ঠা শেষে না দিয়ে মাঝখানে দিন। একটি বাড়তি ফাঁকা পৃষ্ঠা পেছনের মলাটের ঠিক আগে বসে, আর প্রতিটি পৃষ্ঠা নিজের পাশেই থাকে।"
+
+#. what the mark 'Perforation Marks' is for
+msgid "A dotted line along the fold of a booklet."
+msgstr "বুকলেটের ভাঁজ বরাবর ফোঁটা ফোঁটা রেখা।"
+
+#: laydown/engine/preflight.py
+msgid "A folded sheet always carries four pages. Use 'Blanks in the middle' to keep a printed back cover."
+msgstr "ভাঁজ করা শিটে সবসময় চারটি পৃষ্ঠা থাকে। পেছনের মলাট ছাপা রাখতে \"ফাঁকা মাঝখানে\" ব্যবহার করুন।"
+
+#: laydown/engine/preflight.py
+msgid "A mark PDF that is not readable as a PDF with pages is silently skipped at export time."
+msgstr "যে চিহ্নের PDF পড়া যায় না বা ফাঁকা, এক্সপোর্টের সময় তা বাদ যায়।"
+
+#: laydown/engine/preflight.py
+msgid "A page without a trim box falls back to its crop box, which is the right behaviour for an ordinary PDF."
+msgstr "ট্রিম বক্স না থাকলে পৃষ্ঠা ক্রপ বক্স ব্যবহার করে। সাধারণ PDF-এর জন্য এটাই ঠিক।"
+
+#. mark 'Custom Mark (PDF)', Artwork: grey hint in the empty field
+msgid "A PDF on this computer"
+msgstr "এই কম্পিউটারের একটি PDF"
+
+#: laydown/engine/preflight.py
+msgid "A preprocessor cannot be applied: {problem}"
+msgstr "একটি ধাপ প্রয়োগ করা যায়নি: {problem}"
+
+#. what the mark 'Trim Line' is for
+msgid "A thin grey outline around every page."
+msgstr "প্রতিটি পৃষ্ঠার চারপাশে সরু ধূসর রেখা।"
+
+#: laydown/ui/dialogs.py
+msgid "About Laydown"
+msgstr "Laydown সম্পর্কে"
+
+#: laydown/engine/preflight.py
+msgid "About {percent}% of each cell is empty"
+msgstr "প্রতিটি ঘরের প্রায় {percent}% ফাঁকা"
+
+#: laydown/ui/main_window.py
+msgid "actual size"
+msgstr "আসল মাপ"
+
+#: laydown/ui/main_window.py
+#. Layout > Arrangement, Page size: one of the choices
+msgid "Actual size"
+msgstr "আসল মাপ"
+
+#. Layout > Arrangement, Page size: explanation
+msgid "Actual size prints each page at 100%, shrinking it only when it doesn't fit the cell. Fit to cell scales to fill the cell, which enlarges pages smaller than it."
+msgstr "\"আসল মাপ\" প্রতিটি পৃষ্ঠা 100%-এ ছাপে, ঘরে না ধরলে তবেই ছোট করে। \"ঘরে মানানসই\" ঘর ভরে দেয়, তাই ছোট পৃষ্ঠা বড় হয়।"
+
+#: laydown/ui/item_list.py
+msgid "Add a mark"
+msgstr "চিহ্ন যোগ করুন"
+
+#: laydown/ui/item_list.py
+msgid "Add a step"
+msgstr "ধাপ যোগ করুন"
+
+#: laydown/__main__.py
+#: laydown/ui/files_panel.py
+#: laydown/ui/main_window.py
+msgid "Add files"
+msgstr "ফাইল যোগ করুন"
+
+#: laydown/ui/help.py
+msgid "Add files after the open ones, or hold Shift while dropping"
+msgstr "খোলা ফাইলের পরে ফাইল যোগ করুন, অথবা ছাড়ার সময় Shift চেপে রাখুন"
+
+#. page step 'Insert blank pages': the name of a setting
+msgid "After pages"
+msgstr "এই পৃষ্ঠার পরে"
+
+#: laydown/ui/main_window.py
+msgid "All files"
+msgstr "সব ফাইল"
+
+#. Layout > Page Range, Pages: grey hint in the empty field
+msgid "All pages, or 1-4, 7, 10-12"
+msgstr "সব, অথবা 1-4, 7, 10-12"
+
+#: laydown/ui/help.py
+msgid "All settings"
+msgstr "সব সেটিং"
+
+#. tour, 'Ready-made jobs': shown once it is done
+msgid "All settings changed at once. Ctrl+Z brings the previous ones back."
+msgstr "সব সেটিং একসঙ্গে বদলে গেছে। Ctrl+Z আগেরগুলো ফিরিয়ে আনে।"
+
+#. Layout: a heading
+msgid "Arrangement"
+msgstr "সাজানো"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "Artwork"
+msgstr "আর্টওয়ার্ক"
+
+#. Layout > Arrangement, Pages per sheet: one of the choices
+msgid "As many as fit"
+msgstr "যত ধরে তত"
+
+#. explains the ready-made job 'Labels, edge to edge'
+msgid "As many as fit on SRA3 with no gaps, one cut between two labels."
+msgstr "SRA3-তে যত ধরে, ফাঁক ছাড়া, দুই লেবেলের মাঝে একটিমাত্র কাট।"
+
+#. explains the ready-made job 'Cards and postcards, both sides'
+msgid "As many as fit on SRA3. Page 1 is the front, page 2 the back. Missing bleed is made."
+msgstr "SRA3-তে যত ধরে। পৃষ্ঠা 1 সামনে, পৃষ্ঠা 2 পেছনে। ব্লিড না থাকলে তৈরি করা হয়।"
+
+#. Layout > Arrangement, Pages per sheet: explanation
+msgid "As many as fit works the grid out from the page size and packs the pages tightly, separated by the gutters — the way to gang cards and labels."
+msgstr "\"যত ধরে তত\" পৃষ্ঠার মাপ থেকে ঘর হিসাব করে পৃষ্ঠাগুলো কাছাকাছি বসায়, মাঝে শুধু ফাঁক। ভিজিটিং কার্ড ও লেবেলের জন্য ভালো।"
+
+#: laydown/engine/preflight.py
+msgid "Asked for {bleed} mm of bleed but the tightest page only carries {available} mm"
+msgstr "{bleed} মিমি ব্লিড চাওয়া হয়েছে, কিন্তু সবচেয়ে কম যেটিতে, সেখানে আছে {available} মিমি"
+
+#: laydown/ui/unlimited.py
+msgid "Asking the Microsoft Store for the prices…"
+msgstr "Microsoft Store থেকে দাম জানা হচ্ছে…"
+
+#: laydown/ui/unlimited.py
+msgid "Asks the Microsoft Store again. Use the Microsoft account you bought Laydown with."
+msgstr "Microsoft Store-কে আবার জিজ্ঞেস করে। যে Microsoft অ্যাকাউন্টে Laydown কিনেছেন সেটি ব্যবহার করুন।"
+
+#: laydown/ui/tour.py
+msgid "Back"
+msgstr "পেছনে"
+
+#. which side of a printed sheet
+msgctxt "side of the sheet"
+msgid "Back"
+msgstr "পেছনের পিঠ"
+
+#. Layout > Gutters: the name of a setting
+msgid "Between columns"
+msgstr "কলামের মাঝে"
+
+#. Layout > Gutters: the name of a setting
+msgid "Between rows"
+msgstr "সারির মাঝে"
+
+#. Layout > Booklet: the name of a setting
+msgid "Binding"
+msgstr "বাঁধাই"
+
+#: laydown/engine/preprocessors.py
+msgid "Blank pages need page numbers separated by commas (e.g. '0,1,8'), got '{given}'"
+msgstr "ফাঁকা পৃষ্ঠার জন্য কমা দিয়ে পৃষ্ঠা নম্বর লাগে (যেমন \"0,1,8\"), \"{given}\" নয়"
+
+#. Layout > Booklet: the name of a setting
+msgid "Blanks in the middle"
+msgstr "ফাঁকা মাঝখানে"
+
+#: laydown/ui/help.py
+#. Source > Page Box: the name of a setting
+#. tour: heading of a step
+msgid "Bleed"
+msgstr "ব্লিড"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Bleed Box"
+msgstr "ব্লিড বক্স"
+
+#: laydown/ui/help.py
+#. tour, 'Bleed'
+msgid "Bleed is colour that runs past the edge of the page. If a cut is a little off, there is still colour and no white line."
+msgstr "ব্লিড হলো পৃষ্ঠার কিনারা ছাড়িয়ে যাওয়া রং। কাটা একটু সরে গেলেও রং থাকে, সাদা দাগ পড়ে না।"
+
+#: laydown/engine/preflight.py
+msgid "Bleed stops at the fold"
+msgstr "ব্লিড ভাঁজে থেমে যায়"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+#. Layout: a heading
+msgid "Booklet"
+msgstr "বুকলেট"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "booklet"
+msgstr "বুকলেট"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on A3"
+msgstr "A3-তে বুকলেট"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on A4"
+msgstr "A4-এ বুকলেট"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on SRA3, for cutting"
+msgstr "SRA3-তে বুকলেট, কাটার জন্য"
+
+#: laydown/ui/help.py
+msgid "Booklets always use both sides. For other layouts, switch on 'Print both sides'. 'Sheet turns over' has to match your printer. Print one sheet and hold it up to the light. If the back is not exactly behind the front, choose the other setting."
+msgstr "বুকলেট সবসময় দুই পিঠে ছাপা হয়। অন্য বিন্যাসে \"দুই পিঠে ছাপুন\" চালু করুন। \"শিট উল্টানো\" আপনার প্রিন্টারের সঙ্গে মিলতে হবে। একটি শিট ছেপে আলোর সামনে ধরুন। পেছনটা সামনের ঠিক পেছনে না পড়লে অন্য সেটিং বেছে নিন।"
+
+#. tour, 'Ready-made jobs'
+msgid "Booklets, cards, labels, tickets and handouts are already set up in this menu. You can save your own settings here too."
+msgstr "বুকলেট, কার্ড, লেবেল, টিকিট ও হ্যান্ডআউট এই মেনুতে তৈরি আছে। নিজের সেটিংও এখানে রাখতে পারেন।"
+
+#. Sheet > Margins: the name of a setting
+msgid "Bottom"
+msgstr "নিচে"
+
+#: laydown/ui/unlimited.py
+msgid "Buy"
+msgstr "কিনুন"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "Cancel"
+msgstr "বাতিল"
+
+#: laydown/ui/main_window.py
+msgid "Cancelled. Nothing was written."
+msgstr "বাতিল হয়েছে। কিছু লেখা হয়নি।"
+
+#: laydown/engine/preprocessors.py
+msgid "Cannot add a blank after page {number}: this document has {all} pages"
+msgstr "পৃষ্ঠা {number}-এর পরে ফাঁকা পৃষ্ঠা যোগ করা যায় না: এই নথিতে {all}টি পৃষ্ঠা"
+
+#: laydown/engine/impose.py
+#: laydown/ui/main_window.py
+msgid "Cannot overwrite the source PDF — choose a different output file"
+msgstr "মূল PDF-এর ওপর লেখা যায় না: অন্য ফাইল বেছে নিন"
+
+#. tour: heading of a step
+msgid "Cards and labels"
+msgstr "কার্ড ও লেবেল"
+
+#. a ready-made job in the Presets menu
+msgid "Cards and postcards, both sides"
+msgstr "কার্ড ও পোস্টকার্ড, দুই পিঠ"
+
+#: laydown/ui/main_window.py
+msgid "Centimetres"
+msgstr "সেন্টিমিটার"
+
+#. tour, 'How many on one sheet'
+msgid "Choose a number, or let Laydown work out how many pages have room on the paper."
+msgstr "সংখ্যা বেছে নিন, অথবা কাগজে কত পৃষ্ঠা ধরে তা Laydown-কে হিসাব করতে দিন।"
+
+#: laydown/ui/panel.py
+msgid "Choose artwork"
+msgstr "আর্টওয়ার্ক বাছুন"
+
+#. tour, 'How many on one sheet': what to do now
+msgid "Choose As many as fit."
+msgstr "\"যত ধরে তত\" বেছে নিন।"
+
+#. tour, 'The paper': what to do now
+msgid "Choose SRA3."
+msgstr "SRA3 বেছে নিন।"
+
+#. tour, 'The paper'
+msgid "Choose the paper you print on. The preview always shows it in the right proportions."
+msgstr "যে কাগজে ছাপবেন সেটি বেছে নিন। প্রিভিউ সবসময় সঠিক অনুপাতে দেখায়।"
+
+#: laydown/ui/panel.py
+msgid "Choose…"
+msgstr "বাছুন…"
+
+#: laydown/ui/main_window.py
+msgid "Clear This List"
+msgstr "এই তালিকা মুছুন"
+
+#. tour, 'Lines for cutting': what to do now
+msgid "Click Add a mark and choose Crop Marks."
+msgstr "\"চিহ্ন যোগ করুন\"-এ ক্লিক করে \"কাটার চিহ্ন\" বেছে নিন।"
+
+#. tour, 'Make a booklet': what to do now
+msgid "Click Booklet."
+msgstr "\"বুকলেট\"-এ ক্লিক করুন।"
+
+#. tour, 'Cards and labels': what to do now
+msgid "Click Step & Repeat."
+msgstr "\"পুনরাবৃত্তি\"-তে ক্লিক করুন।"
+
+#. page step 'Rotate': the name of a setting
+msgid "Clockwise"
+msgstr "ঘড়ির দিকে"
+
+#. a button or the menu of a text field
+msgid "Close"
+msgstr "বন্ধ করুন"
+
+#: laydown/ui/help.py
+msgid "Close the file"
+msgstr "ফাইল বন্ধ করুন"
+
+#. a kind of printer's mark
+msgid "Collating Marks"
+msgstr "ক্রমের চিহ্ন"
+
+#. a kind of printer's mark
+msgid "Colour Bar"
+msgstr "রঙের পটি"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Columns"
+msgstr "কলাম"
+
+#. Layout > Arrangement, Pages per sheet: one of the choices
+msgid "Columns and rows…"
+msgstr "কলাম ও সারি…"
+
+#. Layout > Creep: the name of a setting
+msgid "Compensate"
+msgstr "ঠিক করুন"
+
+#: laydown/engine/preprocessors.py
+msgid "Copies must be at least 1, got {given}"
+msgstr "অন্তত 1টি কপি লাগবে, {given} নয়"
+
+#. page step 'Repeat pages': the name of a setting
+msgid "Copies of each page"
+msgstr "প্রতি পৃষ্ঠার কপি"
+
+#. a button or the menu of a text field
+msgid "Copy &Link Location"
+msgstr "লিংকের ঠিকানা কপি করুন (&L)"
+
+#: laydown/ui/main_window.py
+msgid "Could not load the last settings"
+msgstr "আগের সেটিং লোড করা যায়নি"
+
+#: laydown/ui/main_window.py
+msgid "Could not load the preset"
+msgstr "প্রিসেট লোড করা যায়নি"
+
+#: laydown/ui/main_window.py
+msgid "Could not make the sample"
+msgstr "নমুনা তৈরি করা যায়নি"
+
+#: laydown/ui/main_window.py
+msgid "Could not save the preset"
+msgstr "প্রিসেট সংরক্ষণ করা যায়নি"
+
+#. Layout: a heading
+msgid "Creep"
+msgstr "সরণ"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Crop Box"
+msgstr "ক্রপ বক্স"
+
+#. a kind of printer's mark
+msgid "Crop Marks"
+msgstr "কাটার চিহ্ন"
+
+#. a button or the menu of a text field
+msgid "Cu&t"
+msgstr "কাটুন (&T)"
+
+#. Sheet > Press Sheet, Size: one of the choices
+msgid "Custom"
+msgstr "নিজের মতো"
+
+#. a kind of printer's mark
+msgid "Custom Mark (PDF)"
+msgstr "নিজের চিহ্ন (PDF)"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF '{name}' cannot be opened, so the mark will not be drawn"
+msgstr "চিহ্নের PDF \"{name}\" খোলে না, তাই চিহ্নটি ছাপা হবে না"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF '{name}' does not exist, so the mark will not be drawn"
+msgstr "চিহ্নের PDF \"{name}\" নেই, তাই চিহ্নটি ছাপা হবে না"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF is on a network location, so it is not used — copy it to this computer"
+msgstr "চিহ্নের PDF নেটওয়ার্কে আছে, তাই ব্যবহার হয় না: এই কম্পিউটারে কপি করুন"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "Cut & Stack"
+msgstr "কেটে সাজান"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "cut and stack"
+msgstr "কেটে সাজান"
+
+#. what 'Split spreads' does
+msgid "Cut each page down the middle into two. For PDFs exported or scanned as spreads."
+msgstr "প্রতিটি পৃষ্ঠা মাঝখান থেকে দুই ভাগ করে। জোড়া পৃষ্ঠা হিসেবে তৈরি বা স্ক্যান করা PDF-এর জন্য।"
+
+#. what the mark 'Folding Marks' is for
+msgid "Dashes at the fold of a booklet."
+msgstr "বুকলেটের ভাঁজে ছোট দাগ।"
+
+#. a button or the menu of a text field
+msgid "Delete"
+msgstr "মুছুন"
+
+#: laydown/ui/main_window.py
+msgid "Details"
+msgstr "বিস্তারিত"
+
+#: laydown/engine/impose.py
+msgid "Directory does not exist: {folder}"
+msgstr "ফোল্ডার নেই: {folder}"
+
+#: laydown/ui/dialogs.py
+msgid "Dismiss"
+msgstr "সরান"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Gap Crop Marks': the name of a setting
+msgid "Distance"
+msgstr "দূরত্ব"
+
+#: laydown/ui/item_list.py
+msgid "Do this earlier"
+msgstr "এটি আগে করুন"
+
+#: laydown/ui/item_list.py
+msgid "Do this later"
+msgstr "এটি পরে করুন"
+
+#. tour, 'Look closer': what to do now
+msgid "Double-click a page."
+msgstr "একটি পৃষ্ঠায় ডবল-ক্লিক করুন।"
+
+#. tour, 'Look closer': shown once it is done
+msgid "Double-click again to see the whole sheet."
+msgstr "পুরো শিট দেখতে আবার ডবল-ক্লিক করুন।"
+
+#: laydown/engine/preflight.py
+msgid "Double-sided pages come in pairs: page 1 with page 2 behind it, and so on."
+msgstr "দুই পিঠের পৃষ্ঠা জোড়ায় জোড়ায় আসে: পৃষ্ঠা 1, তার পেছনে পৃষ্ঠা 2, এভাবে।"
+
+#: laydown/ui/welcome.py
+msgid "Drop it anywhere in this window, or choose it below. Several files and images work too."
+msgstr "এই উইন্ডোর যেকোনো জায়গায় ছাড়ুন, বা নিচে বেছে নিন। একাধিক ফাইল ও ছবিও চলে।"
+
+#: laydown/ui/main_window.py
+msgid "Drop to open. Hold Shift to add to the open file."
+msgstr "খুলতে ছেড়ে দিন। খোলা ফাইলে যোগ করতে Shift চেপে রাখুন।"
+
+#: laydown/engine/preflight.py
+msgid "Each page is fitted to its cell individually, so they will not line up."
+msgstr "প্রতিটি পৃষ্ঠা আলাদাভাবে নিজের ঘরে বসে, তাই এক লাইনে থাকবে না।"
+
+#. what 'Insert blank pages' does
+msgid "Empty pages after the page numbers you list."
+msgstr "আপনার লেখা পৃষ্ঠা নম্বরের পরে ফাঁকা পৃষ্ঠা।"
+
+#: laydown/ui/tour.py
+msgid "End the tour"
+msgstr "দেখা শেষ করুন"
+
+#: laydown/engine/preflight.py
+msgid "Every layout needs at least one page."
+msgstr "যেকোনো বিন্যাসে অন্তত একটি পৃষ্ঠা লাগে।"
+
+#. what 'Repeat pages' does
+msgid "Every page several times in a row: 1, 1, 2, 2."
+msgstr "প্রতিটি পৃষ্ঠা পরপর কয়েকবার: 1, 1, 2, 2।"
+
+#. tour, 'Cards and labels': shown once it is done
+msgid "Every sheet now carries one page, many times."
+msgstr "এখন প্রতিটি শিটে একই পৃষ্ঠা অনেকবার আছে।"
+
+#. Source > Page Box, Bleed: explanation
+msgid "Extra artwork pulled beyond the box and allowed to spill outside the cell, so a slightly off cut still lands on ink."
+msgstr "বক্সের বাইরের আর্টওয়ার্ক, যা ঘর ছাড়িয়ে যেতে পারে, তাই একটু সরে কাটলেও রঙের ওপর পড়ে।"
+
+#. mark 'Text Label', Text: grey hint in the empty field
+msgid "File name and layout"
+msgstr "ফাইলের নাম ও বিন্যাস"
+
+#. what the mark 'Text Label' is for
+msgid "File name and sheet number. Needs a bottom margin of 6 mm or more."
+msgstr "ফাইলের নাম ও শিট নম্বর। নিচে অন্তত 6 মিমি মার্জিন লাগে।"
+
+#: laydown/engine/source.py
+#: laydown/ui/main_window.py
+msgid "File not found: {path}"
+msgstr "ফাইল পাওয়া যায়নি: {path}"
+
+#: laydown/__main__.py
+#: laydown/ui/files_panel.py
+msgid "Files"
+msgstr "ফাইল"
+
+#: laydown/ui/tour.py
+#. a part of the tour
+msgid "Finish"
+msgstr "শেষ"
+
+#: laydown/ui/main_window.py
+msgid "Fit &Width"
+msgstr "চওড়ায় মানানসই (&W)"
+
+#: laydown/ui/main_window.py
+msgid "Fit the whole sheet"
+msgstr "পুরো শিট দেখান"
+
+#: laydown/ui/main_window.py
+msgid "Fit the width"
+msgstr "চওড়ায় মানানসই"
+
+#. Layout > Arrangement, Page size: one of the choices
+msgid "Fit to cell"
+msgstr "ঘরে মানানসই"
+
+#: laydown/ui/main_window.py
+msgid "Fit Whole &Sheet"
+msgstr "পুরো শিট দেখান (&S)"
+
+#. a kind of printer's mark
+msgid "Folding Marks"
+msgstr "ভাঁজের চিহ্ন"
+
+#: laydown/engine/preflight.py
+msgid "Fonts are not embedded ({fonts}) on {pages}"
+msgstr "ফন্ট যুক্ত নেই ({fonts}): {pages}"
+
+#: laydown/ui/help.py
+msgid "For books and brochures that are folded and stapled or glued."
+msgstr "ভাঁজ করে স্ট্যাপল বা আঠা দিয়ে বাঁধানো বই ও বুকলেটের জন্য।"
+
+#: laydown/ui/help.py
+msgid "For business cards, postcards and labels."
+msgstr "ভিজিটিং কার্ড, পোস্টকার্ড ও লেবেলের জন্য।"
+
+#: laydown/ui/help.py
+msgid "For handouts with several pages on each sheet."
+msgstr "প্রতি শিটে কয়েক পৃষ্ঠার হ্যান্ডআউটের জন্য।"
+
+#. explains the ready-made job 'Handout, 4 slides per page'
+msgid "For presentations and notes, on A4."
+msgstr "প্রেজেন্টেশন ও নোটের জন্য, A4-এ।"
+
+#: laydown/ui/help.py
+msgid "For tickets, pads and numbered forms."
+msgstr "টিকিট, প্যাড ও নম্বর দেওয়া ফরমের জন্য।"
+
+#: laydown/ui/main_window.py
+msgid "Four sheets per row"
+msgstr "প্রতি সারিতে চার শিট"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "From the left"
+msgstr "বাঁ দিক থেকে"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "From the top"
+msgstr "ওপর থেকে"
+
+#. which side of a printed sheet
+msgctxt "side of the sheet"
+msgid "Front"
+msgstr "সামনের পিঠ"
+
+#. a kind of printer's mark
+msgid "Gap Crop Marks"
+msgstr "কিনারায় কাটার চিহ্ন"
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Generate PDF"
+msgstr "PDF তৈরি করুন"
+
+#. Layout: a heading
+msgid "Gutters"
+msgstr "ফাঁক"
+
+#. a ready-made job in the Presets menu
+msgid "Handout, 4 slides per page"
+msgstr "হ্যান্ডআউট, পৃষ্ঠায় 4 স্লাইড"
+
+#. Sheet > Press Sheet: the name of a setting
+#. page step 'Resize to one size': the name of a setting
+msgid "Height"
+msgstr "উচ্চতা"
+
+#. tour: heading of a step
+msgid "How many on one sheet"
+msgstr "এক শিটে কত"
+
+#. Layout > Second Side, Sheet turns over: explanation
+msgid "How your press or printer turns the sheet for its second side. Left to right is a page turn; top to bottom rolls it over. In a printer dialog, a landscape sheet that turns left to right is 'flip on short edge'. The finished piece is the same either way."
+msgstr "প্রেস বা প্রিন্টার দ্বিতীয় পিঠের জন্য শিট কীভাবে উল্টায়। \"বাঁ থেকে ডানে\" বইয়ের পাতা উল্টানোর মতো; \"ওপর থেকে নিচে\" ওপর-নিচ উল্টে দেয়। প্রিন্টারের উইন্ডোতে আড়াআড়ি শিট বাঁ থেকে ডানে উল্টানো মানে \"ছোট কিনারায় উল্টান\"। তৈরি কাজ দুই ক্ষেত্রেই এক।"
+
+#: laydown/ui/unlimited.py
+msgid "I have already paid"
+msgstr "দাম দেওয়া হয়ে গেছে"
+
+#: laydown/ui/help.py
+msgid "If your file has none, 'Make missing bleed' mirrors the edge of the page outwards."
+msgstr "আপনার ফাইলে ব্লিড না থাকলে \"ব্লিড তৈরি\" পৃষ্ঠার কিনারার প্রতিবিম্ব বাইরে বসায়।"
+
+#: laydown/engine/preflight.py
+msgid "Images print soft below about {dpi} dpi; 300 is the usual target. Ask for the original pictures, or place them smaller."
+msgstr "প্রায় {dpi} dpi-এর নিচে ছবি ঝাপসা ছাপে; সাধারণত 300 লাগে। আসল ছবি চেয়ে নিন বা ছোট করে বসান।"
+
+#. Source > Page Box: the name of a setting
+msgid "Impose"
+msgstr "কোন বক্স"
+
+#: laydown/engine/preflight.py
+msgid "Imposition reads the same page range, so the export will fail the same way."
+msgstr "বিন্যাসও একই পৃষ্ঠা পড়ে, তাই এক্সপোর্টও হবে না।"
+
+#: laydown/engine/preflight.py
+msgid "Imposition runs the same steps on the same pages, so the export will fail the same way."
+msgstr "বিন্যাসও একই পৃষ্ঠায় একই ধাপ চালায়, তাই এক্সপোর্টও হবে না।"
+
+#: laydown/ui/main_window.py
+msgid "Inches"
+msgstr "ইঞ্চি"
+
+#. what the mark 'Colour Bar' is for
+msgid "Ink patches for checking density. Needs a top margin 2 mm larger than a patch."
+msgstr "কালির ঘনত্ব দেখার ঘর। ওপরের মার্জিন ঘরের চেয়ে 2 মিমি বেশি লাগে।"
+
+#. Layout > Creep: the name of a setting
+msgid "Inner sheet"
+msgstr "ভেতরের শিট"
+
+#. a change made to the pages before they are laid out
+msgid "Insert blank pages"
+msgstr "ফাঁকা পৃষ্ঠা ঢোকান"
+
+#. page step 'Split spreads': the name of a setting
+msgid "Into"
+msgstr "ভাগ"
+
+#: laydown/engine/utils.py
+msgid "Invalid page number: '{given}'"
+msgstr "ভুল পৃষ্ঠা নম্বর: \"{given}\""
+
+#: laydown/engine/utils.py
+msgid "Invalid page numbers in range: '{given}'"
+msgstr "পরিসরে ভুল পৃষ্ঠা নম্বর: \"{given}\""
+
+#: laydown/engine/utils.py
+msgid "Invalid range: '{given}'"
+msgstr "ভুল পরিসর: \"{given}\""
+
+#: laydown/ui/tour.py
+msgid "Keep the sample"
+msgstr "নমুনা রেখে দিন"
+
+#: laydown/ui/help.py
+msgid "Keyboard"
+msgstr "কিবোর্ড"
+
+#. a ready-made job in the Presets menu
+msgid "Labels, edge to edge"
+msgstr "লেবেল, গায়ে গায়ে"
+
+#. Sheet > Press Sheet, Orientation: one of the choices
+msgid "Landscape"
+msgstr "আড়াআড়ি"
+
+#: laydown/ui/main_window.py
+#: laydown/ui/tour.py
+msgid "Language"
+msgstr "ভাষা"
+
+#: laydown/ui/main_window.py
+msgid "Last job"
+msgstr "আগের কাজ"
+
+#: laydown/ui/main_window.py
+msgid "Laydown &Unlimited…"
+msgstr "Laydown Unlimited (&U)…"
+
+#: laydown/ui/dialogs.py
+msgid "Laydown is open source: anyone can read its code. License: {license}"
+msgstr "Laydown ওপেন সোর্স: যে কেউ এর কোড পড়তে পারেন। লাইসেন্স: {license}"
+
+#: laydown/ui/main_window.py
+msgid "Laydown preset"
+msgstr "Laydown প্রিসেট"
+
+#: laydown/ui/tour.py
+msgid "Laydown puts the pages of a PDF on printing sheets: booklets, cards, labels and handouts. Try it with a small sample. It takes about two minutes."
+msgstr "Laydown PDF-এর পৃষ্ঠা ছাপার শিটে বসায়: বুকলেট, কার্ড, লেবেল ও হ্যান্ডআউট। ছোট একটি নমুনা দিয়ে দেখুন। প্রায় দুই মিনিট লাগে।"
+
+#: laydown/ui/unlimited.py
+msgid "Laydown Unlimited"
+msgstr "Laydown Unlimited"
+
+#: laydown/ui/unlimited.py
+msgid "Laydown Unlimited has no daily limit."
+msgstr "Laydown Unlimited-এ দৈনিক কোনো সীমা নেই।"
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Layout"
+msgstr "বিন্যাস"
+
+#. Sheet > Margins: the name of a setting
+msgid "Left"
+msgstr "বাঁ"
+
+#. page step 'Split spreads', Into: one of the choices
+msgid "Left and right halves"
+msgstr "বাঁ ও ডান অর্ধেক"
+
+#. Layout > Second Side, Sheet turns over: one of the choices
+msgid "Left to right"
+msgstr "বাঁ থেকে ডানে"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Folding Marks': the name of a setting
+msgid "Length"
+msgstr "দৈর্ঘ্য"
+
+#: laydown/ui/unlimited.py
+msgid "Lifetime"
+msgstr "চিরদিনের"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Gap Crop Marks': the name of a setting
+msgid "Line weight"
+msgstr "রেখার পুরুত্ব"
+
+#. tour: heading of a step
+msgid "Lines for cutting"
+msgstr "কাটার রেখা"
+
+#. tour, 'Bleed': shown once it is done
+msgid "Look at the pink line in the preview: that is the cut. The colour now runs 3 mm past it. The pink line is not printed."
+msgstr "প্রিভিউতে গোলাপি রেখাটি দেখুন: সেখানেই কাটা হবে। রং এখন সেটি 3 মিমি ছাড়িয়ে যায়। গোলাপি রেখা ছাপা হয় না।"
+
+#. tour: heading of a step
+msgid "Look closer"
+msgstr "কাছ থেকে দেখুন"
+
+#: laydown/engine/preflight.py
+msgid "Low-resolution images on {pages}: down to {dpi} dpi"
+msgstr "কম রেজোলিউশনের ছবি, {pages}: {dpi} dpi পর্যন্ত"
+
+#: laydown/ui/main_window.py
+msgid "Made {name}, {n} page."
+msgid_plural "Made {name}, {n} pages."
+msgstr[0] "{name} তৈরি হয়েছে, {n} পৃষ্ঠা।"
+msgstr[1] "{name} তৈরি হয়েছে, {n} পৃষ্ঠা।"
+
+#. tour: heading of a step
+msgid "Make a booklet"
+msgstr "বুকলেট বানান"
+
+#. Source > Page Box: the name of a setting
+msgid "Make missing bleed"
+msgstr "ব্লিড তৈরি"
+
+#. what 'Scale' does
+msgid "Make pages and everything on them larger or smaller."
+msgstr "পৃষ্ঠা ও তার সবকিছু বড় বা ছোট করে।"
+
+#. tour: heading of a step
+msgid "Make the PDF"
+msgstr "PDF তৈরি করুন"
+
+#: laydown/ui/unlimited.py
+msgid "Making the same file again does not count."
+msgstr "একই ফাইল আবার তৈরি করলে গোনা হয় না।"
+
+#. Sheet: a heading
+msgid "Margins"
+msgstr "মার্জিন"
+
+#: laydown/engine/geometry.py
+msgid "Margins/gutters too large for sheet size"
+msgstr "মার্জিন বা ফাঁক এই শিটের জন্য খুব বড়"
+
+#. a tab of the settings (very short)
+#. Marks > Printer Marks: the name of a setting
+#. a part of the tour
+msgid "Marks"
+msgstr "চিহ্ন"
+
+#. tour, 'Lines for cutting'
+msgid "Marks are printed around the pages. They show where to cut and where to fold."
+msgstr "চিহ্ন পৃষ্ঠার চারপাশে ছাপা হয়। কোথায় কাটতে ও ভাঁজ করতে হবে তা দেখায়।"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Media Box"
+msgstr "মিডিয়া বক্স"
+
+#: laydown/ui/main_window.py
+msgid "Millimetres"
+msgstr "মিলিমিটার"
+
+#: laydown/ui/unlimited.py
+msgid "Monthly"
+msgstr "মাসিক"
+
+#: laydown/ui/files_panel.py
+msgid "Move this file down"
+msgstr "এই ফাইল নিচে নিন"
+
+#: laydown/ui/files_panel.py
+msgid "Move this file up"
+msgstr "এই ফাইল ওপরে নিন"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "N-Up"
+msgstr "শিটে কয়েকটি"
+
+#. Layout > Arrangement, the choice: explanation
+msgid "N-Up puts several pages on a sheet in reading order. Booklet orders them so the folded sheets read as a book. Step & Repeat fills each sheet with copies of one page. Cut & Stack deals pages through the pile, so the cut stacks go on top of each other in page order."
+msgstr "\"শিটে কয়েকটি\" পড়ার ক্রমে কয়েকটি পৃষ্ঠা এক শিটে বসায়। \"বুকলেট\" এমনভাবে সাজায় যাতে ভাঁজ করা শিট বইয়ের মতো পড়া যায়। \"পুনরাবৃত্তি\" এক পৃষ্ঠার কপি দিয়ে শিট ভরে। \"কেটে সাজান\" পৃষ্ঠাগুলো গাদার গভীরে ভাগ করে, যাতে কাটা গাদাগুলো ক্রমে একটির ওপর আরেকটি বসে।"
+
+#: laydown/ui/main_window.py
+msgid "Name for the preset:"
+msgstr "প্রিসেটের নাম:"
+
+#: laydown/engine/preflight.py
+msgid "Neighbouring pages share the gutter between them, and one page's bleed must not print on the next. Widen the gutters to at least twice the bleed, or cut neighbours apart with a single cut and leave the bleed at 0."
+msgstr "পাশাপাশি পৃষ্ঠা মাঝের ফাঁক ভাগ করে নেয়, আর একটির ব্লিড অন্যটির ওপর ছাপা চলবে না। ফাঁক ব্লিডের অন্তত দ্বিগুণ করুন, অথবা এক কাটে আলাদা করুন এবং ব্লিড 0 রাখুন।"
+
+#. Layout > Creep, Compensate: explanation
+msgid "Nested sheets push out at the fore-edge, and trimming the folded stack flush takes more off the inner leaves. This walks each sheet's pages towards the spine to even the margins out."
+msgstr "একটির ভেতর আরেকটি রাখা শিট কিনারায় বেরিয়ে থাকে, তাই ছাঁটলে ভেতরের শিট বেশি কাটে। এটি পৃষ্ঠাগুলো একটু একটু করে পিঠের দিকে সরায়, যাতে মার্জিন সমান থাকে।"
+
+#: laydown/ui/tour.py
+msgid "Next"
+msgstr "পরে"
+
+#: laydown/ui/files_panel.py
+msgid "No file open."
+msgstr "কোনো ফাইল খোলা নেই।"
+
+#: laydown/ui/item_list.py
+msgid "No marks: sheets print clean."
+msgstr "চিহ্ন নেই: শিট পরিষ্কার ছাপে।"
+
+#: laydown/ui/item_list.py
+msgid "No steps: pages are used as they are in the file."
+msgstr "ধাপ নেই: পৃষ্ঠা ফাইলে যেমন তেমনই থাকে।"
+
+#: laydown/engine/utils.py
+msgid "No valid pages in expression"
+msgstr "সঠিক কোনো পৃষ্ঠা নেই"
+
+#: laydown/ui/tour.py
+#: laydown/ui/unlimited.py
+msgid "Not now"
+msgstr "এখন নয়"
+
+#: laydown/ui/dialogs.py
+msgid "Nothing to report"
+msgstr "বলার মতো কিছু নেই"
+
+#. tour, 'Make a booklet': shown once it is done
+msgid "Now page 8 is next to page 1. That is right: print the sheets, fold them in the middle, and all pages are in order. Look how the halves of the sun meet."
+msgstr "এখন পৃষ্ঠা 8 আছে পৃষ্ঠা 1-এর পাশে। এটাই ঠিক: শিট ছাপুন, মাঝখানে ভাঁজ করুন, সব পৃষ্ঠা ক্রমে এসে যাবে। দেখুন সূর্যের দুই অর্ধেক কীভাবে মেলে।"
+
+#. explains the ready-made job 'Tickets, cut and stack'
+msgid "Numbered pages run through the pile: cut it, stack the piles, and they are in order."
+msgstr "নম্বর দেওয়া পৃষ্ঠা গাদার গভীরে চলে: কাটুন, গাদাগুলো একটির ওপর আরেকটি রাখুন, ক্রম ঠিক থাকবে।"
+
+#. a button or the menu of a text field
+msgid "OK"
+msgstr "ঠিক আছে"
+
+#: laydown/ui/preview_panel.py
+msgid "On its side"
+msgstr "কাত করা"
+
+#: laydown/ui/main_window.py
+msgid "One sheet per row"
+msgstr "প্রতি সারিতে এক শিট"
+
+#: laydown/ui/main_window.py
+msgid "Open"
+msgstr "খুলুন"
+
+#: laydown/ui/main_window.py
+msgid "Open &Recent"
+msgstr "সাম্প্রতিক খুলুন (&R)"
+
+#. tour, 'Your files'
+msgid "Open a PDF or pictures here, or drop them on the window. This sample has 8 pages. If you add more files, their pages follow in order."
+msgstr "এখানে PDF বা ছবি খুলুন, অথবা উইন্ডোতে ছাড়ুন। এই নমুনায় 8টি পৃষ্ঠা আছে। আরও ফাইল যোগ করলে সেগুলোর পৃষ্ঠা ক্রমে পরে আসে।"
+
+#: laydown/ui/welcome.py
+msgid "Open a PDF to start"
+msgstr "শুরু করতে PDF খুলুন"
+
+#: laydown/ui/main_window.py
+msgid "Open a preset"
+msgstr "প্রিসেট খুলুন"
+
+#: laydown/ui/main_window.py
+msgid "Open a Preset &File…"
+msgstr "প্রিসেট ফাইল খুলুন (&F)…"
+
+#: laydown/ui/files_panel.py
+#: laydown/ui/help.py
+msgid "Open files"
+msgstr "ফাইল খুলুন"
+
+#: laydown/ui/welcome.py
+msgid "Open files…"
+msgstr "ফাইল খুলুন…"
+
+#: laydown/engine/preflight.py
+msgid "Open it in Laydown and type its password, or save a copy without one (print-to-PDF or qpdf --decrypt) and load that."
+msgstr "Laydown-এ খুলে পাসওয়ার্ড লিখুন, অথবা পাসওয়ার্ড ছাড়া কপি রাখুন (PDF-এ প্রিন্ট বা qpdf --decrypt) এবং সেটি লোড করুন।"
+
+#: laydown/ui/tour.py
+msgid "Open my own file"
+msgstr "আমার ফাইল খুলুন"
+
+#. tour, 'Ready-made jobs': what to do now
+msgid "Open Presets and choose a job."
+msgstr "\"প্রিসেট\" খুলে একটি কাজ বেছে নিন।"
+
+#: laydown/ui/main_window.py
+msgid "Open Program &Folder"
+msgstr "প্রোগ্রামের ফোল্ডার খুলুন (&F)"
+
+#: laydown/ui/main_window.py
+msgid "Open the &Sample"
+msgstr "নমুনা খুলুন (&S)"
+
+#. page step 'Reorder': the name of a setting
+msgid "Order"
+msgstr "ক্রম"
+
+#. Layout > Page Range, Pages: explanation
+msgid "Order matters: 5,2 imposes page 5 first."
+msgstr "ক্রম গুরুত্বপূর্ণ: 5,2 আগে পৃষ্ঠা 5 বসায়।"
+
+#. Sheet > Press Sheet: the name of a setting
+msgid "Orientation"
+msgstr "দিক"
+
+#. Layout > Creep: the name of a setting
+msgid "Outer sheet"
+msgstr "বাইরের শিট"
+
+#. Layout > Second Side, Print both sides: explanation
+msgid "Page 2 goes on the back of page 1, page 4 on the back of page 3. Each back is placed exactly behind its front."
+msgstr "পৃষ্ঠা 2 থাকে পৃষ্ঠা 1-এর পেছনে, পৃষ্ঠা 4 পৃষ্ঠা 3-এর পেছনে। প্রতিটি পেছন তার সামনের ঠিক পেছনে পড়ে।"
+
+#. Source: a heading
+msgid "Page Box"
+msgstr "পৃষ্ঠার বক্স"
+
+#: laydown/engine/utils.py
+msgid "Page number must be >= 1, got {given}"
+msgstr "পৃষ্ঠা নম্বর অন্তত 1 হতে হবে, {given} নয়"
+
+#: laydown/engine/preprocessors.py
+msgid "Page order must be 'reverse' or comma-separated page numbers (e.g. '4,3,2,1'), got '{given}'"
+msgstr "ক্রম হবে \"reverse\" বা কমা দিয়ে পৃষ্ঠা নম্বর (যেমন \"4,3,2,1\"), \"{given}\" নয়"
+
+#: laydown/engine/preprocessors.py
+msgid "Page order must list every one of the {all} pages exactly once (got {given}). To impose only some pages, use the page range."
+msgstr "ক্রমে {all}টি পৃষ্ঠার প্রতিটি ঠিক একবার থাকতে হবে (দেওয়া হয়েছে {given})। কিছু পৃষ্ঠা নিতে পৃষ্ঠার পরিসর ব্যবহার করুন।"
+
+#: laydown/engine/preprocessors.py
+msgid "Page order refers to page(s) {numbers}, outside this document (1-{last})"
+msgstr "ক্রমে এমন পৃষ্ঠা ({numbers}) আছে যা এই নথিতে নেই (1-{last})"
+
+#. Layout: a heading
+msgid "Page Range"
+msgstr "পৃষ্ঠার পরিসর"
+
+#: laydown/engine/utils.py
+msgid "Page range expression cannot be empty"
+msgstr "পৃষ্ঠার পরিসর ফাঁকা রাখা যায় না"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Page size"
+msgstr "পৃষ্ঠার মাপ"
+
+#: laydown/engine/preprocessors.py
+msgid "Page size must be greater than 0, got {width} x {height} mm"
+msgstr "পৃষ্ঠার মাপ 0-এর বেশি হতে হবে, {width} x {height} মিমি নয়"
+
+#: laydown/ui/help.py
+#. Source: a heading
+msgid "Page Steps"
+msgstr "পৃষ্ঠার ধাপ"
+
+#. tour: heading of a step
+msgid "Page steps"
+msgstr "পৃষ্ঠার ধাপ"
+
+#: laydown/engine/preflight.py
+msgid "page {number}"
+msgstr "পৃষ্ঠা {number}"
+
+#: laydown/ui/preview_panel.py
+msgid "Page {number}"
+msgstr "পৃষ্ঠা {number}"
+
+#: laydown/engine/utils.py
+msgid "Page {number} exceeds document ({all} pages)"
+msgstr "পৃষ্ঠা {number} নথিতে নেই ({all}টি পৃষ্ঠা)"
+
+#. Layout > Page Range: the name of a setting
+msgid "Pages"
+msgstr "পৃষ্ঠা"
+
+#: laydown/engine/preflight.py
+msgid "Pages are being enlarged to {percent}% to fill their cell"
+msgstr "ঘর ভরতে পৃষ্ঠা {percent}% পর্যন্ত বড় করা হচ্ছে"
+
+#: laydown/engine/preflight.py
+msgid "Pages are being scaled to {percent}% to fit their cell"
+msgstr "ঘরে ধরাতে পৃষ্ঠা {percent}% পর্যন্ত ছোট করা হচ্ছে"
+
+#: laydown/ui/dialogs.py
+msgid "Pages are placed as they are, never turned into pictures, so they print as sharp as the file you opened."
+msgstr "পৃষ্ঠা যেমন আছে তেমনই বসে, কখনো ছবি হয় না, তাই খোলা ফাইলের মতোই স্পষ্ট ছাপে।"
+
+#: laydown/engine/preflight.py
+msgid "Pages are placed with their printed contents only; annotations and form field values are dropped. Flatten them into the page contents first (e.g. print-to-PDF) if they must print."
+msgstr "পৃষ্ঠার শুধু ছাপার অংশ নেওয়া হয়; মন্তব্য ও ফরমের লেখা বাদ যায়। ছাপতে হলে আগে পৃষ্ঠার সঙ্গে মিলিয়ে নিন (যেমন PDF-এ প্রিন্ট করে)।"
+
+#: laydown/ui/files_panel.py
+msgid "Pages of the added files follow the ones already here"
+msgstr "যোগ করা ফাইলের পৃষ্ঠা এখানকার পৃষ্ঠার পরে আসে"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Pages per sheet"
+msgstr "প্রতি শিটে পৃষ্ঠা"
+
+#: laydown/engine/preflight.py
+msgid "pages {numbers}"
+msgstr "পৃষ্ঠা {numbers}"
+
+#: laydown/ui/dialogs.py
+msgid "Password needed"
+msgstr "পাসওয়ার্ড লাগবে"
+
+#. mark 'Colour Bar': the name of a setting
+msgid "Patch size"
+msgstr "ঘরের মাপ"
+
+#: laydown/ui/unlimited.py
+msgid "Pay once. No subscription."
+msgstr "একবার দাম দিন। সাবস্ক্রিপশন নয়।"
+
+#: laydown/ui/main_window.py
+#: laydown/ui/panel.py
+msgid "PDF files"
+msgstr "PDF ফাইল"
+
+#: laydown/ui/main_window.py
+msgid "PDFs and images"
+msgstr "PDF ও ছবি"
+
+#. Layout > Booklet, Binding: one of the choices
+msgid "Perfect Bound"
+msgstr "আঠার বাঁধাই"
+
+#. a ready-made job in the Presets menu
+msgid "Perfect-bound book on SRA3"
+msgstr "SRA3-তে আঠায় বাঁধানো বই"
+
+#. a kind of printer's mark
+msgid "Perforation Marks"
+msgstr "ছিদ্রের চিহ্ন"
+
+#: laydown/ui/tour.py
+msgid "Point at any label in the settings to read what it does. You can start this tour again from the Help menu."
+msgstr "সেটিংয়ের যেকোনো নামের ওপর মাউস রাখলে তার কাজ পড়তে পারবেন। \"সাহায্য\" মেনু থেকে আবার ঘুরে দেখতে পারেন।"
+
+#: laydown/ui/main_window.py
+msgid "Points"
+msgstr "পয়েন্ট"
+
+#. Sheet > Press Sheet, Orientation: one of the choices
+msgid "Portrait"
+msgstr "লম্বালম্বি"
+
+#: laydown/ui/dialogs.py
+#: laydown/ui/help.py
+msgid "Preflight"
+msgstr "যাচাই"
+
+#: laydown/engine/preflight.py
+msgid "Preflight could not inspect this PDF: {problem}"
+msgstr "এই PDF যাচাই করা যায়নি: {problem}"
+
+#: laydown/ui/main_window.py
+msgid "Preflight could not run: {problem}"
+msgstr "যাচাই চালানো যায়নি: {problem}"
+
+#. Sheet: a heading
+msgid "Press Sheet"
+msgstr "ছাপার শিট"
+
+#: laydown/ui/main_window.py
+msgid "Print"
+msgstr "প্রিন্ট"
+
+#. Layout > Second Side: the name of a setting
+msgid "Print both sides"
+msgstr "দুই পিঠে ছাপুন"
+
+#. tour, 'The paper': shown once it is done
+msgid "Print shops often use SRA3. It is a little larger than A3, so there is room around the pages for cutting."
+msgstr "ছাপাখানায় প্রায়ই SRA3 ব্যবহার হয়। এটি A3-এর চেয়ে একটু বড়, তাই পৃষ্ঠার চারপাশে কাটার জায়গা থাকে।"
+
+#: laydown/ui/main_window.py
+msgid "Print the backs"
+msgstr "পেছনের পিঠ ছাপুন"
+
+#: laydown/ui/main_window.py
+msgid "Print the fronts"
+msgstr "সামনের পিঠ ছাপুন"
+
+#: laydown/ui/main_window.py
+msgid "Print the fronts first. Then put the sheets back into the printer, with the empty side to be printed next, choose Print again and print the backs. Try it with one sheet first."
+msgstr "আগে সামনের পিঠ ছাপুন। তারপর ফাঁকা পিঠ ছাপার জন্য শিটগুলো আবার প্রিন্টারে দিন, আবার \"প্রিন্ট\" বেছে পেছনের পিঠ ছাপুন। আগে একটি শিট দিয়ে দেখুন।"
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Print the sheets"
+msgstr "শিট ছাপুন"
+
+#: laydown/engine/preflight.py
+msgid "Printable annotations and filled form fields are flattened into the page content; screen-only ones are left out."
+msgstr "ছাপার যোগ্য মন্তব্য ও পূরণ করা ফরম পৃষ্ঠায় মিশে যায়; শুধু স্ক্রিনের জন্য যা, তা বাদ যায়।"
+
+#. mark 'Text Label', Text: explanation
+msgid "Printed at the bottom left. The sheet number is always added."
+msgstr "নিচে বাঁ দিকে ছাপে। শিট নম্বর সবসময় যোগ হয়।"
+
+#: laydown/ui/help.py
+#. Marks: a heading
+msgid "Printer Marks"
+msgstr "ছাপার চিহ্ন"
+
+#: laydown/ui/help.py
+msgid "Printing on both sides"
+msgstr "দুই পিঠে ছাপা"
+
+#: laydown/ui/main_window.py
+msgid "Printing was cancelled."
+msgstr "প্রিন্ট বাতিল হয়েছে।"
+
+#: laydown/ui/main_window.py
+msgid "Printing…"
+msgstr "প্রিন্ট হচ্ছে…"
+
+#: laydown/ui/components.py
+msgid "Put this section back to its defaults"
+msgstr "এই অংশ শুরুর মানে ফিরিয়ে নিন"
+
+#: laydown/ui/dialogs.py
+msgid "Puts PDF pages on printing sheets"
+msgstr "PDF পৃষ্ঠা ছাপার শিটে বসায়"
+
+#: laydown/ui/main_window.py
+msgid "Re&load"
+msgstr "আবার লোড করুন (&L)"
+
+#: laydown/ui/help.py
+msgid "Read the file again"
+msgstr "ফাইল আবার পড়ুন"
+
+#: laydown/ui/preview_panel.py
+msgid "Reading the file…"
+msgstr "ফাইল পড়া হচ্ছে…"
+
+#: laydown/ui/help.py
+#. tour: heading of a step
+msgid "Ready-made jobs"
+msgstr "তৈরি কাজ"
+
+#: laydown/ui/welcome.py
+msgid "Recent"
+msgstr "সাম্প্রতিক"
+
+#: laydown/engine/preflight.py
+msgid "Reduce the margins or gutters, or use a larger sheet."
+msgstr "মার্জিন বা ফাঁক কমান, অথবা বড় শিট নিন।"
+
+#. a kind of printer's mark
+msgid "Registration Marks"
+msgstr "রেজিস্ট্রেশন চিহ্ন"
+
+#: laydown/ui/files_panel.py
+#: laydown/ui/item_list.py
+msgid "Remove {name}"
+msgstr "{name} সরান"
+
+#: laydown/ui/unlimited.py
+msgid "Renews every month until you cancel it in your Microsoft account."
+msgstr "Microsoft অ্যাকাউন্টে বাতিল না করা পর্যন্ত প্রতি মাসে নবায়ন হয়।"
+
+#. a change made to the pages before they are laid out
+msgid "Reorder"
+msgstr "ক্রম বদলান"
+
+#. a change made to the pages before they are laid out
+msgid "Repeat pages"
+msgstr "পৃষ্ঠা পুনরাবৃত্তি"
+
+#: laydown/ui/main_window.py
+msgid "Replace the preset?"
+msgstr "প্রিসেট বদলাবেন?"
+
+#: laydown/ui/components.py
+msgid "Reset"
+msgstr "রিসেট"
+
+#: laydown/ui/main_window.py
+msgid "Reset &All Settings"
+msgstr "সব সেটিং রিসেট করুন (&A)"
+
+#. a change made to the pages before they are laid out
+msgid "Resize to one size"
+msgstr "সব এক মাপে"
+
+#. page step 'Reorder', Order: grey hint in the empty field
+msgid "reverse, or 4, 3, 2, 1"
+msgstr "reverse, অথবা 4, 3, 2, 1"
+
+#: laydown/engine/preflight.py
+msgid "RGB images on {pages}"
+msgstr "RGB ছবি: {pages}"
+
+#. Sheet > Margins: the name of a setting
+msgid "Right"
+msgstr "ডান"
+
+#. Layout > Booklet: the name of a setting
+msgid "Right-to-left binding"
+msgstr "ডান দিকে বাঁধাই"
+
+#. a change made to the pages before they are laid out
+msgid "Rotate"
+msgstr "ঘোরান"
+
+#. Layout > Arrangement, Turn pages to fit: explanation
+msgid "Rotate a page a quarter turn when that fills its cell better — landscape artwork on a portrait sheet."
+msgstr "সিকি পাক ঘোরালে ঘর ভালো ভরলে পৃষ্ঠা ঘোরায়: লম্বালম্বি শিটে আড়াআড়ি আর্টওয়ার্ক।"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Rows"
+msgstr "সারি"
+
+#. Layout > Booklet, Binding: one of the choices
+msgid "Saddle Stitch"
+msgstr "মাঝে স্ট্যাপল"
+
+#. Layout > Booklet, Binding: explanation
+msgid "Saddle stitch nests every sheet into one signature and staples the fold. Perfect binding folds fixed-size signatures separately and glues them, which changes the page order."
+msgstr "\"মাঝে স্ট্যাপল\" সব শিট একটির ভেতর আরেকটি রেখে ভাঁজে স্ট্যাপল করে। \"আঠার বাঁধাই\" নির্দিষ্ট মাপের ভাগ আলাদা ভাঁজ করে আঠা দেয়, তাই পৃষ্ঠার ক্রম বদলায়।"
+
+#: laydown/ui/main_window.py
+msgid "Same as the system"
+msgstr "সিস্টেমের মতো"
+
+#: laydown/ui/main_window.py
+msgid "Save the preset to a file"
+msgstr "প্রিসেট ফাইলে সংরক্ষণ"
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Save these settings"
+msgstr "এই সেটিং সংরক্ষণ"
+
+#: laydown/ui/main_window.py
+msgid "Save to a File…"
+msgstr "ফাইলে সংরক্ষণ…"
+
+#: laydown/ui/main_window.py
+msgid "Saved '{name}'. Find it in the Presets menu."
+msgstr "\"{name}\" সংরক্ষিত হয়েছে। \"প্রিসেট\" মেনুতে পাবেন।"
+
+#: laydown/ui/main_window.py
+msgid "Saving…"
+msgstr "সংরক্ষণ হচ্ছে…"
+
+#. a change made to the pages before they are laid out
+#. page step 'Scale': the name of a setting
+msgid "Scale"
+msgstr "মাপ বদলান"
+
+#. what 'Resize to one size' does
+msgid "Scale every page to fit the same finished size, centred. For files that mix page sizes."
+msgstr "সব পৃষ্ঠা একই তৈরি মাপে এনে মাঝখানে বসায়। নানা মাপের পৃষ্ঠার ফাইলের জন্য।"
+
+#: laydown/engine/preprocessors.py
+msgid "Scale factor must be greater than 0, got {given}"
+msgstr "অনুপাত 0-এর বেশি হতে হবে, {given} নয়"
+
+#. Layout: a heading
+msgid "Second Side"
+msgstr "দ্বিতীয় পিঠ"
+
+#. a button or the menu of a text field
+msgid "Select All"
+msgstr "সব বাছুন"
+
+#: laydown/ui/main_window.py
+msgid "Sent {n} side to the printer."
+msgid_plural "Sent {n} sides to the printer."
+msgstr[0] "{n}টি পিঠ প্রিন্টারে পাঠানো হয়েছে।"
+msgstr[1] "{n}টি পিঠ প্রিন্টারে পাঠানো হয়েছে।"
+
+#. tour, 'Bleed': what to do now
+msgid "Set Bleed to 3 mm."
+msgstr "\"ব্লিড\" 3 মিমি করুন।"
+
+#: laydown/ui/main_window.py
+msgid "Settings of the Last PDF Made"
+msgstr "শেষ PDF-এর সেটিং"
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Sheet"
+msgstr "শিট"
+
+#. Layout > Second Side: the name of a setting
+msgid "Sheet turns over"
+msgstr "শিট উল্টানো"
+
+#: laydown/ui/preview_panel.py
+msgid "Sheet {number}"
+msgstr "শিট {number}"
+
+#: laydown/ui/main_window.py
+msgid "Sheet {number} of {all}"
+msgstr "শিট {number} / {all}"
+
+#. Layout > Booklet: the name of a setting
+msgid "Sheets per signature"
+msgstr "প্রতি ভাগে শিট"
+
+#: laydown/ui/main_window.py
+msgid "Show Cut &Lines"
+msgstr "কাটার রেখা দেখান (&L)"
+
+#: laydown/ui/main_window.py
+msgid "Show in folder"
+msgstr "ফোল্ডারে দেখান"
+
+#: laydown/ui/tour.py
+msgid "Show me"
+msgstr "করে দেখান"
+
+#: laydown/ui/help.py
+msgid "Show or hide page numbers, cut lines, page tops and the pages themselves"
+msgstr "নম্বর, কাটার রেখা, পৃষ্ঠার ওপরের দিক ও পৃষ্ঠা দেখান বা লুকান"
+
+#: laydown/ui/main_window.py
+msgid "Show Page &Numbers"
+msgstr "পৃষ্ঠা নম্বর দেখান (&N)"
+
+#: laydown/ui/main_window.py
+msgid "Show Page &Tops"
+msgstr "পৃষ্ঠার ওপর দেখান (&T)"
+
+#: laydown/ui/main_window.py
+msgid "Show Page Con&tent"
+msgstr "পৃষ্ঠার বিষয় দেখান (&T)"
+
+#: laydown/ui/main_window.py
+msgid "Show Saved Presets"
+msgstr "সংরক্ষিত প্রিসেট দেখান"
+
+#: laydown/ui/main_window.py
+msgid "Side {number} of {all}"
+msgstr "পিঠ {number} / {all}"
+
+#. explains the ready-made job 'Perfect-bound book on SRA3'
+msgid "Signatures of 16 pages, gathered and glued."
+msgstr "16 পৃষ্ঠার ভাগ, একত্র করে আঠা দেওয়া।"
+
+#. Sheet > Press Sheet: the name of a setting
+#. mark 'Text Label': the name of a setting
+msgid "Size"
+msgstr "মাপ"
+
+#: laydown/ui/main_window.py
+msgid "Size on screen, compared with the printed sheet"
+msgstr "ছাপা শিটের তুলনায় স্ক্রিনে মাপ"
+
+#: laydown/ui/tour.py
+msgid "Skip"
+msgstr "বাদ দিন"
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Source"
+msgstr "উৎস"
+
+#: laydown/engine/source.py
+msgid "Source PDF has no pages"
+msgstr "PDF-এ কোনো পৃষ্ঠা নেই"
+
+#. a change made to the pages before they are laid out
+msgid "Split spreads"
+msgstr "জোড়া পৃষ্ঠা আলাদা"
+
+#. explains the ready-made job 'Booklet on SRA3, for cutting'
+msgid "Stapled A4 booklet with 3 mm bleed, crop and fold marks."
+msgstr "A4 স্ট্যাপল বুকলেট, 3 মিমি ব্লিড, কাটার ও ভাঁজের চিহ্নসহ।"
+
+#. explains the ready-made job 'Booklet on A3'
+msgid "Stapled booklet from an office printer. Folds to A4."
+msgstr "অফিসের প্রিন্টারে স্ট্যাপল বুকলেট। ভাঁজ করলে A4।"
+
+#. explains the ready-made job 'Booklet on A4'
+msgid "Stapled booklet from an office printer. Folds to A5."
+msgstr "অফিসের প্রিন্টারে স্ট্যাপল বুকলেট। ভাঁজ করলে A5।"
+
+#: laydown/ui/tour.py
+msgid "Start the tour"
+msgstr "দেখা শুরু করুন"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "Step & Repeat"
+msgstr "পুনরাবৃত্তি"
+
+#. tour, 'Cards and labels'
+msgid "Step & Repeat fills the whole sheet with copies of one page. Use it for business cards, postcards and labels."
+msgstr "\"পুনরাবৃত্তি\" এক পৃষ্ঠার কপি দিয়ে পুরো শিট ভরে। ভিজিটিং কার্ড, পোস্টকার্ড ও লেবেলের জন্য।"
+
+#. a button or the menu of a text field
+msgid "Step &down"
+msgstr "কমান (&D)"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "step and repeat"
+msgstr "পুনরাবৃত্তি"
+
+#. Source > Page Steps: the name of a setting
+msgid "Steps"
+msgstr "ধাপ"
+
+#: laydown/ui/unlimited.py
+msgid "Subscribe"
+msgstr "সাবস্ক্রাইব"
+
+#. what the mark 'Registration Marks' is for
+msgid "Targets for lining the plates up. Needs margins of 8 mm or more."
+msgstr "প্লেট মেলানোর নিশানা। অন্তত 8 মিমি মার্জিন লাগে।"
+
+#. mark 'Text Label': the name of a setting
+msgid "Text"
+msgstr "লেখা"
+
+#. a kind of printer's mark
+msgid "Text Label"
+msgstr "লেখার লেবেল"
+
+#: laydown/ui/main_window.py
+msgid "Thank you! Laydown is unlimited now."
+msgstr "ধন্যবাদ! Laydown এখন সীমাহীন।"
+
+#: laydown/ui/unlimited.py
+msgid "That did not work, and nothing was charged. Try again later."
+msgstr "হয়নি, এবং কোনো টাকা কাটা হয়নি। পরে আবার চেষ্টা করুন।"
+
+#: laydown/engine/preflight.py
+msgid "That is the right behaviour for an ordinary PDF. If it was exported for print and should carry a trim box, check the export settings."
+msgstr "সাধারণ PDF-এর জন্য এটাই ঠিক। ছাপার জন্য তৈরি হলে আর ট্রিম বক্স থাকার কথা হলে এক্সপোর্টের সেটিং দেখুন।"
+
+#: laydown/engine/source.py
+msgid "That password does not open '{name}'"
+msgstr "এই পাসওয়ার্ডে \"{name}\" খোলে না"
+
+#: laydown/ui/dialogs.py
+msgid "That password does not open {name}. Try again:"
+msgstr "এই পাসওয়ার্ডে {name} খোলে না। আবার চেষ্টা করুন:"
+
+#: laydown/ui/tour.py
+msgid "That's all you need"
+msgstr "এটুকু জানলেই হবে"
+
+#: laydown/engine/preflight.py
+msgid "The bleed is clamped to the artwork that exists, so the cut edge may run out of ink. 'Make missing bleed' (Source) mirrors the edge of the page outwards to fill it."
+msgstr "আর্টওয়ার্ক যতদূর আছে ব্লিডও ততদূর, তাই কাটা কিনারায় কালি কম পড়তে পারে। \"ব্লিড তৈরি\" (উৎস) পৃষ্ঠার কিনারার প্রতিবিম্ব দিয়ে তা ভরে।"
+
+#: laydown/engine/preflight.py
+msgid "The document could not be read the way the imposition will read it, so nothing else about it could be checked."
+msgstr "বিন্যাসের জন্য যেমন দরকার নথিটি তেমনভাবে পড়া যায়নি, তাই আর কিছু যাচাই হয়নি।"
+
+#: laydown/engine/preflight.py
+msgid "The facing page starts right at the fold, so bleed on the spine side is left out. A gutter gives the binder room to mill the spine."
+msgstr "সামনের পৃষ্ঠা ঠিক ভাঁজ থেকে শুরু হয়, তাই পিঠের দিকের ব্লিড বাদ যায়। ফাঁক রাখলে বাঁধাইকার পিঠ ঘষার জায়গা পান।"
+
+#: laydown/ui/main_window.py
+msgid "The file changed on disk. Preview updated."
+msgstr "ফাইল বদলেছে। প্রিভিউ নতুন করা হয়েছে।"
+
+#. mark 'Crop Marks', Distance: explanation
+#. mark 'Gap Crop Marks', Distance: explanation
+msgid "The gap between the page and the mark."
+msgstr "পৃষ্ঠা ও চিহ্নের মাঝের দূরত্ব।"
+
+#. Layout > Creep, Inner sheet: explanation
+msgid "The innermost sheet creeps most; the rest interpolate."
+msgstr "সবচেয়ে ভেতরের শিট সবচেয়ে বেশি সরে; বাকিগুলো সেই অনুপাতে।"
+
+#: laydown/engine/preflight.py
+msgid "The mark is configured to use {path}, but there is no file there, so it is silently skipped at export time."
+msgstr "চিহ্নটি {path} ব্যবহার করে, কিন্তু সেখানে ফাইল নেই, তাই এক্সপোর্টে বাদ যায়।"
+
+#: laydown/engine/preflight.py
+msgid "The mark points at {path}. Laydown does not open files on other computers for marks, so it is skipped at export time."
+msgstr "চিহ্নটি {path} দেখায়। Laydown চিহ্নের জন্য অন্য কম্পিউটারের ফাইল খোলে না, তাই এক্সপোর্টে বাদ যায়।"
+
+#: laydown/ui/unlimited.py
+msgid "The Microsoft Store cannot be reached. Check your internet connection and open this window again."
+msgstr "Microsoft Store-এ যোগাযোগ করা যাচ্ছে না। ইন্টারনেট দেখে এই উইন্ডো আবার খুলুন।"
+
+#: laydown/ui/unlimited.py
+msgid "The Microsoft Store has no purchase for this account."
+msgstr "Microsoft Store-এ এই অ্যাকাউন্টের কোনো কেনাকাটা নেই।"
+
+#: laydown/engine/preflight.py
+msgid "The page is smaller than its cell or shaped differently. 'As many as fit' (Layout) packs pages of this size as tightly as the sheet allows."
+msgstr "পৃষ্ঠা ঘরের চেয়ে ছোট বা অন্য আকৃতির। \"যত ধরে তত\" (বিন্যাস) এই মাপের পৃষ্ঠা শিটে যতটা সম্ভব কাছাকাছি বসায়।"
+
+#: laydown/engine/preflight.py
+msgid "The page range cannot be used: {problem}"
+msgstr "পৃষ্ঠার পরিসর ব্যবহার করা যায় না: {problem}"
+
+#. tour, 'How many on one sheet': shown once it is done
+msgid "The pages are packed close together. At the bottom you can see how much of the paper is used."
+msgstr "পৃষ্ঠাগুলো কাছাকাছি বসেছে। কতটা কাগজ লাগছে নিচে দেখুন।"
+
+#: laydown/engine/preflight.py
+msgid "The pages would also fit on a smaller sheet."
+msgstr "এই পৃষ্ঠাগুলো ছোট শিটেও ধরবে।"
+
+#. tour: heading of a step
+msgid "The paper"
+msgstr "কাগজ"
+
+#: laydown/ui/main_window.py
+msgid "The paper in the printer is smaller than the sheet. Print everything smaller, so that it fits?"
+msgstr "প্রিন্টারের কাগজ শিটের চেয়ে ছোট। ধরাতে সব ছোট করে ছাপবেন?"
+
+#. tour, 'Look closer'
+msgid "The preview is exactly what gets printed. Hold Ctrl and turn the mouse wheel to zoom, and drag to move around."
+msgstr "প্রিভিউ ঠিক যা ছাপা হবে তা-ই। বড় করতে Ctrl চেপে মাউসের চাকা ঘোরান, সরাতে টানুন।"
+
+#: laydown/ui/main_window.py
+msgid "The printer did not accept the job."
+msgstr "প্রিন্টার কাজটি নেয়নি।"
+
+#: laydown/engine/preflight.py
+msgid "The printer's system will substitute its own version, which can change letter shapes and line breaks. Export the PDF again with fonts embedded."
+msgstr "ছাপাখানার সিস্টেম নিজের ফন্ট বসাবে, তাতে অক্ষর ও লাইন বদলাতে পারে। ফন্ট যুক্ত করে PDF আবার এক্সপোর্ট করুন।"
+
+#. tour, 'Lines for cutting': shown once it is done
+msgid "The small lines at the corners show where to cut. They are outside the page, so they are gone after cutting."
+msgstr "কোণের ছোট রেখা দেখায় কোথায় কাটতে হবে। এগুলো পৃষ্ঠার বাইরে, তাই কাটার পর থাকে না।"
+
+#: laydown/engine/preflight.py
+msgid "The source carries {things} that will be flattened into the output (screen-only ones are left out)"
+msgstr "ফাইলে {things} আছে, যা ফলাফলে মিশে যাবে (শুধু স্ক্রিনের জন্য যা তা বাদে)"
+
+#: laydown/engine/preflight.py
+msgid "The source carries {things} that will not appear in the output"
+msgstr "ফাইলে {things} আছে, যা ফলাফলে আসবে না"
+
+#: laydown/engine/preflight.py
+msgid "The source mixes {count} different page sizes"
+msgstr "ফাইলে {count} রকম মাপের পৃষ্ঠা আছে"
+
+#: laydown/engine/preflight.py
+msgid "The source PDF has no pages"
+msgstr "PDF-এ কোনো পৃষ্ঠা নেই"
+
+#: laydown/engine/preflight.py
+msgid "The source PDF is password-protected and cannot be imposed"
+msgstr "PDF পাসওয়ার্ড দিয়ে সুরক্ষিত, ব্যবহার করা যায় না"
+
+#: laydown/ui/main_window.py
+msgid "There already is a preset called '{name}'. Replace it?"
+msgstr "\"{name}\" নামে প্রিসেট আগেই আছে। বদলাবেন?"
+
+#. tour, 'Page steps'
+msgid "These change the pages before they go on the sheet: turn them, split spreads, repeat them, add blank pages or change the order. You don't need them for most jobs."
+msgstr "শিটে বসার আগে এগুলো পৃষ্ঠা বদলায়: ঘোরানো, জোড়া পৃষ্ঠা আলাদা, পুনরাবৃত্তি, ফাঁকা পৃষ্ঠা যোগ বা ক্রম বদল। বেশির ভাগ কাজে লাগে না।"
+
+#: laydown/engine/preflight.py
+msgid "They are too large for their cell at 100%. A larger sheet, smaller margins, or fewer pages per sheet would leave them as they are, which matters if the job has to hold its dimensions."
+msgstr "100%-এ এগুলো ঘরের চেয়ে বড়। বড় শিট, ছোট মার্জিন বা শিটপ্রতি কম পৃষ্ঠা হলে যেমন আছে তেমনই থাকবে। মাপ ঠিক রাখতে হলে এটা জরুরি।"
+
+#: laydown/engine/preflight.py
+msgid "They will be converted to CMYK by whoever prints the job, and bright colours can shift. Laydown passes them through unchanged."
+msgstr "যিনি ছাপবেন তিনি এগুলো CMYK করবেন, উজ্জ্বল রং বদলাতে পারে। Laydown যেমন আছে তেমনই দেয়।"
+
+#. tour, 'Make the PDF'
+msgid "This button writes a new PDF for the printer. Your own file is not changed. The button next to it prints right away. If something will go wrong in print, a line above the preview tells you first."
+msgstr "এই বোতাম প্রিন্টারের জন্য নতুন PDF তৈরি করে। আপনার ফাইল বদলায় না। পাশের বোতাম সঙ্গে সঙ্গে ছাপে। ছাপায় কিছু ভুল হতে চললে প্রিভিউর ওপরে একটি লাইন আগেই জানায়।"
+
+#. tour, 'Make a booklet'
+msgid "This is the most important choice: how the pages go on the sheet. Right now they are in reading order, two on each sheet."
+msgstr "এটাই সবচেয়ে গুরুত্বপূর্ণ বাছাই: পৃষ্ঠা শিটে কীভাবে বসবে। এখন পড়ার ক্রমে আছে, প্রতি শিটে দুটি।"
+
+#: laydown/ui/dialogs.py
+msgid "This job looks fine."
+msgstr "এই কাজ ঠিক আছে।"
+
+#: laydown/ui/render_client.py
+msgid "This PDF cannot be read. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
+msgstr "এই PDF পড়া যায় না। হয়তো নষ্ট: PDF রিডারে খুলে নতুন PDF-এ প্রিন্ট করুন।"
+
+#: laydown/engine/preflight.py
+msgid "This PDF has no trim box, so the whole page is being imposed"
+msgstr "এই PDF-এ ট্রিম বক্স নেই, তাই পুরো পৃষ্ঠা নেওয়া হচ্ছে"
+
+#: laydown/ui/render_client.py
+msgid "This PDF stopped the export unexpectedly. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
+msgstr "এই PDF এক্সপোর্ট থামিয়ে দিয়েছে। হয়তো নষ্ট: PDF রিডারে খুলে নতুন PDF-এ প্রিন্ট করুন।"
+
+#: laydown/ui/main_window.py
+msgid "This printer prints on one side at a time."
+msgstr "এই প্রিন্টার একবারে এক পিঠ ছাপে।"
+
+#: laydown/ui/render_client.py
+msgid "This sheet could not be drawn"
+msgstr "এই শিট আঁকা যায়নি"
+
+#: laydown/ui/item_list.py
+msgid "This version cannot use it."
+msgstr "এই সংস্করণ এটি ব্যবহার করতে পারে না।"
+
+#. a ready-made job in the Presets menu
+msgid "Tickets, cut and stack"
+msgstr "টিকিট, কেটে সাজান"
+
+#. what the mark 'Crop Marks' is for
+msgid "Ticks at the corners of every page, where to cut."
+msgstr "প্রতিটি পৃষ্ঠার কোণে ছোট রেখা, যেখানে কাটতে হবে।"
+
+#. what the mark 'Gap Crop Marks' is for
+msgid "Ticks at the sheet's edge, for cuts that run right across."
+msgstr "শিটের কিনারায় ছোট রেখা, এপার-ওপার কাটার জন্য।"
+
+#: laydown/ui/unlimited.py
+msgid "Today's free PDFs are used up"
+msgstr "আজকের বিনামূল্যের PDF শেষ"
+
+#: laydown/ui/unlimited.py
+msgid "Tomorrow you can go on for free."
+msgstr "কাল আবার বিনামূল্যে চালিয়ে যেতে পারবেন।"
+
+#. Sheet > Margins: the name of a setting
+msgid "Top"
+msgstr "ওপরে"
+
+#. page step 'Split spreads', Into: one of the choices
+msgid "Top and bottom halves"
+msgstr "ওপর ও নিচ অর্ধেক"
+
+#. Layout > Second Side, Sheet turns over: one of the choices
+msgid "Top to bottom"
+msgstr "ওপর থেকে নিচে"
+
+#: laydown/ui/tour.py
+msgid "Tour of the app"
+msgstr "অ্যাপ ঘুরে দেখা"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Trim Box"
+msgstr "ট্রিম বক্স"
+
+#. a kind of printer's mark
+msgid "Trim Line"
+msgstr "কাটার রেখা"
+
+#: laydown/ui/welcome.py
+msgid "Try the sample"
+msgstr "নমুনা দেখুন"
+
+#. what 'Rotate' does
+msgid "Turn every page."
+msgstr "প্রতিটি পৃষ্ঠা ঘোরায়।"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Turn pages to fit"
+msgstr "ঘুরিয়ে মানানসই"
+
+#: laydown/ui/main_window.py
+msgid "Tutorials and &Reference"
+msgstr "নির্দেশিকা ও তথ্য (&R)"
+
+#: laydown/ui/dialogs.py
+msgid "Tutorials and reference"
+msgstr "নির্দেশিকা ও তথ্য"
+
+#: laydown/ui/main_window.py
+msgid "Two sheets per row"
+msgstr "প্রতি সারিতে দুই শিট"
+
+#: laydown/ui/help.py
+msgid "Undo and redo"
+msgstr "ফিরিয়ে নেওয়া ও আবার করা"
+
+#: laydown/ui/unlimited.py
+msgid "Unlimited"
+msgstr "সীমাহীন"
+
+#: laydown/ui/preview_panel.py
+msgid "Upside down"
+msgstr "উল্টো"
+
+#: laydown/ui/item_list.py
+msgid "Use this one, or keep it for later"
+msgstr "ব্যবহার করুন, বা পরের জন্য রাখুন"
+
+#: laydown/ui/tour.py
+msgid "Welcome to Laydown"
+msgstr "Laydown-এ স্বাগতম"
+
+#. Source > Page Box, Make missing bleed: explanation
+msgid "Where a page has no artwork past its edge, mirror the edge outwards to make some. It stays vector. Best for backgrounds and photos; check pages with text close to the edge."
+msgstr "পৃষ্ঠার কিনারার বাইরে আর্টওয়ার্ক না থাকলে কিনারার প্রতিবিম্ব বাইরে বসানো হয়। ভেক্টরই থাকে। পটভূমি ও ছবির জন্য সবচেয়ে ভালো; কিনারার কাছে লেখা থাকলে পৃষ্ঠা দেখে নিন।"
+
+#. Source > Page Box, Impose: explanation
+msgid "Which box of the source page is fitted to each cell. Trim is the finished page a press-ready PDF describes; it falls back to the full page when the file carries no boxes."
+msgstr "পৃষ্ঠার কোন বক্স ঘরে বসবে। ট্রিম বক্স হলো ছাপার PDF-এর তৈরি পৃষ্ঠা; ফাইলে বক্স না থাকলে পুরো পৃষ্ঠা নেওয়া হয়।"
+
+#: laydown/ui/help.py
+msgid "Which layout?"
+msgstr "কোন বিন্যাস?"
+
+#. Sheet > Press Sheet: the name of a setting
+#. mark 'Custom Mark (PDF)': the name of a setting
+#. page step 'Resize to one size': the name of a setting
+msgid "Width"
+msgstr "চওড়া"
+
+#: laydown/ui/main_window.py
+msgid "Writing the PDF…"
+msgstr "PDF লেখা হচ্ছে…"
+
+#: laydown/ui/unlimited.py
+msgid "You can make {n} PDF a day for free, with every feature."
+msgid_plural "You can make {n} PDFs a day for free, with every feature."
+msgstr[0] "সব সুবিধাসহ দিনে {n}টি PDF বিনামূল্যে তৈরি করতে পারেন।"
+msgstr[1] "সব সুবিধাসহ দিনে {n}টি PDF বিনামূল্যে তৈরি করতে পারেন।"
+
+#. tour: heading of a step
+msgid "Your files"
+msgstr "আপনার ফাইল"
+
+#. what the mark 'Custom Mark (PDF)' is for
+msgid "Your own artwork, printed on every sheet."
+msgstr "আপনার নিজের আর্টওয়ার্ক, প্রতিটি শিটে ছাপা।"
+
+#: laydown/ui/dialogs.py
+msgid "Your PC does all the work. Your files are not uploaded to a server, and there is no account."
+msgstr "সব কাজ আপনার PC-তেই হয়। ফাইল কোনো সার্ভারে আপলোড হয় না, অ্যাকাউন্টও লাগে না।"
+
+#: laydown/ui/main_window.py
+msgid "Yours"
+msgstr "আপনার"
+
+#: laydown/ui/main_window.py
+msgid "Zoom &In"
+msgstr "বড় করুন (&I)"
+
+#: laydown/ui/main_window.py
+msgid "Zoom &Out"
+msgstr "ছোট করুন (&O)"
+
+#: laydown/ui/main_window.py
+msgid "Zoom in (Ctrl++, or Ctrl and the mouse wheel)"
+msgstr "বড় করুন (Ctrl++, অথবা Ctrl ও মাউসের চাকা)"
+
+#: laydown/ui/help.py
+msgid "Zoom in and out"
+msgstr "বড় ও ছোট করা"
+
+#: laydown/ui/main_window.py
+msgid "Zoom out"
+msgstr "ছোট করুন"
+
+#: laydown/engine/preflight.py
+msgid "{bleed} mm of bleed is wider than half the gutter, so only {room} mm of it prints where pages meet"
+msgstr "{bleed} মিমি ব্লিড অর্ধেক ফাঁকের চেয়ে বেশি, তাই পৃষ্ঠার মাঝে মাত্র {room} মিমি ছাপা হয়"
+
+#: laydown/engine/preflight.py
+msgid "{count} more"
+msgstr "আরও {count}টি"
+
+#: laydown/engine/preflight.py
+msgid "{count} pages is an odd number, so the last back is blank"
+msgstr "{count} পৃষ্ঠা বিজোড়, তাই শেষ পেছনের পিঠ ফাঁকা থাকে"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "{count}-up"
+msgstr "শিটে {count}টি"
+
+#: laydown/i18n.py
+msgid "{first} and {last}"
+msgstr "{first} ও {last}"
+
+#: laydown/ui/main_window.py
+msgid "{name} and {count} more"
+msgstr "{name} ও আরও {count}টি"
+
+#: laydown/ui/dialogs.py
+msgid "{name} is locked. Password:"
+msgstr "{name} লক করা। পাসওয়ার্ড:"
+
+#: laydown/ui/main_window.py
+msgid "{name}. Ctrl+Z brings the previous settings back."
+msgstr "{name}। Ctrl+Z আগের সেটিং ফিরিয়ে আনে।"
+
+#: laydown/engine/preflight.py
+msgid "{n} annotation"
+msgid_plural "{n} annotations"
+msgstr[0] "{n}টি মন্তব্য"
+msgstr[1] "{n}টি মন্তব্য"
+
+#: laydown/engine/preflight.py
+msgid "{n} form field"
+msgid_plural "{n} form fields"
+msgstr[0] "{n}টি ফরমের ঘর"
+msgstr[1] "{n}টি ফরমের ঘর"
+
+#: laydown/ui/unlimited.py
+msgid "{n} free PDF left today"
+msgid_plural "{n} free PDFs left today"
+msgstr[0] "আজ আরও {n}টি PDF বিনামূল্যে"
+msgstr[1] "আজ আরও {n}টি PDF বিনামূল্যে"
+
+#: laydown/ui/main_window.py
+msgid "{n} page per side at {size}, {percent}% of the paper used"
+msgid_plural "{n} pages per side at {size}, {percent}% of the paper used"
+msgstr[0] "প্রতি পিঠে {n} পৃষ্ঠা ({size}), কাগজের {percent}% ব্যবহৃত"
+msgstr[1] "প্রতি পিঠে {n} পৃষ্ঠা ({size}), কাগজের {percent}% ব্যবহৃত"
+
+#: laydown/engine/preflight.py
+msgid "{n} page will be padded to {total} with blanks"
+msgid_plural "{n} pages will be padded to {total} with blanks"
+msgstr[0] "{n} পৃষ্ঠা ফাঁকা পৃষ্ঠা দিয়ে {total}-এ পূর্ণ হবে"
+msgstr[1] "{n} পৃষ্ঠা ফাঁকা পৃষ্ঠা দিয়ে {total}-এ পূর্ণ হবে"
+
+#: laydown/ui/main_window.py
+msgid "{n} preflight note"
+msgid_plural "{n} preflight notes"
+msgstr[0] "যাচাইয়ের {n}টি কথা"
+msgstr[1] "যাচাইয়ের {n}টি কথা"
+
+#: laydown/ui/main_window.py
+msgid "{n} sheet"
+msgid_plural "{n} sheets"
+msgstr[0] "{n}টি শিট"
+msgstr[1] "{n}টি শিট"
+
+#: laydown/ui/main_window.py
+msgid "{n} {paper} sheet"
+msgid_plural "{n} {paper} sheets"
+msgstr[0] "{n}টি {paper} শিট"
+msgstr[1] "{n}টি {paper} শিট"
+
+#: laydown/ui/main_window.py
+msgid "{percent}% size"
+msgstr "{percent}% মাপ"
+
+#: laydown/ui/unlimited.py
+msgid "{price} a month"
+msgstr "মাসে {price}"
+
+#: laydown/ui/main_window.py
+msgid "{sheets}, both sides"
+msgstr "{sheets}, দুই পিঠে"
+
+#: laydown/ui/preview_panel.py
+msgid "{size}, {percent}% of original size"
+msgstr "{size}, আসল মাপের {percent}%"
+
+#: laydown/engine/preflight.py
+msgid "{some} of {all} pages have no trim box, so those pages are imposed whole"
+msgstr "{all}টির মধ্যে {some}টি পৃষ্ঠায় ট্রিম বক্স নেই, তাই সেগুলো পুরো নেওয়া হয়"

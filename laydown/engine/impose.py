@@ -37,6 +37,7 @@ from laydown.engine.marks import draw_marks
 from laydown.engine.preprocessors import append_content
 from laydown.engine.source import Prepared, prepare
 from laydown.engine.utils import parse_page_range
+from laydown.i18n import tr
 
 __all__ = [
     "impose", "impose_detailed", "impose_to_temp", "write_atomically", "is_same_file",
@@ -125,7 +126,8 @@ class Job:
                 return place_page(
                     placement.cell, place, area, allow_rotate=allow_rotate,
                     scaling=project.layout.scaling,
-                    turn=placement.turn, sideways=placement.sideways)
+                    turn=placement.turn, sideways=placement.sideways,
+                    towards=placement.towards)
 
             target, trim, rotate = fit(clip)
             # Bleed is welcome on bare paper, but never over a neighbour's live area or
@@ -259,10 +261,10 @@ def write_atomically(
     """
     target = os.path.abspath(output_path)
     if any(is_same_file(target, source) for source in job.project.source_paths()):
-        raise ValueError("Cannot overwrite the source PDF — choose a different output file")
+        raise ValueError(tr("Cannot overwrite the source PDF — choose a different output file"))
     folder = os.path.dirname(target)
     if not os.path.isdir(folder):
-        raise FileNotFoundError(f"Directory does not exist: {folder}")
+        raise FileNotFoundError(tr("Directory does not exist: {folder}", folder=folder))
     handle, temporary = tempfile.mkstemp(
         prefix=f".{os.path.basename(target)}.", suffix=".tmp", dir=folder)
     os.close(handle)

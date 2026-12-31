@@ -20,12 +20,12 @@ from typing import Dict, List, Optional, Sequence
 
 from PyQt6.QtCore import QFileSystemWatcher, QSize, Qt, QTimer, QUrl
 from PyQt6.QtGui import (
-    QAction, QActionGroup, QDesktopServices, QDragEnterEvent, QDropEvent, QIcon,
+    QAction, QActionGroup, QDesktopServices, QDragEnterEvent, QDropEvent, QFont, QIcon,
     QKeySequence,
 )
 from PyQt6.QtWidgets import (
     QApplication, QButtonGroup, QFileDialog, QFrame, QHBoxLayout, QInputDialog, QLabel,
-    QMainWindow, QMessageBox, QProgressDialog, QPushButton, QSizePolicy, QStackedWidget,
+    QMainWindow, QMenu, QMessageBox, QProgressDialog, QPushButton, QSizePolicy, QStackedWidget,
     QStatusBar, QToolButton, QVBoxLayout, QWidget,
 )
 
@@ -35,18 +35,25 @@ from laydown.engine.preflight import Finding, Severity, preflight
 from laydown.engine.service import PlanInfo
 from laydown.engine.source import PasswordNeeded, SUPPORTED_EXTENSIONS, is_supported
 from laydown.engine.utils import Unit
+from laydown.i18n import LANGUAGES, number, tr, trn
 from laydown.ui import dialogs, theme as t
 from laydown.ui.components import QuietScrollArea
 from laydown.ui.files_panel import FilesPanel
 from laydown.ui.icons import lucide
 from laydown.ui.item_list import marks_editor, steps_editor
+from laydown.ui.language import (
+    KEY as LANGUAGE_KEY, chosen_language, families, use_language,
+)
 from laydown.ui.panel import SchemaTab, ValueStore
 from laydown.ui.presets import dumps, load_preset, loads, save_preset
 from laydown.ui.preview_panel import SheetCanvas
 from laydown.ui.schema import SCHEMA, defaults
 from laydown.ui.settings import app_settings, data_dir, presets_dir, read_bool, read_list
+from laydown.ui.shop import DailyLimit, job_name, open_shop
 from laydown.ui.templates import TEMPLATES, preset_path, saved_presets
-from laydown.ui.welcome import StartPage, run_guide
+from laydown.ui.tour import Tour
+from laydown.ui.unlimited import LimitLine, UnlimitedDialog
+from laydown.ui.welcome import StartPage
 
 _LOG = logging.getLogger(__name__)
 
@@ -63,8 +70,11 @@ _TOOL_BTN_STYLE = (
     f"QToolButton[keyboardFocus=\"true\"] {{ border-color: {t.ACCENT}; }}"
 )
 
-_FILE_FILTER = (
-    f"PDFs and images ({' '.join('*' + e for e in SUPPORTED_EXTENSIONS)});;All Files (*)")
+
+
+def _file_filter() -> str:
+    return (f"{tr('PDFs and images')} ({' '.join('*' + e for e in SUPPORTED_EXTENSIONS)});;"
+            f"{tr('All files')} (*)")
 
 #: A program saving over the open file does it in several steps. Wait for the last one.
 _RELOAD_AFTER_MS = 500
@@ -141,10 +151,6 @@ def _natural(path: str):
             for part in re.split(r"(\d+)", os.path.basename(path))]
 
 
-def _count(n: int, noun: str) -> str:
-    return f"{n:,} {noun}{'' if n == 1 else 's'}"
-
-
 # ── main window ──────────────────────────────────────
 
 class MainWindow(QMainWindow):
@@ -168,7 +174,13 @@ class MainWindow(QMainWindow):
         self._findings: List[Finding] = []
         self._recent: List[str] = []
         self._progress: Optional[QProgressDialog] = None
+        self._tour: Optional[Tour] = None
+        self._before_tour: Optional[tuple] = None
         self._settings = app_settings()
+        shop = open_shop(int(self.winId()), self)
+        self._limit = DailyLimit(shop, parent=self) if shop else None
+        if self._limit:
+            self._limit.changed.connect(self._show_limit)
 
         self._watcher = QFileSystemWatcher(self)
         self._watcher.fileChanged.connect(self._on_file_changed)
@@ -199,11 +211,12 @@ class MainWindow(QMainWindow):
 
     def _update_title(self):
         if not self._files:
-            self.setWindowTitle(f"{_APP_TITLE} — PDF Imposition")
+            self.setWindowTitle(_APP_TITLE)
             return
         name = os.path.basename(self._files[0])
-        more = f" + {len(self._files) - 1} more" if len(self._files) > 1 else ""
-        self.setWindowTitle(f"{_APP_TITLE} — {name}{more}")
+        if len(self._files) > 1:
+            name = tr("{name} and {count} more", name=name, count=len(self._files) - 1)
+        self.setWindowTitle(f"{_APP_TITLE} — {name}")
 
     # ── menus ────────────────────────────────────
 
@@ -222,48 +235,50 @@ class MainWindow(QMainWindow):
             menu.addAction(action)
             return action
 
-        file_menu = bar.addMenu("&File")
-        self._act_open = act(file_menu, "open", "&Open…", self._on_open, "Ctrl+O")
-        self._act_add = act(file_menu, "add_file", "&Add Files…", self._on_add_files,
+        file_menu = bar.addMenu(tr("&File"))
+        self._act_open = act(file_menu, "open", tr("&Open…"), self._on_open, "Ctrl+O")
+        self._act_add = act(file_menu, "add_file", tr("&Add Files…"), self._on_add_files,
                             "Ctrl+Shift+O", enabled=False)
-        self._recent_menu = file_menu.addMenu(mi("recent"), "Open &Recent")
+        self._recent_menu = file_menu.addMenu(mi("recent"), tr("Open &Recent"))
         self._recent_menu.setToolTipsVisible(True)
-        self._act_reload = act(file_menu, "reload", "Re&load", self.reload, "F5", enabled=False)
-        self._act_close = act(file_menu, "close", "&Close File", self._on_close_pdf,
+        self._act_reload = act(file_menu, "reload", tr("Re&load"), self.reload, "F5", enabled=False)
+        self._act_close = act(file_menu, "close", tr("&Close File"), self._on_close_pdf,
                               ["Ctrl+W", "Ctrl+F4"], enabled=False)
         file_menu.addSeparator()
-        self._act_generate = act(file_menu, "generate", "&Generate PDF…", self._on_export,
+        self._act_generate = act(file_menu, "generate", tr("&Generate PDF…"), self._on_export,
                                  "Ctrl+G", enabled=False)
+        self._act_print = act(file_menu, "printer", tr("&Print…"), self._on_print, "Ctrl+P",
+                              enabled=False)
         file_menu.addSeparator()
-        act(file_menu, "quit", "&Quit", self.close, "Ctrl+Q")
+        act(file_menu, "quit", tr("&Quit"), self.close, "Ctrl+Q")
 
-        edit_menu = bar.addMenu("&Edit")
-        self._act_undo = act(edit_menu, "undo", "&Undo", self._undo, "Ctrl+Z", enabled=False)
-        self._act_redo = act(edit_menu, "redo", "&Redo", self._redo,
+        edit_menu = bar.addMenu(tr("&Edit"))
+        self._act_undo = act(edit_menu, "undo", tr("&Undo"), self._undo, "Ctrl+Z", enabled=False)
+        self._act_redo = act(edit_menu, "redo", tr("&Redo"), self._redo,
                              ["Ctrl+Y", "Ctrl+Shift+Z"], enabled=False)
         edit_menu.addSeparator()
-        act(edit_menu, "reset", "Reset &All Settings", self._on_reset_all)
+        act(edit_menu, "reset", tr("Reset &All Settings"), self._on_reset_all)
 
-        self._presets_menu = bar.addMenu("&Presets")
+        self._presets_menu = bar.addMenu(tr("&Presets"))
         self._presets_menu.setToolTipsVisible(True)
         self._presets_menu.aboutToShow.connect(self._fill_presets_menu)
         self._fill_presets_menu()
 
-        view_menu = bar.addMenu("&View")
-        act(view_menu, "zoom_in", "Zoom &In", lambda: self._canvas.zoom_in(),
+        view_menu = bar.addMenu(tr("&View"))
+        act(view_menu, "zoom_in", tr("Zoom &In"), lambda: self._canvas.zoom_in(),
             ["Ctrl++", "Ctrl+="])
-        act(view_menu, "zoom_out", "Zoom &Out", lambda: self._canvas.zoom_out(), "Ctrl+-")
-        act(view_menu, "fit_width", "Fit &Width", lambda: self._canvas.fit_width(), "Ctrl+0")
-        act(view_menu, "fit_page", "Fit Whole &Sheet", lambda: self._canvas.fit_page(), "Ctrl+9")
-        act(view_menu, "actual_size", "&Actual Size", lambda: self._canvas.actual_size(),
+        act(view_menu, "zoom_out", tr("Zoom &Out"), lambda: self._canvas.zoom_out(), "Ctrl+-")
+        act(view_menu, "fit_width", tr("Fit &Width"), lambda: self._canvas.fit_width(), "Ctrl+0")
+        act(view_menu, "fit_page", tr("Fit Whole &Sheet"), lambda: self._canvas.fit_page(), "Ctrl+9")
+        act(view_menu, "actual_size", tr("&Actual Size"), lambda: self._canvas.actual_size(),
             "Ctrl+1")
         view_menu.addSeparator()
-        units_menu = view_menu.addMenu(mi("tab_sheet"), "&Units")
+        units_menu = view_menu.addMenu(mi("tab_sheet"), tr("&Units"))
         unit_group = QActionGroup(self)
         unit_group.setExclusive(True)
         self._unit_actions = {}
-        names = {Unit.MM: "Millimetres", Unit.CM: "Centimetres", Unit.INCH: "Inches",
-                 Unit.POINT: "Points"}
+        names = {Unit.MM: tr("Millimetres"), Unit.CM: tr("Centimetres"),
+                 Unit.INCH: tr("Inches"), Unit.POINT: tr("Points")}
         for unit in Unit:
             action = QAction(f"{names[unit]} ({unit.value})", self, checkable=True,
                              checked=(unit is self._store.unit))
@@ -271,29 +286,56 @@ class MainWindow(QMainWindow):
             unit_group.addAction(action)
             units_menu.addAction(action)
             self._unit_actions[unit] = action
+        self._build_language_menu(view_menu)
         view_menu.addSeparator()
 
-        self._act_nums = QAction("Show Page &Numbers", self, checkable=True, checked=True,
+        self._act_nums = QAction(tr("Show Page &Numbers"), self, checkable=True, checked=True,
                                  shortcut="Alt+1")
-        self._act_frames = QAction("Show Cut &Lines", self, checkable=True, checked=True,
+        self._act_frames = QAction(tr("Show Cut &Lines"), self, checkable=True, checked=True,
                                    shortcut="Alt+2")
-        self._act_tops = QAction("Show Page &Tops", self, checkable=True, checked=False,
+        self._act_tops = QAction(tr("Show Page &Tops"), self, checkable=True, checked=False,
                                  shortcut="Alt+3")
-        self._act_previews = QAction("Show Page Con&tent", self, checkable=True, checked=True,
+        self._act_previews = QAction(tr("Show Page Con&tent"), self, checkable=True, checked=True,
                                      shortcut="Alt+4")
         for action in (self._act_nums, self._act_frames, self._act_tops, self._act_previews):
             action.toggled.connect(self._on_view_toggle)
             view_menu.addAction(action)
 
-        help_menu = bar.addMenu("&Help")
-        act(help_menu, "guide", "&Quick Guide", self.show_guide)
-        act(help_menu, "sample", "Open the &Sample", self.open_sample)
-        act(help_menu, "tutorials", "&Tutorials && Reference", self._on_tutorials, "F1")
-        act(help_menu, "preflight", "&Preflight…", self._show_preflight_details, "F7")
+        help_menu = bar.addMenu(tr("&Help"))
+        act(help_menu, "guide", tr("&Tour of the App"), self.start_tour)
+        act(help_menu, "sample", tr("Open the &Sample"), self.open_sample)
+        act(help_menu, "tutorials", tr("Tutorials and &Reference"), self._on_tutorials, "F1")
+        act(help_menu, "preflight", tr("&Preflight…"), self._show_preflight_details, "F7")
         help_menu.addSeparator()
-        act(help_menu, "sysdir", "Open Program &Folder", self._on_sysdir)
-        act(help_menu, "about", "&About Laydown", self._on_about)
+        if self._limit is not None:
+            act(help_menu, "infinity", tr("Laydown &Unlimited…"), self._offer_unlimited)
+        act(help_menu, "sysdir", tr("Open Program &Folder"), self._on_sysdir)
+        act(help_menu, "about", tr("&About Laydown"), self._on_about)
         self._rebuild_recent()
+
+    def _build_language_menu(self, menu: QMenu) -> None:
+        # "Language" stays in it, so that whoever chose one they cannot read finds the way back.
+        here = tr("Language")
+        languages = menu.addMenu(
+            lucide("globe", 16), here if here == "Language" else f"{here} (Language)")
+        group = QActionGroup(self)
+        saved = chosen_language()
+        automatic = languages.addAction(tr("Same as the system"))
+        automatic.setCheckable(True)
+        automatic.setChecked(not saved)
+        automatic.triggered.connect(lambda _=False: self.change_language(""))
+        group.addAction(automatic)
+        languages.addSeparator()
+        for entry in LANGUAGES:
+            action = languages.addAction(entry.name)
+            font = QFont()
+            font.setFamilies(families(entry.code))
+            font.setPixelSize(t.TEXT_SM)
+            action.setFont(font)
+            action.setCheckable(True)
+            action.setChecked(entry.code == saved)
+            action.triggered.connect(lambda _=False, code=entry.code: self.change_language(code))
+            group.addAction(action)
 
     # ── layout ───────────────────────────────────
 
@@ -335,7 +377,8 @@ class MainWindow(QMainWindow):
         column.addWidget(self._notice)
         root.addWidget(left, 1)
 
-        root.addWidget(self._create_settings_panel())
+        self._settings_panel = self._create_settings_panel()
+        root.addWidget(self._settings_panel)
 
         self._status = QStatusBar()
         self._status.setSizeGripEnabled(False)
@@ -357,9 +400,9 @@ class MainWindow(QMainWindow):
         left.setSpacing(2)
         self._column_group = QButtonGroup(self)
         self._column_group.setExclusive(True)
-        for count, glyph, tip in ((1, "columns_1", "One sheet per row"),
-                                  (2, "columns_2", "Two sheets per row"),
-                                  (4, "columns_4", "Four sheets per row")):
+        for count, glyph, tip in ((1, "columns_1", tr("One sheet per row")),
+                                  (2, "columns_2", tr("Two sheets per row")),
+                                  (4, "columns_4", tr("Four sheets per row"))):
             button = _tool_btn(lucide(glyph, _ICON_SZ), tip, checkable=True, checked=(count == 2))
             self._column_group.addButton(button, count)
             left.addWidget(button)
@@ -381,21 +424,21 @@ class MainWindow(QMainWindow):
             button.clicked.connect(slot)
             right.addWidget(button)
 
-        add("zoom_out", "Zoom out (Ctrl+-)", lambda: self._canvas.zoom_out())
+        add("zoom_out", tr("Zoom out") + " (Ctrl+-)", lambda: self._canvas.zoom_out())
         self._zoom_label = QLabel("")
         self._zoom_label.setFixedWidth(46)
         self._zoom_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self._zoom_label.setToolTip("Size on screen, compared with the printed sheet")
+        self._zoom_label.setToolTip(tr("Size on screen, compared with the printed sheet"))
         self._zoom_label.setStyleSheet(f"color: {t.FG_MUTED}; font-size: {t.TEXT_XS}px;")
         right.addWidget(self._zoom_label)
-        add("zoom_in", "Zoom in (Ctrl++, or Ctrl and the mouse wheel)",
+        add("zoom_in", tr("Zoom in (Ctrl++, or Ctrl and the mouse wheel)"),
             lambda: self._canvas.zoom_in())
         right.addSpacing(t.SPACE_2)
         right.addWidget(_vsep())
         right.addSpacing(t.SPACE_2)
-        add("fit_width", "Fit the width (Ctrl+0)", lambda: self._canvas.fit_width())
-        add("fit_page", "Fit the whole sheet (Ctrl+9)", lambda: self._canvas.fit_page())
-        add("actual_size", "Actual size (Ctrl+1)", lambda: self._canvas.actual_size())
+        add("fit_width", tr("Fit the width") + " (Ctrl+0)", lambda: self._canvas.fit_width())
+        add("fit_page", tr("Fit the whole sheet") + " (Ctrl+9)", lambda: self._canvas.fit_page())
+        add("actual_size", tr("Actual size") + " (Ctrl+1)", lambda: self._canvas.actual_size())
         row.addLayout(right, 1)
         self._toolbar = bar
         return bar
@@ -420,7 +463,7 @@ class MainWindow(QMainWindow):
         self._preflight_text.setTextFormat(Qt.TextFormat.PlainText)
         self._preflight_text.setWordWrap(True)
         row.addWidget(self._preflight_text, 1)
-        self._preflight_more = QPushButton("Details")
+        self._preflight_more = QPushButton(tr("Details"))
         self._preflight_more.setCursor(Qt.CursorShape.PointingHandCursor)
         self._preflight_more.clicked.connect(self._show_preflight_details)
         row.addWidget(self._preflight_more, 0)
@@ -434,7 +477,7 @@ class MainWindow(QMainWindow):
             findings = preflight(self.build_project())
         except Exception as exc:
             _LOG.exception("Preflight could not run: %s", exc)
-            findings = [Finding(Severity.ERROR, f"Preflight could not run: {exc}")]
+            findings = [Finding(Severity.ERROR, tr("Preflight could not run: {problem}", problem=exc))]
         self._show_findings(findings)
 
     def _on_findings(self, findings: List[Finding], _complete: bool) -> None:
@@ -447,7 +490,9 @@ class MainWindow(QMainWindow):
         self._findings = list(findings)
         loud = [f for f in self._findings if f.severity is not Severity.NOTE]
         notes = len(self._findings) - len(loud)
-        self._notes_label.setText(_count(notes, "preflight note") if notes and self._files else "")
+        self._notes_label.setText(
+            trn("{n} preflight note", "{n} preflight notes", notes)
+            if notes and self._files else "")
         self._notes_label.setVisible(bool(notes and self._files))
         if not loud:
             self._preflight_bar.setVisible(False)
@@ -460,7 +505,7 @@ class MainWindow(QMainWindow):
         self._preflight_icon.setPixmap(lucide(icon, 18, colour).pixmap(18, 18))
         self._preflight_text.setText(worst.message)
         extra = len(loud) - 1
-        self._preflight_more.setText(f"Details (+{extra})" if extra else "Details")
+        self._preflight_more.setText(tr("Details") + (f" (+{extra})" if extra else ""))
         self._preflight_more.setVisible(bool(worst.detail) or extra > 0)
         self._preflight_bar.setVisible(True)
 
@@ -518,11 +563,11 @@ class MainWindow(QMainWindow):
             btn = QToolButton()
             btn.setIcon(lucide(_TAB_ICON_NAMES[index], _TAB_SZ, checked_color=t.FG))
             btn.setIconSize(QSize(_TAB_SZ, _TAB_SZ))
-            btn.setText(tab.name)
+            btn.setText(tr(tab.name))
             btn.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
             btn.setCheckable(True)
             btn.setChecked(index == 0)
-            btn.setToolTip(", ".join(s.title.lower() for s in tab.sections).capitalize())
+            btn.setToolTip(", ".join(tr(s.title) for s in tab.sections))
             btn.setCursor(Qt.CursorShape.PointingHandCursor)
             btn.setStyleSheet(tab_btn_style)
             btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
@@ -588,15 +633,56 @@ class MainWindow(QMainWindow):
         self._summary_gap.setFixedHeight(t.SPACE_4)
         column.addWidget(self._summary_gap)
 
-        self._generate = QPushButton("  Generate PDF")
+        self._generate = QPushButton("  " + tr("Generate PDF"))
         self._generate.setIcon(lucide("generate", 18, t.ACCENT_FG))
         self._generate.setProperty("accent", True)
         self._generate.setEnabled(False)
         self._generate.setMinimumHeight(36)
         self._generate.setCursor(Qt.CursorShape.PointingHandCursor)
         self._generate.clicked.connect(self._on_export)
-        column.addWidget(self._generate)
+        self._print_button = QPushButton()
+        self._print_button.setIcon(lucide("printer", 18, t.FG))
+        self._print_button.setIconSize(QSize(18, 18))
+        self._print_button.setToolTip(tr("Print the sheets") + " (Ctrl+P)")
+        self._print_button.setAccessibleName(tr("Print the sheets"))
+        self._print_button.setFixedSize(44, 36)
+        self._print_button.setEnabled(False)
+        self._print_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._print_button.clicked.connect(self._on_print)
+        actions = QHBoxLayout()
+        actions.setSpacing(t.SPACE_3)
+        actions.addWidget(self._generate, 1)
+        actions.addWidget(self._print_button)
+        column.addLayout(actions)
+        self._limit_line = LimitLine()
+        self._limit_line.wanted.connect(self._offer_unlimited)
+        column.addWidget(self._limit_line)
+        self._show_limit()
         return footer
+
+    # ── the free version's limit (Microsoft Store only) ──
+
+    def _show_limit(self) -> None:
+        if hasattr(self, "_limit_line"):
+            self._limit_line.show_limit(self._limit)
+
+    def _offer_unlimited(self, used_up: bool = False) -> bool:
+        """Show the prices. True once it is paid for."""
+        if not UnlimitedDialog(self._limit, self, used_up).exec():
+            return False
+        self._notice.show_notice(tr("Thank you! Laydown is unlimited now."), icon="infinity",
+                                 seconds=10)
+        return True
+
+    def _may_make(self) -> bool:
+        """Whether this job can be made now. Offers a way if not."""
+        if self._limit is None or self._is_sample() or self._limit.allows(job_name(self._files)):
+            return True
+        return self._offer_unlimited(used_up=True)
+
+    def _is_sample(self) -> bool:
+        return bool(self._files) and all(
+            is_same_file(os.path.dirname(path), data_dir()) for path in self._files)
 
     # ── the product ──────────────────────────────
 
@@ -632,10 +718,15 @@ class MainWindow(QMainWindow):
     def _on_plan(self, plan: Optional[PlanInfo]) -> None:
         self._plan = plan
         self._reload_tries = 0 if plan else self._reload_tries
-        self._act_generate.setEnabled(plan is not None)
-        self._generate.setEnabled(plan is not None and not self._canvas.client.is_exporting)
+        self._enable_making()
         self._update_summary()
         self._update_view_readout()
+
+    def _enable_making(self) -> None:
+        ready = self._plan is not None and not self._canvas.client.is_exporting
+        for control in (self._generate, self._print_button, self._act_generate,
+                        self._act_print):
+            control.setEnabled(ready)
 
     def _update_summary(self) -> None:
         plan = self._plan
@@ -644,13 +735,16 @@ class MainWindow(QMainWindow):
         if plan is None:
             return
         sheet = self._store.get("sheet.preset")
-        paper = "sheet" if sheet == "Custom" else f"{sheet} sheet"
-        both = ", both sides" if plan.sides > plan.sheets else ""
-        self._summary.setText(_count(plan.sheets, paper) + both)
-        size = "actual size" if abs(plan.scale - 1) < 0.0005 else f"{plan.scale * 100:.1f}% size"
+        count = (trn("{n} sheet", "{n} sheets", plan.sheets) if sheet == "Custom" else
+                 trn("{n} {paper} sheet", "{n} {paper} sheets", plan.sheets, paper=tr(sheet)))
+        self._summary.setText(tr("{sheets}, both sides", sheets=count)
+                              if plan.sides > plan.sheets else count)
+        size = (tr("actual size") if abs(plan.scale - 1) < 0.0005 else
+                tr("{percent}% size", percent=number(plan.scale * 100, 1)))
         self._summary_detail.setText(
-            f"{_count(plan.per_side, 'page')} per side at {size}, "
-            f"{plan.coverage * 100:.0f}% of the paper used")
+            trn("{n} page per side at {size}, {percent}% of the paper used",
+                "{n} pages per side at {size}, {percent}% of the paper used",
+                plan.per_side, size=size, percent=number(plan.coverage * 100)))
 
     def _update_view_readout(self) -> None:
         plan = self._canvas.plan
@@ -658,9 +752,10 @@ class MainWindow(QMainWindow):
             self._position.setText("")
             self._zoom_label.setText("")
             return
-        number, side = plan.labels[self._canvas.current_side()]
+        sheet, side = plan.labels[self._canvas.current_side()]
         self._position.setText(
-            f"Sheet {number:,} of {plan.sheets:,}" + (f", {side.lower()}" if side else ""))
+            tr("Sheet {number} of {all}", number=number(sheet), all=number(plan.sheets))
+            + (f"  ·  {tr(side, 'side of the sheet')}" if side else ""))
         self._zoom_label.setText(f"{self._canvas.get_zoom_percent()}%")
 
     # ── view ─────────────────────────────────────
@@ -710,18 +805,18 @@ class MainWindow(QMainWindow):
 
     def _choose_files(self, title: str) -> List[str]:
         paths, _ = QFileDialog.getOpenFileNames(
-            self, title, self._start_folder("open_folder"), _FILE_FILTER)
+            self, title, self._start_folder("open_folder"), _file_filter())
         if paths:
             self._settings.setValue("open_folder", os.path.dirname(paths[0]))
         return [os.path.normpath(p) for p in sorted(paths, key=_natural)]
 
     def _on_open(self):
-        paths = self._choose_files("Open")
+        paths = self._choose_files(tr("Open"))
         if paths:
             self.open_files(paths)
 
     def _on_add_files(self):
-        paths = self._choose_files("Add files")
+        paths = self._choose_files(tr("Add files"))
         if paths:
             self.open_files(self._files + paths)
 
@@ -732,7 +827,7 @@ class MainWindow(QMainWindow):
         """Impose these files, in this order. Reading them happens in the background."""
         missing = [p for p in paths if not os.path.isfile(p)]
         if missing:
-            self._status.showMessage(f"File not found: {missing[0]}")
+            self._status.showMessage(tr("File not found: {path}", path=missing[0]))
             if missing[0] in self._recent:
                 self._recent.remove(missing[0])
                 self._rebuild_recent()
@@ -743,8 +838,8 @@ class MainWindow(QMainWindow):
         self._passwords = {p: w for p, w in self._passwords.items() if p in self._files}
         self._watch()
         self._after_files_changed()
-        if len(paths) == 1:
-            self._add_recent(paths[0])
+        if len(paths) == 1 and not is_same_file(os.path.dirname(paths[0]), data_dir()):
+            self._add_recent(paths[0])      # the sample has a place of its own
 
     def _on_files_edited(self, paths: List[str]) -> None:
         if paths:
@@ -772,16 +867,16 @@ class MainWindow(QMainWindow):
         self._after_files_changed()
         self._run_preflight()
 
-    def open_sample(self) -> None:
+    def open_sample(self, layout: LayoutType = LayoutType.BOOKLET) -> None:
         """The built-in booklet, with the settings that show it off."""
         from laydown.sample import sample_in
         try:
             path = sample_in(data_dir())
         except Exception as exc:
-            QMessageBox.critical(self, "Could not make the sample", str(exc))
+            QMessageBox.critical(self, tr("Could not make the sample"), str(exc))
             return
         self._store.load({**defaults(), "preprocessors": [], "marks": [],
-                          "layout.layout_type": LayoutType.BOOKLET, "source.bleed_mm": 3.0})
+                          "layout.layout_type": layout, "source.bleed_mm": 3.0})
         self.open_files([path])
         self._tab_buttons[1].click()
 
@@ -828,7 +923,7 @@ class MainWindow(QMainWindow):
             return
         self._watch()                    # a replaced file is a new file to the watcher
         self._canvas.update_project(self.build_project())
-        self._status.showMessage("The file changed on disk. Preview updated.", 6000)
+        self._status.showMessage(tr("The file changed on disk. Preview updated."), 6000)
 
     def reload(self) -> None:
         if self._files:
@@ -846,7 +941,8 @@ class MainWindow(QMainWindow):
         if self._dropped(event.mimeData()):
             event.acceptProposedAction()
             if self._files:
-                self._status.showMessage("Drop to open. Hold Shift to add to the open file.")
+                self._status.showMessage(
+                    tr("Drop to open. Hold Shift to add to the open file."))
         else:
             event.ignore()
 
@@ -882,7 +978,7 @@ class MainWindow(QMainWindow):
             action.triggered.connect(lambda _, p=path: self.load_pdf(p))
         if self._recent:
             self._recent_menu.addSeparator()
-            self._recent_menu.addAction("Clear This List", self._clear_recent)
+            self._recent_menu.addAction(tr("Clear This List"), self._clear_recent)
         if hasattr(self, "_start_page"):
             self._start_page.set_recent(self._recent)
 
@@ -896,33 +992,34 @@ class MainWindow(QMainWindow):
         menu = self._presets_menu
         menu.clear()
         for template in TEMPLATES:
-            action = menu.addAction(template.name)
-            action.setToolTip(template.note)
+            action = menu.addAction(tr(template.name))
+            action.setToolTip(tr(template.note))
             action.triggered.connect(
-                lambda _, item=template: self._apply_values(item.values, item.name))
+                lambda _, item=template: self._apply_values(item.values, tr(item.name)))
         saved = saved_presets()
         if saved:
-            menu.addSection("Yours")
+            menu.addSection(tr("Yours"))
             for name, path in saved:
                 action = menu.addAction(lucide("preset", 16), name.replace("&", "&&"))
                 action.triggered.connect(lambda _, p=path: self.load_preset_file(p))
         menu.addSeparator()
-        last = menu.addAction(lucide("recent", 16), "Settings of the Last PDF Made")
+        last = menu.addAction(lucide("recent", 16), tr("Settings of the Last PDF Made"))
         last.setEnabled(bool(self._settings.value("last_job", "")))
         last.triggered.connect(self._on_last_job)
         menu.addSeparator()
-        save = menu.addAction(lucide("save_preset", 16), "&Save These Settings…")
+        save = menu.addAction(lucide("save_preset", 16), tr("&Save These Settings…"))
         save.setShortcut("Ctrl+S")
         save.triggered.connect(self._on_save_preset)
-        menu.addAction(lucide("load_preset", 16), "Open a Preset &File…", self._on_load_preset)
-        menu.addAction(lucide("external", 16), "Save to a File…", self._on_save_preset_as)
+        menu.addAction(lucide("load_preset", 16), tr("Open a Preset &File…"), self._on_load_preset)
+        menu.addAction(lucide("external", 16), tr("Save to a File…"), self._on_save_preset_as)
         if saved:
-            menu.addAction(lucide("folder", 16), "Show Saved Presets",
+            menu.addAction(lucide("folder", 16), tr("Show Saved Presets"),
                            lambda: self._open_path(presets_dir()))
 
     def _apply_values(self, values: dict, name: str) -> None:
         self._store.load(values)
-        self._status.showMessage(f"{name}. Ctrl+Z brings the previous settings back.", 8000)
+        self._status.showMessage(
+            tr("{name}. Ctrl+Z brings the previous settings back.", name=name), 8000)
 
     def load_preset_file(self, path: str) -> bool:
         name = os.path.basename(path).removesuffix(".json").removesuffix(".laydown")
@@ -930,44 +1027,47 @@ class MainWindow(QMainWindow):
             self._apply_values(load_preset(path), name)
             return True
         except Exception as exc:
-            QMessageBox.critical(self, "Could not load the preset", str(exc))
+            QMessageBox.critical(self, tr("Could not load the preset"), str(exc))
             return False
 
     def _on_last_job(self) -> None:
         try:
-            self._apply_values(loads(str(self._settings.value("last_job"))), "Last job")
+            self._apply_values(loads(str(self._settings.value("last_job"))), tr("Last job"))
         except Exception as exc:
-            QMessageBox.critical(self, "Could not load the last settings", str(exc))
+            QMessageBox.critical(self, tr("Could not load the last settings"), str(exc))
 
     def _on_save_preset(self):
         name, accepted = QInputDialog.getText(
-            self, "Save these settings", "Name for the preset:")
+            self, tr("Save these settings"), tr("Name for the preset:"))
         name = name.strip()
         if not accepted or not name:
             return
         path = preset_path(name)
         if os.path.exists(path) and QMessageBox.question(
-                self, "Replace the preset?", f"There already is a preset called '{name}'. "
-                "Replace it?") != QMessageBox.StandardButton.Yes:
+                self, tr("Replace the preset?"),
+                tr("There already is a preset called '{name}'. Replace it?", name=name)) != QMessageBox.StandardButton.Yes:
             return
         self._write_preset(path, name)
 
     def _on_save_preset_as(self):
         path, _ = QFileDialog.getSaveFileName(
-            self, "Save the preset to a file", "preset.laydown.json", "Laydown Preset (*.json)")
+            self, tr("Save the preset to a file"), "preset.laydown.json",
+            tr("Laydown preset") + " (*.json)")
         if path:
             self._write_preset(path, os.path.basename(path))
 
     def _write_preset(self, path: str, name: str) -> None:
         try:
             save_preset(path, self._store.values())
-            self._status.showMessage(f"Saved '{name}'. Find it in the Presets menu.", 8000)
+            self._status.showMessage(
+                tr("Saved '{name}'. Find it in the Presets menu.", name=name), 8000)
         except Exception as exc:
-            QMessageBox.critical(self, "Could not save the preset", str(exc))
+            QMessageBox.critical(self, tr("Could not save the preset"), str(exc))
 
     def _on_load_preset(self):
         path, _ = QFileDialog.getOpenFileName(
-            self, "Open a preset", "", "Laydown Preset (*.json);;All Files (*)")
+            self, tr("Open a preset"), "",
+            f"{tr('Laydown preset')} (*.json);;{tr('All files')} (*)")
         if path:
             self.load_preset_file(path)
 
@@ -988,24 +1088,24 @@ class MainWindow(QMainWindow):
         base = os.path.splitext(os.path.basename(self._source_path))[0]
         layout = project.layout
         kind = {
-            LayoutType.BOOKLET: "booklet",
-            LayoutType.STEP_REPEAT: "step and repeat",
-            LayoutType.CUT_STACK: "cut and stack",
+            LayoutType.BOOKLET: tr("booklet", "in a file name"),
+            LayoutType.STEP_REPEAT: tr("step and repeat", "in a file name"),
+            LayoutType.CUT_STACK: tr("cut and stack", "in a file name"),
         }.get(layout.layout_type)
         if kind is None:
             count = self._plan.per_side if self._plan and layout.nup in (
                 NUP_AS_MANY_AS_FIT, NUP_CUSTOM) else layout.nup
-            kind = f"{count}-up"
+            kind = tr("{count}-up", "in a file name", count=count)
         sheet = project.sheet.preset
-        return f"{base}, {kind} on {sheet.lower() if sheet == 'Custom' else sheet}.pdf"
+        return f"{base}, {kind}{'' if sheet == 'Custom' else f', {sheet}'}.pdf"
 
     def _on_export(self):
-        if not self._files or self._plan is None:
+        if not self._files or self._plan is None or not self._may_make():
             return
         folder = self._start_folder("export_folder") or os.path.dirname(self._source_path)
         path, _ = QFileDialog.getSaveFileName(
-            self, "Generate PDF", os.path.join(folder, self.suggested_name()),
-            "PDF Files (*.pdf)")
+            self, tr("Generate PDF"), os.path.join(folder, self.suggested_name()),
+            tr("PDF files") + " (*.pdf)")
         if path:
             self._settings.setValue("export_folder", os.path.dirname(path))
             self.export_to(path)
@@ -1019,26 +1119,27 @@ class MainWindow(QMainWindow):
             return False
         if any(is_same_file(source, path) for source in self._files):
             self._status.showMessage(
-                "Cannot overwrite the source PDF — choose a different output file")
+                tr("Cannot overwrite the source PDF — choose a different output file"))
             return False
 
         self._notice.hide()
-        self._progress = QProgressDialog("Writing the PDF…", "Cancel", 0, 100, self)
-        self._progress.setWindowTitle("Generate PDF")
+        self._progress = QProgressDialog(tr("Writing the PDF…"), tr("Cancel"), 0, 100, self)
+        self._progress.setWindowTitle(tr("Generate PDF"))
         self._progress.setWindowModality(Qt.WindowModality.WindowModal)
         self._progress.setMinimumDuration(400)   # most jobs are done before it would show
         self._progress.setAutoReset(False)
         self._progress.canceled.connect(self._canvas.client.cancel_export)
-        self._generate.setEnabled(False)
         self._canvas.client.export(self.build_project(), path)
+        self._enable_making()
         return True
 
     def _on_export_progress(self, current, total):
         if self._progress is None:
             return
         self._progress.setValue(int(current / total * 100) if total else 0)
-        self._progress.setLabelText("Saving…" if current >= total
-                                    else f"Side {current + 1:,} of {total:,}")
+        self._progress.setLabelText(
+            tr("Saving…") if current >= total else
+            tr("Side {number} of {all}", number=number(current + 1), all=number(total)))
 
     def _close_progress(self):
         if self._progress is not None:
@@ -1046,22 +1147,113 @@ class MainWindow(QMainWindow):
             progress.canceled.disconnect()
             progress.close()
             progress.deleteLater()
-        self._generate.setEnabled(self._plan is not None)
+        self._enable_making()
 
     def _on_export_done(self, sides, path):
         self._close_progress()
+        if self._limit is not None and not self._is_sample():
+            self._limit.count(job_name(self._files))
         self._settings.setValue("last_job", dumps(self._store.values()))
         self._notice.show_notice(
-            f"Made {os.path.basename(path)}, {_count(sides, 'page')}.",
-            [("Open", lambda: self._open_path(path)),
-             ("Show in folder", lambda: self._show_in_folder(path))])
+            trn("Made {name}, {n} page.", "Made {name}, {n} pages.", sides,
+                name=os.path.basename(path)),
+            [(tr("Open"), lambda: self._open_path(path)),
+             (tr("Show in folder"), lambda: self._show_in_folder(path))])
 
     def _on_export_failed(self, message, cancelled):
         self._close_progress()
         if cancelled:
-            self._status.showMessage("Cancelled. Nothing was written.", 6000)
+            self._status.showMessage(tr("Cancelled. Nothing was written."), 6000)
         else:
             self._notice.show_notice(message, icon="error", colour=t.DESTRUCTIVE)
+
+    # ── printing ─────────────────────────────────
+
+    def _on_print(self) -> None:
+        if not self._files or self._plan is None or self._canvas.client.is_exporting:
+            return
+        if not self._may_make():
+            return
+        from PyQt6.QtPrintSupport import QPrinter     # loads the printer drivers: only now
+
+        from laydown.ui import printing
+
+        plan, project = self._plan, self.build_project()
+        printer = QPrinter(QPrinter.PrinterMode.HighResolution)
+        printer.setDocName(self.suggested_name().removesuffix(".pdf"))
+        printing.set_up(printer, plan, project)
+        if not printing.ask(printer, plan, self):
+            return
+        shrink = False
+        if printing.too_small(printer, plan):
+            shrink = QMessageBox.question(
+                self, tr("Print"),
+                tr("The paper in the printer is smaller than the sheet. Print everything "
+                   "smaller, so that it fits?")) == QMessageBox.StandardButton.Yes
+            if not shrink:
+                return
+        only = ""
+        if plan.sides > plan.sheets and not printing.prints_both_sides(printer):
+            only = self._ask_which_sides()
+            if only is None:
+                return
+        self.print_on(printer, printing.chosen_sides(printer, plan, only), shrink)
+
+    def _ask_which_sides(self) -> Optional[str]:
+        """For a printer that cannot turn the paper over by itself. None is "cancel"."""
+        box = QMessageBox(self)
+        box.setWindowTitle(tr("Print"))
+        box.setText(tr("This printer prints on one side at a time."))
+        box.setInformativeText(tr(
+            "Print the fronts first. Then put the sheets back into the printer, with the empty "
+            "side to be printed next, choose Print again and print the backs. Try it with one "
+            "sheet first."))
+        fronts = box.addButton(tr("Print the fronts"), QMessageBox.ButtonRole.AcceptRole)
+        backs = box.addButton(tr("Print the backs"), QMessageBox.ButtonRole.AcceptRole)
+        box.addButton(QMessageBox.StandardButton.Cancel)
+        box.exec()
+        return {fronts: "Front", backs: "Back"}.get(box.clickedButton())
+
+    def print_on(self, printer, sides: List[int], shrink: bool = False) -> None:
+        from laydown.ui.printing import PrintRun
+
+        if not sides or self._plan is None:
+            return
+        self._notice.hide()
+        self._progress = QProgressDialog(tr("Printing…"), tr("Cancel"), 0, len(sides), self)
+        self._progress.setWindowTitle(tr("Print"))
+        self._progress.setWindowModality(Qt.WindowModality.WindowModal)
+        self._progress.setMinimumDuration(400)
+        self._progress.setAutoReset(False)
+        run = PrintRun(self._canvas.client, printer, self._plan, self.build_project(), sides,
+                       shrink, self)
+        self._progress.canceled.connect(run.cancel)
+        run.progress.connect(self._on_print_progress)
+        run.finished.connect(self._on_printed)
+        run.finished.connect(run.deleteLater)
+        self._enable_making()
+
+    def _on_print_progress(self, done: int, total: int) -> None:
+        if self._progress is not None:
+            self._progress.setMaximum(total)
+            self._progress.setValue(done)
+            self._progress.setLabelText(
+                tr("Side {number} of {all}", number=number(done), all=number(total)))
+
+    def _on_printed(self, sides: int, problem: str, cancelled: bool) -> None:
+        self._close_progress()
+        if cancelled:
+            self._status.showMessage(tr("Printing was cancelled."), 6000)
+        elif problem or not sides:
+            self._notice.show_notice(
+                problem or tr("The printer did not accept the job."), icon="error",
+                colour=t.DESTRUCTIVE)
+        else:
+            if self._limit is not None and not self._is_sample():
+                self._limit.count(job_name(self._files))
+            self._notice.show_notice(
+                trn("Sent {n} side to the printer.", "Sent {n} sides to the printer.", sides),
+                icon="printer", seconds=10)
 
     @staticmethod
     def _open_path(path: str) -> None:
@@ -1077,17 +1269,81 @@ class MainWindow(QMainWindow):
 
     # ── help ─────────────────────────────────────
 
-    def show_guide(self, first_run: bool = False) -> None:
-        dialog = run_guide(self, first_run)
-        self._settings.setValue("guide_at_start", dialog.show_again.isChecked())
-        if dialog.use_sample:
-            self.open_sample()
+    def start_tour(self, first_run: bool = False) -> None:
+        if self._tour is not None:
+            return
+        self._tour = Tour(self, first_run)
+        self._tour.finished.connect(self._on_tour_finished)
+        self._tour.open_file.connect(self._on_open)
+        self._tour.language_chosen.connect(self.change_language)
 
-    def show_guide_if_new(self) -> None:
-        """On the very first start, and later only if asked to."""
-        first_run = self._settings.value("guide_at_start") is None
-        if first_run or read_bool(self._settings, "guide_at_start"):
-            self.show_guide(first_run)
+    def start_tour_job(self) -> None:
+        """The sample with plain settings, over whatever is open; that is kept."""
+        self._before_tour = (list(self._files), dict(self._passwords), self._store.snapshot(),
+                             self._stack.currentIndex())
+        self._notice.hide()
+        self.open_sample(LayoutType.NUP)
+
+    def _on_tour_finished(self, completed: bool) -> None:
+        self._tour = None
+        self._settings.setValue("tour_seen", True)
+        before, self._before_tour = self._before_tour, None
+        self._canvas.fit_width()
+        if before is None or (completed and not before[0]):
+            return                      # it never began, or there was nothing to go back to
+        files, self._passwords, settings, tab = before
+        self._store.restore(settings)
+        self._tab_buttons[tab].click()
+        if files:
+            self.open_files(files)
+        else:
+            self._on_close_pdf()
+
+    def start_tour_if_new(self) -> None:
+        if not read_bool(self._settings, "tour_seen"):
+            self.start_tour(first_run=True)
+
+    # ── language ─────────────────────────────────
+
+    def change_language(self, code: str) -> None:
+        """
+        Say everything again in another language, with the job as it is.
+
+        The window is taken apart and built anew: hundreds of texts, and for some languages
+        the whole layout the other way round. It takes a fraction of a second.
+        """
+        if self._canvas.client.is_exporting:
+            return
+        self._settings.setValue(LANGUAGE_KEY, code)
+        use_language(QApplication.instance(), code)
+        touring = self._tour is not None
+        if touring:
+            self._tour.finished.disconnect()
+            self._tour.end(False)
+            self._tour = None
+        self._save_view()
+        tab = self._stack.currentIndex()
+
+        self._canvas.cleanup()
+        self._plan = None
+        old = self.takeCentralWidget()
+        old.hide()
+        old.deleteLater()
+        self.menuBar().clear()
+        for leftover in self.findChildren((QAction, QActionGroup)):
+            if leftover.parent() is self:
+                leftover.deleteLater()
+        self._store.unit_changed.disconnect()
+
+        self._build_menubar()
+        self._build_main_area()
+        self._update_title()
+        self._restore_view()
+        self._tab_buttons[tab].click()
+        self._after_files_changed()
+        self._on_values_changed()
+        if touring:
+            self.start_tour(first_run=not read_bool(self._settings, "tour_seen"))
 
     def _on_tutorials(self):
         dialogs.TutorialsDialog(self).exec()
@@ -1116,4 +1372,6 @@ class MainWindow(QMainWindow):
         self._settings.sync()
         self._reload.stop()
         self._canvas.cleanup()
+        if self._limit is not None:
+            self._limit.shop.close()
         super().closeEvent(event)

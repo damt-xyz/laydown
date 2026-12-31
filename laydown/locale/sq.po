@@ -1,0 +1,2032 @@
+# Laydown, Albanian
+# Copyright 2026 damt.xyz and contributors. AGPL-3.0-only.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sq\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#: laydown/ui/main_window.py
+msgid "&About Laydown"
+msgstr "&Rreth Laydown"
+
+#: laydown/ui/main_window.py
+msgid "&Actual Size"
+msgstr "Madhësia &reale"
+
+#: laydown/ui/main_window.py
+msgid "&Add Files…"
+msgstr "&Shto skedarë…"
+
+#: laydown/ui/main_window.py
+msgid "&Close File"
+msgstr "&Mbyll skedarin"
+
+#. a button or the menu of a text field
+msgid "&Copy"
+msgstr "&Kopjo"
+
+#: laydown/ui/main_window.py
+msgid "&Edit"
+msgstr "&Ndrysho"
+
+#: laydown/ui/main_window.py
+msgid "&File"
+msgstr "&Skedari"
+
+#: laydown/ui/main_window.py
+msgid "&Generate PDF…"
+msgstr "&Krijo PDF…"
+
+#: laydown/ui/main_window.py
+msgid "&Help"
+msgstr "N&dihmë"
+
+#. a button or the menu of a text field
+msgid "&No"
+msgstr "&Jo"
+
+#: laydown/ui/main_window.py
+msgid "&Open…"
+msgstr "&Hap…"
+
+#. a button or the menu of a text field
+msgid "&Paste"
+msgstr "&Ngjit"
+
+#: laydown/ui/main_window.py
+msgid "&Preflight…"
+msgstr "&Kontrolli…"
+
+#: laydown/ui/main_window.py
+msgid "&Presets"
+msgstr "&Shabllonet"
+
+#: laydown/ui/main_window.py
+msgid "&Print…"
+msgstr "&Printo…"
+
+#: laydown/ui/main_window.py
+msgid "&Quit"
+msgstr "&Dil"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "&Redo"
+msgstr "&Ribëj"
+
+#: laydown/ui/main_window.py
+msgid "&Save These Settings…"
+msgstr "&Ruaj këto cilësime…"
+
+#. a button or the menu of a text field
+msgid "&Step up"
+msgstr "&Rrit"
+
+#: laydown/ui/main_window.py
+msgid "&Tour of the App"
+msgstr "&Prezantimi i programit"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "&Undo"
+msgstr "&Zhbëj"
+
+#: laydown/ui/main_window.py
+msgid "&Units"
+msgstr "&Njësitë"
+
+#: laydown/ui/main_window.py
+msgid "&View"
+msgstr "Sh&faqja"
+
+#. a button or the menu of a text field
+msgid "&Yes"
+msgstr "&Po"
+
+#: laydown/engine/preflight.py
+msgid "'Fit to cell' makes small pages larger. 'Actual size' (Layout) keeps them at 100%, which matters if the job has to hold its dimensions."
+msgstr "„Përshtat në kuti” i zmadhon faqet e vogla. „Madhësia reale” (Vendosja) i mban në 100%, gjë e rëndësishme kur puna duhet të ruajë përmasat."
+
+#. what 'Reorder' does
+msgid "'reverse', or every page number in the new order."
+msgstr "„reverse”, ose të gjithë numrat e faqeve në rendin e ri."
+
+#: laydown/engine/preflight.py
+msgid "'Turn pages to fit' may also help."
+msgstr "Mund të ndihmojë edhe „Rrotullo që të zërë vend”."
+
+#: laydown/engine/service.py
+msgid "'{name}' could not be written. It may be open in another program — close it there, or choose another name."
+msgstr "„{name}” nuk u shkrua dot. Ndoshta është hapur në një program tjetër: mbylle atje ose zgjidh një emër tjetër."
+
+#: laydown/engine/source.py
+msgid "'{name}' is password-protected and cannot be imposed without its password"
+msgstr "„{name}” mbrohet me fjalëkalim dhe nuk përdoret dot pa të"
+
+#: laydown/i18n.py
+msgctxt "list"
+msgid ", "
+msgstr ", "
+
+#. page step 'Insert blank pages', After pages: grey hint in the empty field
+msgid "1, 8  (0 = before the first)"
+msgstr "1, 8  (0 = para së parës)"
+
+#. what the mark 'Collating Marks' is for
+msgid "A block that steps down sheet by sheet, so a missing or misplaced one shows."
+msgstr "Një bllok që zbret fletë pas flete: kështu duket nëse mungon një ose është në vend të gabuar."
+
+#. Layout > Booklet, Blanks in the middle: explanation
+msgid "A booklet pads out to a multiple of four. Put the blanks at the centre spread instead of the end, to keep a printed back cover. An odd blank goes just inside the back cover, so every page stays on its own side of the spread."
+msgstr "Broshura plotësohet deri në shumëfishin e katrës. Vendosi faqet bosh në mes e jo në fund, që kopertina e pasme të mbetet e shtypur. Nëse tepron një, ajo shkon pak para kopertinës së pasme, dhe çdo faqe mbetet në anën e vet."
+
+#. what the mark 'Perforation Marks' is for
+msgid "A dotted line along the fold of a booklet."
+msgstr "Vijë me pika përgjatë palosjes së broshurës."
+
+#: laydown/engine/preflight.py
+msgid "A folded sheet always carries four pages. Use 'Blanks in the middle' to keep a printed back cover."
+msgstr "Një fletë e palosur ka gjithmonë katër faqe. Përdor „Bosh në mes” që kopertina e pasme të mbetet e shtypur."
+
+#: laydown/engine/preflight.py
+msgid "A mark PDF that is not readable as a PDF with pages is silently skipped at export time."
+msgstr "Një PDF shenje që nuk lexohet ose s'ka faqe kapërcehet gjatë eksportit."
+
+#: laydown/engine/preflight.py
+msgid "A page without a trim box falls back to its crop box, which is the right behaviour for an ordinary PDF."
+msgstr "Një faqe pa format të prerë përdor kutinë e shkurtimit. Për një PDF të zakonshëm kjo është në rregull."
+
+#. mark 'Custom Mark (PDF)', Artwork: grey hint in the empty field
+msgid "A PDF on this computer"
+msgstr "Një PDF në këtë kompjuter"
+
+#: laydown/engine/preflight.py
+msgid "A preprocessor cannot be applied: {problem}"
+msgstr "Një hap nuk zbatohet dot: {problem}"
+
+#. what the mark 'Trim Line' is for
+msgid "A thin grey outline around every page."
+msgstr "Një kontur i hollë gri rreth çdo faqeje."
+
+#: laydown/ui/dialogs.py
+msgid "About Laydown"
+msgstr "Rreth Laydown"
+
+#: laydown/engine/preflight.py
+msgid "About {percent}% of each cell is empty"
+msgstr "Rreth {percent}% e çdo kutie është bosh"
+
+#: laydown/ui/main_window.py
+msgid "actual size"
+msgstr "madhësia reale"
+
+#: laydown/ui/main_window.py
+#. Layout > Arrangement, Page size: one of the choices
+msgid "Actual size"
+msgstr "Madhësia reale"
+
+#. Layout > Arrangement, Page size: explanation
+msgid "Actual size prints each page at 100%, shrinking it only when it doesn't fit the cell. Fit to cell scales to fill the cell, which enlarges pages smaller than it."
+msgstr "„Madhësia reale” e shtyp çdo faqe në 100% dhe e zvogëlon vetëm nëse nuk zë vend. „Përshtat në kuti” e mbush kutinë, pra i zmadhon faqet më të vogla."
+
+#: laydown/ui/item_list.py
+msgid "Add a mark"
+msgstr "Shto një shenjë"
+
+#: laydown/ui/item_list.py
+msgid "Add a step"
+msgstr "Shto një hap"
+
+#: laydown/__main__.py
+#: laydown/ui/files_panel.py
+#: laydown/ui/main_window.py
+msgid "Add files"
+msgstr "Shto skedarë"
+
+#: laydown/ui/help.py
+msgid "Add files after the open ones, or hold Shift while dropping"
+msgstr "Shto skedarë pas atyre të hapur, ose mbaj Shift kur i lëshon"
+
+#. page step 'Insert blank pages': the name of a setting
+msgid "After pages"
+msgstr "Pas faqeve"
+
+#: laydown/ui/main_window.py
+msgid "All files"
+msgstr "Të gjithë skedarët"
+
+#. Layout > Page Range, Pages: grey hint in the empty field
+msgid "All pages, or 1-4, 7, 10-12"
+msgstr "Të gjitha, ose 1-4, 7, 10-12"
+
+#: laydown/ui/help.py
+msgid "All settings"
+msgstr "Të gjitha cilësimet"
+
+#. tour, 'Ready-made jobs': shown once it is done
+msgid "All settings changed at once. Ctrl+Z brings the previous ones back."
+msgstr "Të gjitha cilësimet ndryshuan njëherësh. Ctrl+Z i kthen të mëparshmet."
+
+#. Layout: a heading
+msgid "Arrangement"
+msgstr "Renditja"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "Artwork"
+msgstr "Grafika"
+
+#. Layout > Arrangement, Pages per sheet: one of the choices
+msgid "As many as fit"
+msgstr "Sa zënë vend"
+
+#. explains the ready-made job 'Labels, edge to edge'
+msgid "As many as fit on SRA3 with no gaps, one cut between two labels."
+msgstr "Sa zënë vend në SRA3, pa hapësira, një prerje mes dy etiketave."
+
+#. explains the ready-made job 'Cards and postcards, both sides'
+msgid "As many as fit on SRA3. Page 1 is the front, page 2 the back. Missing bleed is made."
+msgstr "Sa zënë vend në SRA3. Faqja 1 është përpara, faqja 2 mbrapa. Tejkalimi që mungon krijohet."
+
+#. Layout > Arrangement, Pages per sheet: explanation
+msgid "As many as fit works the grid out from the page size and packs the pages tightly, separated by the gutters — the way to gang cards and labels."
+msgstr "„Sa zënë vend” e llogarit rrjetën nga madhësia e faqes dhe i ngjesh faqet, të ndara nga hapësirat: ideale për kartëvizita dhe etiketa."
+
+#: laydown/engine/preflight.py
+msgid "Asked for {bleed} mm of bleed but the tightest page only carries {available} mm"
+msgstr "U kërkuan {bleed} mm tejkalim, por faqja më e ngushtë ka vetëm {available} mm"
+
+#: laydown/ui/unlimited.py
+msgid "Asking the Microsoft Store for the prices…"
+msgstr "Po pyetet Microsoft Store për çmimet…"
+
+#: laydown/ui/unlimited.py
+msgid "Asks the Microsoft Store again. Use the Microsoft account you bought Laydown with."
+msgstr "Pyet sërish Microsoft Store. Përdor llogarinë Microsoft me të cilën bleve Laydown."
+
+#: laydown/ui/tour.py
+msgid "Back"
+msgstr "Kthehu"
+
+#. which side of a printed sheet
+msgctxt "side of the sheet"
+msgid "Back"
+msgstr "Mbrapa"
+
+#. Layout > Gutters: the name of a setting
+msgid "Between columns"
+msgstr "Mes kolonave"
+
+#. Layout > Gutters: the name of a setting
+msgid "Between rows"
+msgstr "Mes rreshtave"
+
+#. Layout > Booklet: the name of a setting
+msgid "Binding"
+msgstr "Lidhja"
+
+#: laydown/engine/preprocessors.py
+msgid "Blank pages need page numbers separated by commas (e.g. '0,1,8'), got '{given}'"
+msgstr "Për faqet bosh duhen numra të ndarë me presje (p.sh. „0,1,8”), jo „{given}”"
+
+#. Layout > Booklet: the name of a setting
+msgid "Blanks in the middle"
+msgstr "Bosh në mes"
+
+#: laydown/ui/help.py
+#. Source > Page Box: the name of a setting
+#. tour: heading of a step
+msgid "Bleed"
+msgstr "Tejkalimi"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Bleed Box"
+msgstr "Tejkalimi (BleedBox)"
+
+#: laydown/ui/help.py
+#. tour, 'Bleed'
+msgid "Bleed is colour that runs past the edge of the page. If a cut is a little off, there is still colour and no white line."
+msgstr "Tejkalimi është ngjyra që del përtej skajit të faqes. Nëse prerja del pak shtrembër, mbetet ngjyrë dhe jo vijë e bardhë."
+
+#: laydown/engine/preflight.py
+msgid "Bleed stops at the fold"
+msgstr "Tejkalimi ndalet te palosja"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+#. Layout: a heading
+msgid "Booklet"
+msgstr "Broshurë"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "booklet"
+msgstr "broshurë"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on A3"
+msgstr "Broshurë në A3"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on A4"
+msgstr "Broshurë në A4"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on SRA3, for cutting"
+msgstr "Broshurë në SRA3, për prerje"
+
+#: laydown/ui/help.py
+msgid "Booklets always use both sides. For other layouts, switch on 'Print both sides'. 'Sheet turns over' has to match your printer. Print one sheet and hold it up to the light. If the back is not exactly behind the front, choose the other setting."
+msgstr "Broshurat përdorin gjithmonë të dy anët. Për vendosjet e tjera ndiz „Printo në të dy anët”. „Kthimi i fletës” duhet të përputhet me printerin tënd. Printo një fletë dhe shihe kundër dritës. Nëse ana e pasme nuk bie saktësisht pas asaj të përparme, zgjidh mundësinë tjetër."
+
+#. tour, 'Ready-made jobs'
+msgid "Booklets, cards, labels, tickets and handouts are already set up in this menu. You can save your own settings here too."
+msgstr "Broshurat, kartëvizitat, etiketat, biletat dhe materialet janë gati në këtë menu. Këtu mund të ruash edhe cilësimet e tua."
+
+#. Sheet > Margins: the name of a setting
+msgid "Bottom"
+msgstr "Poshtë"
+
+#: laydown/ui/unlimited.py
+msgid "Buy"
+msgstr "Bli"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "Cancel"
+msgstr "Anulo"
+
+#: laydown/ui/main_window.py
+msgid "Cancelled. Nothing was written."
+msgstr "U anulua. Nuk u shkrua asgjë."
+
+#: laydown/engine/preprocessors.py
+msgid "Cannot add a blank after page {number}: this document has {all} pages"
+msgstr "Nuk shtohet dot një faqe bosh pas faqes {number}: dokumenti ka {all} faqe"
+
+#: laydown/engine/impose.py
+#: laydown/ui/main_window.py
+msgid "Cannot overwrite the source PDF — choose a different output file"
+msgstr "PDF-ja origjinale nuk mbishkruhet dot: zgjidh një skedar tjetër"
+
+#. tour: heading of a step
+msgid "Cards and labels"
+msgstr "Kartëvizita dhe etiketa"
+
+#. a ready-made job in the Presets menu
+msgid "Cards and postcards, both sides"
+msgstr "Kartëvizita e kartolina, dy anë"
+
+#: laydown/ui/main_window.py
+msgid "Centimetres"
+msgstr "Centimetra"
+
+#. tour, 'How many on one sheet'
+msgid "Choose a number, or let Laydown work out how many pages have room on the paper."
+msgstr "Zgjidh një numër, ose lëre Laydown të llogarisë sa faqe zënë vend në letër."
+
+#: laydown/ui/panel.py
+msgid "Choose artwork"
+msgstr "Zgjidh grafikën"
+
+#. tour, 'How many on one sheet': what to do now
+msgid "Choose As many as fit."
+msgstr "Zgjidh „Sa zënë vend”."
+
+#. tour, 'The paper': what to do now
+msgid "Choose SRA3."
+msgstr "Zgjidh SRA3."
+
+#. tour, 'The paper'
+msgid "Choose the paper you print on. The preview always shows it in the right proportions."
+msgstr "Zgjidh letrën në të cilën printon. Pamja paraprake e tregon gjithmonë në përpjesëtimin e duhur."
+
+#: laydown/ui/panel.py
+msgid "Choose…"
+msgstr "Zgjidh…"
+
+#: laydown/ui/main_window.py
+msgid "Clear This List"
+msgstr "Pastroje këtë listë"
+
+#. tour, 'Lines for cutting': what to do now
+msgid "Click Add a mark and choose Crop Marks."
+msgstr "Kliko „Shto një shenjë” dhe zgjidh „Shenja prerjeje”."
+
+#. tour, 'Make a booklet': what to do now
+msgid "Click Booklet."
+msgstr "Kliko „Broshurë”."
+
+#. tour, 'Cards and labels': what to do now
+msgid "Click Step & Repeat."
+msgstr "Kliko „Përsërit”."
+
+#. page step 'Rotate': the name of a setting
+msgid "Clockwise"
+msgstr "Në drejtim orar"
+
+#. a button or the menu of a text field
+msgid "Close"
+msgstr "Mbyll"
+
+#: laydown/ui/help.py
+msgid "Close the file"
+msgstr "Mbyll skedarin"
+
+#. a kind of printer's mark
+msgid "Collating Marks"
+msgstr "Shenja grumbullimi"
+
+#. a kind of printer's mark
+msgid "Colour Bar"
+msgstr "Shirit ngjyrash"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Columns"
+msgstr "Kolona"
+
+#. Layout > Arrangement, Pages per sheet: one of the choices
+msgid "Columns and rows…"
+msgstr "Kolona dhe rreshta…"
+
+#. Layout > Creep: the name of a setting
+msgid "Compensate"
+msgstr "Kompenso"
+
+#: laydown/engine/preprocessors.py
+msgid "Copies must be at least 1, got {given}"
+msgstr "Duhet të paktën 1 kopje, jo {given}"
+
+#. page step 'Repeat pages': the name of a setting
+msgid "Copies of each page"
+msgstr "Kopje të çdo faqeje"
+
+#. a button or the menu of a text field
+msgid "Copy &Link Location"
+msgstr "Kopjo adresën e &lidhjes"
+
+#: laydown/ui/main_window.py
+msgid "Could not load the last settings"
+msgstr "Cilësimet e fundit nuk u ngarkuan dot"
+
+#: laydown/ui/main_window.py
+msgid "Could not load the preset"
+msgstr "Shablloni nuk u ngarkua dot"
+
+#: laydown/ui/main_window.py
+msgid "Could not make the sample"
+msgstr "Shembulli nuk u krijua dot"
+
+#: laydown/ui/main_window.py
+msgid "Could not save the preset"
+msgstr "Shablloni nuk u ruajt dot"
+
+#. Layout: a heading
+msgid "Creep"
+msgstr "Rrëshqitja"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Crop Box"
+msgstr "Shkurtimi (CropBox)"
+
+#. a kind of printer's mark
+msgid "Crop Marks"
+msgstr "Shenja prerjeje"
+
+#. a button or the menu of a text field
+msgid "Cu&t"
+msgstr "P&rit"
+
+#. Sheet > Press Sheet, Size: one of the choices
+msgid "Custom"
+msgstr "Sipas dëshirës"
+
+#. a kind of printer's mark
+msgid "Custom Mark (PDF)"
+msgstr "Shenja jote (PDF)"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF '{name}' cannot be opened, so the mark will not be drawn"
+msgstr "PDF-ja e shenjës „{name}” nuk hapet, prandaj shenja nuk do të shtypet"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF '{name}' does not exist, so the mark will not be drawn"
+msgstr "PDF-ja e shenjës „{name}” nuk ekziston, prandaj shenja nuk do të shtypet"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF is on a network location, so it is not used — copy it to this computer"
+msgstr "PDF-ja e shenjës është në rrjet dhe nuk përdoret: kopjoje në këtë kompjuter"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "Cut & Stack"
+msgstr "Prit dhe stivo"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "cut and stack"
+msgstr "prit dhe stivo"
+
+#. what 'Split spreads' does
+msgid "Cut each page down the middle into two. For PDFs exported or scanned as spreads."
+msgstr "E ndan çdo faqe më dysh. Për PDF të eksportuara ose të skanuara si faqe dyshe."
+
+#. what the mark 'Folding Marks' is for
+msgid "Dashes at the fold of a booklet."
+msgstr "Vija të vogla te palosja e broshurës."
+
+#. a button or the menu of a text field
+msgid "Delete"
+msgstr "Fshi"
+
+#: laydown/ui/main_window.py
+msgid "Details"
+msgstr "Hollësi"
+
+#: laydown/engine/impose.py
+msgid "Directory does not exist: {folder}"
+msgstr "Dosja nuk ekziston: {folder}"
+
+#: laydown/ui/dialogs.py
+msgid "Dismiss"
+msgstr "Mbyll"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Gap Crop Marks': the name of a setting
+msgid "Distance"
+msgstr "Largësia"
+
+#: laydown/ui/item_list.py
+msgid "Do this earlier"
+msgstr "Bëje më herët"
+
+#: laydown/ui/item_list.py
+msgid "Do this later"
+msgstr "Bëje më vonë"
+
+#. tour, 'Look closer': what to do now
+msgid "Double-click a page."
+msgstr "Kliko dy herë një faqe."
+
+#. tour, 'Look closer': shown once it is done
+msgid "Double-click again to see the whole sheet."
+msgstr "Kliko sërish dy herë për të parë gjithë fletën."
+
+#: laydown/engine/preflight.py
+msgid "Double-sided pages come in pairs: page 1 with page 2 behind it, and so on."
+msgstr "Faqet në dy anë shkojnë dy e nga dy: faqja 1 me faqen 2 mbrapa, e kështu me radhë."
+
+#: laydown/ui/welcome.py
+msgid "Drop it anywhere in this window, or choose it below. Several files and images work too."
+msgstr "Lëshoje kudo në këtë dritare, ose zgjidhe më poshtë. Bëjnë edhe disa skedarë, edhe imazhe."
+
+#: laydown/ui/main_window.py
+msgid "Drop to open. Hold Shift to add to the open file."
+msgstr "Lëshoje për ta hapur. Mbaj Shift për ta shtuar te skedari i hapur."
+
+#: laydown/engine/preflight.py
+msgid "Each page is fitted to its cell individually, so they will not line up."
+msgstr "Çdo faqe përshtatet veçmas në kutinë e vet, prandaj nuk do të rreshtohen."
+
+#. what 'Insert blank pages' does
+msgid "Empty pages after the page numbers you list."
+msgstr "Faqe bosh pas numrave që shënon."
+
+#: laydown/ui/tour.py
+msgid "End the tour"
+msgstr "Mbylle prezantimin"
+
+#: laydown/engine/preflight.py
+msgid "Every layout needs at least one page."
+msgstr "Çdo vendosje ka nevojë për të paktën një faqe."
+
+#. what 'Repeat pages' does
+msgid "Every page several times in a row: 1, 1, 2, 2."
+msgstr "Çdo faqe disa herë radhazi: 1, 1, 2, 2."
+
+#. tour, 'Cards and labels': shown once it is done
+msgid "Every sheet now carries one page, many times."
+msgstr "Tani çdo fletë ka një faqe të vetme, shumë herë."
+
+#. Source > Page Box, Bleed: explanation
+msgid "Extra artwork pulled beyond the box and allowed to spill outside the cell, so a slightly off cut still lands on ink."
+msgstr "Grafikë përtej skajit, që mund të dalë nga kutia: kështu edhe një prerje pak e shtrembër bie mbi ngjyrë."
+
+#. mark 'Text Label', Text: grey hint in the empty field
+msgid "File name and layout"
+msgstr "Emri i skedarit dhe vendosja"
+
+#. what the mark 'Text Label' is for
+msgid "File name and sheet number. Needs a bottom margin of 6 mm or more."
+msgstr "Emri i skedarit dhe numri i fletës. Duhet anë e poshtme prej 6 mm ose më shumë."
+
+#: laydown/engine/source.py
+#: laydown/ui/main_window.py
+msgid "File not found: {path}"
+msgstr "Skedari nuk u gjet: {path}"
+
+#: laydown/__main__.py
+#: laydown/ui/files_panel.py
+msgid "Files"
+msgstr "Skedarët"
+
+#: laydown/ui/tour.py
+#. a part of the tour
+msgid "Finish"
+msgstr "Fundi"
+
+#: laydown/ui/main_window.py
+msgid "Fit &Width"
+msgstr "Përshtat në &gjerësi"
+
+#: laydown/ui/main_window.py
+msgid "Fit the whole sheet"
+msgstr "Shfaq gjithë fletën"
+
+#: laydown/ui/main_window.py
+msgid "Fit the width"
+msgstr "Përshtat në gjerësi"
+
+#. Layout > Arrangement, Page size: one of the choices
+msgid "Fit to cell"
+msgstr "Përshtat në kuti"
+
+#: laydown/ui/main_window.py
+msgid "Fit Whole &Sheet"
+msgstr "Shfaq gjithë &fletën"
+
+#. a kind of printer's mark
+msgid "Folding Marks"
+msgstr "Shenja palosjeje"
+
+#: laydown/engine/preflight.py
+msgid "Fonts are not embedded ({fonts}) on {pages}"
+msgstr "Shkronja të pangulitura ({fonts}) te {pages}"
+
+#: laydown/ui/help.py
+msgid "For books and brochures that are folded and stapled or glued."
+msgstr "Për libra e broshura që palosen dhe kapen me tel ose ngjiten."
+
+#: laydown/ui/help.py
+msgid "For business cards, postcards and labels."
+msgstr "Për kartëvizita, kartolina dhe etiketa."
+
+#: laydown/ui/help.py
+msgid "For handouts with several pages on each sheet."
+msgstr "Për materiale me disa faqe në çdo fletë."
+
+#. explains the ready-made job 'Handout, 4 slides per page'
+msgid "For presentations and notes, on A4."
+msgstr "Për prezantime dhe shënime, në A4."
+
+#: laydown/ui/help.py
+msgid "For tickets, pads and numbered forms."
+msgstr "Për bileta, blloqe dhe formularë me numra."
+
+#: laydown/ui/main_window.py
+msgid "Four sheets per row"
+msgstr "Katër fletë në rresht"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "From the left"
+msgstr "Nga e majta"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "From the top"
+msgstr "Nga lart"
+
+#. which side of a printed sheet
+msgctxt "side of the sheet"
+msgid "Front"
+msgstr "Përpara"
+
+#. a kind of printer's mark
+msgid "Gap Crop Marks"
+msgstr "Shenja prerjeje në skaj"
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Generate PDF"
+msgstr "Krijo PDF"
+
+#. Layout: a heading
+msgid "Gutters"
+msgstr "Hapësirat"
+
+#. a ready-made job in the Presets menu
+msgid "Handout, 4 slides per page"
+msgstr "Material, 4 sllajde për faqe"
+
+#. Sheet > Press Sheet: the name of a setting
+#. page step 'Resize to one size': the name of a setting
+msgid "Height"
+msgstr "Lartësia"
+
+#. tour: heading of a step
+msgid "How many on one sheet"
+msgstr "Sa në një fletë"
+
+#. Layout > Second Side, Sheet turns over: explanation
+msgid "How your press or printer turns the sheet for its second side. Left to right is a page turn; top to bottom rolls it over. In a printer dialog, a landscape sheet that turns left to right is 'flip on short edge'. The finished piece is the same either way."
+msgstr "Si e kthen makina ose printeri fletën për anën e dytë. „Nga e majta djathtas” është si kthimi i një faqeje; „Nga lart poshtë” e përmbys. Në dritaren e printimit, një fletë horizontale që kthehet nga e majta djathtas është „kthe në skajin e shkurtër”. Rezultati përfundimtar është i njëjtë."
+
+#: laydown/ui/unlimited.py
+msgid "I have already paid"
+msgstr "E kam paguar tashmë"
+
+#: laydown/ui/help.py
+msgid "If your file has none, 'Make missing bleed' mirrors the edge of the page outwards."
+msgstr "Nëse skedari yt nuk ka, „Krijo tejkalimin” e pasqyron skajin e faqes nga jashtë."
+
+#: laydown/engine/preflight.py
+msgid "Images print soft below about {dpi} dpi; 300 is the usual target. Ask for the original pictures, or place them smaller."
+msgstr "Nën rreth {dpi} dpi imazhet dalin të turbullta; zakonisht duhen 300. Kërko origjinalet ose vendosi më të vogla."
+
+#. Source > Page Box: the name of a setting
+msgid "Impose"
+msgstr "Përdor kutinë"
+
+#: laydown/engine/preflight.py
+msgid "Imposition reads the same page range, so the export will fail the same way."
+msgstr "Vendosja lexon të njëjtin varg faqesh, prandaj edhe eksporti do të dështojë."
+
+#: laydown/engine/preflight.py
+msgid "Imposition runs the same steps on the same pages, so the export will fail the same way."
+msgstr "Vendosja kryen të njëjtët hapa në të njëjtat faqe, prandaj edhe eksporti do të dështojë."
+
+#: laydown/ui/main_window.py
+msgid "Inches"
+msgstr "Inç"
+
+#. what the mark 'Colour Bar' is for
+msgid "Ink patches for checking density. Needs a top margin 2 mm larger than a patch."
+msgstr "Katrorë boje për të kontrolluar dendësinë. Ana e sipërme duhet të jetë 2 mm më e madhe se një katror."
+
+#. Layout > Creep: the name of a setting
+msgid "Inner sheet"
+msgstr "Fleta e brendshme"
+
+#. a change made to the pages before they are laid out
+msgid "Insert blank pages"
+msgstr "Fut faqe bosh"
+
+#. page step 'Split spreads': the name of a setting
+msgid "Into"
+msgstr "Në"
+
+#: laydown/engine/utils.py
+msgid "Invalid page number: '{given}'"
+msgstr "Numër faqeje i pavlefshëm: „{given}”"
+
+#: laydown/engine/utils.py
+msgid "Invalid page numbers in range: '{given}'"
+msgstr "Numra faqesh të pavlefshëm në varg: „{given}”"
+
+#: laydown/engine/utils.py
+msgid "Invalid range: '{given}'"
+msgstr "Varg i pavlefshëm: „{given}”"
+
+#: laydown/ui/tour.py
+msgid "Keep the sample"
+msgstr "Mbaje shembullin"
+
+#: laydown/ui/help.py
+msgid "Keyboard"
+msgstr "Tastiera"
+
+#. a ready-made job in the Presets menu
+msgid "Labels, edge to edge"
+msgstr "Etiketa, skaj më skaj"
+
+#. Sheet > Press Sheet, Orientation: one of the choices
+msgid "Landscape"
+msgstr "Horizontale"
+
+#: laydown/ui/main_window.py
+#: laydown/ui/tour.py
+msgid "Language"
+msgstr "Gjuha"
+
+#: laydown/ui/main_window.py
+msgid "Last job"
+msgstr "Puna e fundit"
+
+#: laydown/ui/main_window.py
+msgid "Laydown &Unlimited…"
+msgstr "Laydown &Unlimited…"
+
+#: laydown/ui/dialogs.py
+msgid "Laydown is open source: anyone can read its code. License: {license}"
+msgstr "Laydown është me kod të hapur: kushdo mund ta lexojë kodin. Licenca: {license}"
+
+#: laydown/ui/main_window.py
+msgid "Laydown preset"
+msgstr "Shabllon Laydown"
+
+#: laydown/ui/tour.py
+msgid "Laydown puts the pages of a PDF on printing sheets: booklets, cards, labels and handouts. Try it with a small sample. It takes about two minutes."
+msgstr "Laydown i vendos faqet e një PDF-je në fletë shtypi: broshura, kartëvizita, etiketa dhe materiale. Provoje me një shembull të vogël. Zgjat rreth dy minuta."
+
+#: laydown/ui/unlimited.py
+msgid "Laydown Unlimited"
+msgstr "Laydown Unlimited"
+
+#: laydown/ui/unlimited.py
+msgid "Laydown Unlimited has no daily limit."
+msgstr "Laydown Unlimited nuk ka kufi ditor."
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Layout"
+msgstr "Vendosja"
+
+#. Sheet > Margins: the name of a setting
+msgid "Left"
+msgstr "Majtas"
+
+#. page step 'Split spreads', Into: one of the choices
+msgid "Left and right halves"
+msgstr "Gjysma e majtë dhe e djathtë"
+
+#. Layout > Second Side, Sheet turns over: one of the choices
+msgid "Left to right"
+msgstr "Majtas-djathtas"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Folding Marks': the name of a setting
+msgid "Length"
+msgstr "Gjatësia"
+
+#: laydown/ui/unlimited.py
+msgid "Lifetime"
+msgstr "Përgjithmonë"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Gap Crop Marks': the name of a setting
+msgid "Line weight"
+msgstr "Trashësia e vijës"
+
+#. tour: heading of a step
+msgid "Lines for cutting"
+msgstr "Vija për prerjen"
+
+#. tour, 'Bleed': shown once it is done
+msgid "Look at the pink line in the preview: that is the cut. The colour now runs 3 mm past it. The pink line is not printed."
+msgstr "Shiko vijën rozë te pamja paraprake: aty bëhet prerja. Ngjyra tani del 3 mm përtej saj. Vija rozë nuk shtypet."
+
+#. tour: heading of a step
+msgid "Look closer"
+msgstr "Shiko nga afër"
+
+#: laydown/engine/preflight.py
+msgid "Low-resolution images on {pages}: down to {dpi} dpi"
+msgstr "Imazhe me rezolucion të ulët te {pages}: deri në {dpi} dpi"
+
+#: laydown/ui/main_window.py
+msgid "Made {name}, {n} page."
+msgid_plural "Made {name}, {n} pages."
+msgstr[0] "U krijua {name}, {n} faqe."
+msgstr[1] "U krijua {name}, {n} faqe."
+
+#. tour: heading of a step
+msgid "Make a booklet"
+msgstr "Bëj një broshurë"
+
+#. Source > Page Box: the name of a setting
+msgid "Make missing bleed"
+msgstr "Krijo tejkalimin"
+
+#. what 'Scale' does
+msgid "Make pages and everything on them larger or smaller."
+msgstr "I zmadhon ose i zvogëlon faqet me gjithçka në to."
+
+#. tour: heading of a step
+msgid "Make the PDF"
+msgstr "Krijo PDF-në"
+
+#: laydown/ui/unlimited.py
+msgid "Making the same file again does not count."
+msgstr "Krijimi sërish i të njëjtit skedar nuk numërohet."
+
+#. Sheet: a heading
+msgid "Margins"
+msgstr "Anët"
+
+#: laydown/engine/geometry.py
+msgid "Margins/gutters too large for sheet size"
+msgstr "Anët ose hapësirat janë shumë të mëdha për këtë fletë"
+
+#. a tab of the settings (very short)
+#. Marks > Printer Marks: the name of a setting
+#. a part of the tour
+msgid "Marks"
+msgstr "Shenjat"
+
+#. tour, 'Lines for cutting'
+msgid "Marks are printed around the pages. They show where to cut and where to fold."
+msgstr "Shenjat shtypen rreth faqeve. Tregojnë ku të presësh dhe ku të palosësh."
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Media Box"
+msgstr "Media (MediaBox)"
+
+#: laydown/ui/main_window.py
+msgid "Millimetres"
+msgstr "Milimetra"
+
+#: laydown/ui/unlimited.py
+msgid "Monthly"
+msgstr "Çdo muaj"
+
+#: laydown/ui/files_panel.py
+msgid "Move this file down"
+msgstr "Zhvendose skedarin poshtë"
+
+#: laydown/ui/files_panel.py
+msgid "Move this file up"
+msgstr "Zhvendose skedarin lart"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "N-Up"
+msgstr "Disa në fletë"
+
+#. Layout > Arrangement, the choice: explanation
+msgid "N-Up puts several pages on a sheet in reading order. Booklet orders them so the folded sheets read as a book. Step & Repeat fills each sheet with copies of one page. Cut & Stack deals pages through the pile, so the cut stacks go on top of each other in page order."
+msgstr "„Disa në fletë” vendos disa faqe në një fletë sipas rendit të leximit. „Broshurë” i rendit që fletët e palosura të lexohen si libër. „Përsërit” e mbush çdo fletë me kopje të një faqeje. „Prit dhe stivo” i shpërndan faqet në thellësi, që pirgjet e prera të vihen njëri mbi tjetrin me radhë."
+
+#: laydown/ui/main_window.py
+msgid "Name for the preset:"
+msgstr "Emri i shabllonit:"
+
+#: laydown/engine/preflight.py
+msgid "Neighbouring pages share the gutter between them, and one page's bleed must not print on the next. Widen the gutters to at least twice the bleed, or cut neighbours apart with a single cut and leave the bleed at 0."
+msgstr "Faqet fqinje e ndajnë hapësirën mes tyre, dhe tejkalimi i njërës nuk duhet të shtypet mbi tjetrën. Zgjeroji hapësirat të paktën sa dyfishi i tejkalimit, ose ndaji faqet me një prerje dhe lëre tejkalimin 0."
+
+#. Layout > Creep, Compensate: explanation
+msgid "Nested sheets push out at the fore-edge, and trimming the folded stack flush takes more off the inner leaves. This walks each sheet's pages towards the spine to even the margins out."
+msgstr "Fletët e futura njëra te tjetra dalin jashtë në skaj, dhe prerja u heq më shumë atyre të brendshme. Kjo i afron pak nga pak faqet te kurrizi, që anët të mbeten të barabarta."
+
+#: laydown/ui/tour.py
+msgid "Next"
+msgstr "Tjetra"
+
+#: laydown/ui/files_panel.py
+msgid "No file open."
+msgstr "Asnjë skedar i hapur."
+
+#: laydown/ui/item_list.py
+msgid "No marks: sheets print clean."
+msgstr "Pa shenja: fletët dalin të pastra."
+
+#: laydown/ui/item_list.py
+msgid "No steps: pages are used as they are in the file."
+msgstr "Pa hapa: faqet përdoren siç janë në skedar."
+
+#: laydown/engine/utils.py
+msgid "No valid pages in expression"
+msgstr "Asnjë faqe e vlefshme në shprehje"
+
+#: laydown/ui/tour.py
+#: laydown/ui/unlimited.py
+msgid "Not now"
+msgstr "Jo tani"
+
+#: laydown/ui/dialogs.py
+msgid "Nothing to report"
+msgstr "Asgjë për të thënë"
+
+#. tour, 'Make a booklet': shown once it is done
+msgid "Now page 8 is next to page 1. That is right: print the sheets, fold them in the middle, and all pages are in order. Look how the halves of the sun meet."
+msgstr "Tani faqja 8 është pranë faqes 1. Kështu duhet: printo fletët, palosi në mes, dhe të gjitha faqet janë me radhë. Shiko si bashkohen gjysmat e diellit."
+
+#. explains the ready-made job 'Tickets, cut and stack'
+msgid "Numbered pages run through the pile: cut it, stack the piles, and they are in order."
+msgstr "Faqet me numra kalojnë nëpër pirg: prite, vëri pirgjet njëri mbi tjetrin, dhe janë me radhë."
+
+#. a button or the menu of a text field
+msgid "OK"
+msgstr "OK"
+
+#: laydown/ui/preview_panel.py
+msgid "On its side"
+msgstr "Anash"
+
+#: laydown/ui/main_window.py
+msgid "One sheet per row"
+msgstr "Një fletë në rresht"
+
+#: laydown/ui/main_window.py
+msgid "Open"
+msgstr "Hap"
+
+#: laydown/ui/main_window.py
+msgid "Open &Recent"
+msgstr "Hap të &fundit"
+
+#. tour, 'Your files'
+msgid "Open a PDF or pictures here, or drop them on the window. This sample has 8 pages. If you add more files, their pages follow in order."
+msgstr "Hap këtu një PDF ose imazhe, ose lëshoji në dritare. Ky shembull ka 8 faqe. Nëse shton skedarë të tjerë, faqet e tyre vijojnë me radhë."
+
+#: laydown/ui/welcome.py
+msgid "Open a PDF to start"
+msgstr "Hap një PDF për të filluar"
+
+#: laydown/ui/main_window.py
+msgid "Open a preset"
+msgstr "Hap një shabllon"
+
+#: laydown/ui/main_window.py
+msgid "Open a Preset &File…"
+msgstr "Hap një s&kedar shablloni…"
+
+#: laydown/ui/files_panel.py
+#: laydown/ui/help.py
+msgid "Open files"
+msgstr "Hap skedarë"
+
+#: laydown/ui/welcome.py
+msgid "Open files…"
+msgstr "Hap skedarë…"
+
+#: laydown/engine/preflight.py
+msgid "Open it in Laydown and type its password, or save a copy without one (print-to-PDF or qpdf --decrypt) and load that."
+msgstr "Hape në Laydown dhe shkruaj fjalëkalimin, ose ruaj një kopje pa të (printim në PDF ose qpdf --decrypt) dhe ngarko atë."
+
+#: laydown/ui/tour.py
+msgid "Open my own file"
+msgstr "Hap skedarin tim"
+
+#. tour, 'Ready-made jobs': what to do now
+msgid "Open Presets and choose a job."
+msgstr "Hap „Shabllonet” dhe zgjidh një punë."
+
+#: laydown/ui/main_window.py
+msgid "Open Program &Folder"
+msgstr "Hap &dosjen e programit"
+
+#: laydown/ui/main_window.py
+msgid "Open the &Sample"
+msgstr "Hap s&hembullin"
+
+#. page step 'Reorder': the name of a setting
+msgid "Order"
+msgstr "Rendi"
+
+#. Layout > Page Range, Pages: explanation
+msgid "Order matters: 5,2 imposes page 5 first."
+msgstr "Rendi ka rëndësi: 5,2 vendos të parën faqen 5."
+
+#. Sheet > Press Sheet: the name of a setting
+msgid "Orientation"
+msgstr "Drejtimi"
+
+#. Layout > Creep: the name of a setting
+msgid "Outer sheet"
+msgstr "Fleta e jashtme"
+
+#. Layout > Second Side, Print both sides: explanation
+msgid "Page 2 goes on the back of page 1, page 4 on the back of page 3. Each back is placed exactly behind its front."
+msgstr "Faqja 2 shkon mbrapa faqes 1, faqja 4 mbrapa faqes 3. Çdo anë e pasme bie saktësisht pas të përparmes."
+
+#. Source: a heading
+msgid "Page Box"
+msgstr "Kutia e faqes"
+
+#: laydown/engine/utils.py
+msgid "Page number must be >= 1, got {given}"
+msgstr "Numri i faqes duhet të jetë të paktën 1, jo {given}"
+
+#: laydown/engine/preprocessors.py
+msgid "Page order must be 'reverse' or comma-separated page numbers (e.g. '4,3,2,1'), got '{given}'"
+msgstr "Rendi duhet të jetë „reverse” ose numra të ndarë me presje (p.sh. „4,3,2,1”), jo „{given}”"
+
+#: laydown/engine/preprocessors.py
+msgid "Page order must list every one of the {all} pages exactly once (got {given}). To impose only some pages, use the page range."
+msgstr "Rendi duhet të përmbajë secilën nga {all} faqet saktësisht një herë (janë {given}). Për të përdorur vetëm disa, përdor vargun e faqeve."
+
+#: laydown/engine/preprocessors.py
+msgid "Page order refers to page(s) {numbers}, outside this document (1-{last})"
+msgstr "Rendi përmend faqe ({numbers}) që nuk janë në dokument (1-{last})"
+
+#. Layout: a heading
+msgid "Page Range"
+msgstr "Vargu i faqeve"
+
+#: laydown/engine/utils.py
+msgid "Page range expression cannot be empty"
+msgstr "Vargu i faqeve nuk mund të jetë bosh"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Page size"
+msgstr "Madhësia e faqes"
+
+#: laydown/engine/preprocessors.py
+msgid "Page size must be greater than 0, got {width} x {height} mm"
+msgstr "Madhësia e faqes duhet të jetë mbi 0, jo {width} x {height} mm"
+
+#: laydown/ui/help.py
+#. Source: a heading
+msgid "Page Steps"
+msgstr "Hapat e faqeve"
+
+#. tour: heading of a step
+msgid "Page steps"
+msgstr "Hapat e faqeve"
+
+#: laydown/engine/preflight.py
+msgid "page {number}"
+msgstr "faqja {number}"
+
+#: laydown/ui/preview_panel.py
+msgid "Page {number}"
+msgstr "Faqja {number}"
+
+#: laydown/engine/utils.py
+msgid "Page {number} exceeds document ({all} pages)"
+msgstr "Faqja {number} e kalon dokumentin ({all} faqe)"
+
+#. Layout > Page Range: the name of a setting
+msgid "Pages"
+msgstr "Faqet"
+
+#: laydown/engine/preflight.py
+msgid "Pages are being enlarged to {percent}% to fill their cell"
+msgstr "Faqet zmadhohen në {percent}% për të mbushur kutinë"
+
+#: laydown/engine/preflight.py
+msgid "Pages are being scaled to {percent}% to fit their cell"
+msgstr "Faqet zvogëlohen në {percent}% për të zënë vend në kuti"
+
+#: laydown/ui/dialogs.py
+msgid "Pages are placed as they are, never turned into pictures, so they print as sharp as the file you opened."
+msgstr "Faqet vendosen siç janë, nuk kthehen kurrë në imazhe, prandaj shtypen po aq të qarta sa skedari i hapur."
+
+#: laydown/engine/preflight.py
+msgid "Pages are placed with their printed contents only; annotations and form field values are dropped. Flatten them into the page contents first (e.g. print-to-PDF) if they must print."
+msgstr "Nga faqet përdoret vetëm përmbajtja e shtypur; shënimet dhe fushat e formularëve humbasin. Nëse duhen shtypur, bashkoji më parë me faqen (p.sh. me printim në PDF)."
+
+#: laydown/ui/files_panel.py
+msgid "Pages of the added files follow the ones already here"
+msgstr "Faqet e skedarëve të shtuar vijnë pas atyre që janë këtu"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Pages per sheet"
+msgstr "Faqe për fletë"
+
+#: laydown/engine/preflight.py
+msgid "pages {numbers}"
+msgstr "faqet {numbers}"
+
+#: laydown/ui/dialogs.py
+msgid "Password needed"
+msgstr "Duhet fjalëkalimi"
+
+#. mark 'Colour Bar': the name of a setting
+msgid "Patch size"
+msgstr "Madhësia e katrorit"
+
+#: laydown/ui/unlimited.py
+msgid "Pay once. No subscription."
+msgstr "Paguan një herë. Pa abonim."
+
+#: laydown/ui/main_window.py
+#: laydown/ui/panel.py
+msgid "PDF files"
+msgstr "Skedarë PDF"
+
+#: laydown/ui/main_window.py
+msgid "PDFs and images"
+msgstr "PDF dhe imazhe"
+
+#. Layout > Booklet, Binding: one of the choices
+msgid "Perfect Bound"
+msgstr "Me ngjitje"
+
+#. a ready-made job in the Presets menu
+msgid "Perfect-bound book on SRA3"
+msgstr "Libër me ngjitje në SRA3"
+
+#. a kind of printer's mark
+msgid "Perforation Marks"
+msgstr "Shenja shpimi"
+
+#: laydown/ui/tour.py
+msgid "Point at any label in the settings to read what it does. You can start this tour again from the Help menu."
+msgstr "Vendos miun mbi një emër te cilësimet për të lexuar çfarë bën. Prezantimin mund ta nisësh sërish nga menuja Ndihmë."
+
+#: laydown/ui/main_window.py
+msgid "Points"
+msgstr "Pikë"
+
+#. Sheet > Press Sheet, Orientation: one of the choices
+msgid "Portrait"
+msgstr "Vertikale"
+
+#: laydown/ui/dialogs.py
+#: laydown/ui/help.py
+msgid "Preflight"
+msgstr "Kontrolli"
+
+#: laydown/engine/preflight.py
+msgid "Preflight could not inspect this PDF: {problem}"
+msgstr "Kontrolli nuk e shqyrtoi dot këtë PDF: {problem}"
+
+#: laydown/ui/main_window.py
+msgid "Preflight could not run: {problem}"
+msgstr "Kontrolli nuk u krye dot: {problem}"
+
+#. Sheet: a heading
+msgid "Press Sheet"
+msgstr "Fleta e shtypit"
+
+#: laydown/ui/main_window.py
+msgid "Print"
+msgstr "Printo"
+
+#. Layout > Second Side: the name of a setting
+msgid "Print both sides"
+msgstr "Printo në të dy anët"
+
+#. tour, 'The paper': shown once it is done
+msgid "Print shops often use SRA3. It is a little larger than A3, so there is room around the pages for cutting."
+msgstr "Shtypshkronjat përdorin shpesh SRA3. Është pak më e madhe se A3, prandaj rreth faqeve ka vend për prerje."
+
+#: laydown/ui/main_window.py
+msgid "Print the backs"
+msgstr "Printo anët e pasme"
+
+#: laydown/ui/main_window.py
+msgid "Print the fronts"
+msgstr "Printo anët e përparme"
+
+#: laydown/ui/main_window.py
+msgid "Print the fronts first. Then put the sheets back into the printer, with the empty side to be printed next, choose Print again and print the backs. Try it with one sheet first."
+msgstr "Printo më parë anët e përparme. Pastaj ktheji fletët në printer, me anën bosh për t'u shtypur, zgjidh sërish „Printo” dhe printo anët e pasme. Provoje më parë me një fletë."
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Print the sheets"
+msgstr "Printo fletët"
+
+#: laydown/engine/preflight.py
+msgid "Printable annotations and filled form fields are flattened into the page content; screen-only ones are left out."
+msgstr "Shënimet e printueshme dhe fushat e plotësuara bashkohen me faqen; ato vetëm për ekran lihen jashtë."
+
+#. mark 'Text Label', Text: explanation
+msgid "Printed at the bottom left. The sheet number is always added."
+msgstr "Shtypet poshtë majtas. Numri i fletës shtohet gjithmonë."
+
+#: laydown/ui/help.py
+#. Marks: a heading
+msgid "Printer Marks"
+msgstr "Shenjat e shtypit"
+
+#: laydown/ui/help.py
+msgid "Printing on both sides"
+msgstr "Printimi në të dy anët"
+
+#: laydown/ui/main_window.py
+msgid "Printing was cancelled."
+msgstr "Printimi u anulua."
+
+#: laydown/ui/main_window.py
+msgid "Printing…"
+msgstr "Po printohet…"
+
+#: laydown/ui/components.py
+msgid "Put this section back to its defaults"
+msgstr "Ktheje këtë pjesë te vlerat fillestare"
+
+#: laydown/ui/dialogs.py
+msgid "Puts PDF pages on printing sheets"
+msgstr "Vendos faqe PDF në fletë shtypi"
+
+#: laydown/ui/main_window.py
+msgid "Re&load"
+msgstr "&Ringarko"
+
+#: laydown/ui/help.py
+msgid "Read the file again"
+msgstr "Lexoje sërish skedarin"
+
+#: laydown/ui/preview_panel.py
+msgid "Reading the file…"
+msgstr "Po lexohet skedari…"
+
+#: laydown/ui/help.py
+#. tour: heading of a step
+msgid "Ready-made jobs"
+msgstr "Punë të gatshme"
+
+#: laydown/ui/welcome.py
+msgid "Recent"
+msgstr "Të fundit"
+
+#: laydown/engine/preflight.py
+msgid "Reduce the margins or gutters, or use a larger sheet."
+msgstr "Zvogëlo anët ose hapësirat, ose përdor një fletë më të madhe."
+
+#. a kind of printer's mark
+msgid "Registration Marks"
+msgstr "Shenja regjistrimi"
+
+#: laydown/ui/files_panel.py
+#: laydown/ui/item_list.py
+msgid "Remove {name}"
+msgstr "Hiq {name}"
+
+#: laydown/ui/unlimited.py
+msgid "Renews every month until you cancel it in your Microsoft account."
+msgstr "Ripërtërihet çdo muaj derisa ta anulosh në llogarinë tënde Microsoft."
+
+#. a change made to the pages before they are laid out
+msgid "Reorder"
+msgstr "Ndrysho rendin"
+
+#. a change made to the pages before they are laid out
+msgid "Repeat pages"
+msgstr "Përsërit faqet"
+
+#: laydown/ui/main_window.py
+msgid "Replace the preset?"
+msgstr "Të zëvendësohet shablloni?"
+
+#: laydown/ui/components.py
+msgid "Reset"
+msgstr "Rikthe"
+
+#: laydown/ui/main_window.py
+msgid "Reset &All Settings"
+msgstr "Rikthe të &gjitha cilësimet"
+
+#. a change made to the pages before they are laid out
+msgid "Resize to one size"
+msgstr "Një madhësi për të gjitha"
+
+#. page step 'Reorder', Order: grey hint in the empty field
+msgid "reverse, or 4, 3, 2, 1"
+msgstr "reverse, ose 4, 3, 2, 1"
+
+#: laydown/engine/preflight.py
+msgid "RGB images on {pages}"
+msgstr "Imazhe RGB te {pages}"
+
+#. Sheet > Margins: the name of a setting
+msgid "Right"
+msgstr "Djathtas"
+
+#. Layout > Booklet: the name of a setting
+msgid "Right-to-left binding"
+msgstr "Lidhje nga e djathta"
+
+#. a change made to the pages before they are laid out
+msgid "Rotate"
+msgstr "Rrotullo"
+
+#. Layout > Arrangement, Turn pages to fit: explanation
+msgid "Rotate a page a quarter turn when that fills its cell better — landscape artwork on a portrait sheet."
+msgstr "E rrotullon faqen një çerek kthese kur kështu e mbush më mirë kutinë: grafikë horizontale në fletë vertikale."
+
+#. Layout > Arrangement: the name of a setting
+msgid "Rows"
+msgstr "Rreshta"
+
+#. Layout > Booklet, Binding: one of the choices
+msgid "Saddle Stitch"
+msgstr "Me tel"
+
+#. Layout > Booklet, Binding: explanation
+msgid "Saddle stitch nests every sheet into one signature and staples the fold. Perfect binding folds fixed-size signatures separately and glues them, which changes the page order."
+msgstr "„Me tel” i fut të gjitha fletët në një fashikull dhe i kap me tel te palosja. „Me ngjitje” palos veçmas fashikuj me madhësi të caktuar dhe i ngjit, gjë që ndryshon rendin e faqeve."
+
+#: laydown/ui/main_window.py
+msgid "Same as the system"
+msgstr "Si sistemi"
+
+#: laydown/ui/main_window.py
+msgid "Save the preset to a file"
+msgstr "Ruaje shabllonin në skedar"
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Save these settings"
+msgstr "Ruaj këto cilësime"
+
+#: laydown/ui/main_window.py
+msgid "Save to a File…"
+msgstr "Ruaj në skedar…"
+
+#: laydown/ui/main_window.py
+msgid "Saved '{name}'. Find it in the Presets menu."
+msgstr "„{name}” u ruajt. E gjen te menuja „Shabllonet”."
+
+#: laydown/ui/main_window.py
+msgid "Saving…"
+msgstr "Po ruhet…"
+
+#. a change made to the pages before they are laid out
+#. page step 'Scale': the name of a setting
+msgid "Scale"
+msgstr "Shkallëzo"
+
+#. what 'Resize to one size' does
+msgid "Scale every page to fit the same finished size, centred. For files that mix page sizes."
+msgstr "I sjell të gjitha faqet në të njëjtën madhësi përfundimtare, në qendër. Për skedarë me madhësi të përziera."
+
+#: laydown/engine/preprocessors.py
+msgid "Scale factor must be greater than 0, got {given}"
+msgstr "Shkalla duhet të jetë mbi 0, jo {given}"
+
+#. Layout: a heading
+msgid "Second Side"
+msgstr "Ana e dytë"
+
+#. a button or the menu of a text field
+msgid "Select All"
+msgstr "Zgjidh të gjitha"
+
+#: laydown/ui/main_window.py
+msgid "Sent {n} side to the printer."
+msgid_plural "Sent {n} sides to the printer."
+msgstr[0] "U dërgua {n} anë te printeri."
+msgstr[1] "U dërguan {n} anë te printeri."
+
+#. tour, 'Bleed': what to do now
+msgid "Set Bleed to 3 mm."
+msgstr "Vendose „Tejkalimi” në 3 mm."
+
+#: laydown/ui/main_window.py
+msgid "Settings of the Last PDF Made"
+msgstr "Cilësimet e PDF-së së fundit"
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Sheet"
+msgstr "Fleta"
+
+#. Layout > Second Side: the name of a setting
+msgid "Sheet turns over"
+msgstr "Kthimi i fletës"
+
+#: laydown/ui/preview_panel.py
+msgid "Sheet {number}"
+msgstr "Fleta {number}"
+
+#: laydown/ui/main_window.py
+msgid "Sheet {number} of {all}"
+msgstr "Fleta {number} nga {all}"
+
+#. Layout > Booklet: the name of a setting
+msgid "Sheets per signature"
+msgstr "Fletë për fashikull"
+
+#: laydown/ui/main_window.py
+msgid "Show Cut &Lines"
+msgstr "Shfaq &vijat e prerjes"
+
+#: laydown/ui/main_window.py
+msgid "Show in folder"
+msgstr "Shfaq në dosje"
+
+#: laydown/ui/tour.py
+msgid "Show me"
+msgstr "Ma trego"
+
+#: laydown/ui/help.py
+msgid "Show or hide page numbers, cut lines, page tops and the pages themselves"
+msgstr "Shfaq ose fshih numrat, vijat e prerjes, krerët e faqeve dhe vetë faqet"
+
+#: laydown/ui/main_window.py
+msgid "Show Page &Numbers"
+msgstr "Shfaq &numrat e faqeve"
+
+#: laydown/ui/main_window.py
+msgid "Show Page &Tops"
+msgstr "Shfaq k&reun e faqeve"
+
+#: laydown/ui/main_window.py
+msgid "Show Page Con&tent"
+msgstr "Shfaq &përmbajtjen"
+
+#: laydown/ui/main_window.py
+msgid "Show Saved Presets"
+msgstr "Shfaq shabllonet e ruajtura"
+
+#: laydown/ui/main_window.py
+msgid "Side {number} of {all}"
+msgstr "Ana {number} nga {all}"
+
+#. explains the ready-made job 'Perfect-bound book on SRA3'
+msgid "Signatures of 16 pages, gathered and glued."
+msgstr "Fashikuj me 16 faqe, të mbledhur dhe të ngjitur."
+
+#. Sheet > Press Sheet: the name of a setting
+#. mark 'Text Label': the name of a setting
+msgid "Size"
+msgstr "Madhësia"
+
+#: laydown/ui/main_window.py
+msgid "Size on screen, compared with the printed sheet"
+msgstr "Madhësia në ekran krahasuar me fletën e shtypur"
+
+#: laydown/ui/tour.py
+msgid "Skip"
+msgstr "Kapërce"
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Source"
+msgstr "Burimi"
+
+#: laydown/engine/source.py
+msgid "Source PDF has no pages"
+msgstr "PDF-ja nuk ka faqe"
+
+#. a change made to the pages before they are laid out
+msgid "Split spreads"
+msgstr "Ndaj faqet dyshe"
+
+#. explains the ready-made job 'Booklet on SRA3, for cutting'
+msgid "Stapled A4 booklet with 3 mm bleed, crop and fold marks."
+msgstr "Broshurë A4 me tel, 3 mm tejkalim, shenja prerjeje dhe palosjeje."
+
+#. explains the ready-made job 'Booklet on A3'
+msgid "Stapled booklet from an office printer. Folds to A4."
+msgstr "Broshurë me tel nga një printer zyre. E palosur është A4."
+
+#. explains the ready-made job 'Booklet on A4'
+msgid "Stapled booklet from an office printer. Folds to A5."
+msgstr "Broshurë me tel nga një printer zyre. E palosur është A5."
+
+#: laydown/ui/tour.py
+msgid "Start the tour"
+msgstr "Nise prezantimin"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "Step & Repeat"
+msgstr "Përsërit"
+
+#. tour, 'Cards and labels'
+msgid "Step & Repeat fills the whole sheet with copies of one page. Use it for business cards, postcards and labels."
+msgstr "„Përsërit” e mbush gjithë fletën me kopje të një faqeje. Për kartëvizita, kartolina dhe etiketa."
+
+#. a button or the menu of a text field
+msgid "Step &down"
+msgstr "&Ul"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "step and repeat"
+msgstr "përsëritje"
+
+#. Source > Page Steps: the name of a setting
+msgid "Steps"
+msgstr "Hapat"
+
+#: laydown/ui/unlimited.py
+msgid "Subscribe"
+msgstr "Abonohu"
+
+#. what the mark 'Registration Marks' is for
+msgid "Targets for lining the plates up. Needs margins of 8 mm or more."
+msgstr "Shenja për të përputhur pllakat. Duhen anë prej 8 mm ose më shumë."
+
+#. mark 'Text Label': the name of a setting
+msgid "Text"
+msgstr "Teksti"
+
+#. a kind of printer's mark
+msgid "Text Label"
+msgstr "Etiketë teksti"
+
+#: laydown/ui/main_window.py
+msgid "Thank you! Laydown is unlimited now."
+msgstr "Faleminderit! Laydown tani është pa kufi."
+
+#: laydown/ui/unlimited.py
+msgid "That did not work, and nothing was charged. Try again later."
+msgstr "Nuk funksionoi, dhe nuk u pagua asgjë. Provo më vonë."
+
+#: laydown/engine/preflight.py
+msgid "That is the right behaviour for an ordinary PDF. If it was exported for print and should carry a trim box, check the export settings."
+msgstr "Për një PDF të zakonshëm kjo është në rregull. Nëse u eksportua për shtyp dhe duhej të kishte format të prerë, kontrollo cilësimet e eksportit."
+
+#: laydown/engine/source.py
+msgid "That password does not open '{name}'"
+msgstr "Ky fjalëkalim nuk e hap „{name}”"
+
+#: laydown/ui/dialogs.py
+msgid "That password does not open {name}. Try again:"
+msgstr "Ky fjalëkalim nuk e hap {name}. Provo sërish:"
+
+#: laydown/ui/tour.py
+msgid "That's all you need"
+msgstr "Kaq duhet të dish"
+
+#: laydown/engine/preflight.py
+msgid "The bleed is clamped to the artwork that exists, so the cut edge may run out of ink. 'Make missing bleed' (Source) mirrors the edge of the page outwards to fill it."
+msgstr "Tejkalimi shkon vetëm deri ku ka grafikë, prandaj te prerja mund të mungojë boja. „Krijo tejkalimin” (Burimi) e pasqyron skajin e faqes për ta mbushur."
+
+#: laydown/engine/preflight.py
+msgid "The document could not be read the way the imposition will read it, so nothing else about it could be checked."
+msgstr "Dokumenti nuk u lexua dot siç i duhet vendosjes, prandaj nuk u kontrollua asgjë tjetër."
+
+#: laydown/engine/preflight.py
+msgid "The facing page starts right at the fold, so bleed on the spine side is left out. A gutter gives the binder room to mill the spine."
+msgstr "Faqja përballë fillon pikërisht te palosja, prandaj tejkalimi nga ana e kurrizit lihet jashtë. Një hapësirë i jep libërlidhësit vend për ta frezuar kurrizin."
+
+#: laydown/ui/main_window.py
+msgid "The file changed on disk. Preview updated."
+msgstr "Skedari ndryshoi në disk. Pamja paraprake u përditësua."
+
+#. mark 'Crop Marks', Distance: explanation
+#. mark 'Gap Crop Marks', Distance: explanation
+msgid "The gap between the page and the mark."
+msgstr "Hapësira mes faqes dhe shenjës."
+
+#. Layout > Creep, Inner sheet: explanation
+msgid "The innermost sheet creeps most; the rest interpolate."
+msgstr "Fleta më e brendshme zhvendoset më shumë; të tjerat, në përpjesëtim."
+
+#: laydown/engine/preflight.py
+msgid "The mark is configured to use {path}, but there is no file there, so it is silently skipped at export time."
+msgstr "Shenja përdor {path}, por atje nuk ka skedar, prandaj kapërcehet gjatë eksportit."
+
+#: laydown/engine/preflight.py
+msgid "The mark points at {path}. Laydown does not open files on other computers for marks, so it is skipped at export time."
+msgstr "Shenja tregon te {path}. Laydown nuk hap skedarë nga kompjuterë të tjerë për shenjat, prandaj kapërcehet gjatë eksportit."
+
+#: laydown/ui/unlimited.py
+msgid "The Microsoft Store cannot be reached. Check your internet connection and open this window again."
+msgstr "Microsoft Store nuk arrihet dot. Kontrollo internetin dhe hape sërish këtë dritare."
+
+#: laydown/ui/unlimited.py
+msgid "The Microsoft Store has no purchase for this account."
+msgstr "Microsoft Store nuk ka blerje për këtë llogari."
+
+#: laydown/engine/preflight.py
+msgid "The page is smaller than its cell or shaped differently. 'As many as fit' (Layout) packs pages of this size as tightly as the sheet allows."
+msgstr "Faqja është më e vogël se kutia ose ka formë tjetër. „Sa zënë vend” (Vendosja) i ngjesh faqet e kësaj madhësie sa lejon fleta."
+
+#: laydown/engine/preflight.py
+msgid "The page range cannot be used: {problem}"
+msgstr "Vargu i faqeve nuk përdoret dot: {problem}"
+
+#. tour, 'How many on one sheet': shown once it is done
+msgid "The pages are packed close together. At the bottom you can see how much of the paper is used."
+msgstr "Faqet janë ngjeshur. Poshtë sheh sa letër përdoret."
+
+#: laydown/engine/preflight.py
+msgid "The pages would also fit on a smaller sheet."
+msgstr "Këto faqe do të zinin vend edhe në një fletë më të vogël."
+
+#. tour: heading of a step
+msgid "The paper"
+msgstr "Letra"
+
+#: laydown/ui/main_window.py
+msgid "The paper in the printer is smaller than the sheet. Print everything smaller, so that it fits?"
+msgstr "Letra në printer është më e vogël se fleta. Të printohet gjithçka më e vogël, që të zërë vend?"
+
+#. tour, 'Look closer'
+msgid "The preview is exactly what gets printed. Hold Ctrl and turn the mouse wheel to zoom, and drag to move around."
+msgstr "Pamja paraprake është saktësisht ajo që shtypet. Mbaj Ctrl dhe rrotullo rrotëzën e miut për të zmadhuar, tërhiq për të lëvizur."
+
+#: laydown/ui/main_window.py
+msgid "The printer did not accept the job."
+msgstr "Printeri nuk e pranoi punën."
+
+#: laydown/engine/preflight.py
+msgid "The printer's system will substitute its own version, which can change letter shapes and line breaks. Export the PDF again with fonts embedded."
+msgstr "Sistemi i shtypshkronjës do të përdorë versionin e vet, dhe shkronjat e rreshtat mund të ndryshojnë. Eksportoje PDF-në sërish me shkronja të ngulitura."
+
+#. tour, 'Lines for cutting': shown once it is done
+msgid "The small lines at the corners show where to cut. They are outside the page, so they are gone after cutting."
+msgstr "Vijat e vogla në cepa tregojnë ku të presësh. Janë jashtë faqes, prandaj pas prerjes zhduken."
+
+#: laydown/engine/preflight.py
+msgid "The source carries {things} that will be flattened into the output (screen-only ones are left out)"
+msgstr "Skedari ka {things} që do të bashkohen me rezultatin (përveç atyre vetëm për ekran)"
+
+#: laydown/engine/preflight.py
+msgid "The source carries {things} that will not appear in the output"
+msgstr "Skedari ka {things} që nuk do të dalin në rezultat"
+
+#: laydown/engine/preflight.py
+msgid "The source mixes {count} different page sizes"
+msgstr "Skedari ka {count} madhësi të ndryshme faqesh"
+
+#: laydown/engine/preflight.py
+msgid "The source PDF has no pages"
+msgstr "PDF-ja nuk ka faqe"
+
+#: laydown/engine/preflight.py
+msgid "The source PDF is password-protected and cannot be imposed"
+msgstr "PDF-ja mbrohet me fjalëkalim dhe nuk përdoret dot"
+
+#: laydown/ui/main_window.py
+msgid "There already is a preset called '{name}'. Replace it?"
+msgstr "Ka tashmë një shabllon „{name}”. Të zëvendësohet?"
+
+#. tour, 'Page steps'
+msgid "These change the pages before they go on the sheet: turn them, split spreads, repeat them, add blank pages or change the order. You don't need them for most jobs."
+msgstr "Këto i ndryshojnë faqet para se të shkojnë në fletë: i rrotullojnë, ndajnë faqet dyshe, i përsërisin, shtojnë faqe bosh ose ndryshojnë rendin. Për shumicën e punëve nuk duhen."
+
+#: laydown/engine/preflight.py
+msgid "They are too large for their cell at 100%. A larger sheet, smaller margins, or fewer pages per sheet would leave them as they are, which matters if the job has to hold its dimensions."
+msgstr "Në 100% janë shumë të mëdha për kutinë. Me fletë më të madhe, anë më të vogla ose më pak faqe për fletë do të mbeteshin siç janë. Kjo ka rëndësi kur puna duhet të ruajë përmasat."
+
+#: laydown/engine/preflight.py
+msgid "They will be converted to CMYK by whoever prints the job, and bright colours can shift. Laydown passes them through unchanged."
+msgstr "Ai që e shtyp do t'i kthejë në CMYK dhe ngjyrat e gjalla mund të ndryshojnë. Laydown i lë siç janë."
+
+#. tour, 'Make the PDF'
+msgid "This button writes a new PDF for the printer. Your own file is not changed. The button next to it prints right away. If something will go wrong in print, a line above the preview tells you first."
+msgstr "Ky buton krijon një PDF të re për printerin. Skedari yt nuk ndryshon. Butoni pranë tij printon menjëherë. Nëse diçka do të dalë keq në shtyp, një rresht mbi pamjen paraprake të paralajmëron."
+
+#. tour, 'Make a booklet'
+msgid "This is the most important choice: how the pages go on the sheet. Right now they are in reading order, two on each sheet."
+msgstr "Kjo është zgjedhja më e rëndësishme: si vendosen faqet në fletë. Tani janë sipas rendit të leximit, dy në çdo fletë."
+
+#: laydown/ui/dialogs.py
+msgid "This job looks fine."
+msgstr "Kjo punë duket në rregull."
+
+#: laydown/ui/render_client.py
+msgid "This PDF cannot be read. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
+msgstr "Kjo PDF nuk lexohet dot. Ndoshta është dëmtuar: hape në një lexues PDF dhe printoje në një PDF të re."
+
+#: laydown/engine/preflight.py
+msgid "This PDF has no trim box, so the whole page is being imposed"
+msgstr "Kjo PDF nuk ka format të prerë, prandaj përdoret gjithë faqja"
+
+#: laydown/ui/render_client.py
+msgid "This PDF stopped the export unexpectedly. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
+msgstr "Kjo PDF e ndërpreu eksportin. Ndoshta është dëmtuar: hape në një lexues PDF dhe printoje në një PDF të re."
+
+#: laydown/ui/main_window.py
+msgid "This printer prints on one side at a time."
+msgstr "Ky printer shtyp një anë në çdo kalim."
+
+#: laydown/ui/render_client.py
+msgid "This sheet could not be drawn"
+msgstr "Kjo fletë nuk u vizatua dot"
+
+#: laydown/ui/item_list.py
+msgid "This version cannot use it."
+msgstr "Ky version nuk e përdor dot."
+
+#. a ready-made job in the Presets menu
+msgid "Tickets, cut and stack"
+msgstr "Bileta, prit dhe stivo"
+
+#. what the mark 'Crop Marks' is for
+msgid "Ticks at the corners of every page, where to cut."
+msgstr "Vija të vogla në cepat e çdo faqeje, ku të presësh."
+
+#. what the mark 'Gap Crop Marks' is for
+msgid "Ticks at the sheet's edge, for cuts that run right across."
+msgstr "Vija të vogla në skaj të fletës, për prerje fund e krye."
+
+#: laydown/ui/unlimited.py
+msgid "Today's free PDFs are used up"
+msgstr "PDF-të falas të sotme mbaruan"
+
+#: laydown/ui/unlimited.py
+msgid "Tomorrow you can go on for free."
+msgstr "Nesër mund të vazhdosh falas."
+
+#. Sheet > Margins: the name of a setting
+msgid "Top"
+msgstr "Lart"
+
+#. page step 'Split spreads', Into: one of the choices
+msgid "Top and bottom halves"
+msgstr "Gjysma e sipërme dhe e poshtme"
+
+#. Layout > Second Side, Sheet turns over: one of the choices
+msgid "Top to bottom"
+msgstr "Lart-poshtë"
+
+#: laydown/ui/tour.py
+msgid "Tour of the app"
+msgstr "Prezantimi i programit"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Trim Box"
+msgstr "I prerë (TrimBox)"
+
+#. a kind of printer's mark
+msgid "Trim Line"
+msgstr "Vija e prerjes"
+
+#: laydown/ui/welcome.py
+msgid "Try the sample"
+msgstr "Provo shembullin"
+
+#. what 'Rotate' does
+msgid "Turn every page."
+msgstr "I rrotullon të gjitha faqet."
+
+#. Layout > Arrangement: the name of a setting
+msgid "Turn pages to fit"
+msgstr "Rrotullo që të zërë vend"
+
+#: laydown/ui/main_window.py
+msgid "Tutorials and &Reference"
+msgstr "Udhëzues dhe r&eferencë"
+
+#: laydown/ui/dialogs.py
+msgid "Tutorials and reference"
+msgstr "Udhëzues dhe referencë"
+
+#: laydown/ui/main_window.py
+msgid "Two sheets per row"
+msgstr "Dy fletë në rresht"
+
+#: laydown/ui/help.py
+msgid "Undo and redo"
+msgstr "Zhbëj dhe ribëj"
+
+#: laydown/ui/unlimited.py
+msgid "Unlimited"
+msgstr "Pa kufi"
+
+#: laydown/ui/preview_panel.py
+msgid "Upside down"
+msgstr "Kokëposhtë"
+
+#: laydown/ui/item_list.py
+msgid "Use this one, or keep it for later"
+msgstr "Përdore, ose mbaje për më vonë"
+
+#: laydown/ui/tour.py
+msgid "Welcome to Laydown"
+msgstr "Mirë se erdhe në Laydown"
+
+#. Source > Page Box, Make missing bleed: explanation
+msgid "Where a page has no artwork past its edge, mirror the edge outwards to make some. It stays vector. Best for backgrounds and photos; check pages with text close to the edge."
+msgstr "Ku faqja nuk ka grafikë përtej skajit, skaji pasqyrohet nga jashtë. Mbetet vektoriale. Më e mira për sfonde dhe foto; kontrollo faqet me tekst afër skajit."
+
+#. Source > Page Box, Impose: explanation
+msgid "Which box of the source page is fitted to each cell. Trim is the finished page a press-ready PDF describes; it falls back to the full page when the file carries no boxes."
+msgstr "Cila kuti e faqes shkon në çdo kuti të fletës. Formati i prerë është faqja e gatshme e një PDF-je për shtyp; nëse skedari s'ka kuti, përdoret gjithë faqja."
+
+#: laydown/ui/help.py
+msgid "Which layout?"
+msgstr "Cila vendosje?"
+
+#. Sheet > Press Sheet: the name of a setting
+#. mark 'Custom Mark (PDF)': the name of a setting
+#. page step 'Resize to one size': the name of a setting
+msgid "Width"
+msgstr "Gjerësia"
+
+#: laydown/ui/main_window.py
+msgid "Writing the PDF…"
+msgstr "Po shkruhet PDF-ja…"
+
+#: laydown/ui/unlimited.py
+msgid "You can make {n} PDF a day for free, with every feature."
+msgid_plural "You can make {n} PDFs a day for free, with every feature."
+msgstr[0] "Mund të krijosh falas {n} PDF në ditë, me të gjitha funksionet."
+msgstr[1] "Mund të krijosh falas {n} PDF në ditë, me të gjitha funksionet."
+
+#. tour: heading of a step
+msgid "Your files"
+msgstr "Skedarët e tu"
+
+#. what the mark 'Custom Mark (PDF)' is for
+msgid "Your own artwork, printed on every sheet."
+msgstr "Grafika jote, e shtypur në çdo fletë."
+
+#: laydown/ui/dialogs.py
+msgid "Your PC does all the work. Your files are not uploaded to a server, and there is no account."
+msgstr "Gjithë punën e bën kompjuteri yt. Skedarët nuk ngarkohen në ndonjë server dhe nuk duhet llogari."
+
+#: laydown/ui/main_window.py
+msgid "Yours"
+msgstr "Të tuat"
+
+#: laydown/ui/main_window.py
+msgid "Zoom &In"
+msgstr "&Zmadho"
+
+#: laydown/ui/main_window.py
+msgid "Zoom &Out"
+msgstr "Zv&ogëlo"
+
+#: laydown/ui/main_window.py
+msgid "Zoom in (Ctrl++, or Ctrl and the mouse wheel)"
+msgstr "Zmadho (Ctrl++, ose Ctrl dhe rrotëza e miut)"
+
+#: laydown/ui/help.py
+msgid "Zoom in and out"
+msgstr "Zmadho dhe zvogëlo"
+
+#: laydown/ui/main_window.py
+msgid "Zoom out"
+msgstr "Zvogëlo"
+
+#: laydown/engine/preflight.py
+msgid "{bleed} mm of bleed is wider than half the gutter, so only {room} mm of it prints where pages meet"
+msgstr "{bleed} mm tejkalim janë më shumë se gjysma e hapësirës, prandaj mes faqeve shtypen vetëm {room} mm"
+
+#: laydown/engine/preflight.py
+msgid "{count} more"
+msgstr "edhe {count}"
+
+#: laydown/engine/preflight.py
+msgid "{count} pages is an odd number, so the last back is blank"
+msgstr "{count} faqe është numër tek, prandaj ana e fundit mbetet bosh"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "{count}-up"
+msgstr "{count} në fletë"
+
+#: laydown/i18n.py
+msgid "{first} and {last}"
+msgstr "{first} dhe {last}"
+
+#: laydown/ui/main_window.py
+msgid "{name} and {count} more"
+msgstr "{name} dhe {count} të tjerë"
+
+#: laydown/ui/dialogs.py
+msgid "{name} is locked. Password:"
+msgstr "{name} është i kyçur. Fjalëkalimi:"
+
+#: laydown/ui/main_window.py
+msgid "{name}. Ctrl+Z brings the previous settings back."
+msgstr "{name}. Ctrl+Z i kthen cilësimet e mëparshme."
+
+#: laydown/engine/preflight.py
+msgid "{n} annotation"
+msgid_plural "{n} annotations"
+msgstr[0] "{n} shënim"
+msgstr[1] "{n} shënime"
+
+#: laydown/engine/preflight.py
+msgid "{n} form field"
+msgid_plural "{n} form fields"
+msgstr[0] "{n} fushë formulari"
+msgstr[1] "{n} fusha formulari"
+
+#: laydown/ui/unlimited.py
+msgid "{n} free PDF left today"
+msgid_plural "{n} free PDFs left today"
+msgstr[0] "Sot ke edhe {n} PDF falas"
+msgstr[1] "Sot ke edhe {n} PDF falas"
+
+#: laydown/ui/main_window.py
+msgid "{n} page per side at {size}, {percent}% of the paper used"
+msgid_plural "{n} pages per side at {size}, {percent}% of the paper used"
+msgstr[0] "{n} faqe për anë ({size}), përdoret {percent}% e letrës"
+msgstr[1] "{n} faqe për anë ({size}), përdoret {percent}% e letrës"
+
+#: laydown/engine/preflight.py
+msgid "{n} page will be padded to {total} with blanks"
+msgid_plural "{n} pages will be padded to {total} with blanks"
+msgstr[0] "{n} faqe do të plotësohet deri në {total} me faqe bosh"
+msgstr[1] "{n} faqe do të plotësohen deri në {total} me faqe bosh"
+
+#: laydown/ui/main_window.py
+msgid "{n} preflight note"
+msgid_plural "{n} preflight notes"
+msgstr[0] "{n} shënim nga kontrolli"
+msgstr[1] "{n} shënime nga kontrolli"
+
+#: laydown/ui/main_window.py
+msgid "{n} sheet"
+msgid_plural "{n} sheets"
+msgstr[0] "{n} fletë"
+msgstr[1] "{n} fletë"
+
+#: laydown/ui/main_window.py
+msgid "{n} {paper} sheet"
+msgid_plural "{n} {paper} sheets"
+msgstr[0] "{n} fletë {paper}"
+msgstr[1] "{n} fletë {paper}"
+
+#: laydown/ui/main_window.py
+msgid "{percent}% size"
+msgstr "madhësia {percent}%"
+
+#: laydown/ui/unlimited.py
+msgid "{price} a month"
+msgstr "{price} në muaj"
+
+#: laydown/ui/main_window.py
+msgid "{sheets}, both sides"
+msgstr "{sheets}, në të dy anët"
+
+#: laydown/ui/preview_panel.py
+msgid "{size}, {percent}% of original size"
+msgstr "{size}, {percent}% e madhësisë origjinale"
+
+#: laydown/engine/preflight.py
+msgid "{some} of {all} pages have no trim box, so those pages are imposed whole"
+msgstr "{some} nga {all} faqe nuk kanë format të prerë, prandaj përdoren të plota"

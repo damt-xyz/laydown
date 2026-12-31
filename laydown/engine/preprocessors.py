@@ -23,6 +23,7 @@ from laydown.engine.data_model import (
 )
 from laydown.engine.pages import PageFacts, normalise_pages, set_box
 from laydown.engine.utils import mm_to_pt
+from laydown.i18n import tr
 
 
 def flatten_annotations_and_forms(doc: fitz.Document) -> None:
@@ -121,7 +122,7 @@ def _scale(doc: fitz.Document, factor: float) -> fitz.Document:
     boxes travel with the artwork.
     """
     if factor <= 0:
-        raise ValueError(f"Scale factor must be greater than 0, got {factor}")
+        raise ValueError(tr("Scale factor must be greater than 0, got {given}", given=factor))
     if factor == 1.0:
         return doc
 
@@ -169,20 +170,21 @@ def _reorder(doc: fitz.Document, order_expr: str) -> None:
         new_order = [int(part.strip()) - 1 for part in expr.split(",")]
     except ValueError:
         raise ValueError(
-            f"Page order must be 'reverse' or comma-separated page numbers "
-            f"(e.g. '4,3,2,1'), got {order_expr!r}"
+            tr("Page order must be 'reverse' or comma-separated page numbers "
+               "(e.g. '4,3,2,1'), got '{given}'", given=order_expr)
         ) from None
 
     outside = sorted({i + 1 for i in new_order if i < 0 or i >= n})
     if outside:
         raise ValueError(
-            f"Page order refers to page(s) {', '.join(map(str, outside))}, "
-            f"outside this document (1-{n})"
+            tr("Page order refers to page(s) {numbers}, outside this document (1-{last})",
+               numbers=", ".join(map(str, outside)), last=n)
         )
     if sorted(new_order) != list(range(n)):
         raise ValueError(
-            f"Page order must list every one of the {n} pages exactly once "
-            f"(got {len(new_order)}). To impose only some pages, use the page range."
+            tr("Page order must list every one of the {all} pages exactly once "
+               "(got {given}). To impose only some pages, use the page range.",
+               all=n, given=len(new_order))
         )
 
     doc.select(new_order)
@@ -242,7 +244,7 @@ def _split(doc: fitz.Document, direction: SplitDirection) -> fitz.Document:
 def _clone(doc: fitz.Document, copies: int) -> fitz.Document:
     """Every page *copies* times in a row: 1,1,2,2 …"""
     if copies < 1:
-        raise ValueError(f"Copies must be at least 1, got {copies}")
+        raise ValueError(tr("Copies must be at least 1, got {given}", given=copies))
     if copies == 1:
         return doc
     out = fitz.open()
@@ -260,7 +262,8 @@ def _resize(doc: fitz.Document, width_mm: float, height_mm: float) -> fitz.Docum
     of another shape gets white bands rather than a stretched picture.
     """
     if width_mm <= 0 or height_mm <= 0:
-        raise ValueError(f"Page size must be greater than 0, got {width_mm} x {height_mm} mm")
+        raise ValueError(tr("Page size must be greater than 0, got {width} x {height} mm",
+                            width=width_mm, height=height_mm))
     normalise_pages(doc, crop_in_artbox=True)
     width, height = mm_to_pt(width_mm), mm_to_pt(height_mm)
     out = fitz.open()
@@ -299,12 +302,13 @@ def _insert_blanks(doc: fitz.Document, where: str) -> None:
         positions = sorted((int(part) for part in expr.split(",") if part), reverse=True)
     except ValueError:
         raise ValueError(
-            f"Blank pages need page numbers separated by commas (e.g. '0,1,8'), "
-            f"got {where!r}") from None
+            tr("Blank pages need page numbers separated by commas (e.g. '0,1,8'), "
+               "got '{given}'", given=where)) from None
     for position in positions:
         if not 0 <= position <= n:
             raise ValueError(
-                f"Cannot add a blank after page {position}: this document has {n} pages")
+                tr("Cannot add a blank after page {number}: this document has {all} pages",
+                   number=position, all=n))
     normalise_pages(doc, crop_in_artbox=True)
     for position in positions:
         like = doc[max(0, position - 1)]

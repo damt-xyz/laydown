@@ -1,0 +1,82 @@
+<!doctype html><meta charset="utf-8"><title>Laydown Store pictures</title><style>
+@font-face{font-family:I;src:url(fonts/Inter-Medium.otf);font-weight:500}@font-face{font-family:I;src:url(fonts/Inter-SemiBold.otf);font-weight:600}@font-face{font-family:I;src:url(fonts/Inter-Bold.otf);font-weight:700}
+*{box-sizing:border-box;margin:0}body{background:#888}img{display:block}
+.s{width:1920px;height:1080px;position:relative;overflow:hidden;font:500 40px/1.45 I,"Segoe UI","Nirmala UI","Microsoft YaHei UI","Yu Gothic UI","Malgun Gothic";color:#211B15}
+.s>*{position:absolute}
+.L{background:linear-gradient(180deg,#FEFCF9 0%,#F8EFE4 52%,#EEDCC6 100%)}
+.D{background:#12100E;color:#F8F5F1}
+h1{font-weight:700;font-size:112px;line-height:1.04;letter-spacing:-.034em}
+h1 i{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:#C76A14;margin-left:.07em}.D h1 i{background:#F0943A}
+.sub{font-size:53px;line-height:1.3;letter-spacing:-.012em;margin-top:26px;color:#5F5549}.D .sub{color:#B3A99E}
+.head{left:0;right:0;top:84px;text-align:center}
+.full{inset:0}
+.paper{box-shadow:0 0 0 1px rgba(60,40,20,.06),0 40px 60px -26px rgba(70,44,18,.38),0 110px 160px -40px rgba(70,44,18,.42)}
+.D .paper{box-shadow:0 60px 120px rgba(0,0,0,.6)}
+/* 1 */
+.stage{left:0;right:0;top:430px;height:640px;perspective:2300px;perspective-origin:50% 0%}
+.stage>*{position:absolute}
+.leaf{height:500px;width:352px;top:36px;background-size:100% 100%}
+.leaf::after{content:"";position:absolute;inset:0}
+.lf{left:608px;transform-origin:100% 50%;transform:rotateY(24deg)}.lf::after{background:linear-gradient(270deg,rgba(20,10,0,.42),rgba(20,10,0,.05) 24%,rgba(255,255,255,.05) 60%,transparent)}
+.rt{left:960px;transform-origin:0 50%;transform:rotateY(-24deg)}.rt::after{background:linear-gradient(90deg,rgba(20,10,0,.42),rgba(20,10,0,.05) 24%,rgba(255,255,255,.05) 60%,transparent)}
+.flat{top:150px;width:560px}
+/* 5 */
+.rows{left:360px;width:1200px;top:470px;display:grid;gap:24px}
+.row{display:flex;align-items:center;gap:36px;padding:34px 44px;border-radius:30px;background:linear-gradient(180deg,#241F1A,#1C1814);box-shadow:0 0 0 1.5px rgba(255,255,255,.08),0 40px 80px -30px rgba(0,0,0,.8)}
+.row svg{flex:none}.row b{display:block;font-weight:600;font-size:40px;line-height:1.25;letter-spacing:-.012em;color:#F8F5F1}.row span{display:block;font-size:30px;line-height:1.35;color:#B3A99E;margin-top:4px}
+/* 6 */
+.jobs{left:150px;right:150px;top:452px;display:grid;grid-template-columns:repeat(4,1fr);gap:44px}
+.job{text-align:center;font-weight:600;font-size:38px;letter-spacing:-.015em}
+.job div{height:330px;display:grid;place-items:center;margin-bottom:34px}.job img{max-width:100%;max-height:100%}
+.job small{display:block;font-size:29px;font-weight:500;letter-spacing:0;color:#6A5F52;line-height:1.35;margin-top:4px}
+/* 8 */
+.names{left:-400px;right:-400px;height:100px;display:flex;justify-content:center;align-items:center;gap:62px;white-space:nowrap;font-weight:600;letter-spacing:-.02em}
+</style><body></body><script>
+// ?s=<picture 1 to 8>&w=<address of the work folder>, see README.md
+const P = new URLSearchParams(location.search), W = P.get('w');
+const head = (title, sub, top = 84) => `<div class="head" style="top:${top}px"><h1>${title}<i></i></h1><p class="sub">${sub}</p></div>`;
+const glow = (at, a, b = 'rgba(18,16,14,0)') => `<div class="full" style="background:radial-gradient(1300px 700px at ${at},${a} 0%,${b} 100%)"></div>`;
+const icon = (path, colour) => `<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="${colour}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+const warn = icon('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>', '#F0943A');
+const fine = icon('<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>', '#B3A99E');
+const names = [
+  ['English', '简体中文', 'हिन्दी', 'Español', 'العربية', 'Français'],
+  ['বাংলা', 'Português', 'Русский', 'اردو', 'Bahasa Indonesia', 'Deutsch'],
+  ['日本語', 'Türkçe', '한국어', 'Italiano', 'Polski', 'Українська'],
+  ['Română', 'Nederlands', 'Ελληνικά', 'Čeština', 'Srpski', 'Български'],
+  ['Slovenčina', 'Hrvatski', 'Shqip', 'Slovenščina', 'Македонски']];
+const row = (list, top, size, colour) => `<div class="names" style="top:${top}px;font-size:${size}px;color:${colour}">${list.map((n) => `<span>${n}</span>`).join('')}</div>`;
+
+const S = {
+  1: `<div class="s D">${glow('50% 88%', '#5A3109')}${head('Turn a PDF into a booklet', 'Print the sheets, fold them<br>and staple them in the middle')}
+    <div class="stage">
+      <img class="flat paper" src="${W}/booklet2.png" style="left:70px;transform:rotateX(38deg) rotateZ(-9deg)">
+      <img class="flat paper" src="${W}/booklet1.png" style="left:1290px;transform:rotateX(38deg) rotateZ(9deg)">
+      <div class="leaf lf paper" style="background-image:url(${W}/page4.png)"></div>
+      <div class="leaf rt paper" style="background-image:url(${W}/page5.png)"></div>
+    </div></div>`,
+  2: `<div class="s L">${head('Many cards on one sheet', 'Business cards, postcards and labels.<br>Laydown works out how many fit')}
+    <div class="full" style="perspective:2600px;perspective-origin:50% 30%"><img class="paper" src="${W}/cards.png" style="position:absolute;left:420px;top:452px;width:1080px;transform:rotateX(30deg);transform-origin:50% 0"></div></div>`,
+  3: `<div class="s D">${glow('50% 100%', '#4A2A0B')}${head('See it before you print', 'The preview shows exactly<br>what comes out of the printer')}
+    <img src="${W}/window.png" style="left:230px;top:440px;width:1460px;border-radius:16px;box-shadow:0 0 0 1.5px rgba(255,255,255,.12),0 50px 140px rgba(0,0,0,.7)"></div>`,
+  4: `<div class="s L"><div class="full"><img src="${W}/corner.png" style="position:absolute;left:0;top:0;width:1920px"></div>
+    ${head('Lines that show where to cut', 'With colour past the edge, so no white strip<br>is left if a cut is a little off')}</div>`,
+  5: `<div class="s D">${glow('50% 70%', '#3D240B')}${head('It warns you before you print', 'Laydown checks pictures, fonts and bleed,<br>and tells you what to do')}
+    <div class="rows"><div class="row">${warn}<p><b>Low-resolution images on page 4: down to 96 dpi</b><span>Ask for the original pictures, or place them smaller.</span></p></div>
+    <div class="row">${warn}<p><b>Fonts are not embedded (Garamond) on page 2</b><span>Export the PDF again with fonts embedded.</span></p></div>
+    <div class="row">${fine}<p><b>14 pages will be padded to 16 with blanks</b><span>A folded sheet always carries four pages.</span></p></div></div></div>`,
+  6: `<div class="s L">${head('Ready for common jobs', 'Choose one, open your PDF and print')}
+    <div class="jobs">${[['booklet1', 'Booklet', 'folded and stapled'], ['cards-wide', 'Cards and labels', 'many on one sheet'], ['tickets', 'Tickets', 'cut, then stacked'], ['handout', 'Handout', 'four pages on one']]
+      .map(([file, name, note]) => `<div class="job"><div><img class="paper" src="${W}/${file}.png"></div>${name}<small>${note}</small></div>`).join('')}</div></div>`,
+  7: `<div class="s D">${glow('50% 76%', '#4F2C0C')}${head('Works without the cloud', 'Your PC does all the work. Your files<br>are not uploaded to any server')}
+    <svg viewBox="0 0 640 470" width="800" height="588" style="left:560px;top:450px;filter:drop-shadow(0 50px 70px rgba(0,0,0,.55))">
+      <defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6EA"/><stop offset="1" stop-color="#D9B78C"/></linearGradient>
+      <mask id="m"><rect width="640" height="470" fill="#fff"/><path d="M110 52 530 418" stroke="#000" stroke-width="58" stroke-linecap="round"/></mask></defs>
+      <path mask="url(#m)" fill="url(#c)" d="M172 372a104 104 0 0 1-12-207 150 150 0 0 1 288-34 122 122 0 0 1 24 241z"/>
+      <path d="M110 52 530 418" stroke="#F0943A" stroke-width="22" stroke-linecap="round"/></svg></div>`,
+  8: `<div class="s L">${row(names[0], 40, 74, '#3A2A1A')}${row(names[1], 176, 56, '#5F4C39')}
+    ${head('Speaks 29 languages', 'Choose yours when you start', 386)}
+    ${row(names[2], 706, 52, '#7B6751')}${row(names[3], 822, 45, '#8D7862')}${row(names[4], 930, 39, '#A08C75')}</div>`,
+};
+document.body.innerHTML = S[P.get('s') || 1];
+</script>

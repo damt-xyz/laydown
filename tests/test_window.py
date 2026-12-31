@@ -163,23 +163,6 @@ class TestRemembering:
         window._on_last_job()
         assert window._store.get("layout.nup") == 4
 
-    def test_the_guide_comes_once(self, window, monkeypatch):
-        from laydown.ui import main_window
-        shown = []
-
-        class Closed:
-            use_sample = False
-
-            class show_again:
-                isChecked = staticmethod(lambda: False)
-
-        monkeypatch.setattr(main_window, "run_guide",
-                            lambda parent, first: shown.append(first) or Closed)
-        window._settings.remove("guide_at_start")
-        window.show_guide_if_new()
-        window.show_guide_if_new()
-        assert shown == [True]
-
 
 class TestTemplatesAndPresets:
     @pytest.mark.parametrize("template", TEMPLATES, ids=lambda x: x.name)
@@ -221,9 +204,9 @@ class TestTemplatesAndPresets:
     def test_file_names_say_what_was_done(self, window, wait_for, pdf):
         window.load_pdf(pdf)
         wait_for(lambda: window._plan is not None, "the file")
-        assert window.suggested_name() == "book, 2-up on A3.pdf"
+        assert window.suggested_name() == "book, 2-up, A3.pdf"
         window._store.set("layout.layout_type", LayoutType.BOOKLET)
-        assert window.suggested_name() == "book, booklet on A3.pdf"
+        assert window.suggested_name() == "book, booklet, A3.pdf"
 
 
 class TestOneInstance:
@@ -343,3 +326,13 @@ class TestAlignment:
         qapp_.processEvents()
         assert window._stack.currentWidget().verticalScrollBar().maximum() > 0
         assert field(window, "layout.layout_type")[0].width() == wide
+
+
+def test_only_conftest_makes_an_application():
+    """See qapp_ there: a second one in a run crashes tests far away, now and then."""
+    here = os.path.dirname(__file__)
+    made = "QApplication" + "(["
+    for name in sorted(os.listdir(here)):
+        if name.endswith(".py") and name != "conftest.py":
+            with open(os.path.join(here, name), encoding="utf-8") as handle:
+                assert made not in handle.read(), f"{name} makes one of its own: use qapp_"

@@ -65,9 +65,9 @@ def _claim_windows_taskbar_identity() -> None:
 
 def run_gui(files=(), new_window: bool = False) -> int:
     from PyQt6.QtCore import QTimer
-    from PyQt6.QtGui import QFont
     from PyQt6.QtWidgets import QApplication
 
+    from laydown.ui.language import use_language
     from laydown.ui.single_instance import InstanceServer, hand_over
 
     _claim_windows_taskbar_identity()
@@ -75,7 +75,7 @@ def run_gui(files=(), new_window: bool = False) -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("Laydown")
     app.setApplicationVersion(__version__)
-    app.setFont(QFont("Segoe UI", 9))
+    use_language(app)
     # Before anything slow: a second start should be over in a blink.
     if not new_window and hand_over(list(files)):
         return 0
@@ -93,7 +93,7 @@ def run_gui(files=(), new_window: bool = False) -> int:
     if files:
         win.open_files([os.path.abspath(f) for f in files])
     else:
-        QTimer.singleShot(250, win.show_guide_if_new)
+        QTimer.singleShot(250, win.start_tour_if_new)
     code = app.exec()
     _take_down(win)
     return code
@@ -178,6 +178,16 @@ def run_smoke() -> int:
             result.close()
             done.append("verified sheet count, sheet size and placed content")
 
+            # 3b. every language is there and can be read
+            from laydown.i18n import LANGUAGES, set_language, tr
+            for entry in LANGUAGES:
+                if set_language(entry.code) != entry.code:
+                    raise AssertionError(f"no translation for {entry.english}")
+                if entry.code != "en" and tr("Files") == tr("Add files"):
+                    raise AssertionError(f"the {entry.english} translation is empty")
+            set_language("en")
+            done.append(f"read {len(LANGUAGES)} languages")
+
             # 4. the real window, offscreen
             from PyQt6.QtWidgets import QApplication
 
@@ -186,6 +196,13 @@ def run_smoke() -> int:
             app = QApplication.instance() or QApplication([])
             win = MainWindow()
             win.show()
+            from laydown.ui.hero import page_pictures
+            from laydown.ui.shop import edition
+            if not page_pictures():
+                raise AssertionError("the pictures of the start page are missing")
+            if (edition() == "store") != (win._limit is not None):
+                raise AssertionError(f"edition '{edition()}' without its shop, or with one")
+            done.append(f"edition: {edition()}")
             win.load_pdf(src)
             built = win.build_project()
             if os.path.normpath(built.source_pdf_path) != os.path.normpath(src):

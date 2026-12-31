@@ -1,0 +1,2021 @@
+# Laydown, Chinese (Simplified)
+# Copyright 2026 damt.xyz and contributors. AGPL-3.0-only.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: laydown/ui/main_window.py
+msgid "&About Laydown"
+msgstr "关于 Laydown(&A)"
+
+#: laydown/ui/main_window.py
+msgid "&Actual Size"
+msgstr "实际大小(&A)"
+
+#: laydown/ui/main_window.py
+msgid "&Add Files…"
+msgstr "添加文件(&A)…"
+
+#: laydown/ui/main_window.py
+msgid "&Close File"
+msgstr "关闭文件(&C)"
+
+#. a button or the menu of a text field
+msgid "&Copy"
+msgstr "复制(&C)"
+
+#: laydown/ui/main_window.py
+msgid "&Edit"
+msgstr "编辑(&E)"
+
+#: laydown/ui/main_window.py
+msgid "&File"
+msgstr "文件(&F)"
+
+#: laydown/ui/main_window.py
+msgid "&Generate PDF…"
+msgstr "生成 PDF(&G)…"
+
+#: laydown/ui/main_window.py
+msgid "&Help"
+msgstr "帮助(&H)"
+
+#. a button or the menu of a text field
+msgid "&No"
+msgstr "否(&N)"
+
+#: laydown/ui/main_window.py
+msgid "&Open…"
+msgstr "打开(&O)…"
+
+#. a button or the menu of a text field
+msgid "&Paste"
+msgstr "粘贴(&P)"
+
+#: laydown/ui/main_window.py
+msgid "&Preflight…"
+msgstr "检查(&P)…"
+
+#: laydown/ui/main_window.py
+msgid "&Presets"
+msgstr "预设(&P)"
+
+#: laydown/ui/main_window.py
+msgid "&Print…"
+msgstr "打印(&P)…"
+
+#: laydown/ui/main_window.py
+msgid "&Quit"
+msgstr "退出(&Q)"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "&Redo"
+msgstr "重做(&R)"
+
+#: laydown/ui/main_window.py
+msgid "&Save These Settings…"
+msgstr "保存这些设置(&S)…"
+
+#. a button or the menu of a text field
+msgid "&Step up"
+msgstr "增加(&S)"
+
+#: laydown/ui/main_window.py
+msgid "&Tour of the App"
+msgstr "功能导览(&T)"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "&Undo"
+msgstr "撤销(&U)"
+
+#: laydown/ui/main_window.py
+msgid "&Units"
+msgstr "单位(&U)"
+
+#: laydown/ui/main_window.py
+msgid "&View"
+msgstr "视图(&V)"
+
+#. a button or the menu of a text field
+msgid "&Yes"
+msgstr "是(&Y)"
+
+#: laydown/engine/preflight.py
+msgid "'Fit to cell' makes small pages larger. 'Actual size' (Layout) keeps them at 100%, which matters if the job has to hold its dimensions."
+msgstr "“适合格子”会放大较小的页面。“实际大小”（版式）保持 100%，需要尺寸准确时很重要。"
+
+#. what 'Reorder' does
+msgid "'reverse', or every page number in the new order."
+msgstr "“reverse”，或按新顺序写出所有页码。"
+
+#: laydown/engine/preflight.py
+msgid "'Turn pages to fit' may also help."
+msgstr "“旋转以适合”也可能有帮助。"
+
+#: laydown/engine/service.py
+msgid "'{name}' could not be written. It may be open in another program — close it there, or choose another name."
+msgstr "无法写入“{name}”。它可能正在其他程序中打开：请先关闭，或换一个文件名。"
+
+#: laydown/engine/source.py
+msgid "'{name}' is password-protected and cannot be imposed without its password"
+msgstr "“{name}”有密码保护，没有密码无法使用"
+
+#: laydown/i18n.py
+msgctxt "list"
+msgid ", "
+msgstr "、"
+
+#. page step 'Insert blank pages', After pages: grey hint in the empty field
+msgid "1, 8  (0 = before the first)"
+msgstr "1, 8（0 = 第一页之前）"
+
+#. what the mark 'Collating Marks' is for
+msgid "A block that steps down sheet by sheet, so a missing or misplaced one shows."
+msgstr "逐张下移的色块，缺张或放错位置一眼就能看出。"
+
+#. Layout > Booklet, Blanks in the middle: explanation
+msgid "A booklet pads out to a multiple of four. Put the blanks at the centre spread instead of the end, to keep a printed back cover. An odd blank goes just inside the back cover, so every page stays on its own side of the spread."
+msgstr "小册子的页数会补足到四的倍数。把空白页放在中间而不是最后，可以保留印刷的封底。多出的一张空白页放在封底之前，这样每一页都保持在自己的一侧。"
+
+#. what the mark 'Perforation Marks' is for
+msgid "A dotted line along the fold of a booklet."
+msgstr "沿小册子折线的一条虚线。"
+
+#: laydown/engine/preflight.py
+msgid "A folded sheet always carries four pages. Use 'Blanks in the middle' to keep a printed back cover."
+msgstr "一张对折的纸总是有四页。使用“空白页放中间”可以保留印刷的封底。"
+
+#: laydown/engine/preflight.py
+msgid "A mark PDF that is not readable as a PDF with pages is silently skipped at export time."
+msgstr "无法读取或没有页面的标记 PDF 在导出时会被跳过。"
+
+#: laydown/engine/preflight.py
+msgid "A page without a trim box falls back to its crop box, which is the right behaviour for an ordinary PDF."
+msgstr "没有裁切框的页面会使用裁剪框，对普通 PDF 来说这是正确的。"
+
+#. mark 'Custom Mark (PDF)', Artwork: grey hint in the empty field
+msgid "A PDF on this computer"
+msgstr "这台电脑上的 PDF"
+
+#: laydown/engine/preflight.py
+msgid "A preprocessor cannot be applied: {problem}"
+msgstr "有一个步骤无法执行：{problem}"
+
+#. what the mark 'Trim Line' is for
+msgid "A thin grey outline around every page."
+msgstr "每页四周的细灰色轮廓线。"
+
+#: laydown/ui/dialogs.py
+msgid "About Laydown"
+msgstr "关于 Laydown"
+
+#: laydown/engine/preflight.py
+msgid "About {percent}% of each cell is empty"
+msgstr "每个格子约有 {percent}% 是空的"
+
+#: laydown/ui/main_window.py
+msgid "actual size"
+msgstr "实际大小"
+
+#: laydown/ui/main_window.py
+#. Layout > Arrangement, Page size: one of the choices
+msgid "Actual size"
+msgstr "实际大小"
+
+#. Layout > Arrangement, Page size: explanation
+msgid "Actual size prints each page at 100%, shrinking it only when it doesn't fit the cell. Fit to cell scales to fill the cell, which enlarges pages smaller than it."
+msgstr "“实际大小”按 100% 打印每一页，只有放不下时才缩小。“适合格子”会填满格子，因此较小的页面会被放大。"
+
+#: laydown/ui/item_list.py
+msgid "Add a mark"
+msgstr "添加标记"
+
+#: laydown/ui/item_list.py
+msgid "Add a step"
+msgstr "添加步骤"
+
+#: laydown/__main__.py
+#: laydown/ui/files_panel.py
+#: laydown/ui/main_window.py
+msgid "Add files"
+msgstr "添加文件"
+
+#: laydown/ui/help.py
+msgid "Add files after the open ones, or hold Shift while dropping"
+msgstr "在已打开的文件后面添加文件，或拖放时按住 Shift"
+
+#. page step 'Insert blank pages': the name of a setting
+msgid "After pages"
+msgstr "在这些页之后"
+
+#: laydown/ui/main_window.py
+msgid "All files"
+msgstr "所有文件"
+
+#. Layout > Page Range, Pages: grey hint in the empty field
+msgid "All pages, or 1-4, 7, 10-12"
+msgstr "全部，或 1-4, 7, 10-12"
+
+#: laydown/ui/help.py
+msgid "All settings"
+msgstr "所有设置"
+
+#. tour, 'Ready-made jobs': shown once it is done
+msgid "All settings changed at once. Ctrl+Z brings the previous ones back."
+msgstr "所有设置一次全部改变。按 Ctrl+Z 可恢复之前的设置。"
+
+#. Layout: a heading
+msgid "Arrangement"
+msgstr "排列方式"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "Artwork"
+msgstr "图稿"
+
+#. Layout > Arrangement, Pages per sheet: one of the choices
+msgid "As many as fit"
+msgstr "尽量多放"
+
+#. explains the ready-made job 'Labels, edge to edge'
+msgid "As many as fit on SRA3 with no gaps, one cut between two labels."
+msgstr "在 SRA3 上尽量多放，不留间隙，两张标签之间只切一刀。"
+
+#. explains the ready-made job 'Cards and postcards, both sides'
+msgid "As many as fit on SRA3. Page 1 is the front, page 2 the back. Missing bleed is made."
+msgstr "在 SRA3 上尽量多放。第 1 页为正面，第 2 页为背面。缺少的出血会自动补上。"
+
+#. Layout > Arrangement, Pages per sheet: explanation
+msgid "As many as fit works the grid out from the page size and packs the pages tightly, separated by the gutters — the way to gang cards and labels."
+msgstr "“尽量多放”根据页面大小计算网格，把页面紧密排列，中间只留间距，适合拼名片和标签。"
+
+#: laydown/engine/preflight.py
+msgid "Asked for {bleed} mm of bleed but the tightest page only carries {available} mm"
+msgstr "要求 {bleed} 毫米出血，但最紧的页面只有 {available} 毫米"
+
+#: laydown/ui/unlimited.py
+msgid "Asking the Microsoft Store for the prices…"
+msgstr "正在向 Microsoft Store 查询价格…"
+
+#: laydown/ui/unlimited.py
+msgid "Asks the Microsoft Store again. Use the Microsoft account you bought Laydown with."
+msgstr "再次向 Microsoft Store 查询。请使用购买 Laydown 时的 Microsoft 帐户。"
+
+#: laydown/ui/tour.py
+msgid "Back"
+msgstr "上一步"
+
+#. which side of a printed sheet
+msgctxt "side of the sheet"
+msgid "Back"
+msgstr "背面"
+
+#. Layout > Gutters: the name of a setting
+msgid "Between columns"
+msgstr "列间距"
+
+#. Layout > Gutters: the name of a setting
+msgid "Between rows"
+msgstr "行间距"
+
+#. Layout > Booklet: the name of a setting
+msgid "Binding"
+msgstr "装订"
+
+#: laydown/engine/preprocessors.py
+msgid "Blank pages need page numbers separated by commas (e.g. '0,1,8'), got '{given}'"
+msgstr "插入空白页需要用逗号分隔的页码（例如“0,1,8”），而不是“{given}”"
+
+#. Layout > Booklet: the name of a setting
+msgid "Blanks in the middle"
+msgstr "空白页放中间"
+
+#: laydown/ui/help.py
+#. Source > Page Box: the name of a setting
+#. tour: heading of a step
+msgid "Bleed"
+msgstr "出血"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Bleed Box"
+msgstr "出血框"
+
+#: laydown/ui/help.py
+#. tour, 'Bleed'
+msgid "Bleed is colour that runs past the edge of the page. If a cut is a little off, there is still colour and no white line."
+msgstr "出血是超出页面边缘的颜色。裁切稍有偏差时，边上仍有颜色，不会露出白边。"
+
+#: laydown/engine/preflight.py
+msgid "Bleed stops at the fold"
+msgstr "出血到折线为止"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+#. Layout: a heading
+msgid "Booklet"
+msgstr "小册子"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "booklet"
+msgstr "小册子"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on A3"
+msgstr "A3 小册子"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on A4"
+msgstr "A4 小册子"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on SRA3, for cutting"
+msgstr "SRA3 小册子，需裁切"
+
+#: laydown/ui/help.py
+msgid "Booklets always use both sides. For other layouts, switch on 'Print both sides'. 'Sheet turns over' has to match your printer. Print one sheet and hold it up to the light. If the back is not exactly behind the front, choose the other setting."
+msgstr "小册子总是双面印刷。其他版式请打开“双面打印”。“翻面方式”必须与您的打印机一致。打印一张，对着光看：如果背面没有正好对齐正面，请选择另一种设置。"
+
+#. tour, 'Ready-made jobs'
+msgid "Booklets, cards, labels, tickets and handouts are already set up in this menu. You can save your own settings here too."
+msgstr "小册子、名片、标签、票券和讲义都已在此菜单中设置好。您也可以在这里保存自己的设置。"
+
+#. Sheet > Margins: the name of a setting
+msgid "Bottom"
+msgstr "下"
+
+#: laydown/ui/unlimited.py
+msgid "Buy"
+msgstr "购买"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "Cancel"
+msgstr "取消"
+
+#: laydown/ui/main_window.py
+msgid "Cancelled. Nothing was written."
+msgstr "已取消，没有写入任何内容。"
+
+#: laydown/engine/preprocessors.py
+msgid "Cannot add a blank after page {number}: this document has {all} pages"
+msgstr "无法在第 {number} 页后添加空白页：文档共有 {all} 页"
+
+#: laydown/engine/impose.py
+#: laydown/ui/main_window.py
+msgid "Cannot overwrite the source PDF — choose a different output file"
+msgstr "不能覆盖原始 PDF：请选择其他文件"
+
+#. tour: heading of a step
+msgid "Cards and labels"
+msgstr "名片和标签"
+
+#. a ready-made job in the Presets menu
+msgid "Cards and postcards, both sides"
+msgstr "名片和明信片，双面"
+
+#: laydown/ui/main_window.py
+msgid "Centimetres"
+msgstr "厘米"
+
+#. tour, 'How many on one sheet'
+msgid "Choose a number, or let Laydown work out how many pages have room on the paper."
+msgstr "选择一个数量，或让 Laydown 计算纸上能放下多少页。"
+
+#: laydown/ui/panel.py
+msgid "Choose artwork"
+msgstr "选择图稿"
+
+#. tour, 'How many on one sheet': what to do now
+msgid "Choose As many as fit."
+msgstr "选择“尽量多放”。"
+
+#. tour, 'The paper': what to do now
+msgid "Choose SRA3."
+msgstr "选择 SRA3。"
+
+#. tour, 'The paper'
+msgid "Choose the paper you print on. The preview always shows it in the right proportions."
+msgstr "选择您要使用的纸张。预览始终按正确比例显示。"
+
+#: laydown/ui/panel.py
+msgid "Choose…"
+msgstr "选择…"
+
+#: laydown/ui/main_window.py
+msgid "Clear This List"
+msgstr "清空此列表"
+
+#. tour, 'Lines for cutting': what to do now
+msgid "Click Add a mark and choose Crop Marks."
+msgstr "点击“添加标记”，选择“裁切标记”。"
+
+#. tour, 'Make a booklet': what to do now
+msgid "Click Booklet."
+msgstr "点击“小册子”。"
+
+#. tour, 'Cards and labels': what to do now
+msgid "Click Step & Repeat."
+msgstr "点击“重复拼版”。"
+
+#. page step 'Rotate': the name of a setting
+msgid "Clockwise"
+msgstr "顺时针"
+
+#. a button or the menu of a text field
+msgid "Close"
+msgstr "关闭"
+
+#: laydown/ui/help.py
+msgid "Close the file"
+msgstr "关闭文件"
+
+#. a kind of printer's mark
+msgid "Collating Marks"
+msgstr "配页标记"
+
+#. a kind of printer's mark
+msgid "Colour Bar"
+msgstr "色标"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Columns"
+msgstr "列"
+
+#. Layout > Arrangement, Pages per sheet: one of the choices
+msgid "Columns and rows…"
+msgstr "列和行…"
+
+#. Layout > Creep: the name of a setting
+msgid "Compensate"
+msgstr "补偿"
+
+#: laydown/engine/preprocessors.py
+msgid "Copies must be at least 1, got {given}"
+msgstr "份数至少为 1，而不是 {given}"
+
+#. page step 'Repeat pages': the name of a setting
+msgid "Copies of each page"
+msgstr "每页份数"
+
+#. a button or the menu of a text field
+msgid "Copy &Link Location"
+msgstr "复制链接地址(&L)"
+
+#: laydown/ui/main_window.py
+msgid "Could not load the last settings"
+msgstr "无法加载上次的设置"
+
+#: laydown/ui/main_window.py
+msgid "Could not load the preset"
+msgstr "无法加载预设"
+
+#: laydown/ui/main_window.py
+msgid "Could not make the sample"
+msgstr "无法创建示例"
+
+#: laydown/ui/main_window.py
+msgid "Could not save the preset"
+msgstr "无法保存预设"
+
+#. Layout: a heading
+msgid "Creep"
+msgstr "爬移"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Crop Box"
+msgstr "裁剪框"
+
+#. a kind of printer's mark
+msgid "Crop Marks"
+msgstr "裁切标记"
+
+#. a button or the menu of a text field
+msgid "Cu&t"
+msgstr "剪切(&T)"
+
+#. Sheet > Press Sheet, Size: one of the choices
+msgid "Custom"
+msgstr "自定义"
+
+#. a kind of printer's mark
+msgid "Custom Mark (PDF)"
+msgstr "自定义标记 (PDF)"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF '{name}' cannot be opened, so the mark will not be drawn"
+msgstr "自定义标记 PDF“{name}”无法打开，因此不会印出该标记"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF '{name}' does not exist, so the mark will not be drawn"
+msgstr "自定义标记 PDF“{name}”不存在，因此不会印出该标记"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF is on a network location, so it is not used — copy it to this computer"
+msgstr "自定义标记 PDF 位于网络上，因此未被使用：请将它复制到这台电脑"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "Cut & Stack"
+msgstr "裁切叠放"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "cut and stack"
+msgstr "裁切叠放"
+
+#. what 'Split spreads' does
+msgid "Cut each page down the middle into two. For PDFs exported or scanned as spreads."
+msgstr "把每一页从中间分成两页。适用于按跨页导出或扫描的 PDF。"
+
+#. what the mark 'Folding Marks' is for
+msgid "Dashes at the fold of a booklet."
+msgstr "小册子折线处的短虚线。"
+
+#. a button or the menu of a text field
+msgid "Delete"
+msgstr "删除"
+
+#: laydown/ui/main_window.py
+msgid "Details"
+msgstr "详情"
+
+#: laydown/engine/impose.py
+msgid "Directory does not exist: {folder}"
+msgstr "文件夹不存在：{folder}"
+
+#: laydown/ui/dialogs.py
+msgid "Dismiss"
+msgstr "关闭提示"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Gap Crop Marks': the name of a setting
+msgid "Distance"
+msgstr "距离"
+
+#: laydown/ui/item_list.py
+msgid "Do this earlier"
+msgstr "提前执行"
+
+#: laydown/ui/item_list.py
+msgid "Do this later"
+msgstr "推后执行"
+
+#. tour, 'Look closer': what to do now
+msgid "Double-click a page."
+msgstr "双击一个页面。"
+
+#. tour, 'Look closer': shown once it is done
+msgid "Double-click again to see the whole sheet."
+msgstr "再次双击即可查看整张。"
+
+#: laydown/engine/preflight.py
+msgid "Double-sided pages come in pairs: page 1 with page 2 behind it, and so on."
+msgstr "双面页成对出现：第 1 页背后是第 2 页，依此类推。"
+
+#: laydown/ui/welcome.py
+msgid "Drop it anywhere in this window, or choose it below. Several files and images work too."
+msgstr "拖到窗口的任意位置，或在下方选择。也可以是多个文件和图片。"
+
+#: laydown/ui/main_window.py
+msgid "Drop to open. Hold Shift to add to the open file."
+msgstr "松开即可打开。按住 Shift 可添加到已打开的文件。"
+
+#: laydown/engine/preflight.py
+msgid "Each page is fitted to its cell individually, so they will not line up."
+msgstr "每一页分别适应自己的格子，因此不会对齐。"
+
+#. what 'Insert blank pages' does
+msgid "Empty pages after the page numbers you list."
+msgstr "在您列出的页码之后插入空白页。"
+
+#: laydown/ui/tour.py
+msgid "End the tour"
+msgstr "结束导览"
+
+#: laydown/engine/preflight.py
+msgid "Every layout needs at least one page."
+msgstr "任何版式都至少需要一页。"
+
+#. what 'Repeat pages' does
+msgid "Every page several times in a row: 1, 1, 2, 2."
+msgstr "每一页连续重复多次：1, 1, 2, 2。"
+
+#. tour, 'Cards and labels': shown once it is done
+msgid "Every sheet now carries one page, many times."
+msgstr "现在每张纸上都是同一页，重复很多次。"
+
+#. Source > Page Box, Bleed: explanation
+msgid "Extra artwork pulled beyond the box and allowed to spill outside the cell, so a slightly off cut still lands on ink."
+msgstr "取自页面边缘之外、可以超出格子的图稿，这样裁切稍有偏差时仍切在颜色上。"
+
+#. mark 'Text Label', Text: grey hint in the empty field
+msgid "File name and layout"
+msgstr "文件名和版式"
+
+#. what the mark 'Text Label' is for
+msgid "File name and sheet number. Needs a bottom margin of 6 mm or more."
+msgstr "文件名和张号。下边距至少需要 6 毫米。"
+
+#: laydown/engine/source.py
+#: laydown/ui/main_window.py
+msgid "File not found: {path}"
+msgstr "找不到文件：{path}"
+
+#: laydown/__main__.py
+#: laydown/ui/files_panel.py
+msgid "Files"
+msgstr "文件"
+
+#: laydown/ui/tour.py
+#. a part of the tour
+msgid "Finish"
+msgstr "完成"
+
+#: laydown/ui/main_window.py
+msgid "Fit &Width"
+msgstr "适合宽度(&W)"
+
+#: laydown/ui/main_window.py
+msgid "Fit the whole sheet"
+msgstr "显示整张"
+
+#: laydown/ui/main_window.py
+msgid "Fit the width"
+msgstr "适合宽度"
+
+#. Layout > Arrangement, Page size: one of the choices
+msgid "Fit to cell"
+msgstr "适合格子"
+
+#: laydown/ui/main_window.py
+msgid "Fit Whole &Sheet"
+msgstr "显示整张(&S)"
+
+#. a kind of printer's mark
+msgid "Folding Marks"
+msgstr "折叠标记"
+
+#: laydown/engine/preflight.py
+msgid "Fonts are not embedded ({fonts}) on {pages}"
+msgstr "字体未嵌入（{fonts}）：{pages}"
+
+#: laydown/ui/help.py
+msgid "For books and brochures that are folded and stapled or glued."
+msgstr "适用于对折后骑马钉或胶装的书和册子。"
+
+#: laydown/ui/help.py
+msgid "For business cards, postcards and labels."
+msgstr "适用于名片、明信片和标签。"
+
+#: laydown/ui/help.py
+msgid "For handouts with several pages on each sheet."
+msgstr "适用于每张多页的讲义。"
+
+#. explains the ready-made job 'Handout, 4 slides per page'
+msgid "For presentations and notes, on A4."
+msgstr "适用于 A4 演示文稿和笔记。"
+
+#: laydown/ui/help.py
+msgid "For tickets, pads and numbered forms."
+msgstr "适用于票券、便签本和带编号的表单。"
+
+#: laydown/ui/main_window.py
+msgid "Four sheets per row"
+msgstr "每行四张"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "From the left"
+msgstr "距左侧"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "From the top"
+msgstr "距顶部"
+
+#. which side of a printed sheet
+msgctxt "side of the sheet"
+msgid "Front"
+msgstr "正面"
+
+#. a kind of printer's mark
+msgid "Gap Crop Marks"
+msgstr "纸边裁切标记"
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Generate PDF"
+msgstr "生成 PDF"
+
+#. Layout: a heading
+msgid "Gutters"
+msgstr "间距"
+
+#. a ready-made job in the Presets menu
+msgid "Handout, 4 slides per page"
+msgstr "讲义，每页 4 张幻灯片"
+
+#. Sheet > Press Sheet: the name of a setting
+#. page step 'Resize to one size': the name of a setting
+msgid "Height"
+msgstr "高度"
+
+#. tour: heading of a step
+msgid "How many on one sheet"
+msgstr "每张放多少页"
+
+#. Layout > Second Side, Sheet turns over: explanation
+msgid "How your press or printer turns the sheet for its second side. Left to right is a page turn; top to bottom rolls it over. In a printer dialog, a landscape sheet that turns left to right is 'flip on short edge'. The finished piece is the same either way."
+msgstr "印刷机或打印机如何翻面。“从左到右”就像翻书页；“从上到下”则是上下翻转。在打印机对话框中，横向纸张从左到右翻面即“沿短边翻转”。成品效果相同。"
+
+#: laydown/ui/unlimited.py
+msgid "I have already paid"
+msgstr "我已付款"
+
+#: laydown/ui/help.py
+msgid "If your file has none, 'Make missing bleed' mirrors the edge of the page outwards."
+msgstr "如果文件没有出血，“补出血”会把页面边缘向外镜像。"
+
+#: laydown/engine/preflight.py
+msgid "Images print soft below about {dpi} dpi; 300 is the usual target. Ask for the original pictures, or place them smaller."
+msgstr "低于约 {dpi} dpi 时图片会印得模糊，通常需要 300。请索取原图，或把图片放小一些。"
+
+#. Source > Page Box: the name of a setting
+msgid "Impose"
+msgstr "使用的框"
+
+#: laydown/engine/preflight.py
+msgid "Imposition reads the same page range, so the export will fail the same way."
+msgstr "拼版读取同样的页面范围，因此导出也会失败。"
+
+#: laydown/engine/preflight.py
+msgid "Imposition runs the same steps on the same pages, so the export will fail the same way."
+msgstr "拼版对同样的页面执行同样的步骤，因此导出也会失败。"
+
+#: laydown/ui/main_window.py
+msgid "Inches"
+msgstr "英寸"
+
+#. what the mark 'Colour Bar' is for
+msgid "Ink patches for checking density. Needs a top margin 2 mm larger than a patch."
+msgstr "用于检查墨色浓度的色块。上边距需要比色块大 2 毫米。"
+
+#. Layout > Creep: the name of a setting
+msgid "Inner sheet"
+msgstr "内侧张"
+
+#. a change made to the pages before they are laid out
+msgid "Insert blank pages"
+msgstr "插入空白页"
+
+#. page step 'Split spreads': the name of a setting
+msgid "Into"
+msgstr "分成"
+
+#: laydown/engine/utils.py
+msgid "Invalid page number: '{given}'"
+msgstr "页码无效：“{given}”"
+
+#: laydown/engine/utils.py
+msgid "Invalid page numbers in range: '{given}'"
+msgstr "范围中的页码无效：“{given}”"
+
+#: laydown/engine/utils.py
+msgid "Invalid range: '{given}'"
+msgstr "范围无效：“{given}”"
+
+#: laydown/ui/tour.py
+msgid "Keep the sample"
+msgstr "保留示例"
+
+#: laydown/ui/help.py
+msgid "Keyboard"
+msgstr "键盘"
+
+#. a ready-made job in the Presets menu
+msgid "Labels, edge to edge"
+msgstr "标签，紧密相连"
+
+#. Sheet > Press Sheet, Orientation: one of the choices
+msgid "Landscape"
+msgstr "横向"
+
+#: laydown/ui/main_window.py
+#: laydown/ui/tour.py
+msgid "Language"
+msgstr "语言"
+
+#: laydown/ui/main_window.py
+msgid "Last job"
+msgstr "上次任务"
+
+#: laydown/ui/main_window.py
+msgid "Laydown &Unlimited…"
+msgstr "Laydown &Unlimited…"
+
+#: laydown/ui/dialogs.py
+msgid "Laydown is open source: anyone can read its code. License: {license}"
+msgstr "Laydown 是开源软件：任何人都可以查看代码。许可证：{license}"
+
+#: laydown/ui/main_window.py
+msgid "Laydown preset"
+msgstr "Laydown 预设"
+
+#: laydown/ui/tour.py
+msgid "Laydown puts the pages of a PDF on printing sheets: booklets, cards, labels and handouts. Try it with a small sample. It takes about two minutes."
+msgstr "Laydown 把 PDF 的页面排到印张上：小册子、名片、标签和讲义。用一个小示例试试吧，大约需要两分钟。"
+
+#: laydown/ui/unlimited.py
+msgid "Laydown Unlimited"
+msgstr "Laydown Unlimited"
+
+#: laydown/ui/unlimited.py
+msgid "Laydown Unlimited has no daily limit."
+msgstr "Laydown Unlimited 没有每日限制。"
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Layout"
+msgstr "版式"
+
+#. Sheet > Margins: the name of a setting
+msgid "Left"
+msgstr "左"
+
+#. page step 'Split spreads', Into: one of the choices
+msgid "Left and right halves"
+msgstr "左右两半"
+
+#. Layout > Second Side, Sheet turns over: one of the choices
+msgid "Left to right"
+msgstr "从左到右"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Folding Marks': the name of a setting
+msgid "Length"
+msgstr "长度"
+
+#: laydown/ui/unlimited.py
+msgid "Lifetime"
+msgstr "永久"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Gap Crop Marks': the name of a setting
+msgid "Line weight"
+msgstr "线条粗细"
+
+#. tour: heading of a step
+msgid "Lines for cutting"
+msgstr "裁切用的线"
+
+#. tour, 'Bleed': shown once it is done
+msgid "Look at the pink line in the preview: that is the cut. The colour now runs 3 mm past it. The pink line is not printed."
+msgstr "看预览中的粉色线：那就是裁切的位置。颜色现在超出它 3 毫米。粉色线不会被印出来。"
+
+#. tour: heading of a step
+msgid "Look closer"
+msgstr "放大看看"
+
+#: laydown/engine/preflight.py
+msgid "Low-resolution images on {pages}: down to {dpi} dpi"
+msgstr "{pages}的图片分辨率过低：最低 {dpi} dpi"
+
+#: laydown/ui/main_window.py
+msgid "Made {name}, {n} page."
+msgid_plural "Made {name}, {n} pages."
+msgstr[0] "已生成 {name}，共 {n} 页。"
+
+#. tour: heading of a step
+msgid "Make a booklet"
+msgstr "制作小册子"
+
+#. Source > Page Box: the name of a setting
+msgid "Make missing bleed"
+msgstr "补出血"
+
+#. what 'Scale' does
+msgid "Make pages and everything on them larger or smaller."
+msgstr "放大或缩小页面及其全部内容。"
+
+#. tour: heading of a step
+msgid "Make the PDF"
+msgstr "生成 PDF"
+
+#: laydown/ui/unlimited.py
+msgid "Making the same file again does not count."
+msgstr "重新生成同一文件不计数。"
+
+#. Sheet: a heading
+msgid "Margins"
+msgstr "页边距"
+
+#: laydown/engine/geometry.py
+msgid "Margins/gutters too large for sheet size"
+msgstr "页边距或间距对这张纸来说太大"
+
+#. a tab of the settings (very short)
+#. Marks > Printer Marks: the name of a setting
+#. a part of the tour
+msgid "Marks"
+msgstr "标记"
+
+#. tour, 'Lines for cutting'
+msgid "Marks are printed around the pages. They show where to cut and where to fold."
+msgstr "标记印在页面四周，指示裁切和折叠的位置。"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Media Box"
+msgstr "媒体框"
+
+#: laydown/ui/main_window.py
+msgid "Millimetres"
+msgstr "毫米"
+
+#: laydown/ui/unlimited.py
+msgid "Monthly"
+msgstr "按月"
+
+#: laydown/ui/files_panel.py
+msgid "Move this file down"
+msgstr "将此文件下移"
+
+#: laydown/ui/files_panel.py
+msgid "Move this file up"
+msgstr "将此文件上移"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "N-Up"
+msgstr "一张多页"
+
+#. Layout > Arrangement, the choice: explanation
+msgid "N-Up puts several pages on a sheet in reading order. Booklet orders them so the folded sheets read as a book. Step & Repeat fills each sheet with copies of one page. Cut & Stack deals pages through the pile, so the cut stacks go on top of each other in page order."
+msgstr "“一张多页”按阅读顺序把多页放在一张纸上。“小册子”重新排序，使对折后的纸张可以像书一样阅读。“重复拼版”用同一页的副本填满每张纸。“裁切叠放”把页面按纸叠的深度分配，裁切后的各叠依次放在一起就是正确顺序。"
+
+#: laydown/ui/main_window.py
+msgid "Name for the preset:"
+msgstr "预设名称："
+
+#: laydown/engine/preflight.py
+msgid "Neighbouring pages share the gutter between them, and one page's bleed must not print on the next. Widen the gutters to at least twice the bleed, or cut neighbours apart with a single cut and leave the bleed at 0."
+msgstr "相邻页面共用中间的间距，一页的出血不能印到另一页上。请把间距加大到至少两倍出血，或用一刀切开并把出血设为 0。"
+
+#. Layout > Creep, Compensate: explanation
+msgid "Nested sheets push out at the fore-edge, and trimming the folded stack flush takes more off the inner leaves. This walks each sheet's pages towards the spine to even the margins out."
+msgstr "套叠的纸张会在外侧突出，裁齐时内侧的纸会被切掉更多。此项会把页面逐张移向书脊，使边距保持一致。"
+
+#: laydown/ui/tour.py
+msgid "Next"
+msgstr "下一步"
+
+#: laydown/ui/files_panel.py
+msgid "No file open."
+msgstr "没有打开的文件。"
+
+#: laydown/ui/item_list.py
+msgid "No marks: sheets print clean."
+msgstr "没有标记：印张保持干净。"
+
+#: laydown/ui/item_list.py
+msgid "No steps: pages are used as they are in the file."
+msgstr "没有步骤：页面按文件原样使用。"
+
+#: laydown/engine/utils.py
+msgid "No valid pages in expression"
+msgstr "没有有效的页面"
+
+#: laydown/ui/tour.py
+#: laydown/ui/unlimited.py
+msgid "Not now"
+msgstr "以后再说"
+
+#: laydown/ui/dialogs.py
+msgid "Nothing to report"
+msgstr "没有问题"
+
+#. tour, 'Make a booklet': shown once it is done
+msgid "Now page 8 is next to page 1. That is right: print the sheets, fold them in the middle, and all pages are in order. Look how the halves of the sun meet."
+msgstr "现在第 8 页在第 1 页旁边。这是对的：打印出来，从中间对折，所有页面就按顺序排好了。看看太阳的两半是怎样合在一起的。"
+
+#. explains the ready-made job 'Tickets, cut and stack'
+msgid "Numbered pages run through the pile: cut it, stack the piles, and they are in order."
+msgstr "带编号的页面沿纸叠深度排列：裁开后把各叠放在一起，就是正确顺序。"
+
+#. a button or the menu of a text field
+msgid "OK"
+msgstr "确定"
+
+#: laydown/ui/preview_panel.py
+msgid "On its side"
+msgstr "侧放"
+
+#: laydown/ui/main_window.py
+msgid "One sheet per row"
+msgstr "每行一张"
+
+#: laydown/ui/main_window.py
+msgid "Open"
+msgstr "打开"
+
+#: laydown/ui/main_window.py
+msgid "Open &Recent"
+msgstr "打开最近的文件(&R)"
+
+#. tour, 'Your files'
+msgid "Open a PDF or pictures here, or drop them on the window. This sample has 8 pages. If you add more files, their pages follow in order."
+msgstr "在这里打开 PDF 或图片，或把它们拖到窗口上。这个示例有 8 页。如果添加更多文件，它们的页面会依次接在后面。"
+
+#: laydown/ui/welcome.py
+msgid "Open a PDF to start"
+msgstr "打开一个 PDF 开始"
+
+#: laydown/ui/main_window.py
+msgid "Open a preset"
+msgstr "打开预设"
+
+#: laydown/ui/main_window.py
+msgid "Open a Preset &File…"
+msgstr "打开预设文件(&F)…"
+
+#: laydown/ui/files_panel.py
+#: laydown/ui/help.py
+msgid "Open files"
+msgstr "打开文件"
+
+#: laydown/ui/welcome.py
+msgid "Open files…"
+msgstr "打开文件…"
+
+#: laydown/engine/preflight.py
+msgid "Open it in Laydown and type its password, or save a copy without one (print-to-PDF or qpdf --decrypt) and load that."
+msgstr "请在 Laydown 中打开它并输入密码，或另存一份没有密码的副本（打印为 PDF 或 qpdf --decrypt）再加载。"
+
+#: laydown/ui/tour.py
+msgid "Open my own file"
+msgstr "打开我的文件"
+
+#. tour, 'Ready-made jobs': what to do now
+msgid "Open Presets and choose a job."
+msgstr "打开“预设”，选择一个任务。"
+
+#: laydown/ui/main_window.py
+msgid "Open Program &Folder"
+msgstr "打开程序文件夹(&F)"
+
+#: laydown/ui/main_window.py
+msgid "Open the &Sample"
+msgstr "打开示例(&S)"
+
+#. page step 'Reorder': the name of a setting
+msgid "Order"
+msgstr "顺序"
+
+#. Layout > Page Range, Pages: explanation
+msgid "Order matters: 5,2 imposes page 5 first."
+msgstr "顺序有影响：5,2 会先放第 5 页。"
+
+#. Sheet > Press Sheet: the name of a setting
+msgid "Orientation"
+msgstr "方向"
+
+#. Layout > Creep: the name of a setting
+msgid "Outer sheet"
+msgstr "外侧张"
+
+#. Layout > Second Side, Print both sides: explanation
+msgid "Page 2 goes on the back of page 1, page 4 on the back of page 3. Each back is placed exactly behind its front."
+msgstr "第 2 页在第 1 页背面，第 4 页在第 3 页背面。每个背面都正好对齐它的正面。"
+
+#. Source: a heading
+msgid "Page Box"
+msgstr "页面框"
+
+#: laydown/engine/utils.py
+msgid "Page number must be >= 1, got {given}"
+msgstr "页码必须至少为 1，而不是 {given}"
+
+#: laydown/engine/preprocessors.py
+msgid "Page order must be 'reverse' or comma-separated page numbers (e.g. '4,3,2,1'), got '{given}'"
+msgstr "顺序必须是“reverse”或用逗号分隔的页码（例如“4,3,2,1”），而不是“{given}”"
+
+#: laydown/engine/preprocessors.py
+msgid "Page order must list every one of the {all} pages exactly once (got {given}). To impose only some pages, use the page range."
+msgstr "顺序必须包含全部 {all} 页，每页恰好一次（现在有 {given} 个）。如果只用部分页面，请使用页面范围。"
+
+#: laydown/engine/preprocessors.py
+msgid "Page order refers to page(s) {numbers}, outside this document (1-{last})"
+msgstr "顺序中的页码 {numbers} 不在此文档内（1-{last}）"
+
+#. Layout: a heading
+msgid "Page Range"
+msgstr "页面范围"
+
+#: laydown/engine/utils.py
+msgid "Page range expression cannot be empty"
+msgstr "页面范围不能为空"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Page size"
+msgstr "页面大小"
+
+#: laydown/engine/preprocessors.py
+msgid "Page size must be greater than 0, got {width} x {height} mm"
+msgstr "页面尺寸必须大于 0，而不是 {width} x {height} 毫米"
+
+#: laydown/ui/help.py
+#. Source: a heading
+msgid "Page Steps"
+msgstr "页面步骤"
+
+#. tour: heading of a step
+msgid "Page steps"
+msgstr "页面步骤"
+
+#: laydown/engine/preflight.py
+msgid "page {number}"
+msgstr "第 {number} 页"
+
+#: laydown/ui/preview_panel.py
+msgid "Page {number}"
+msgstr "第 {number} 页"
+
+#: laydown/engine/utils.py
+msgid "Page {number} exceeds document ({all} pages)"
+msgstr "第 {number} 页超出文档（共 {all} 页）"
+
+#. Layout > Page Range: the name of a setting
+msgid "Pages"
+msgstr "页面"
+
+#: laydown/engine/preflight.py
+msgid "Pages are being enlarged to {percent}% to fill their cell"
+msgstr "页面被放大到 {percent}% 以填满格子"
+
+#: laydown/engine/preflight.py
+msgid "Pages are being scaled to {percent}% to fit their cell"
+msgstr "页面被缩小到 {percent}% 以适合格子"
+
+#: laydown/ui/dialogs.py
+msgid "Pages are placed as they are, never turned into pictures, so they print as sharp as the file you opened."
+msgstr "页面按原样放置，从不转换成图片，因此印出来和您打开的文件一样清晰。"
+
+#: laydown/engine/preflight.py
+msgid "Pages are placed with their printed contents only; annotations and form field values are dropped. Flatten them into the page contents first (e.g. print-to-PDF) if they must print."
+msgstr "只放置页面的印刷内容，批注和表单内容会丢失。如果需要印出，请先将它们合并到页面中（例如打印为 PDF）。"
+
+#: laydown/ui/files_panel.py
+msgid "Pages of the added files follow the ones already here"
+msgstr "添加的文件的页面排在已有页面之后"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Pages per sheet"
+msgstr "每张页数"
+
+#: laydown/engine/preflight.py
+msgid "pages {numbers}"
+msgstr "第 {numbers} 页"
+
+#: laydown/ui/dialogs.py
+msgid "Password needed"
+msgstr "需要密码"
+
+#. mark 'Colour Bar': the name of a setting
+msgid "Patch size"
+msgstr "色块大小"
+
+#: laydown/ui/unlimited.py
+msgid "Pay once. No subscription."
+msgstr "一次付款，无需订阅。"
+
+#: laydown/ui/main_window.py
+#: laydown/ui/panel.py
+msgid "PDF files"
+msgstr "PDF 文件"
+
+#: laydown/ui/main_window.py
+msgid "PDFs and images"
+msgstr "PDF 和图片"
+
+#. Layout > Booklet, Binding: one of the choices
+msgid "Perfect Bound"
+msgstr "胶装"
+
+#. a ready-made job in the Presets menu
+msgid "Perfect-bound book on SRA3"
+msgstr "SRA3 胶装书"
+
+#. a kind of printer's mark
+msgid "Perforation Marks"
+msgstr "打孔线标记"
+
+#: laydown/ui/tour.py
+msgid "Point at any label in the settings to read what it does. You can start this tour again from the Help menu."
+msgstr "把鼠标停在设置中的任何名称上，就能看到它的作用。您可以从“帮助”菜单再次开始导览。"
+
+#: laydown/ui/main_window.py
+msgid "Points"
+msgstr "点"
+
+#. Sheet > Press Sheet, Orientation: one of the choices
+msgid "Portrait"
+msgstr "纵向"
+
+#: laydown/ui/dialogs.py
+#: laydown/ui/help.py
+msgid "Preflight"
+msgstr "检查"
+
+#: laydown/engine/preflight.py
+msgid "Preflight could not inspect this PDF: {problem}"
+msgstr "无法检查此 PDF：{problem}"
+
+#: laydown/ui/main_window.py
+msgid "Preflight could not run: {problem}"
+msgstr "无法运行检查：{problem}"
+
+#. Sheet: a heading
+msgid "Press Sheet"
+msgstr "印张"
+
+#: laydown/ui/main_window.py
+msgid "Print"
+msgstr "打印"
+
+#. Layout > Second Side: the name of a setting
+msgid "Print both sides"
+msgstr "双面打印"
+
+#. tour, 'The paper': shown once it is done
+msgid "Print shops often use SRA3. It is a little larger than A3, so there is room around the pages for cutting."
+msgstr "印刷厂常用 SRA3。它比 A3 稍大，页面四周留有裁切的空间。"
+
+#: laydown/ui/main_window.py
+msgid "Print the backs"
+msgstr "打印背面"
+
+#: laydown/ui/main_window.py
+msgid "Print the fronts"
+msgstr "打印正面"
+
+#: laydown/ui/main_window.py
+msgid "Print the fronts first. Then put the sheets back into the printer, with the empty side to be printed next, choose Print again and print the backs. Try it with one sheet first."
+msgstr "先打印正面。然后把纸放回打印机，让空白面朝向打印面，再次选择“打印”并打印背面。请先用一张纸试试。"
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Print the sheets"
+msgstr "打印这些印张"
+
+#: laydown/engine/preflight.py
+msgid "Printable annotations and filled form fields are flattened into the page content; screen-only ones are left out."
+msgstr "可打印的批注和已填写的表单会合并到页面中；仅供屏幕显示的会被略去。"
+
+#. mark 'Text Label', Text: explanation
+msgid "Printed at the bottom left. The sheet number is always added."
+msgstr "印在左下角，总会加上张号。"
+
+#: laydown/ui/help.py
+#. Marks: a heading
+msgid "Printer Marks"
+msgstr "印刷标记"
+
+#: laydown/ui/help.py
+msgid "Printing on both sides"
+msgstr "双面印刷"
+
+#: laydown/ui/main_window.py
+msgid "Printing was cancelled."
+msgstr "打印已取消。"
+
+#: laydown/ui/main_window.py
+msgid "Printing…"
+msgstr "正在打印…"
+
+#: laydown/ui/components.py
+msgid "Put this section back to its defaults"
+msgstr "把这一部分恢复为默认值"
+
+#: laydown/ui/dialogs.py
+msgid "Puts PDF pages on printing sheets"
+msgstr "把 PDF 页面排到印张上"
+
+#: laydown/ui/main_window.py
+msgid "Re&load"
+msgstr "重新加载(&L)"
+
+#: laydown/ui/help.py
+msgid "Read the file again"
+msgstr "重新读取文件"
+
+#: laydown/ui/preview_panel.py
+msgid "Reading the file…"
+msgstr "正在读取文件…"
+
+#: laydown/ui/help.py
+#. tour: heading of a step
+msgid "Ready-made jobs"
+msgstr "现成的任务"
+
+#: laydown/ui/welcome.py
+msgid "Recent"
+msgstr "最近"
+
+#: laydown/engine/preflight.py
+msgid "Reduce the margins or gutters, or use a larger sheet."
+msgstr "请减小页边距或间距，或使用更大的纸张。"
+
+#. a kind of printer's mark
+msgid "Registration Marks"
+msgstr "套准标记"
+
+#: laydown/ui/files_panel.py
+#: laydown/ui/item_list.py
+msgid "Remove {name}"
+msgstr "移除 {name}"
+
+#: laydown/ui/unlimited.py
+msgid "Renews every month until you cancel it in your Microsoft account."
+msgstr "每月自动续订，直到您在 Microsoft 帐户中取消。"
+
+#. a change made to the pages before they are laid out
+msgid "Reorder"
+msgstr "重新排序"
+
+#. a change made to the pages before they are laid out
+msgid "Repeat pages"
+msgstr "重复页面"
+
+#: laydown/ui/main_window.py
+msgid "Replace the preset?"
+msgstr "替换这个预设？"
+
+#: laydown/ui/components.py
+msgid "Reset"
+msgstr "重置"
+
+#: laydown/ui/main_window.py
+msgid "Reset &All Settings"
+msgstr "重置所有设置(&A)"
+
+#. a change made to the pages before they are laid out
+msgid "Resize to one size"
+msgstr "统一尺寸"
+
+#. page step 'Reorder', Order: grey hint in the empty field
+msgid "reverse, or 4, 3, 2, 1"
+msgstr "reverse，或 4, 3, 2, 1"
+
+#: laydown/engine/preflight.py
+msgid "RGB images on {pages}"
+msgstr "{pages}含有 RGB 图片"
+
+#. Sheet > Margins: the name of a setting
+msgid "Right"
+msgstr "右"
+
+#. Layout > Booklet: the name of a setting
+msgid "Right-to-left binding"
+msgstr "右侧装订"
+
+#. a change made to the pages before they are laid out
+msgid "Rotate"
+msgstr "旋转"
+
+#. Layout > Arrangement, Turn pages to fit: explanation
+msgid "Rotate a page a quarter turn when that fills its cell better — landscape artwork on a portrait sheet."
+msgstr "如果旋转四分之一圈能更好地填满格子就旋转，例如横向图稿放在纵向纸张上。"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Rows"
+msgstr "行"
+
+#. Layout > Booklet, Binding: one of the choices
+msgid "Saddle Stitch"
+msgstr "骑马钉"
+
+#. Layout > Booklet, Binding: explanation
+msgid "Saddle stitch nests every sheet into one signature and staples the fold. Perfect binding folds fixed-size signatures separately and glues them, which changes the page order."
+msgstr "“骑马钉”把所有纸张套成一帖，在折线处装订。“胶装”把固定张数的各帖分别折好再粘合，页面顺序因此不同。"
+
+#: laydown/ui/main_window.py
+msgid "Same as the system"
+msgstr "与系统相同"
+
+#: laydown/ui/main_window.py
+msgid "Save the preset to a file"
+msgstr "将预设保存到文件"
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Save these settings"
+msgstr "保存这些设置"
+
+#: laydown/ui/main_window.py
+msgid "Save to a File…"
+msgstr "保存到文件…"
+
+#: laydown/ui/main_window.py
+msgid "Saved '{name}'. Find it in the Presets menu."
+msgstr "已保存“{name}”。可在“预设”菜单中找到。"
+
+#: laydown/ui/main_window.py
+msgid "Saving…"
+msgstr "正在保存…"
+
+#. a change made to the pages before they are laid out
+#. page step 'Scale': the name of a setting
+msgid "Scale"
+msgstr "缩放"
+
+#. what 'Resize to one size' does
+msgid "Scale every page to fit the same finished size, centred. For files that mix page sizes."
+msgstr "把每一页调整为相同的成品尺寸并居中。适用于页面大小不一的文件。"
+
+#: laydown/engine/preprocessors.py
+msgid "Scale factor must be greater than 0, got {given}"
+msgstr "缩放比例必须大于 0，而不是 {given}"
+
+#. Layout: a heading
+msgid "Second Side"
+msgstr "第二面"
+
+#. a button or the menu of a text field
+msgid "Select All"
+msgstr "全选"
+
+#: laydown/ui/main_window.py
+msgid "Sent {n} side to the printer."
+msgid_plural "Sent {n} sides to the printer."
+msgstr[0] "已向打印机发送 {n} 面。"
+
+#. tour, 'Bleed': what to do now
+msgid "Set Bleed to 3 mm."
+msgstr "把“出血”设为 3 毫米。"
+
+#: laydown/ui/main_window.py
+msgid "Settings of the Last PDF Made"
+msgstr "上次生成的 PDF 的设置"
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Sheet"
+msgstr "印张"
+
+#. Layout > Second Side: the name of a setting
+msgid "Sheet turns over"
+msgstr "翻面方式"
+
+#: laydown/ui/preview_panel.py
+msgid "Sheet {number}"
+msgstr "第 {number} 张"
+
+#: laydown/ui/main_window.py
+msgid "Sheet {number} of {all}"
+msgstr "第 {number} 张，共 {all} 张"
+
+#. Layout > Booklet: the name of a setting
+msgid "Sheets per signature"
+msgstr "每帖张数"
+
+#: laydown/ui/main_window.py
+msgid "Show Cut &Lines"
+msgstr "显示裁切线(&L)"
+
+#: laydown/ui/main_window.py
+msgid "Show in folder"
+msgstr "在文件夹中显示"
+
+#: laydown/ui/tour.py
+msgid "Show me"
+msgstr "演示一下"
+
+#: laydown/ui/help.py
+msgid "Show or hide page numbers, cut lines, page tops and the pages themselves"
+msgstr "显示或隐藏页码、裁切线、页面顶边和页面本身"
+
+#: laydown/ui/main_window.py
+msgid "Show Page &Numbers"
+msgstr "显示页码(&N)"
+
+#: laydown/ui/main_window.py
+msgid "Show Page &Tops"
+msgstr "显示页面顶边(&T)"
+
+#: laydown/ui/main_window.py
+msgid "Show Page Con&tent"
+msgstr "显示页面内容(&T)"
+
+#: laydown/ui/main_window.py
+msgid "Show Saved Presets"
+msgstr "显示已保存的预设"
+
+#: laydown/ui/main_window.py
+msgid "Side {number} of {all}"
+msgstr "第 {number} 面，共 {all} 面"
+
+#. explains the ready-made job 'Perfect-bound book on SRA3'
+msgid "Signatures of 16 pages, gathered and glued."
+msgstr "每帖 16 页，配页后胶装。"
+
+#. Sheet > Press Sheet: the name of a setting
+#. mark 'Text Label': the name of a setting
+msgid "Size"
+msgstr "大小"
+
+#: laydown/ui/main_window.py
+msgid "Size on screen, compared with the printed sheet"
+msgstr "屏幕上的大小与印张相比"
+
+#: laydown/ui/tour.py
+msgid "Skip"
+msgstr "跳过"
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Source"
+msgstr "来源"
+
+#: laydown/engine/source.py
+msgid "Source PDF has no pages"
+msgstr "PDF 中没有页面"
+
+#. a change made to the pages before they are laid out
+msgid "Split spreads"
+msgstr "拆分跨页"
+
+#. explains the ready-made job 'Booklet on SRA3, for cutting'
+msgid "Stapled A4 booklet with 3 mm bleed, crop and fold marks."
+msgstr "A4 骑马钉小册子，3 毫米出血，带裁切和折叠标记。"
+
+#. explains the ready-made job 'Booklet on A3'
+msgid "Stapled booklet from an office printer. Folds to A4."
+msgstr "用办公打印机制作的骑马钉小册子，对折后为 A4。"
+
+#. explains the ready-made job 'Booklet on A4'
+msgid "Stapled booklet from an office printer. Folds to A5."
+msgstr "用办公打印机制作的骑马钉小册子，对折后为 A5。"
+
+#: laydown/ui/tour.py
+msgid "Start the tour"
+msgstr "开始导览"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "Step & Repeat"
+msgstr "重复拼版"
+
+#. tour, 'Cards and labels'
+msgid "Step & Repeat fills the whole sheet with copies of one page. Use it for business cards, postcards and labels."
+msgstr "“重复拼版”用同一页的副本填满整张纸，适用于名片、明信片和标签。"
+
+#. a button or the menu of a text field
+msgid "Step &down"
+msgstr "减少(&D)"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "step and repeat"
+msgstr "重复拼版"
+
+#. Source > Page Steps: the name of a setting
+msgid "Steps"
+msgstr "步骤"
+
+#: laydown/ui/unlimited.py
+msgid "Subscribe"
+msgstr "订阅"
+
+#. what the mark 'Registration Marks' is for
+msgid "Targets for lining the plates up. Needs margins of 8 mm or more."
+msgstr "用于对准印版的标靶。页边距至少需要 8 毫米。"
+
+#. mark 'Text Label': the name of a setting
+msgid "Text"
+msgstr "文字"
+
+#. a kind of printer's mark
+msgid "Text Label"
+msgstr "文字标签"
+
+#: laydown/ui/main_window.py
+msgid "Thank you! Laydown is unlimited now."
+msgstr "谢谢！Laydown 现在没有限制了。"
+
+#: laydown/ui/unlimited.py
+msgid "That did not work, and nothing was charged. Try again later."
+msgstr "操作未成功，也没有扣款。请稍后再试。"
+
+#: laydown/engine/preflight.py
+msgid "That is the right behaviour for an ordinary PDF. If it was exported for print and should carry a trim box, check the export settings."
+msgstr "对普通 PDF 来说这是正确的。如果它是为印刷导出的，应当带有裁切框，请检查导出设置。"
+
+#: laydown/engine/source.py
+msgid "That password does not open '{name}'"
+msgstr "此密码无法打开“{name}”"
+
+#: laydown/ui/dialogs.py
+msgid "That password does not open {name}. Try again:"
+msgstr "此密码无法打开 {name}。请重试："
+
+#: laydown/ui/tour.py
+msgid "That's all you need"
+msgstr "知道这些就够了"
+
+#: laydown/engine/preflight.py
+msgid "The bleed is clamped to the artwork that exists, so the cut edge may run out of ink. 'Make missing bleed' (Source) mirrors the edge of the page outwards to fill it."
+msgstr "出血只能到图稿现有的范围，因此裁切边可能缺墨。“补出血”（来源）会把页面边缘向外镜像来填补。"
+
+#: laydown/engine/preflight.py
+msgid "The document could not be read the way the imposition will read it, so nothing else about it could be checked."
+msgstr "无法按拼版需要的方式读取文档，因此没有检查其他内容。"
+
+#: laydown/engine/preflight.py
+msgid "The facing page starts right at the fold, so bleed on the spine side is left out. A gutter gives the binder room to mill the spine."
+msgstr "相邻页面正好从折线开始，因此书脊一侧的出血被略去。留出间距可以让装订厂铣背。"
+
+#: laydown/ui/main_window.py
+msgid "The file changed on disk. Preview updated."
+msgstr "文件已更改，预览已更新。"
+
+#. mark 'Crop Marks', Distance: explanation
+#. mark 'Gap Crop Marks', Distance: explanation
+msgid "The gap between the page and the mark."
+msgstr "页面与标记之间的间隔。"
+
+#. Layout > Creep, Inner sheet: explanation
+msgid "The innermost sheet creeps most; the rest interpolate."
+msgstr "最内侧的一张移动最多，其余按比例递减。"
+
+#: laydown/engine/preflight.py
+msgid "The mark is configured to use {path}, but there is no file there, so it is silently skipped at export time."
+msgstr "标记使用 {path}，但那里没有文件，因此导出时会被跳过。"
+
+#: laydown/engine/preflight.py
+msgid "The mark points at {path}. Laydown does not open files on other computers for marks, so it is skipped at export time."
+msgstr "标记指向 {path}。Laydown 不会打开其他电脑上的标记文件，因此导出时会被跳过。"
+
+#: laydown/ui/unlimited.py
+msgid "The Microsoft Store cannot be reached. Check your internet connection and open this window again."
+msgstr "无法连接 Microsoft Store。请检查网络连接，然后重新打开此窗口。"
+
+#: laydown/ui/unlimited.py
+msgid "The Microsoft Store has no purchase for this account."
+msgstr "Microsoft Store 中没有此帐户的购买记录。"
+
+#: laydown/engine/preflight.py
+msgid "The page is smaller than its cell or shaped differently. 'As many as fit' (Layout) packs pages of this size as tightly as the sheet allows."
+msgstr "页面比格子小，或形状不同。“尽量多放”（版式）会在纸张允许的范围内紧密排列这种尺寸的页面。"
+
+#: laydown/engine/preflight.py
+msgid "The page range cannot be used: {problem}"
+msgstr "页面范围无法使用：{problem}"
+
+#. tour, 'How many on one sheet': shown once it is done
+msgid "The pages are packed close together. At the bottom you can see how much of the paper is used."
+msgstr "页面紧密排列在一起。下方可以看到用了多少纸张。"
+
+#: laydown/engine/preflight.py
+msgid "The pages would also fit on a smaller sheet."
+msgstr "这些页面也能放进更小的纸张。"
+
+#. tour: heading of a step
+msgid "The paper"
+msgstr "纸张"
+
+#: laydown/ui/main_window.py
+msgid "The paper in the printer is smaller than the sheet. Print everything smaller, so that it fits?"
+msgstr "打印机中的纸比印张小。要全部缩小打印以便放得下吗？"
+
+#. tour, 'Look closer'
+msgid "The preview is exactly what gets printed. Hold Ctrl and turn the mouse wheel to zoom, and drag to move around."
+msgstr "预览与印出来的完全一致。按住 Ctrl 并滚动鼠标滚轮可缩放，拖动可移动。"
+
+#: laydown/ui/main_window.py
+msgid "The printer did not accept the job."
+msgstr "打印机没有接受此任务。"
+
+#: laydown/engine/preflight.py
+msgid "The printer's system will substitute its own version, which can change letter shapes and line breaks. Export the PDF again with fonts embedded."
+msgstr "印刷厂的系统会用自己的字体代替，字形和换行可能会改变。请嵌入字体后重新导出 PDF。"
+
+#. tour, 'Lines for cutting': shown once it is done
+msgid "The small lines at the corners show where to cut. They are outside the page, so they are gone after cutting."
+msgstr "角上的短线指示裁切位置。它们在页面之外，裁切后就不见了。"
+
+#: laydown/engine/preflight.py
+msgid "The source carries {things} that will be flattened into the output (screen-only ones are left out)"
+msgstr "文件中有{things}，会合并到输出中（仅供屏幕显示的除外）"
+
+#: laydown/engine/preflight.py
+msgid "The source carries {things} that will not appear in the output"
+msgstr "文件中有{things}，不会出现在输出中"
+
+#: laydown/engine/preflight.py
+msgid "The source mixes {count} different page sizes"
+msgstr "文件中混有 {count} 种不同的页面大小"
+
+#: laydown/engine/preflight.py
+msgid "The source PDF has no pages"
+msgstr "PDF 中没有页面"
+
+#: laydown/engine/preflight.py
+msgid "The source PDF is password-protected and cannot be imposed"
+msgstr "PDF 有密码保护，无法使用"
+
+#: laydown/ui/main_window.py
+msgid "There already is a preset called '{name}'. Replace it?"
+msgstr "已经有名为“{name}”的预设。要替换吗？"
+
+#. tour, 'Page steps'
+msgid "These change the pages before they go on the sheet: turn them, split spreads, repeat them, add blank pages or change the order. You don't need them for most jobs."
+msgstr "在排版之前改变页面：旋转、拆分跨页、重复、添加空白页或更改顺序。大多数任务都用不到。"
+
+#: laydown/engine/preflight.py
+msgid "They are too large for their cell at 100%. A larger sheet, smaller margins, or fewer pages per sheet would leave them as they are, which matters if the job has to hold its dimensions."
+msgstr "按 100% 它们放不进格子。使用更大的纸张、更小的页边距或减少每张页数，就能保持原样。需要尺寸准确时这很重要。"
+
+#: laydown/engine/preflight.py
+msgid "They will be converted to CMYK by whoever prints the job, and bright colours can shift. Laydown passes them through unchanged."
+msgstr "印刷方会把它们转换为 CMYK，鲜艳的颜色可能会变。Laydown 原样传递，不做改动。"
+
+#. tour, 'Make the PDF'
+msgid "This button writes a new PDF for the printer. Your own file is not changed. The button next to it prints right away. If something will go wrong in print, a line above the preview tells you first."
+msgstr "这个按钮会生成一个用于打印的新 PDF，您自己的文件不会改变。旁边的按钮可直接打印。如果印刷会出问题，预览上方会提前用一行文字提醒您。"
+
+#. tour, 'Make a booklet'
+msgid "This is the most important choice: how the pages go on the sheet. Right now they are in reading order, two on each sheet."
+msgstr "这是最重要的选择：页面如何排到纸上。现在按阅读顺序排列，每张两页。"
+
+#: laydown/ui/dialogs.py
+msgid "This job looks fine."
+msgstr "这个任务没有问题。"
+
+#: laydown/ui/render_client.py
+msgid "This PDF cannot be read. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
+msgstr "无法读取此 PDF，它可能已损坏：请在 PDF 阅读器中打开，再打印为新的 PDF。"
+
+#: laydown/engine/preflight.py
+msgid "This PDF has no trim box, so the whole page is being imposed"
+msgstr "此 PDF 没有裁切框，因此使用整个页面"
+
+#: laydown/ui/render_client.py
+msgid "This PDF stopped the export unexpectedly. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
+msgstr "此 PDF 使导出意外中断，它可能已损坏：请在 PDF 阅读器中打开，再打印为新的 PDF。"
+
+#: laydown/ui/main_window.py
+msgid "This printer prints on one side at a time."
+msgstr "这台打印机一次只能打印一面。"
+
+#: laydown/ui/render_client.py
+msgid "This sheet could not be drawn"
+msgstr "无法绘制这一张"
+
+#: laydown/ui/item_list.py
+msgid "This version cannot use it."
+msgstr "此版本无法使用它。"
+
+#. a ready-made job in the Presets menu
+msgid "Tickets, cut and stack"
+msgstr "票券，裁切叠放"
+
+#. what the mark 'Crop Marks' is for
+msgid "Ticks at the corners of every page, where to cut."
+msgstr "每页四角的短线，指示裁切位置。"
+
+#. what the mark 'Gap Crop Marks' is for
+msgid "Ticks at the sheet's edge, for cuts that run right across."
+msgstr "纸边的短线，用于贯穿整张的裁切。"
+
+#: laydown/ui/unlimited.py
+msgid "Today's free PDFs are used up"
+msgstr "今天的免费 PDF 已用完"
+
+#: laydown/ui/unlimited.py
+msgid "Tomorrow you can go on for free."
+msgstr "明天可以继续免费使用。"
+
+#. Sheet > Margins: the name of a setting
+msgid "Top"
+msgstr "上"
+
+#. page step 'Split spreads', Into: one of the choices
+msgid "Top and bottom halves"
+msgstr "上下两半"
+
+#. Layout > Second Side, Sheet turns over: one of the choices
+msgid "Top to bottom"
+msgstr "从上到下"
+
+#: laydown/ui/tour.py
+msgid "Tour of the app"
+msgstr "功能导览"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Trim Box"
+msgstr "裁切框"
+
+#. a kind of printer's mark
+msgid "Trim Line"
+msgstr "裁切线"
+
+#: laydown/ui/welcome.py
+msgid "Try the sample"
+msgstr "试用示例"
+
+#. what 'Rotate' does
+msgid "Turn every page."
+msgstr "旋转每一页。"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Turn pages to fit"
+msgstr "旋转以适合"
+
+#: laydown/ui/main_window.py
+msgid "Tutorials and &Reference"
+msgstr "教程与参考(&R)"
+
+#: laydown/ui/dialogs.py
+msgid "Tutorials and reference"
+msgstr "教程与参考"
+
+#: laydown/ui/main_window.py
+msgid "Two sheets per row"
+msgstr "每行两张"
+
+#: laydown/ui/help.py
+msgid "Undo and redo"
+msgstr "撤销和重做"
+
+#: laydown/ui/unlimited.py
+msgid "Unlimited"
+msgstr "无限制"
+
+#: laydown/ui/preview_panel.py
+msgid "Upside down"
+msgstr "上下颠倒"
+
+#: laydown/ui/item_list.py
+msgid "Use this one, or keep it for later"
+msgstr "使用它，或留着以后用"
+
+#: laydown/ui/tour.py
+msgid "Welcome to Laydown"
+msgstr "欢迎使用 Laydown"
+
+#. Source > Page Box, Make missing bleed: explanation
+msgid "Where a page has no artwork past its edge, mirror the edge outwards to make some. It stays vector. Best for backgrounds and photos; check pages with text close to the edge."
+msgstr "当页面边缘之外没有图稿时，把边缘向外镜像来补上。仍为矢量。最适合底色和照片；请检查文字靠近边缘的页面。"
+
+#. Source > Page Box, Impose: explanation
+msgid "Which box of the source page is fitted to each cell. Trim is the finished page a press-ready PDF describes; it falls back to the full page when the file carries no boxes."
+msgstr "把页面的哪个框放进格子。裁切框是印刷用 PDF 的成品页面；如果文件没有框，则使用整个页面。"
+
+#: laydown/ui/help.py
+msgid "Which layout?"
+msgstr "选哪种版式？"
+
+#. Sheet > Press Sheet: the name of a setting
+#. mark 'Custom Mark (PDF)': the name of a setting
+#. page step 'Resize to one size': the name of a setting
+msgid "Width"
+msgstr "宽度"
+
+#: laydown/ui/main_window.py
+msgid "Writing the PDF…"
+msgstr "正在写入 PDF…"
+
+#: laydown/ui/unlimited.py
+msgid "You can make {n} PDF a day for free, with every feature."
+msgid_plural "You can make {n} PDFs a day for free, with every feature."
+msgstr[0] "您每天可以免费生成 {n} 个 PDF，包含所有功能。"
+
+#. tour: heading of a step
+msgid "Your files"
+msgstr "您的文件"
+
+#. what the mark 'Custom Mark (PDF)' is for
+msgid "Your own artwork, printed on every sheet."
+msgstr "您自己的图稿，印在每张纸上。"
+
+#: laydown/ui/dialogs.py
+msgid "Your PC does all the work. Your files are not uploaded to a server, and there is no account."
+msgstr "所有工作都在您的电脑上完成。文件不会上传到服务器，也不需要帐户。"
+
+#: laydown/ui/main_window.py
+msgid "Yours"
+msgstr "您的预设"
+
+#: laydown/ui/main_window.py
+msgid "Zoom &In"
+msgstr "放大(&I)"
+
+#: laydown/ui/main_window.py
+msgid "Zoom &Out"
+msgstr "缩小(&O)"
+
+#: laydown/ui/main_window.py
+msgid "Zoom in (Ctrl++, or Ctrl and the mouse wheel)"
+msgstr "放大（Ctrl++，或 Ctrl 加鼠标滚轮）"
+
+#: laydown/ui/help.py
+msgid "Zoom in and out"
+msgstr "放大和缩小"
+
+#: laydown/ui/main_window.py
+msgid "Zoom out"
+msgstr "缩小"
+
+#: laydown/engine/preflight.py
+msgid "{bleed} mm of bleed is wider than half the gutter, so only {room} mm of it prints where pages meet"
+msgstr "{bleed} 毫米出血超过间距的一半，因此相邻页面之间只能印出 {room} 毫米"
+
+#: laydown/engine/preflight.py
+msgid "{count} more"
+msgstr "另外 {count} 个"
+
+#: laydown/engine/preflight.py
+msgid "{count} pages is an odd number, so the last back is blank"
+msgstr "{count} 页是奇数，因此最后一个背面是空白"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "{count}-up"
+msgstr "每张 {count} 页"
+
+#: laydown/i18n.py
+msgid "{first} and {last}"
+msgstr "{first}和{last}"
+
+#: laydown/ui/main_window.py
+msgid "{name} and {count} more"
+msgstr "{name} 及另外 {count} 个"
+
+#: laydown/ui/dialogs.py
+msgid "{name} is locked. Password:"
+msgstr "{name} 已锁定。密码："
+
+#: laydown/ui/main_window.py
+msgid "{name}. Ctrl+Z brings the previous settings back."
+msgstr "{name}。按 Ctrl+Z 可恢复之前的设置。"
+
+#: laydown/engine/preflight.py
+msgid "{n} annotation"
+msgid_plural "{n} annotations"
+msgstr[0] "{n} 个批注"
+
+#: laydown/engine/preflight.py
+msgid "{n} form field"
+msgid_plural "{n} form fields"
+msgstr[0] "{n} 个表单域"
+
+#: laydown/ui/unlimited.py
+msgid "{n} free PDF left today"
+msgid_plural "{n} free PDFs left today"
+msgstr[0] "今天还可免费生成 {n} 个 PDF"
+
+#: laydown/ui/main_window.py
+msgid "{n} page per side at {size}, {percent}% of the paper used"
+msgid_plural "{n} pages per side at {size}, {percent}% of the paper used"
+msgstr[0] "每面 {n} 页（{size}），用纸 {percent}%"
+
+#: laydown/engine/preflight.py
+msgid "{n} page will be padded to {total} with blanks"
+msgid_plural "{n} pages will be padded to {total} with blanks"
+msgstr[0] "{n} 页将用空白页补足到 {total} 页"
+
+#: laydown/ui/main_window.py
+msgid "{n} preflight note"
+msgid_plural "{n} preflight notes"
+msgstr[0] "{n} 条检查提示"
+
+#: laydown/ui/main_window.py
+msgid "{n} sheet"
+msgid_plural "{n} sheets"
+msgstr[0] "{n} 张"
+
+#: laydown/ui/main_window.py
+msgid "{n} {paper} sheet"
+msgid_plural "{n} {paper} sheets"
+msgstr[0] "{n} 张 {paper}"
+
+#: laydown/ui/main_window.py
+msgid "{percent}% size"
+msgstr "{percent}% 大小"
+
+#: laydown/ui/unlimited.py
+msgid "{price} a month"
+msgstr "每月 {price}"
+
+#: laydown/ui/main_window.py
+msgid "{sheets}, both sides"
+msgstr "{sheets}，双面"
+
+#: laydown/ui/preview_panel.py
+msgid "{size}, {percent}% of original size"
+msgstr "{size}，原始大小的 {percent}%"
+
+#: laydown/engine/preflight.py
+msgid "{some} of {all} pages have no trim box, so those pages are imposed whole"
+msgstr "{all} 页中有 {some} 页没有裁切框，因此整页使用"
