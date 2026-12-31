@@ -1,109 +1,116 @@
 """
-In-app help, generated from the schema.
+The reference, generated from the schema.
 
-The 0.2.0 tutorial documented Signatures and Page Creep as working features while
-the engine ignored both — a hand-written page describing a hand-written UI, with
-nothing keeping the two honest. The control reference is now derived from
-``ui/schema.SCHEMA``, so it cannot describe a control that doesn't exist, and the
-capability test already guarantees no control describes a setting the engine ignores.
+The 0.2.0 tutorial documented Signatures and Page Creep as working features while the
+engine ignored both — a hand-written page describing a hand-written UI, with nothing
+keeping the two honest. The control reference is derived from ``ui/schema.SCHEMA``, so it
+cannot describe a control that doesn't exist, and the capability test already guarantees
+no control describes a setting the engine ignores. How to use the app is the tour's job.
 """
 
 from html import escape
+from typing import Iterable, Sequence
 
 from laydown import __version__
+from laydown.i18n import is_right_to_left, tr
 from laydown.ui import theme as t
-from laydown.ui.schema import SCHEMA, ControlType
+from laydown.ui.language import families
+from laydown.ui.schema import (
+    MARK_CONTROLS, MARK_NOTES, SCHEMA, STEP_CONTROLS, STEP_NAMES, STEP_NOTES, ControlType,
+)
+from laydown.ui.templates import TEMPLATES
+
+_STYLE = f"""
+body {{ padding:16px; color:{t.FG}; background:{t.BG}; }}
+h1 {{ color:{t.ACCENT}; }}
+h2 {{ color:{t.ACCENT}; margin-top:26px; }}
+h3 {{ color:{t.FG}; margin-top:18px; margin-bottom:2px; }}
+table {{ border-collapse:collapse; margin:8px 0 16px 0; width:100%; }}
+td {{ border:1px solid {t.BORDER}; padding:6px 10px; vertical-align:top; }}
+i {{ color:{t.FG_MUTED}; }}
+"""
 
 
-def _control_rows(section) -> str:
-    rows = []
+def _table(rows: Iterable[Sequence[str]]) -> str:
+    """Two columns; the first is what it is called. Both are already HTML."""
+    return "<table>" + "".join(
+        f"<tr><td width='32%'><b>{name}</b></td><td>{text}</td></tr>" for name, text in rows
+    ) + "</table>"
+
+
+def _said(text: str) -> str:
+    return escape(tr(text), quote=False)
+
+
+def _control_rows(section):
     for control in section.controls:
-        if control.type is ControlType.COLLECTION:
-            what = "Add, remove and configure items in this list."
-        else:
-            what = control.description or ""
-            if control.options:
-                choices = ", ".join(escape(str(text)) for _, text in control.options)
-                what = f"{what} <i>Choices: {choices}.</i>" if what else f"Choices: {choices}."
-        rows.append(
-            f"<tr><td><b>{escape(control.label)}</b></td><td>{what}</td></tr>"
-        )
-    return "".join(rows)
+        text = _said(control.description)
+        if control.options and control.target != "sheet.preset":
+            choices = ", ".join(_said(str(option)) for _, option in control.options)
+            text = f"{text} <i>{choices}</i>".strip()
+        yield _said(control.label or section.title), text
 
 
-def _schema_reference() -> str:
+def _item_rows(names, notes, controls):
+    """One row per mark or step: what it is for and what can be set."""
+    for kind, offered in controls.items():
+        labels = ", ".join(_said(c.label) for c in offered)
+        yield _said(names[kind]), _said(notes[kind]) + (f" <i>{labels}</i>" if labels else "")
+
+
+def _settings() -> str:
     blocks = []
     for tab in SCHEMA:
-        blocks.append(f"<h2>{escape(tab.name)}</h2>")
         for section in tab.sections:
-            blocks.append(
-                f"<h3>{escape(section.title)}</h3>"
-                f"<p class='entity'>Controls {escape(section.entity)}.</p>"
-                f"<table><tr><th>Setting</th><th>What it does</th></tr>"
-                f"{_control_rows(section)}</table>"
-            )
+            if all(c.type is ControlType.COLLECTION for c in section.controls):
+                continue
+            blocks.append(f"<h3>{_said(tab.name)} · {_said(section.title)}</h3>"
+                          + _table(_control_rows(section)))
     return "".join(blocks)
 
 
 def tutorials_html() -> str:
-    return f"""<html><head><style>
-body {{ font-family:'{t.FONT_FAMILY}',sans-serif; padding:16px; color:{t.FG}; background:{t.BG}; }}
-h1 {{ color:{t.ACCENT}; border-bottom:2px solid {t.ACCENT}; padding-bottom:6px; }}
-h2 {{ color:{t.ACCENT}; margin-top:26px; }}
-h3 {{ color:{t.FG}; margin-top:18px; margin-bottom:2px; }}
-p.entity {{ color:{t.FG_FAINT}; margin-top:0; font-size:12px; }}
-code {{ background:{t.INPUT_BG}; padding:2px 6px; border-radius:3px; color:{t.FG}; }}
-table {{ border-collapse:collapse; margin:8px 0 16px 0; width:100%; }}
-td, th {{ border:1px solid {t.BORDER}; padding:6px 10px; text-align:left;
-          vertical-align:top; }}
-th {{ background:{t.RAISED}; color:{t.ACCENT}; }}
-i {{ color:{t.FG_MUTED}; }}
-.tip {{ background:{t.RAISED}; border-left:3px solid {t.ACCENT}; padding:8px 12px; margin:12px 0; }}
-</style></head><body>
-
+    which = _table((
+        (_said("Booklet"), _said("For books and brochures that are folded and stapled or glued.")),
+        (_said("N-Up"), _said("For handouts with several pages on each sheet.")),
+        (_said("Step & Repeat"), _said("For business cards, postcards and labels.")),
+        (_said("Cut & Stack"), _said("For tickets, pads and numbered forms.")),
+    ))
+    keys = _table((
+        ("Ctrl+O", _said("Open files")),
+        ("Ctrl+Shift+O", _said("Add files after the open ones, or hold Shift while dropping")),
+        ("Ctrl+G", _said("Generate PDF")),
+        ("Ctrl+P", _said("Print the sheets")),
+        ("Ctrl+S", _said("Save these settings")),
+        ("Ctrl+Z, Ctrl+Y", _said("Undo and redo")),
+        ("Ctrl++, Ctrl+-", _said("Zoom in and out")),
+        ("Ctrl+0, Ctrl+9, Ctrl+1",
+         ", ".join(map(_said, ("Fit the width", "Fit the whole sheet", "Actual size")))),
+        ("Alt+1, Alt+2, Alt+3, Alt+4",
+         _said("Show or hide page numbers, cut lines, page tops and the pages themselves")),
+        ("F5", _said("Read the file again")),
+        ("F7", _said("Preflight")),
+        ("Ctrl+W", _said("Close the file")),
+    ))
+    fonts = ", ".join(f"'{name}'" for name in families())
+    direction = " dir='rtl'" if is_right_to_left() else ""
+    return f"""<html><head><style>{_STYLE} body {{ font-family:{fonts}; }}</style></head>
+<body{direction}>
 <h1>Laydown {escape(__version__)}</h1>
-<p>Lay source pages out on press sheets. Imposition is vector — pages are embedded,
-never rasterized, so output quality always matches the source.</p>
-
-<h2>Getting started</h2>
-<p><b>File → Open PDF</b> (Ctrl+O), or drag a PDF onto the window. The canvas shows every
-imposed sheet exactly as it will print. Click <b style="color:{t.ACCENT}">Generate PDF</b>
-(Ctrl+G) to export.</p>
-<div class="tip"><b>The preview is the output.</b> Sheets are rendered from a real
-imposition, and the magenta outlines are the cut lines that run actually used — not a
-separate drawing that might disagree.</div>
-
-<h2>Bleed and boxes</h2>
-<p>A press-ready PDF marks its finished page with a <b>trim box</b> and paints artwork past
-it to a <b>bleed box</b>. Laydown imposes the trim box by default, so what lands on the
-cell is the finished page. Files without boxes are unaffected: PDF makes the trim box fall
-back to the whole page. Set a <b>bleed</b> under Source to carry artwork past the cut line
-so a slightly off cut still lands on ink.</p>
-
-{_schema_reference()}
-
-<h2>View overlays</h2>
-<table>
-<tr><th>Toggle</th><th>Shortcut</th><th>Shows</th></tr>
-<tr><td>Page Numbers</td><td>Alt+1</td><td>Which source page sits in each cell</td></tr>
-<tr><td>Cut Lines</td><td>Alt+2</td><td>Where each page will be trimmed</td></tr>
-<tr><td>Page Tops</td><td>Alt+3</td><td>Which edge is the top — check rotation</td></tr>
-<tr><td>Page Previews</td><td>Alt+4</td><td>The page content itself</td></tr>
-</table>
-
-<h2>Presets</h2>
-<p><b>File → Save Preset</b> writes every setting to a small JSON file;
-<b>Load Preset</b> restores it. Handy for a recurring job.</p>
-
-<h2>Keyboard</h2>
-<table>
-<tr><td>Ctrl+O</td><td>Open PDF</td></tr>
-<tr><td>Ctrl+G</td><td>Generate PDF</td></tr>
-<tr><td>Ctrl+Z / Ctrl+Y</td><td>Undo / redo a setting</td></tr>
-<tr><td>Ctrl++ / Ctrl+-</td><td>Zoom in / out</td></tr>
-<tr><td>Ctrl+0</td><td>Fit to width</td></tr>
-<tr><td>Ctrl+F4</td><td>Close PDF</td></tr>
-<tr><td>F1</td><td>This page</td></tr>
-</table>
+<h2>{_said("Which layout?")}</h2>{which}
+<h2>{_said("Printing on both sides")}</h2>
+<p>{_said("Booklets always use both sides. For other layouts, switch on 'Print both sides'. "
+          "'Sheet turns over' has to match your printer. Print one sheet and hold it up to the "
+          "light. If the back is not exactly behind the front, choose the other setting.")}</p>
+<h2>{_said("Bleed")}</h2>
+<p>{_said("Bleed is colour that runs past the edge of the page. If a cut is a little off, there "
+          "is still colour and no white line.")}
+{_said("If your file has none, 'Make missing bleed' mirrors the edge of the page outwards.")}</p>
+<h2>{_said("All settings")}</h2>{_settings()}
+<h2>{_said("Page Steps")}</h2>{_table(_item_rows(STEP_NAMES, STEP_NOTES, STEP_CONTROLS))}
+<h2>{_said("Printer Marks")}</h2>
+{_table(_item_rows({k: k.value for k in MARK_CONTROLS}, MARK_NOTES, MARK_CONTROLS))}
+<h2>{_said("Ready-made jobs")}</h2>{_table((_said(x.name), _said(x.note)) for x in TEMPLATES)}
+<h2>{_said("Keyboard")}</h2>{keys}
 </body></html>
 """

@@ -220,3 +220,118 @@ class TestQtIsolationAndSmoke:
         """8. python -m laydown --smoke still exits 0."""
         rc = main_entry(["--smoke"])
         assert rc == 0
+
+
+class TestTemplatesAndSources:
+    def test_a_template_by_the_start_of_its_name(self, source_pdf, out_path):
+        src, out = source_pdf(n_pages=2, w_mm=85, h_mm=55), out_path("cards.pdf")
+        assert main_entry(["impose", src, "-o", out, "--template", "cards"]) == 0
+        with fitz.open(out) as doc:
+            assert len(doc) == 2 and doc[0].get_text().count("PG001") == 21
+
+    def test_an_unclear_template_lists_the_choices(self, source_pdf, out_path, capsys):
+        assert main_entry(["impose", source_pdf(), "-o", out_path(), "--template", "book"]) == 1
+        assert "Booklet on A4" in capsys.readouterr().err
+
+    def test_several_files_make_one_job(self, tmp_path, out_path):
+        from tests.helpers import make_source_pdf
+        a = make_source_pdf(str(tmp_path / "a.pdf"), n_pages=3)
+        b = make_source_pdf(str(tmp_path / "b.pdf"), n_pages=1)
+        assert main_entry(["impose", a, b, "-o", out_path(), "--set", "layout.nup=4"]) == 0
+        with fitz.open(out_path()) as doc:
+            assert len(doc) == 1 and doc[0].get_text().count("PG001") == 2
+
+    def test_rows_and_columns_mean_a_custom_grid(self, source_pdf):
+        project = build_project(source_pdf(), set_args=["layout.rows=3", "layout.cols=5"])
+        assert (project.layout.rows, project.layout.cols) == (3, 5)
+
+    def test_words_for_the_grid(self, source_pdf):
+        assert build_project(source_pdf(), set_args=["layout.nup=fit"]).layout.nup == 0
+
+    def test_a_setting_without_effect_is_mentioned(self, source_pdf, capsys):
+        build_project(source_pdf(), set_args=["layout.signature_sheets=8"])
+        assert "layout.signature_sheets has no effect" in capsys.readouterr().err
+
+    def test_a_locked_file(self, tmp_path, out_path, capsys):
+        path = str(tmp_path / "locked.pdf")
+        doc = fitz.open()
+        doc.new_page()
+        doc.save(path, encryption=fitz.PDF_ENCRYPT_AES_256, user_pw="open", owner_pw="x")
+        assert main_entry(["impose", path, "-o", out_path()]) == 2
+        assert "password" in capsys.readouterr().out
+        assert main_entry(["impose", path, "-o", out_path(), "--password", "open"]) == 0
+
+    def test_the_lists_print(self, capsys):
+        assert main_entry(["templates"]) == 0 and main_entry(["settings"]) == 0
+        out = capsys.readouterr().out
+        assert "Tickets, cut and stack" in out
+        for target in defaults():
+            assert target in out
+
+
+class TestBatch:
+    @pytest.fixture
+    def folders(self, tmp_path):
+        from tests.helpers import make_source_pdf
+        inbox, outbox = tmp_path / "in", tmp_path / "out"
+        inbox.mkdir()
+        for name in ("one", "zwei – ü"):
+            make_source_pdf(str(inbox / f"{name}.pdf"), n_pages=4)
+        (inbox / "notes.txt").write_text("not a PDF")
+        return inbox, outbox
+
+    def test_a_folder_in_a_folder_out(self, folders, capsys):
+        inbox, outbox = folders
+        assert main_entry(["batch", str(inbox), "-o", str(outbox)]) == 0
+        assert sorted(p.name for p in outbox.iterdir()) == [
+            "one-imposed.pdf", "zwei – ü-imposed.pdf"]
+        assert "2 done, 0 failed" in capsys.readouterr().out
+
+    def test_finished_files_are_not_made_again(self, folders, capsys):
+        inbox, outbox = folders
+        main_entry(["batch", str(inbox), "-o", str(outbox)])
+        capsys.readouterr()
+        main_entry(["batch", str(inbox), "-o", str(outbox)])
+        assert "0 done, 0 failed" in capsys.readouterr().out
+        main_entry(["batch", str(inbox), "-o", str(outbox), "--overwrite"])
+        assert "2 done" in capsys.readouterr().out
+
+    def test_one_bad_file_does_not_stop_the_rest(self, folders, capsys):
+        inbox, outbox = folders
+        (inbox / "broken.pdf").write_bytes(b"nope")
+        assert main_entry(["batch", str(inbox), "-o", str(outbox)]) == 1
+        out = capsys.readouterr().out
+        assert "FAILED  broken.pdf" in out and "2 done, 1 failed" in out
+
+    def test_its_own_results_are_not_imposed_again(self, folders, capsys):
+        inbox, _ = folders
+        for _ in range(2):
+            main_entry(["batch", str(inbox), "-o", str(inbox), "--overwrite"])
+        assert not [p for p in inbox.iterdir() if "imposed-imposed" in p.name]
+
+    def test_a_watched_folder(self, folders, tmp_path):
+        from tests.helpers import make_source_pdf
+        import signal
+        import time
+        inbox, outbox = folders
+        flags = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {}
+        process = subprocess.Popen(
+            [sys.executable, "-u", "-m", "laydown", "batch", str(inbox), "-o", str(outbox),
+             "--watch", "--every", "0.1"],
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, **flags)
+        try:
+            def wait_until(ready):
+                deadline = time.monotonic() + 25
+                while not ready():
+                    assert time.monotonic() < deadline and process.poll() is None
+                    time.sleep(0.05)
+            wait_until(lambda: (outbox / "one-imposed.pdf").exists())
+            late = make_source_pdf(str(tmp_path / "late.pdf"), n_pages=2)
+            os.replace(late, inbox / "late.pdf")
+            wait_until(lambda: (outbox / "late-imposed.pdf").exists())
+        finally:
+            process.send_signal(signal.CTRL_BREAK_EVENT if os.name == "nt" else signal.SIGINT)
+            try:
+                process.wait(10)
+            except subprocess.TimeoutExpired:
+                process.kill()

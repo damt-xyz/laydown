@@ -13,20 +13,14 @@ import pytest
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PyQt6.QtWidgets import QApplication
-
 from laydown.engine.data_model import (
     BookletMode, LayoutType, MarkItem, MarkType, Orientation, PreprocessorStep,
     PreprocessorType, Project, SourceBox,
 )
+from laydown.engine.utils import Unit
 from laydown.ui.panel import SchemaTab, ValueStore
 from laydown.ui.presets import load_preset, save_preset
 from laydown.ui.schema import SCHEMA, defaults
-
-
-@pytest.fixture(scope="module")
-def app():
-    return QApplication.instance() or QApplication([])
 
 
 @pytest.fixture
@@ -228,51 +222,126 @@ class TestRenderedPanel:
         assert store.get(control.target) == 11.0
 
 
-class TestCollectionEditors:
-    """
-    The two growable lists keep bespoke editors. Their per-item settings panel is
-    easy to break silently — an edit once absorbed `_setup_ui`'s trailing
-    `setVisible(False)` into the browse handler, so the panel showed empty at
-    startup and vanished after picking a file. Neither is visible to an engine test.
-    """
+class TestItemEditors:
+    """The two growable lists. One editor, declared per type in ui/schema.py."""
 
-    def test_marks_editor_starts_with_no_item_panel(self, app):
-        from laydown.ui.marks_tab import MarksTab
-        editor = MarksTab()
-        assert not editor._settings_group.isVisible()
+    def _marks(self, *kinds):
+        from laydown.ui.item_list import marks_editor
+        editor = marks_editor()
+        editor.set_items([MarkItem(mark_type=k) for k in kinds])
+        return editor
 
-    def test_preprocessors_editor_starts_with_no_item_panel(self, app):
-        from laydown.ui.preprocessors_tab import PreprocessorsTab
-        editor = PreprocessorsTab()
-        assert not editor._settings_group.isVisible()
+    def test_editing_a_mark_is_a_change_the_store_can_see(self, app, store):
+        # The editors used to change the very object the store was holding. The store
+        # compared the list with itself, saw nothing new, and neither the preview nor
+        # undo ever heard that a crop mark had been made longer.
+        editor = self._marks(MarkType.CROP_MARKS)
+        store.set("marks", editor.items())
+        editor.changed.connect(lambda key: store.set("marks", editor.items(), merge=key))
+        told = []
+        store.changed.connect(lambda: told.append(store.get("marks")[0].crop_length_mm))
+        editor.cards[0].bound["crop_length_mm"].setValue(12.0)
+        assert told == [12.0]
+        store.undo()
+        assert store.get("marks")[0].crop_length_mm == 5.0
 
-    def test_selecting_a_mark_reveals_its_settings(self, app):
-        from laydown.ui.marks_tab import MarksTab
-        editor = MarksTab()
-        editor.set_marks([MarkItem(mark_type=MarkType.CROP_MARKS)])
-        editor._list.setCurrentRow(0)
-        assert editor._settings_group.isVisibleTo(editor)
+    def test_items_handed_out_cannot_change_what_is_shown(self, app):
+        editor = self._marks(MarkType.CROP_MARKS)
+        editor.items()[0].crop_length_mm = 99
+        assert editor.items()[0].crop_length_mm == 5.0
 
-    def test_browsing_for_mark_artwork_does_not_hide_the_settings(self, app, tmp_path, monkeypatch):
-        from PyQt6.QtWidgets import QFileDialog
-        from laydown.ui.marks_tab import MarksTab
+    def test_a_mark_can_be_switched_off_and_kept(self, app):
+        editor = self._marks(MarkType.CROP_MARKS)
+        editor.cards[0].switch.setChecked(False)
+        assert [m.enabled for m in editor.items()] == [False]
+
+    def test_adding_opens_the_new_card_and_says_so(self, app):
+        editor = self._marks(MarkType.CROP_MARKS)
+        told = []
+        editor.changed.connect(told.append)
+        editor.add(MarkType.COLOR_BAR)
+        assert [c.is_expanded() for c in editor.cards] == [False, True]
+        assert told == [""]
+
+    def test_removing_and_moving(self, app):
+        from laydown.ui.item_list import steps_editor
+        editor = steps_editor()
+        for kind in (PreprocessorType.ROTATE_PAGES, PreprocessorType.SPLIT_PAGES,
+                     PreprocessorType.CLONE_PAGES):
+            editor.add(kind)
+        editor.cards[2].move_requested.emit(-1)
+        assert [s.type for s in editor.items()] == [
+            PreprocessorType.ROTATE_PAGES, PreprocessorType.CLONE_PAGES,
+            PreprocessorType.SPLIT_PAGES]
+        editor.cards[0].move_requested.emit(-1)  # already first: nothing happens
+        editor.cards[0].remove_requested.emit()
+        assert [s.type for s in editor.items()] == [
+            PreprocessorType.CLONE_PAGES, PreprocessorType.SPLIT_PAGES]
+
+    def test_new_values_keep_open_cards_open(self, app):
+        editor = self._marks(MarkType.CROP_MARKS, MarkType.COLOR_BAR)
+        editor.cards[1].set_expanded(True)
+        editor.set_items([MarkItem(MarkType.CROP_MARKS, crop_length_mm=9),
+                          MarkItem(MarkType.COLOR_BAR)])
+        assert [c.is_expanded() for c in editor.cards] == [False, True]
+        assert editor.cards[0].bound["crop_length_mm"].mm() == 9
+
+    def test_the_same_values_rebuild_nothing(self, app):
+        # Every keystroke comes back round from the store. Rebuilding would take the
+        # field away from under the person typing in it.
+        editor = self._marks(MarkType.TEXT_LABEL)
+        card = editor.cards[0]
+        editor.set_items(editor.items())
+        assert editor.cards[0] is card
+
+    def test_lengths_follow_the_display_unit(self, app):
+        editor = self._marks(MarkType.CROP_MARKS)
+        editor.set_unit(Unit.INCH)
+        field = editor.cards[0].bound["crop_length_mm"]
+        assert field.suffix().strip() == "in"
+        assert editor.items()[0].crop_length_mm == 5.0
+
+    def test_browsing_for_artwork_fills_the_path(self, app, tmp_path, monkeypatch):
+        from PyQt6.QtWidgets import QFileDialog, QPushButton
         art = tmp_path / "mark.pdf"
         art.write_bytes(b"%PDF-1.4")
-        editor = MarksTab()
-        editor.set_marks([MarkItem(mark_type=MarkType.CUSTOM_MARK)])
-        editor._list.setCurrentRow(0)
+        editor = self._marks(MarkType.CUSTOM_MARK)
         monkeypatch.setattr(QFileDialog, "getOpenFileName",
                             staticmethod(lambda *a, **k: (str(art), "")))
-        editor._on_browse_mark()
-        assert editor._mark_path.text() == str(art)
-        assert editor._settings_group.isVisibleTo(editor)
-        assert editor.get_marks()[0].mark_pdf_path == str(art)
+        browse = next(b for b in editor.cards[0].findChildren(QPushButton)
+                      if b.text().startswith("Choose"))
+        browse.click()
+        assert editor.items()[0].mark_pdf_path == str(art)
 
     def test_every_mark_type_is_offered(self, app):
-        from laydown.ui.marks_tab import MarksTab
-        editor = MarksTab()
-        offered = {editor._add_combo.itemData(i) for i in range(editor._add_combo.count())}
-        assert offered == set(MarkType), "a mark the engine draws is not reachable from the UI"
+        assert set(self._marks().offered()) == set(MarkType), (
+            "a mark the engine draws is not reachable from the UI")
+
+
+class TestTypingIsOneUndoStep:
+    def test_keystrokes_in_one_field_undo_together(self, store):
+        for text in ("1", "1-", "1-8"):
+            store.set("layout.page_range", text, merge="layout.page_range")
+        store.undo()
+        assert store.get("layout.page_range") == ""
+        assert not store.can_undo()
+
+    def test_a_pause_starts_a_new_step(self, store, monkeypatch):
+        from laydown.ui import panel
+        clock = [100.0]
+        monkeypatch.setattr(panel.time, "monotonic", lambda: clock[0])
+        store.set("layout.page_range", "1", merge="layout.page_range")
+        clock[0] += 5
+        store.set("layout.page_range", "2", merge="layout.page_range")
+        store.undo()
+        assert store.get("layout.page_range") == "1"
+
+    def test_two_fields_never_merge(self, store):
+        store.set("sheet.margin_top_mm", 9.0, merge="sheet.margin_top_mm")
+        store.set("sheet.margin_left_mm", 9.0, merge="sheet.margin_left_mm")
+        store.undo()
+        assert store.get("sheet.margin_top_mm") == 9.0
+        assert store.get("sheet.margin_left_mm") == 5.0
 
 
 class TestWidgetsFollowTheStore:

@@ -81,6 +81,8 @@ SCROLL_THUMB = mix(FG, SURFACE, 0.14)
 SCROLL_THUMB_HOVER = mix(FG, SURFACE, 0.26)
 HOVER_WASH = mix(FG, SURFACE, 0.06)
 SELECTED_WASH = mix(FG, SURFACE, 0.10)
+SEGMENT_ON = mix(FG, INPUT_BG, 0.13)      # the chosen segment, against its own track
+SELECTED_TILE = mix(ACCENT, SURFACE, 0.14)
 
 # Preview overlays only — never printed. Deliberately outside the palette so it can
 # never be mistaken for product ink.
@@ -96,10 +98,13 @@ TEXT_2XS, TEXT_XS, TEXT_SM, TEXT_MD, TEXT_LG = 11, 12, 13, 14, 16
 SPACE_1, SPACE_2, SPACE_3, SPACE_4, SPACE_5, SPACE_6 = 4, 6, 8, 12, 16, 24
 
 SECTION_HEADER_H = 36     # Toolcraft's collapsible header row
-SECTION_TOP_PAD = 8
-SECTION_BOTTOM_PAD = 24
+SECTION_TOP_PAD = 2
+SECTION_BOTTOM_PAD = 16
 CONTROL_H = 28
-PANEL_W = 320
+FIELD_H = 32             # what a text field comes out at, with its padding and border
+PANEL_W = 340
+HEADER_H = 56            # toolbar and tab strip: one line across the window
+PANEL_PAD = 16            # the one left edge everything in the panel lines up on
 SCROLLBAR_W = 4
 SCROLL_THUMB_MIN = 44
 FONT_FAMILY = "Segoe UI"  # Toolcraft ships Inter; this is the platform equivalent
@@ -141,6 +146,10 @@ def apply(app) -> None:
     app.setStyle("Fusion")  # consistent across Windows/macOS/Linux; honours the palette
     app.setPalette(palette())
     app.setStyleSheet(stylesheet())
+    if not getattr(app, "_laydown_focus", None):
+        from laydown.ui.components import KeyboardFocus
+        app._laydown_focus = KeyboardFocus(app)
+        app.installEventFilter(app._laydown_focus)
 
 
 _COMBO_ARROW_PATH = None
@@ -202,10 +211,13 @@ def stylesheet() -> str:
 
     Focus rings are attached to a ``keyboardFocus`` property rather than ``:focus``,
     so clicking a field doesn't light it up but tabbing to it does — Toolcraft's
-    keyboard-only focus rule. ``ui/panel.py`` maintains the property.
+    keyboard-only focus rule. ``components.KeyboardFocus`` maintains the property.
     """
+    from laydown.ui.language import families
+
+    fonts = ", ".join(f'"{name}"' for name in families())
     return f"""
-QWidget {{ color: {FG}; font-family: "{FONT_FAMILY}"; font-size: {TEXT_SM}px; }}
+QWidget {{ color: {FG}; font-family: {fonts}; font-size: {TEXT_SM}px; }}
 QMainWindow, QDialog {{ background: {BG}; }}
 
 /* menu */
@@ -239,6 +251,8 @@ QLineEdit[keyboardFocus="true"], QComboBox[keyboardFocus="true"],
 QSpinBox[keyboardFocus="true"], QDoubleSpinBox[keyboardFocus="true"] {{
     border-color: {ACCENT}; outline: none;
 }}
+QComboBox {{ min-height: {FIELD_H - 10}px; max-height: {FIELD_H - 10}px; }}
+QSpinBox, QDoubleSpinBox, QLineEdit {{ min-height: {FIELD_H - 10}px; max-height: {FIELD_H - 10}px; }}
 QComboBox::drop-down {{ border: none; width: 22px; }}
 QComboBox::down-arrow {{ image: url("{_combo_arrow_png()}"); width: 12px; height: 12px; }}
 QComboBox QAbstractItemView {{
@@ -265,10 +279,12 @@ QPushButton:hover {{ background: {mix(FG, INPUT_BG, 0.08)}; }}
 QPushButton:pressed {{ background: {mix(BG, INPUT_BG, 0.4)}; }}
 QPushButton:disabled {{ color: {FG_FAINT}; background: {mix(INPUT_BG, BG, 0.5)};
                         border-color: {BORDER_SOFT}; }}
+QPushButton[keyboardFocus="true"] {{ border-color: {FG}; }}
 QPushButton[accent="true"] {{ background: {ACCENT}; color: {ACCENT_FG}; border: none;
-                             font-weight: 600; padding: 7px 16px; }}
+                             font-weight: 600; padding: 6px 16px; }}
 QPushButton[accent="true"]:hover {{ background: {ACCENT_HOVER}; }}
 QPushButton[accent="true"]:pressed {{ background: {ACCENT_PRESS}; }}
+QPushButton[accent="true"][keyboardFocus="true"] {{ border: 1px solid {FG}; padding: 5px 15px; }}
 QPushButton[accent="true"]:disabled {{ background: {mix(INPUT_BG, BG, 0.5)}; color: {FG_FAINT}; }}
 
 /* checkable */

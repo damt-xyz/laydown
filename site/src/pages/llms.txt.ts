@@ -34,7 +34,7 @@ const body = `# Laydown
 ## Facts worth getting right
 - Imposition is vector: pages are embedded with PyMuPDF's show_pdf_page, never
   rasterised, so output quality equals the source.
-- There is no network code and no telemetry.
+- Files are never uploaded, and there is no telemetry.
 - It is not a print driver and not a PDF editor; it arranges existing pages onto sheets.
 - Work-and-turn / work-and-tumble press forms are not implemented yet.
 `;

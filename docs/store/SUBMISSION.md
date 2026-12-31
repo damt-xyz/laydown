@@ -15,7 +15,7 @@ selling point.
 | Field | Value |
 |-------|-------|
 | Product type | **MSIX or PWA app** (so the Store signs it — not "EXE or MSI app") |
-| Name | **Laydown** |
+| Name | **Laydown - Print Layouts** |
 
 ## 2. Properties page
 | Field | Value |
@@ -27,10 +27,10 @@ selling point.
 | Website | `https://laydown.damt.xyz/` |
 | Support contact info | `https://github.com/damt-xyz/laydown/issues` (or a support email if you prefer) |
 
-**Product declarations** (checkboxes — all of these are **No / unchecked** for Laydown):
-- Uses the Microsoft commerce platform for purchases — no (it's free)
+**Product declarations** (checkboxes):
+- Uses the Microsoft commerce platform for purchases — **yes** (paid app with a trial, subscription add-on)
 - Depends on non-Microsoft drivers or NT services — no
-- Accesses, collects, or transmits personal information — **no** (there is no network code)
+- Accesses, collects, or transmits personal information — **no** (the app only asks Windows for its licence and prices)
 - Is a screen reader / accessibility tool — no
 - Uses a Bluetooth/USB peripheral — no
 
@@ -42,18 +42,62 @@ selling point.
 > minutes.
 
 ## 3. Age ratings (IARC questionnaire)
-Answer **No** to everything — no violence, no user-to-user content, no data collection, no
-controlled-substance/gambling references. Result: **rated for everyone (3+/E)** in all regions.
+Answer **No** to everything except one: **digital purchases inside the app: Yes** (the subscription, since 0.4.8). No
+violence, no user-to-user content, no data collection, no controlled-substance/gambling references. Result: **rated for everyone (3+/E)** in all regions.
 
 ## 4. Pricing and availability
 | Field | Value |
 |-------|-------|
-| Base price | **Free** |
+| Base price | **$29.99 USD**: this is the lifetime purchase |
+| Free trial | **Unlimited**: this is the free version. Not "15 days" any more: then Windows would refuse to start Laydown after them |
 | Markets | **All markets** |
 | Visibility | **Public** |
 | Discoverability | Available in Store, discoverable |
 | Release schedule | **As soon as it passes certification** |
 | Device families | **Windows 10/11 Desktop** only (the package is Desktop-targeted) |
+
+### How the free and the paid version work
+The Store edition (`build.ps1 -Store`, code in `laydown/ui/shop.py`) asks Windows for the licence:
+
+| Licence | Laydown |
+|---|---|
+| app bought, at whatever price and whenever | unlimited. **Everyone who has already paid is in this group**, nothing has to be moved |
+| trial, no subscription | 3 different jobs a day; the same file again and the sample do not count |
+| trial and a running subscription | unlimited |
+| Windows cannot tell | unlimited: nobody who has paid may be held up |
+
+Prices are never written in the app; the purchase window shows what the Store says for the country. The downloads outside
+of the Store have no limit and nothing to buy.
+
+### The monthly subscription (an add-on of the app)
+Partner Center → Laydown → **Add-ons** → Create a new add-on:
+
+| Field | Value |
+|---|---|
+| Product type | **Subscription** (cannot be changed later) |
+| Product ID | `unlimited-monthly` (customers never see it; cannot be changed later) |
+| Subscription period | **Monthly** (cannot be changed later) |
+| Free trial | **No free trial** (cannot be changed later; the free version is the trial) |
+| Content type | Electronic software download |
+| Base price | **$3.99 USD**. The default is *Free*, and a subscription can only ever get **cheaper**, never dearer: check it twice |
+| Visibility | Can be displayed in the parent product's Store listing |
+| Listing title | Laydown Unlimited, monthly |
+| Listing description | Make as many PDFs as you like. Renews every month until you cancel it in your Microsoft account. |
+
+Laydown offers every subscription that belongs to the app; the ID does not have to be entered anywhere.
+
+### Order for the change-over
+1. Create and publish the add-on. Nothing sells it yet, because no released Laydown knows it.
+2. One app submission with the new package, the new listing texts and pictures, **and** the new price and trial.
+3. When it is live: change the texts on the website and in `docs/user/faq.md` that still speak of a 15-day trial.
+
+**Test before step 2 reaches everyone.** Windows has no make-believe Store, so this needs the real one: publish the package
+to a *package flight* for your own accounts, and look at five cases: an account that bought Laydown (no counter), one with
+the trial (counter, both offers with prices), a purchase of the subscription, its end after cancelling, and **an account
+whose old 15-day trial has run out**. Microsoft does not say whether such an account gets the unlimited trial by itself.
+To try the window without the Store, start Laydown from source with `LAYDOWN_SHOP=pretend`.
+
+Do not show a crossed-out higher price that nobody has ever paid: Store policy 10.8.7 forbids invented discounts.
 
 ## 5. System requirements — the real numbers
 These come straight from the manifest and the installed build. In Partner Center these live under
@@ -70,7 +114,7 @@ them — they set buyer expectations).
 | **Graphics** | Any; a desktop session (no headless/server core) | — |
 | **Display resolution** | **1280 × 800** (the app's minimum window is 1100 × 750) | 1920 × 1080 |
 | **DirectX / GPU** | Not required | Not required |
-| **Internet** | **Not required** — fully offline | Not required |
+| **Internet** | **Not required** for the work; prices and purchases need it | Not required |
 | **Runtime prerequisites** | **None** — Python, Qt and PyMuPDF are bundled | None |
 | **Touch** | Not required (mouse + keyboard app) | — |
 
@@ -118,7 +162,8 @@ desktop app and does not block submission — it just needs the justification be
 > packaged desktop application to launch its native executable — it is not a UWP app. The
 > capability is used solely to run the application's own bundled code: opening a PDF the user
 > selects from local disk, arranging its pages for printing, and writing a new PDF to a location
-> the user chooses. Laydown makes no network connections, installs no services or drivers, and
+> the user chooses. Laydown asks Windows for its Store
+> licence and prices, makes no other connections, installs no services or drivers, and
 > accesses no data beyond the files the user explicitly opens and saves.
 
 A human tester reviews this, which can add a little time to certification, but it is routinely
@@ -127,14 +172,14 @@ Store.)
 
 ## 9. Store listing (text + images)
 All the wording — description, short description, the 7 search terms, "what's new" — is in
-`docs/store/LISTING.md`. Screenshot: `assets/screenshot.png` (1600 × 980, meets the ≥768px rule).
+`docs/store/LISTING.md`. Pictures: `docs/store/store-pictures/`.
+
+The package says which languages the app speaks, and Partner Center then offers a listing in each of them. Only one is
+required. Fill in as many as you like; people see the one in their language, or English.
 
 ---
 
-## What I still need from you
-Three values from **Partner Center → your product → Product management → Product identity**:
-1. `LAYDOWN_STORE_IDENTITY_NAME` — e.g. `12345Publisher.Laydown`
-2. `LAYDOWN_STORE_PUBLISHER` — e.g. `CN=A1B2C3D4-1234-...`
-3. `LAYDOWN_STORE_PUBLISHER_DISPLAY` — your publisher display name
-
-Paste those three and I build the Store `.msix` you upload on the Packages tab.
+## Building the package
+The command with the four identity values is in `HANDOFF.md`, section 5. The package's DisplayName must be the reserved name
+**Laydown - Print Layouts**, or Partner Center refuses it. Upload it once and wait: a second upload of the same version while
+the first is still being checked blocks the page.

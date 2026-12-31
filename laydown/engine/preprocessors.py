@@ -9,7 +9,8 @@ document. The caller still owns the document it passed in: if the returned docum
 is a different object, close both.
 """
 
-from typing import List
+import re
+from typing import List, Tuple
 
 import fitz
 
@@ -17,7 +18,12 @@ from laydown.engine.data_model import (
     PreprocessorStep,
     PreprocessorType,
     RotateAngle,
+    SourceBox,
+    SplitDirection,
 )
+from laydown.engine.pages import PageFacts, normalise_pages, set_box
+from laydown.engine.utils import mm_to_pt
+from laydown.i18n import tr
 
 
 def flatten_annotations_and_forms(doc: fitz.Document) -> None:
@@ -51,14 +57,19 @@ def flatten_annotations_and_forms(doc: fitz.Document) -> None:
 def apply_preprocessors(
     doc: fitz.Document,
     steps: List[PreprocessorStep],
+    prepared: bool = False,
 ) -> fitz.Document:
     """
-    Apply a chain of preprocessor steps to *doc*.
+    Apply a chain of preprocessor steps to *doc*. Annotations and form fields are
+    flattened and the pages normalised first, unless the caller has done so (*prepared*).
 
     Raises ValueError if a step is configured with something that can't be applied —
     a preprocessor must never quietly do nothing.
     """
-    flatten_annotations_and_forms(doc)
+    if not prepared:
+        flatten_annotations_and_forms(doc)
+        if any(step.enabled for step in steps):
+            normalise_pages(doc)
 
     current = doc
     ours = False  # whether `current` is an intermediate we must close on replacement
@@ -67,59 +78,33 @@ def apply_preprocessors(
         for step in steps:
             if not step.enabled:
                 continue
+            replacement = current
             if step.type == PreprocessorType.ROTATE_PAGES:
                 _rotate(current, step.rotate_angle)
             elif step.type == PreprocessorType.SCALE_PAGES:
                 replacement = _scale(current, step.scale_factor)
-                if replacement is not current:
-                    if ours:
-                        current.close()
-                    current, ours = replacement, True
             elif step.type == PreprocessorType.REORDER_PAGES:
                 _reorder(current, step.page_order)
+            elif step.type == PreprocessorType.SPLIT_PAGES:
+                replacement = _split(current, step.split_direction)
+            elif step.type == PreprocessorType.CLONE_PAGES:
+                replacement = _clone(current, step.copies)
+            elif step.type == PreprocessorType.RESIZE_PAGES:
+                replacement = _resize(current, step.resize_width_mm, step.resize_height_mm)
+            elif step.type == PreprocessorType.INSERT_BLANKS:
+                _insert_blanks(current, step.blank_after)
             else:
                 raise ValueError(f"Preprocessor not implemented: {step.type.value}")
+            if replacement is not current:
+                if ours:
+                    current.close()
+                current, ours = replacement, True
     except Exception:
         if ours:
             current.close()
         raise
 
     return current
-
-
-def normalise_rotation(doc: fitz.Document) -> None:
-    """
-    Bake every page's /Rotate into its content stream, in place.
-
-    A rotated page is a trap twice over: PyMuPDF's box getters report UNROTATED
-    coordinates while ``page.rect`` is the rotated (visual) page, and
-    ``show_pdf_page`` mishandles rotated source pages — together they silently
-    crop artwork. After this call every page has rotation 0 and its boxes
-    describe the visual page, so boxes and placement can be reasoned about in
-    one space.
-
-    ``remove_rotation`` resets the Trim/Bleed/Art boxes to the full page, so each
-    box is captured first in visual coordinates (``box * page.rotation_matrix``)
-    and set again afterwards. A box that already covered the whole page is left
-    alone — that is the default the reset produced.
-
-    In-memory only: the caller's document object changes, the file on disk never
-    does (nothing here saves).
-    """
-    for page in doc:
-        if page.rotation == 0:
-            continue
-        visual_rect = fitz.Rect(page.rect)
-        boxes = {}
-        for name in ("cropbox", "trimbox", "bleedbox", "artbox"):
-            box = getattr(page, name)
-            if not box.is_empty:
-                boxes[name] = box * page.rotation_matrix
-        page.remove_rotation()
-        for name, box in boxes.items():
-            if box.is_empty or box == visual_rect:
-                continue
-            getattr(page, f"set_{name}")(box)
 
 
 def _rotate(doc: fitz.Document, angle: RotateAngle) -> None:
@@ -137,16 +122,12 @@ def _scale(doc: fitz.Document, factor: float) -> fitz.Document:
     boxes travel with the artwork.
     """
     if factor <= 0:
-        raise ValueError(f"Scale factor must be greater than 0, got {factor}")
+        raise ValueError(tr("Scale factor must be greater than 0, got {given}", given=factor))
     if factor == 1.0:
         return doc
 
-    # A rotated page's boxes are reported in unrotated coordinates while
-    # page.rect is the rotated page, and show_pdf_page mishandles rotated
-    # sources — re-placing one would mis-scale its boxes and crop artwork.
-    # Normalise first, whether the rotation came from the source file or an
-    # earlier Rotate step. In place, which a step is allowed to do.
-    normalise_rotation(doc)
+    # An earlier Rotate step leaves a flag that show_pdf_page mishandles.
+    normalise_pages(doc, crop_in_artbox=True)
 
     out = fitz.open()
     for page in doc:
@@ -189,20 +170,213 @@ def _reorder(doc: fitz.Document, order_expr: str) -> None:
         new_order = [int(part.strip()) - 1 for part in expr.split(",")]
     except ValueError:
         raise ValueError(
-            f"Page order must be 'reverse' or comma-separated page numbers "
-            f"(e.g. '4,3,2,1'), got {order_expr!r}"
+            tr("Page order must be 'reverse' or comma-separated page numbers "
+               "(e.g. '4,3,2,1'), got '{given}'", given=order_expr)
         ) from None
 
     outside = sorted({i + 1 for i in new_order if i < 0 or i >= n})
     if outside:
         raise ValueError(
-            f"Page order refers to page(s) {', '.join(map(str, outside))}, "
-            f"outside this document (1-{n})"
+            tr("Page order refers to page(s) {numbers}, outside this document (1-{last})",
+               numbers=", ".join(map(str, outside)), last=n)
         )
     if sorted(new_order) != list(range(n)):
         raise ValueError(
-            f"Page order must list every one of the {n} pages exactly once "
-            f"(got {len(new_order)}). To impose only some pages, use the page range."
+            tr("Page order must list every one of the {all} pages exactly once "
+               "(got {given}). To impose only some pages, use the page range.",
+               all=n, given=len(new_order))
         )
 
     doc.select(new_order)
+
+
+# ── steps that rebuild pages ─────────────────────────
+
+
+def _bleed_margins(page: fitz.Page) -> Tuple[float, float, float, float]:
+    """Artwork past the trim (left, top, right, bottom), as the file declares it."""
+    trim, bleed = page.trimbox & page.rect, page.bleedbox & page.rect
+    if trim.is_empty or bleed.is_empty:
+        return 0.0, 0.0, 0.0, 0.0
+    return (max(0.0, trim.x0 - bleed.x0), max(0.0, trim.y0 - bleed.y0),
+            max(0.0, bleed.x1 - trim.x1), max(0.0, bleed.y1 - trim.y1))
+
+
+def _set_boxes(page: fitz.Page, trim: fitz.Rect) -> None:
+    """Mark *trim* as the finished page and everything around it as bleed."""
+    trim = fitz.Rect(trim) & page.rect
+    if not trim.is_empty and trim != page.rect:
+        page.set_trimbox(trim)
+        page.set_bleedbox(page.rect)
+
+
+def _split(doc: fitz.Document, direction: SplitDirection) -> fitz.Document:
+    """
+    Cut every page down the middle of its finished area: two pages out for one in.
+
+    Bleed is kept on all four sides. Along the cut it is the start of the other half,
+    which is exactly what a spread that runs through the fold should bleed with.
+    """
+    normalise_pages(doc, crop_in_artbox=True)
+    out = fitz.open()
+    for page in doc:
+        trim = page.trimbox & page.rect
+        if trim.is_empty:
+            trim = fitz.Rect(page.rect)
+        left, top, right, bottom = _bleed_margins(page)
+        if direction == SplitDirection.LEFT_RIGHT:
+            middle = (trim.x0 + trim.x1) / 2
+            halves = (fitz.Rect(trim.x0, trim.y0, middle, trim.y1),
+                      fitz.Rect(middle, trim.y0, trim.x1, trim.y1))
+        else:
+            middle = (trim.y0 + trim.y1) / 2
+            halves = (fitz.Rect(trim.x0, trim.y0, trim.x1, middle),
+                      fitz.Rect(trim.x0, middle, trim.x1, trim.y1))
+        for half in halves:
+            area = fitz.Rect(half.x0 - left, half.y0 - top,
+                             half.x1 + right, half.y1 + bottom) & page.rect
+            new = out.new_page(width=area.width, height=area.height)
+            new.show_pdf_page(new.rect, doc, page.number, clip=area)
+            _set_boxes(new, half + (-area.x0, -area.y0, -area.x0, -area.y0))
+    return out
+
+
+def _clone(doc: fitz.Document, copies: int) -> fitz.Document:
+    """Every page *copies* times in a row: 1,1,2,2 …"""
+    if copies < 1:
+        raise ValueError(tr("Copies must be at least 1, got {given}", given=copies))
+    if copies == 1:
+        return doc
+    out = fitz.open()
+    for i in range(len(doc)):
+        for _ in range(copies):
+            out.insert_pdf(doc, from_page=i, to_page=i, final=False)
+    return out
+
+
+def _resize(doc: fitz.Document, width_mm: float, height_mm: float) -> fitz.Document:
+    """
+    Give every page the same finished size, its artwork scaled to fit and centred.
+
+    The way to impose a file that mixes A4 and Letter. Proportions are kept, so a page
+    of another shape gets white bands rather than a stretched picture.
+    """
+    if width_mm <= 0 or height_mm <= 0:
+        raise ValueError(tr("Page size must be greater than 0, got {width} x {height} mm",
+                            width=width_mm, height=height_mm))
+    normalise_pages(doc, crop_in_artbox=True)
+    width, height = mm_to_pt(width_mm), mm_to_pt(height_mm)
+    out = fitz.open()
+    for page in doc:
+        trim = page.trimbox & page.rect
+        if trim.is_empty:
+            trim = fitz.Rect(page.rect)
+        scale = min(width / trim.width, height / trim.height)
+        left, top, right, bottom = (m * scale for m in _bleed_margins(page))
+        new = out.new_page(width=width + left + right, height=height + top + bottom)
+        finished = fitz.Rect(left, top, left + width, top + height)
+        art = fitz.Rect(trim.x0 - left / scale, trim.y0 - top / scale,
+                        trim.x1 + right / scale, trim.y1 + bottom / scale)
+        x = left + (width - trim.width * scale) / 2
+        y = top + (height - trim.height * scale) / 2
+        new.show_pdf_page(
+            fitz.Rect(x - left, y - top,
+                      x + trim.width * scale + right, y + trim.height * scale + bottom),
+            doc, page.number, clip=art)
+        _set_boxes(new, finished)
+    return out
+
+
+def _insert_blanks(doc: fitz.Document, where: str) -> None:
+    """
+    Add empty pages after the given page numbers, in place. 0 means before the first.
+
+    Numbers refer to the document as it was, so "1,8" puts one after each of those pages
+    whatever the first insertion did to the numbering. Repeat a number for more blanks.
+    """
+    expr = re.sub(r"\s+", "", where)
+    if not expr:
+        return
+    n = len(doc)
+    try:
+        positions = sorted((int(part) for part in expr.split(",") if part), reverse=True)
+    except ValueError:
+        raise ValueError(
+            tr("Blank pages need page numbers separated by commas (e.g. '0,1,8'), "
+               "got '{given}'", given=where)) from None
+    for position in positions:
+        if not 0 <= position <= n:
+            raise ValueError(
+                tr("Cannot add a blank after page {number}: this document has {all} pages",
+                   number=position, all=n))
+    normalise_pages(doc, crop_in_artbox=True)
+    for position in positions:
+        like = doc[max(0, position - 1)]
+        media, trim, shown = like.rect, like.trimbox, like.artbox
+        doc.new_page(pno=position if position < n else -1,
+                     width=media.width, height=media.height)
+        blank = doc[position]
+        for name, box in (("trimbox", trim), ("artbox", shown)):
+            if box != blank.rect:
+                set_box(blank, name, box)
+
+
+# ── making bleed ─────────────────────────────────────
+
+
+def append_content(page: fitz.Page, stream: str, under: bool = False) -> None:
+    """Add raw drawing operators over (or *under*) a page's content, in PDF y-up space."""
+    doc = page.parent
+    xref = doc.get_new_xref()
+    doc.update_object(xref, "<<>>")
+    doc.update_stream(xref, stream.encode())
+    order = [xref] + page.get_contents() if under else page.get_contents() + [xref]
+    doc.xref_set_key(
+        page.xref, "Contents", "[" + " ".join(f"{x} 0 R" for x in order) + "]")
+
+
+def make_bleed(doc: fitz.Document, box: SourceBox, bleed_mm: float) -> fitz.Document:
+    """
+    Give every page at least *bleed_mm* of artwork past its finished edge.
+
+    Pages that already carry it are copied as they are. For the rest, the finished page
+    is reflected in each of its edges and corners, so colours, photos and patterns run
+    on seamlessly past the cut. It is the same vector artwork drawn again mirrored.
+    """
+    from laydown.engine.geometry import source_page_box
+
+    bleed = mm_to_pt(bleed_mm)
+    lacking = []
+    for page in doc:
+        finished, have = source_page_box(PageFacts.of(page), box), page.rect
+        lacking.append(min(finished.x0 - have.x0, finished.y0 - have.y0,
+                           have.x1 - finished.x1, have.y1 - finished.y1) < bleed - 0.05)
+    if not any(lacking):
+        return doc
+
+    out = fitz.open()
+    for page, short in zip(doc, lacking):
+        if not short:
+            out.insert_pdf(doc, from_page=page.number, to_page=page.number, final=False)
+            continue
+        finished = source_page_box(PageFacts.of(page), box)
+        w, h = finished.width, finished.height
+        new = out.new_page(width=w + 2 * bleed, height=h + 2 * bleed)
+        centre = fitz.Rect(bleed, bleed, bleed + w, bleed + h)
+        new.show_pdf_page(centre, doc, page.number, clip=finished)
+        # The page's own form, not the one nested inside it.
+        name = next(x[1] for x in out.get_page_xobjects(new.number) if x[1].startswith("fzFrm"))
+        # Reflecting x about the left edge is x' = 2*bleed - x; about the right edge,
+        # x' = 2*(bleed + w) - x. The same for y. The copies go underneath and tuck a
+        # hair (0.04 mm) under the original: butted edge to edge, the two soft edges
+        # let a thin pale line through right where the cut goes.
+        tuck = 0.05
+        xs = ((1, 0.0), (-1, 2 * (bleed + tuck)), (-1, 2 * (bleed + w - tuck)))
+        ys = ((1, 0.0), (-1, 2 * (bleed + tuck)), (-1, 2 * (bleed + h - tuck)))
+        append_content(new, " ".join(
+            f"q {sx} 0 0 {sy} {tx:.4f} {ty:.4f} cm /{name} Do Q"
+            for sx, tx in xs for sy, ty in ys if (sx, sy) != (1, 1)), under=True)
+        new.set_trimbox(centre & new.rect)
+        new.set_bleedbox(new.rect)
+        new.set_artbox(centre & new.rect)  # carries the crop; see engine/pages.py
+    return out

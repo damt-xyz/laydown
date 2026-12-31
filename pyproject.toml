@@ -24,6 +24,14 @@ dependencies = [
 dev = [
     "pytest>=7.0.0",
     "pytest-qt>=4.2.0",
+    "pytest-xdist>=3.5.0",
+]
+# Only the Microsoft Store edition needs these: how Windows is asked about the licence.
+store = [
+    "winrt-runtime>=3.2.1; sys_platform == 'win32'",
+    "winrt-Windows.Foundation>=3.2.1; sys_platform == 'win32'",
+    "winrt-Windows.Foundation.Collections>=3.2.1; sys_platform == 'win32'",
+    "winrt-Windows.Services.Store>=3.2.1; sys_platform == 'win32'",
 ]
 
 [project.scripts]
@@ -33,6 +41,9 @@ laydown = "laydown.__main__:main"
 where = ["."]
 include = ["laydown*"]
 
+[tool.setuptools.package-data]
+laydown = ["locale/*.po", "pictures/*.png"]
+
 # Single source of truth for the version: laydown/__init__.py
 [tool.setuptools.dynamic]
 version = {attr = "laydown.__version__"}
@@ -41,3 +52,6 @@ version = {attr = "laydown.__version__"}
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_functions = ["test_*"]
+# CLAUDE.md / GEMINI.md can be WSL symlinks, which Windows cannot stat: without this,
+# collection dies with WinError 1920 before a single test runs.
+addopts = "--ignore-glob=*.md"

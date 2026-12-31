@@ -34,18 +34,22 @@ sheet of labels. It runs on your own computer and uploads nothing.
   past the cut line. Ordinary PDFs work too.
 - **The preview is the sheet.** The preview is drawn from the real imposition, and the pink outlines are the cut
   lines the job will use.
-- **It speaks up early.** Preflight warns about margins that don't fit, a missing trim box or pages being shrunk,
-  while you can still fix it.
+- **It speaks up early.** Preflight warns about margins that don't fit, pages being shrunk, missing bleed, soft images
+  and fonts that are not embedded, while you can still fix it.
 - **Booklets that fold right.** Saddle stitch or perfect binding, page order worked out for you, and creep
   compensation for thicker booklets.
+- **Cards, labels and tickets.** As many as fit on the sheet, both sides lined up, with bleed made for files that have
+  none.
+- **Print, or save a PDF.** Straight to the printer at real size, with the paper set to turn over on the right edge.
+- **29 languages** and a two-minute tour that runs in the app itself.
 - **Your marks, your way.** Crop, gap crop, registration, fold, perforation and collating marks, a colour bar, text
   labels, and custom marks from any PDF.
-- **A command line too.** Impose or preflight a PDF from a script, with the same engine and presets.
+- **A command line too.** Impose a PDF, a folder or a hot folder from a script, with the same engine and presets.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/app.png" />
-    <img src="assets/readme/app-light.png" width="100%" alt="The Laydown app showing a 16-page booklet imposed on press sheets, with the layout, booklet, creep and gutter settings" />
+    <img src="assets/readme/app-light.png" width="100%" alt="The Laydown app showing an 8-page booklet on two press sheets, with the layout and booklet settings" />
   </picture>
 </p>
 
@@ -70,7 +74,7 @@ removal.
 1. Open a PDF: the button, `Ctrl+O`, or drag it onto the window.
 2. Pick your sheet size and how many pages go on it.
 3. Check the preview. That is your printed sheet.
-4. Click **Generate PDF** and send the file to the printer.
+4. Click **Generate PDF**, or print the sheets straight away.
 
 ## Documentation
 
@@ -85,6 +89,8 @@ removal.
 ## Contributing
 
 - Issues and pull requests are welcome.
+- You speak one of the languages better than our translation does?
+  [Translations](docs/development/translations.md) says how to correct it.
 - Every change needs passing tests and a [CHANGELOG](CHANGELOG.md) entry. The engine (`laydown/engine/`) must stay
   free of Qt so it can be tested on its own.
 - [Build from source](docs/development/build-from-source.md) has the steps; project conventions are in

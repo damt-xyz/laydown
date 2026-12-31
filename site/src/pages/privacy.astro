@@ -4,8 +4,8 @@ import { REPO_URL, SUPPORT_EMAIL } from '../lib/site';
 // English only (the policy text is not part of the i18n tables).
 const title = "Privacy — Laydown";
 const description =
-  "Laydown runs entirely on your device. It has no network code and collects, stores or transmits no personal data.";
-const updated = "26 November 2026";
+  "Laydown runs entirely on your device. Your files are never uploaded, and it collects or transmits no personal data.";
+const updated = "31 December 2026";
 const repo = REPO_URL;
 ---
 <BaseLayout title={title} description={description} page="privacy" ogType="article">
@@ -14,7 +14,7 @@ const repo = REPO_URL;
       <h1>Privacy</h1>
       <p class="updated muted">Last updated {updated}</p>
       <p class="lede">
-          Laydown runs entirely on your own computer. It has no network code, no analytics
+          Laydown runs entirely on your own computer. It has no analytics
           and no accounts. It does not collect, store or transmit any personal data — not to
           us, not to anyone. There is nothing to opt out of, because there is nothing being
           gathered.
@@ -27,8 +27,13 @@ const repo = REPO_URL;
         <p>
           Laydown opens a PDF you choose, arranges its pages onto a press sheet, and writes a
           new PDF where you tell it to. Your documents are read from and written to your own
-          disk, and nowhere else. They are never uploaded, and the app makes no internet
-          connection while it works — or at any other time.
+          disk, and nowhere else. They are never uploaded.
+        </p>
+        <p>
+          From version 0.4.8 on, the Microsoft Store edition asks Windows for the prices and whether
+          you have bought Laydown, and hands a purchase to the Microsoft Store. Microsoft handles the
+          payment under its own privacy statement; Laydown never sees your name or payment details.
+          All other editions make no internet connection at all.
         </p>
       </div>
     </section>
@@ -41,6 +46,8 @@ const repo = REPO_URL;
           <li>Your recent-files list and window preferences, in the Windows registry under
             <code>HKCU\Software\Laydown</code> (macOS and Linux use the platform's standard
             per-user settings location).</li>
+          <li>In the Microsoft Store edition, how many PDFs you made today, for the daily limit of
+            the free version. No file names are kept.</li>
           <li>Any imposition presets you save — plain files you place where you
             choose.</li>
         </ul>

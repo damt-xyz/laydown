@@ -1,538 +1,737 @@
 """
-Multi-sheet scrollable preview canvas.
+The sheet canvas.
 
-Renders ALL imposed sheets and displays them in a scrollable grid.
-Supports 1/2/4-column layout, zoom, fit-to-width/page, and overlays.
+It holds no document and does no rendering: it knows how many sides the job has and how
+big they are, works out which are on screen, asks the preview service for those, and
+paints what comes back. A two-thousand-page book therefore opens as fast as a flyer and
+costs the same memory.
+
+Everything drawn *over* the sheets — cut lines, page numbers, page tops — is painted
+here at screen resolution from the placement the engine reports with each picture, so
+switching an overlay on or off is a repaint, not a render.
 """
 
 import math
-import os
-from typing import Optional, List
-from dataclasses import dataclass
+from typing import Dict, List, Optional, Tuple
 
-from PyQt6.QtWidgets import (
-    QWidget, QVBoxLayout, QLabel, QScrollArea,
-    QGridLayout, QSizePolicy, QApplication,
+from PyQt6.QtCore import QEvent, QPoint, QPointF, QRectF, Qt, QTimer, pyqtSignal
+from PyQt6.QtGui import (
+    QColor, QFont, QImage, QPainter, QPainterPath, QPen, QPixmap,
 )
-from PyQt6.QtCore import Qt, QThread, QEvent, pyqtSignal, QTimer, QRectF, QPointF
-from PyQt6.QtGui import QPixmap, QImage, QFont, QPainter, QPen, QColor
-
-import fitz
+from PyQt6.QtWidgets import QAbstractScrollArea, QToolTip
 
 from laydown.engine.data_model import Project
+from laydown.engine.impose import ImposeResult, PlacedPage
+from laydown.engine.service import PlanInfo, Request, SheetImage
+from laydown.engine.utils import Unit, pt_to_mm
+from laydown.i18n import number as written, tr
 from laydown.ui import theme as t
-from laydown.engine.geometry import sheet_size_pt
-from laydown.engine.impose import ImposeResult, impose_to_temp
+from laydown.ui.language import families
+from laydown.ui.render_client import RenderClient
 
-MAGENTA = QColor(t.OVERLAY)
+#: Pictures kept for scrolling back, across the whole job.
+IMAGE_BUDGET_BYTES = 256 * 1024 * 1024
 
-# ── preview memory budget ───────────────────────────
+#: A sheet is drawn whole up to this many pixels. Zoomed in further, only the part on
+#: screen is drawn at full sharpness, over the whole sheet at this size.
+MAX_SHEET_PIXELS = 9_000_000
 
-#: Total raster memory the preview may hold across ALL sheets. A 600-page 2-up
-#: job (300 A3 sheets) is ~1.6 GB of QPixmaps at 96 DPI and ~14 GB at 288 DPI —
-#: the budget caps the render DPI so that can never happen.
-PREVIEW_MEMORY_BUDGET_BYTES = 512 * 1024 * 1024
+ZOOM_MIN, ZOOM_MAX = 0.04, 32.0   # screen pixels per point
+_ZOOM_STEP = 1.25
 
-#: Never render below this: an unreadable preview is worse than an oversized one.
-PREVIEW_DPI_FLOOR = 36
+_MARGIN = 24
+_GAP = 24
+_LABEL_H = 28
 
-#: RGB888 (alpha=False), 3 bytes per pixel.
-PREVIEW_BYTES_PER_PIXEL = 3
-
-
-def budgeted_dpi(
-    sheet_count: int,
-    sheet_w_pt: float,
-    sheet_h_pt: float,
-    target_dpi: int,
-    budget: int = PREVIEW_MEMORY_BUDGET_BYTES,
-    floor: int = PREVIEW_DPI_FLOOR,
-) -> int:
-    """
-    The largest DPI <= *target_dpi* that keeps the whole job inside the budget.
-
-    A sheet of sheet_w_pt x sheet_h_pt points rendered at DPI *d* is
-    (sheet_w_pt * d/72) x (sheet_h_pt * d/72) pixels at 3 bytes each, so the
-    job costs::
-
-        bytes(d) = sheet_count * sheet_w_pt * sheet_h_pt * 3 * (d / 72)^2
-
-    Solving bytes(d) = budget for d and clamping into [floor, target_dpi]
-    gives the render DPI. Small jobs never feel it: 4 A4 sheets at 300 DPI are
-    ~104 MB, well under the budget, so they render at the full target. A
-    300-A3-sheet job lands near 55 DPI instead of the gigabytes an unbounded
-    render would allocate. The floor wins over the budget — if even the floor
-    DPI exceeds the budget the preview stays readable and oversize.
-    """
-    if sheet_count <= 0 or sheet_w_pt <= 0 or sheet_h_pt <= 0:
-        return max(floor, int(target_dpi))
-    bytes_per_dpi_squared = (
-        sheet_count * sheet_w_pt * sheet_h_pt * PREVIEW_BYTES_PER_PIXEL / (72.0 ** 2)
-    )
-    affordable = math.sqrt(budget / bytes_per_dpi_squared)
-    return int(max(floor, min(float(target_dpi), affordable)))
+_PAPER = QColor("#FFFFFF")
+_MAGENTA = QColor(t.OVERLAY)
 
 
-# ── cell geometry for overlays ───────────────────────
+def overlay_cells(result: ImposeResult, side: int) -> List[PlacedPage]:
+    """What the overlays outline on one side: the trims the engine actually placed."""
+    return list(result.placed[side]) if side < len(result.placed) else []
 
 
-@dataclass
-class CellInfo:
-    x0: float
-    y0: float
-    x1: float
-    y1: float
-    page_num: int  # 1-based, 0 = blank
+class _Picture:
+    """A sheet (or a clip of one) as it was last drawn."""
+    __slots__ = ("pixmap", "scale", "clip", "generation", "bytes")
 
-
-def cells_from_result(result: ImposeResult, sheet_idx: int) -> List[CellInfo]:
-    """
-    Overlay geometry for one sheet, taken from the imposition that drew it.
-
-    The preview used to re-derive cell maths from the project, which meant the
-    magenta overlay was a second opinion that could disagree with the printed
-    result. It now describes the run whose output is on screen: the rects are the
-    trim rects the engine actually placed, so what's outlined is what gets cut.
-    """
-    if sheet_idx >= len(result.placed):
-        return []
-    return [
-        CellInfo(p.trim.x0, p.trim.y0, p.trim.x1, p.trim.y1, p.page_number)
-        for p in result.placed[sheet_idx]
-    ]
-
-
-def draw_overlays(
-    image: QImage, cells: List[CellInfo], scale: float,
-    show_tops: bool, show_numbers: bool, show_frames: bool, show_previews: bool,
-) -> QImage:
-    """Paint overlay marks onto a QImage.
-
-    QImage (not QPixmap) on purpose: this runs in the render thread, and Qt
-    only allows QPixmap operations on the GUI thread.
-    """
-    if not cells:
-        return image
-    painter = QPainter(image)
-    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-
-    for c in cells:
-        px0, py0 = c.x0 * scale, c.y0 * scale
-        pw, ph = (c.x1 - c.x0) * scale, (c.y1 - c.y0) * scale
-        rect = QRectF(px0, py0, pw, ph)
-
-        if not show_previews:
-            painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(QColor(245, 245, 245))
-            painter.drawRect(rect)
-
-        if show_frames and c.page_num > 0:
-            painter.setBrush(Qt.BrushStyle.NoBrush)
-            painter.setPen(QPen(MAGENTA, max(1.0, scale * 0.5)))
-            painter.drawRect(rect)
-
-        if show_tops and c.page_num > 0:
-            painter.setPen(QPen(MAGENTA, max(1.5, scale * 0.7)))
-            painter.drawLine(QPointF(px0, py0), QPointF(px0 + pw, py0))
-            cx = px0 + pw / 2
-            painter.drawLine(QPointF(cx, py0), QPointF(cx, py0 + min(20 * scale / 1.5, ph * 0.06)))
-
-        if show_numbers and c.page_num > 0:
-            # Bigger and regular weight (not bold) — the numbers should read clearly
-            # without shouting.
-            fs = max(22, int(min(pw, ph) * 0.28))
-            f = QFont(t.FONT_FAMILY, fs)
-            painter.setFont(f)
-            painter.setPen(MAGENTA)
-            painter.drawText(rect, Qt.AlignmentFlag.AlignCenter, str(c.page_num))
-
-    painter.end()
-    return image
-
-
-# ── worker: render ALL sheets ────────────────────────
-
-
-class _RenderWorker(QThread):
-    """Renders every sheet of one imposition as a list of QImages.
-
-    One worker per render: a settings change cancels the old worker and starts
-    a new one instead of waiting, so the GUI thread never blocks on a render.
-    The worker's results carry the generation they belong to; the canvas drops
-    any that arrive after a newer render was requested.
-
-    QImage (not QPixmap) because this runs on the worker thread — Qt only
-    permits QPixmap on the GUI thread. The canvas converts to QPixmap when
-    the results arrive.
-    """
-
-    done = pyqtSignal(list, int, int)  # List[QImage], render DPI, generation
-    error = pyqtSignal(str, int)      # message, generation
-
-    def __init__(self, project, target_dpi, overlays, generation, parent=None):
-        super().__init__(parent)
-        self.project: Project = project
-        # The DPI worth rendering at (zoom-driven). The real DPI used is
-        # derived per job inside run(): the memory budget depends on the
-        # actual sheet count and sheet size, which only the imposed document
-        # knows for sure.
-        self.target_dpi: int = target_dpi
-        self.show_tops, self.show_numbers, self.show_frames, self.show_previews = overlays
+    def __init__(self, image: SheetImage, generation: int):
+        picture = QImage(image.samples, image.width, image.height, image.stride,
+                         QImage.Format.Format_RGB888)
+        self.pixmap = QPixmap.fromImage(picture)
+        self.scale = image.request.scale
+        self.clip = image.request.clip
         self.generation = generation
-        self._cancel = False
-
-    def cancel(self):
-        self._cancel = True
-
-    def run(self):
-        if self._cancel:
-            return  # cancelled before the thread even started
-        tmp_path = None
-        try:
-            tmp_path, result = impose_to_temp(self.project)
-            doc = fitz.open(tmp_path)
-            total = len(doc)
-            dpi = self.target_dpi
-            if total:
-                rect = doc[0].rect
-                dpi = budgeted_dpi(total, rect.width, rect.height, self.target_dpi)
-            mat = fitz.Matrix(dpi / 72.0, dpi / 72.0)
-            scale = dpi / 72.0
-            images = []
-
-            for i in range(total):
-                if self._cancel:
-                    doc.close()
-                    return
-                page = doc[i]
-                pix = page.get_pixmap(matrix=mat, alpha=False)
-                # .copy() detaches: pix.samples is freed when pix goes out of
-                # scope, and a QImage built on it without copying would point
-                # into freed memory.
-                img = QImage(pix.samples, pix.width, pix.height, pix.stride,
-                             QImage.Format.Format_RGB888).copy()
-                cells = cells_from_result(result, i)
-                img = draw_overlays(img, cells, scale,
-                                    self.show_tops, self.show_numbers,
-                                    self.show_frames, self.show_previews)
-                images.append(img)
-
-            doc.close()
-            if not self._cancel:
-                self.done.emit(images, dpi, self.generation)
-        except Exception as e:
-            if not self._cancel:
-                self.error.emit(str(e), self.generation)
-        finally:
-            if tmp_path:
-                try:
-                    os.unlink(tmp_path)
-                except OSError:
-                    pass
+        self.bytes = image.width * image.height * 4
 
 
-# ── main canvas widget ───────────────────────────────
+class SheetCanvas(QAbstractScrollArea):
+    """Scrollable, zoomable view of every side of the job."""
 
+    open_requested = pyqtSignal()            # the empty canvas was double-clicked
+    view_changed = pyqtSignal()              # zoom, scroll position or number of sides
+    plan_changed = pyqtSignal(object)        # PlanInfo, or None
+    findings_changed = pyqtSignal(object, bool)
+    load_failed = pyqtSignal(str, object)
 
-class SheetCanvas(QScrollArea):
-    """Scrollable multi-sheet preview with zoom and column controls."""
-
-    #: emitted when the user double-clicks the empty canvas (the "open a PDF" area)
-    open_requested = pyqtSignal()
-
-    def __init__(self, parent=None):
+    def __init__(self, parent=None, client: Optional[RenderClient] = None):
         super().__init__(parent)
+        self.client = client or RenderClient(self)
+        self.client.planned.connect(self._on_planned)
+        self.client.failed.connect(self._on_failed)
+        self.client.image.connect(self._on_image)
+        self.client.sheet_failed.connect(self._on_sheet_failed)
+        self.client.findings.connect(self._on_findings)
+
         self._project: Optional[Project] = None
-        self._pixmaps: List[QPixmap] = []
+        self._plan: Optional[PlanInfo] = None
+        self._generation = 0
+        self._message = ""
+        self._pictures: Dict[int, _Picture] = {}
+        self._details: Dict[int, _Picture] = {}      # sharp clips, when zoomed far in
+        self._placed: Dict[int, Tuple[PlacedPage, ...]] = {}
+        self._broken: Dict[int, str] = {}
+
         self._columns = 2
-        self._zoom = 0.0  # 0 = auto-fit on first render
-        self._base_dpi = 72        # the PDF's own unit scale — pixmaps are rendered above this
-        self._render_dpi = 96
-        self._sheet_widgets: list = []
+        self._zoom = 1.0
+        self._fit: Optional[str] = "width"           # "width", "page" or None
+        self._drag: Optional[Tuple[QPoint, int, int]] = None
+        self.unit = Unit.MM
 
         self._show_tops = False
         self._show_numbers = True
         self._show_frames = True
         self._show_previews = True
 
-        # One worker per render. _worker is the newest; _workers holds every
-        # in-flight one so clear_all/cleanup can cancel and join them.
-        self._worker: Optional[_RenderWorker] = None
-        self._workers: List[_RenderWorker] = []
-        # Bumped on every render request and on clear_all. Results carry the
-        # generation they were started with, so a stale result that lands
-        # after a newer request is dropped instead of overwriting it.
-        self._generation = 0
+        self._submit = self._timer(40, self._submit_project)
+        self._ask = self._timer(12, self._ask_for_pictures)
 
-        self._debounce = QTimer(self)
-        self._debounce.setSingleShot(True)
-        self._debounce.setInterval(300)
-        self._debounce.timeout.connect(self._do_render)
+        self.setFrameShape(self.Shape.NoFrame)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.viewport().setMouseTracking(True)
+        self.viewport().setAttribute(Qt.WidgetAttribute.WA_OpaquePaintEvent)
+        self.verticalScrollBar().setSingleStep(48)
+        self.horizontalScrollBar().setSingleStep(48)
 
-        self._setup_ui()
-        # Double-click the empty preview to open a PDF, like the drop zone in most
-        # apps. Filtered on the viewport because that is where the click lands.
-        self.viewport().installEventFilter(self)
+    def _timer(self, ms: int, slot) -> QTimer:
+        timer = QTimer(self)
+        timer.setSingleShot(True)
+        timer.setInterval(ms)
+        timer.timeout.connect(slot)
+        return timer
 
-    def eventFilter(self, obj, event):
-        if (obj is self.viewport()
-                and event.type() == QEvent.Type.MouseButtonDblClick
-                and not self._pixmaps):          # only over the "open a PDF" placeholder
-            self.open_requested.emit()
-            return True
-        return super().eventFilter(obj, event)
+    # ── what to show ─────────────────────────────
 
-    def _setup_ui(self):
-        self.setWidgetResizable(True)
-        self.setStyleSheet("QScrollArea { border: none; }")
-        self._content = QWidget()
-        self._content.setStyleSheet(f"background: {t.BG};")
-        self.setWidget(self._content)
-        self._grid = QGridLayout(self._content)
-        self._grid.setSpacing(16)
-        self._grid.setContentsMargins(16, 16, 16, 16)
-        self._show_placeholder()
-
-    def _show_placeholder(self):
-        self._clear_grid()
-        lbl = QLabel("Open a PDF to get started\n\nDouble-click here, press Ctrl+O,\nor drag and drop a PDF")
-        lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        lbl.setStyleSheet(f"color: {t.FG_FAINT}; font-size: {t.TEXT_LG}px; padding: 60px;")
-        self._grid.addWidget(lbl, 0, 0)
-
-    def _clear_grid(self):
-        # NEVER setParent(None) here: on a visible child that reparents it to the
-        # desktop, i.e. it becomes a *top-level window*. Every zoom rebuilds this grid,
-        # so setParent(None) made each zoom click spawn flashing windows of the sheets.
-        # hide() + deleteLater() removes them from view and frees them while they stay
-        # parented to the content widget until the event loop deletes them.
-        while self._grid.count():
-            item = self._grid.takeAt(0)
-            w = item.widget()
-            if w:
-                w.hide()
-                w.deleteLater()
-        self._sheet_widgets.clear()
-
-    # ── public API ───────────────────────────────
-
-    def update_project(self, project: Project):
+    def update_project(self, project: Project) -> None:
+        """New settings. Coalesced, so dragging a value does not queue up work."""
         self._project = project
-        self._debounce.start()
+        if not self._submit.isActive():
+            self._submit.start()
 
-    def set_columns(self, n: int):
-        self._columns = n
-        self._rebuild_display()
+    def _submit_project(self) -> None:
+        if self._project is not None and self._project.source_pdf_path:
+            self._broken.clear()  # new settings, another chance
+            self._generation = self.client.submit(self._project)
 
-    def set_overlays(self, show_tops, show_numbers, show_frames, show_previews):
-        self._show_tops = show_tops
-        self._show_numbers = show_numbers
-        self._show_frames = show_frames
-        self._show_previews = show_previews
-        if self._project:
-            self._debounce.start()
+    def clear_all(self) -> None:
+        self._submit.stop()
+        self._ask.stop()
+        self.client.forget()
+        self._generation = self.client.generation
+        self._project = self._plan = None
+        self._message = ""
+        for store in (self._pictures, self._details, self._placed, self._broken):
+            store.clear()
+        self._relayout()
+        self.plan_changed.emit(None)
 
-    def clear_all(self):
-        # Used on close/reset, so waiting here is fine (it is NOT fine in
-        # _do_render — see there).
-        self._stop_workers()
-        self._project = None
-        self._pixmaps.clear()
-        self._show_placeholder()
+    def cleanup(self) -> None:
+        self._submit.stop()
+        self._ask.stop()
+        self.client.stop()
 
-    def _sheet_size_pt(self):
-        """The sheet in points, recovered from a pixmap rendered at _render_dpi."""
-        if not self._pixmaps:
+    def set_overlays(self, show_tops, show_numbers, show_frames, show_previews) -> None:
+        self._show_tops, self._show_numbers = show_tops, show_numbers
+        self._show_frames, self._show_previews = show_frames, show_previews
+        self.viewport().update()
+
+    @property
+    def plan(self) -> Optional[PlanInfo]:
+        return self._plan
+
+    # ── answers from the service ─────────────────
+
+    def _on_planned(self, generation: int, plan: PlanInfo) -> None:
+        if generation != self._generation:
+            return
+        # The same generation is planned twice if the service had to be restarted. What
+        # is known to be broken stays that way, or it would be waited for ever after.
+        old, self._plan, self._message = self._plan, plan, ""
+        self._details.clear()
+        if old is None or (old.width, old.height) != (plan.width, plan.height):
+            # Another sheet size: the old pictures would only be stretched.
+            self._pictures.clear()
+            self._placed.clear()
+        else:
+            # Same paper: keep the old pictures up until the new ones land. No flicker.
+            for store in (self._pictures, self._placed):
+                for index in [i for i in store if i >= plan.sides]:
+                    del store[index]
+        self._relayout()
+        if old is None:
+            self.verticalScrollBar().setValue(0)
+        self.plan_changed.emit(plan)
+        self._ask_for_pictures()
+
+    def _on_failed(self, generation: int, message: str, problem) -> None:
+        if generation != self._generation:
+            return
+        self._plan = None
+        self._message = message
+        self._pictures.clear()
+        self._details.clear()
+        self._placed.clear()
+        self._relayout()
+        self.plan_changed.emit(None)
+        self.load_failed.emit(message, problem)
+
+    def _on_image(self, generation: int, image: SheetImage) -> None:
+        if generation != self._generation or self._plan is None:
+            return
+        index = image.request.index
+        store = self._details if image.request.clip else self._pictures
+        store[index] = _Picture(image, generation)
+        self._placed[index] = image.placed
+        self._broken.pop(index, None)
+        self._evict()
+        self.viewport().update(self._sheet_rect(index).adjusted(-4, -4, 4, 4).toAlignedRect())
+
+    def _on_sheet_failed(self, generation: int, index: int, message: str) -> None:
+        if generation == self._generation:
+            self._broken[index] = message
+            self.viewport().update()
+
+    def _on_findings(self, generation: int, findings, complete: bool) -> None:
+        if generation == self._generation:
+            self.findings_changed.emit(findings, complete)
+
+    def _evict(self) -> None:
+        """Forget the pictures furthest from the screen once the budget is spent."""
+        total = sum(p.bytes for p in self._pictures.values())
+        if total <= IMAGE_BUDGET_BYTES:
+            return
+        visible = self._visible()
+        middle = visible[len(visible) // 2] if visible else 0
+        for index in sorted(self._pictures, key=lambda i: -abs(i - middle)):
+            if total <= IMAGE_BUDGET_BYTES or index in visible:
+                break
+            total -= self._pictures.pop(index).bytes
+            self._placed.pop(index, None)
+
+    # ── geometry ─────────────────────────────────
+    #
+    # Every side has the same size, so the position of any of them is arithmetic. That is
+    # what keeps scrolling independent of how long the job is.
+
+    def _cols(self) -> int:
+        return min(self._columns, self._plan.sides) if self._plan else self._columns
+
+    def _rows(self) -> int:
+        return -(-self._plan.sides // self._cols()) if self._plan else 0
+
+    def _content_size(self) -> Tuple[float, float]:
+        if self._plan is None:
             return 0.0, 0.0
-        factor = self._base_dpi / self._render_dpi
-        return self._pixmaps[0].width() * factor, self._pixmaps[0].height() * factor
+        w, h = self._plan.width * self._zoom, self._plan.height * self._zoom
+        cols, rows = self._cols(), self._rows()
+        return (2 * _MARGIN + cols * w + (cols - 1) * _GAP,
+                _MARGIN + rows * (h + _LABEL_H) + (rows - 1) * (_GAP - 8) + 8)
 
-    def _apply_zoom(self, zoom: float):
+    def _origin(self) -> Tuple[float, float]:
+        """Top left of the content in viewport coordinates, centred when it is smaller."""
+        cw, ch = self._content_size()
+        vw, vh = self.viewport().width(), self.viewport().height()
+        x = (vw - cw) / 2 if cw < vw else -self.horizontalScrollBar().value()
+        y = (vh - ch) / 2 if ch < vh else -self.verticalScrollBar().value()
+        return x, y
+
+    def _row_pitch(self) -> float:
+        return self._plan.height * self._zoom + _LABEL_H + _GAP - 8
+
+    def _sheet_rect(self, index: int) -> QRectF:
+        """A side in viewport coordinates, on whole device pixels so it draws crisp."""
+        x, y = self._origin()
+        w, h = self._plan.width * self._zoom, self._plan.height * self._zoom
+        row, col = divmod(index, self._cols())
+        dpr = self.devicePixelRatioF()
+        left = round((x + _MARGIN + col * (w + _GAP)) * dpr) / dpr
+        top = round((y + _MARGIN + row * self._row_pitch()) * dpr) / dpr
+        return QRectF(left, top, w, h)
+
+    def _visible(self) -> List[int]:
+        """Sides at least partly on screen."""
+        if self._plan is None:
+            return []
+        _, y = self._origin()
+        pitch = self._row_pitch()
+        first = max(0, int((-y - _MARGIN) // pitch))
+        last = min(self._rows() - 1, int((-y + self.viewport().height() - _MARGIN) // pitch))
+        cols = self._cols()
+        return [i for i in range(first * cols, (last + 1) * cols) if i < self._plan.sides]
+
+    def current_side(self) -> int:
+        """The side the reader is looking at: the first whose middle is on screen."""
+        for index in self._visible():
+            if self._sheet_rect(index).center().y() >= 0:
+                return index
+        return 0
+
+    def _relayout(self) -> None:
+        self._apply_fit()
+        cw, ch = self._content_size()
+        view = self.viewport().size()
+        for bar, content, visible in ((self.horizontalScrollBar(), cw, view.width()),
+                                      (self.verticalScrollBar(), ch, view.height())):
+            bar.setRange(0, max(0, math.ceil(content - visible)))
+            bar.setPageStep(visible)
+        self.viewport().update()
+        self.view_changed.emit()
+        if self._plan is not None and not self._ask.isActive():
+            self._ask.start()
+
+    # ── asking for pictures ──────────────────────
+
+    def _wanted_scale(self) -> float:
+        return self._zoom * self.devicePixelRatioF()
+
+    def _sheet_scale(self) -> float:
+        """What whole sheets are drawn at: the screen's scale, up to a sensible size."""
+        area = self._plan.width * self._plan.height
+        return min(self._wanted_scale(), math.sqrt(MAX_SHEET_PIXELS / area))
+
+    def _requests(self) -> List[Request]:
+        """What is missing, most urgent first."""
+        scale = self._sheet_scale()
+        middle = QPointF(self.viewport().rect().center())
+        visible = sorted(self._visible(), key=lambda i: (
+            self._sheet_rect(i).center() - middle).manhattanLength())
+
+        def missing(index: int) -> bool:
+            have = self._pictures.get(index)
+            return index not in self._broken and (
+                have is None or have.generation != self._generation
+                or abs(have.scale - scale) > scale * 0.002)
+
+        wanted = [Request(i, scale) for i in visible if missing(i)]
+        if self._wanted_scale() > scale * 1.02:
+            wanted += [r for r in map(self._detail_request, visible) if r is not None]
+        if visible:
+            # One screenful either way, so ordinary scrolling never shows blank paper.
+            reach = max(len(visible), self._cols())
+            near = [i for step in range(1, reach + 1)
+                    for i in (max(visible) + step, min(visible) - step)
+                    if 0 <= i < self._plan.sides]
+            affordable = int(IMAGE_BUDGET_BYTES * 0.6 / max(
+                1.0, self._plan.width * self._plan.height * scale * scale * 4))
+            wanted += [Request(i, scale) for i in near[:max(0, affordable - len(visible))]
+                       if missing(i)]
+        return wanted
+
+    def _detail_request(self, index: int) -> Optional[Request]:
+        """The part of a side that is on screen, at full sharpness."""
+        rect = self._sheet_rect(index)
+        shown = rect.intersected(QRectF(self.viewport().rect()))
+        if shown.isEmpty():
+            return None
+        have = self._details.get(index)
+        scale = self._wanted_scale()
+
+        def on_sheet(r: QRectF) -> QRectF:
+            return QRectF((r.x() - rect.x()) / self._zoom, (r.y() - rect.y()) / self._zoom,
+                          r.width() / self._zoom, r.height() / self._zoom)
+
+        area = on_sheet(shown)
+        if have is not None and have.generation == self._generation and abs(
+                have.scale - scale) < scale * 0.002:
+            x0, y0, x1, y1 = have.clip
+            if QRectF(x0, y0, x1 - x0, y1 - y0).adjusted(-.5, -.5, .5, .5).contains(area):
+                return None
+        spare = 0.2  # a little more than the screen, so small moves need nothing new
+        area = area.adjusted(-area.width() * spare, -area.height() * spare,
+                             area.width() * spare, area.height() * spare).intersected(
+            QRectF(0, 0, self._plan.width, self._plan.height))
+        # Whole pixels, or the clip would sit a fraction off the sheet beneath it.
+        clip = (math.floor(area.left() * scale) / scale, math.floor(area.top() * scale) / scale,
+                math.ceil(area.right() * scale) / scale, math.ceil(area.bottom() * scale) / scale)
+        return Request(index, scale, clip)
+
+    def _ask_for_pictures(self) -> None:
+        if self._plan is None or self.client.generation != self._generation:
+            return
+        self._ask.stop()
+        for index in [i for i in self._details if i not in self._visible()]:
+            del self._details[index]
+        self.client.want(self._requests())
+
+    # ── zoom and scroll ──────────────────────────
+
+    def set_columns(self, n: int) -> None:
+        side = self.current_side()
+        self._columns = n
+        self._relayout()
+        self.go_to_side(side)
+
+    def _apply_fit(self) -> None:
+        """Keep a fitted view fitted when the window or the sheet changes size."""
+        if self._plan is None or self._fit is None:
+            return
+        cols = self._cols()
+        # The scroll bar's width is always reserved: letting it decide the fit makes the
+        # view flip back and forth between fitting with it and without it.
+        view = self.maximumViewportSize()
+        bar = self.verticalScrollBar().sizeHint().width()
+        across = (view.width() - bar - 2 * _MARGIN - (cols - 1) * _GAP) / cols / self._plan.width
+        zoom = across
+        if self._fit == "page":
+            down = (view.height() - 2 * _MARGIN - _LABEL_H + 8) / self._plan.height
+            zoom = min(across, down)
+        self._zoom = max(ZOOM_MIN, min(ZOOM_MAX, zoom))
+
+    def _zoom_to(self, zoom: float, anchor: Optional[QPointF] = None) -> None:
+        """Zoom, keeping whatever is under *anchor* (the middle by default) in place."""
+        if self._plan is None:
+            return
+        zoom = max(ZOOM_MIN, min(ZOOM_MAX, zoom))
+        anchor = anchor or QPointF(self.viewport().rect().center())
+        visible = self._visible()
+        index = min(visible, default=0, key=lambda i: (
+            self._sheet_rect(i).center() - anchor).manhattanLength())
+        rect = self._sheet_rect(index)
+        spot = QPointF((anchor.x() - rect.x()) / self._zoom, (anchor.y() - rect.y()) / self._zoom)
+
+        self._fit = None
         self._zoom = zoom
-        self._rebuild_display()
-        # Re-rasterise if the sheets are now drawn much larger or smaller than the
-        # pixels we have, so zooming in sharpens instead of magnifying blur.
-        # Compare against the budgeted DPI a new render would actually use —
-        # on a large job the budget caps it below the zoom target, and without
-        # that every zoom click would queue a re-render that changes nothing.
-        if self._project and abs(self._planned_dpi() - self._render_dpi) > 24:
-            self._debounce.start()
+        self._ask.stop()
+        self._relayout()
+        rect = self._sheet_rect(index)
+        self._scroll_by(rect.x() + spot.x() * zoom - anchor.x(),
+                        rect.y() + spot.y() * zoom - anchor.y())
+        self._ask.start(90)  # let a wheel gesture finish; the old picture stretches meanwhile
 
-    def zoom_in(self):
-        self._apply_zoom(min(4.0, (self._zoom if self._zoom > 0 else 1.0) * 1.25))
+    def _scroll_by(self, dx: float, dy: float) -> None:
+        for bar, delta in ((self.horizontalScrollBar(), dx), (self.verticalScrollBar(), dy)):
+            bar.setValue(bar.value() + round(delta))
 
-    def zoom_out(self):
-        self._apply_zoom(max(0.15, (self._zoom if self._zoom > 0 else 1.0) / 1.25))
+    def zoom_in(self) -> None:
+        self._zoom_to(self._zoom * _ZOOM_STEP)
 
-    def fit_width(self):
-        if not self._pixmaps:
-            return
-        avail = self.viewport().width() - self._grid.spacing() * (self._columns + 1) - 40
-        per_col = avail / self._columns
-        sheet_w, _ = self._sheet_size_pt()
-        self._apply_zoom(per_col / sheet_w if sheet_w > 0 else 1.0)
+    def zoom_out(self) -> None:
+        self._zoom_to(self._zoom / _ZOOM_STEP)
 
-    def fit_page(self):
-        if not self._pixmaps:
-            return
-        vp = self.viewport()
-        avail_w = (vp.width() - 60) / self._columns
-        avail_h = vp.height() - 70
-        sheet_w, sheet_h = self._sheet_size_pt()
-        self._apply_zoom(min(avail_w / sheet_w if sheet_w else 1,
-                             avail_h / sheet_h if sheet_h else 1))
+    def fit_width(self) -> None:
+        self._refit("width")
 
-    def actual_size(self):
-        try:
-            screen_dpi = QApplication.primaryScreen().logicalDotsPerInch()
-        except Exception:
-            screen_dpi = 96
-        self._apply_zoom(screen_dpi / self._base_dpi)
+    def fit_page(self) -> None:
+        self._refit("page")
+
+    def _refit(self, how: str) -> None:
+        side = self.current_side()
+        self._fit = how
+        self._relayout()
+        self.go_to_side(side)
+
+    def _actual_zoom(self) -> float:
+        screen = self.screen()
+        return (screen.logicalDotsPerInch() if screen else 96.0) / 72.0
+
+    def actual_size(self) -> None:
+        self._zoom_to(self._actual_zoom())
 
     def get_zoom_percent(self) -> int:
-        z = self._zoom if self._zoom > 0 else 1.0
-        return int(z * 100)
+        """Of actual size: 100 means a printed centimetre is a centimetre on screen."""
+        return round(self._zoom / self._actual_zoom() * 100)
 
-    # ── rendering ────────────────────────────────
-
-    def _target_dpi(self) -> int:
-        """
-        The DPI worth rasterising at for the current zoom.
-
-        Rendering at 72 and letting Qt scale up is what made the preview soft; asking
-        MuPDF for the pixels instead keeps text and rules crisp. Capped so that zooming
-        a large job in doesn't turn every sheet into a huge bitmap.
-        """
-        try:
-            screen = QApplication.primaryScreen()
-            ratio = screen.devicePixelRatio() if screen else 1.0
-        except Exception:
-            ratio = 1.0
-        zoom = self._zoom if self._zoom > 0 else 1.0
-        return int(max(96, min(300, self._base_dpi * zoom * ratio)))
-
-    def _planned_dpi(self) -> int:
-        """The DPI a render started now would use: the zoom target capped by
-        the memory budget. The worker recomputes this with the real sheet
-        count once the job is imposed; this estimate (last render's count)
-        is what the zoom heuristic compares against."""
-        target = self._target_dpi()
-        if not self._project:
-            return target
-        w_pt, h_pt = sheet_size_pt(self._project)
-        count = len(self._pixmaps) or 1
-        return budgeted_dpi(count, w_pt, h_pt, target)
-
-    def _do_render(self):
-        if not self._project or not self._project.source_pdf_path:
+    def go_to_side(self, index: int) -> None:
+        if self._plan is None:
             return
-        self._generation += 1
-        # Cancel any in-flight render but NEVER wait() for it here: that used
-        # to freeze the GUI thread until the old render finished (PyMuPDF
-        # holds the GIL through each call, so the wait was long). The old
-        # worker's late done/error is dropped by the generation check.
-        if self._worker is not None:
-            self._worker.cancel()
-        worker = _RenderWorker(
-            self._project, self._target_dpi(),
-            (self._show_tops, self._show_numbers, self._show_frames,
-             self._show_previews),
-            self._generation,
-        )
-        worker.done.connect(self._on_done)
-        worker.error.connect(self._on_error)
-        worker.finished.connect(self._retire_worker)
-        self._workers.append(worker)
-        self._worker = worker
-        worker.start()
+        index = max(0, min(self._plan.sides - 1, index))
+        row = index // self._cols()
+        self.verticalScrollBar().setValue(round(row * self._row_pitch()))
 
-    def _retire_worker(self):
-        worker = self.sender()
-        if worker in self._workers:
-            self._workers.remove(worker)
-        if self._worker is worker:
-            self._worker = None
-        worker.deleteLater()
+    def look_at(self, index: int, x: float, y: float, span: float) -> bool:
+        """
+        Bring a spot of a side to the middle. *x* and *y* go from 0 to 1 across the sheet;
+        *span* is how much of its width to show. False if there is nothing to show yet.
+        """
+        if self._plan is None:
+            return False
+        self.go_to_side(min(index, self._plan.sides - 1))
+        rect = self._sheet_rect(min(index, self._plan.sides - 1))
+        spot = QPointF(rect.x() + x * rect.width(), rect.y() + y * rect.height())
+        middle = QPointF(self.viewport().rect().center())
+        self._scroll_by(spot.x() - middle.x(), spot.y() - middle.y())
+        rect = self._sheet_rect(min(index, self._plan.sides - 1))
+        spot = QPointF(rect.x() + x * rect.width(), rect.y() + y * rect.height())
+        self._zoom_to(self.viewport().width() / (span * self._plan.width), spot)
+        rect = self._sheet_rect(min(index, self._plan.sides - 1))
+        self._scroll_by(rect.x() + x * rect.width() - middle.x(),
+                        rect.y() + y * rect.height() - middle.y())
+        return True
 
-    def _stop_workers(self):
-        """Cancel every in-flight render and join it. Only for teardown paths
-        (clear_all/cleanup) — calling this on a settings change would block
-        the GUI thread, which is exactly what the per-render workers avoid."""
-        self._generation += 1  # invalidate results still in flight
-        for worker in self._workers:
-            worker.cancel()
-        for worker in self._workers:
-            worker.wait()
+    def look_at_corner(self, span: float) -> bool:
+        """The top left corner of the first page, where cuts, bleed and marks meet."""
+        placed = self._placed.get(0)
+        if self._plan is None or not placed or self._generation != self.client.generation:
+            return False
+        first = min(placed, key=lambda page: (page.trim.y0, page.trim.x0)).trim
+        return self.look_at(0, first.x0 / self._plan.width, first.y0 / self._plan.height, span)
 
-    def _on_done(self, images: list, render_dpi: int, generation: int):
-        if generation != self._generation:
-            return  # a newer settings change superseded this render
-        self._render_dpi = render_dpi
-        # QPixmap belongs on the GUI thread; the worker handed us QImages.
-        self._pixmaps = [QPixmap.fromImage(img) for img in images]
-        if self._zoom <= 0:
-            self._rebuild_display()
-            QTimer.singleShot(50, self.fit_width)
+    # ── painting ─────────────────────────────────
+
+    def paintEvent(self, _event) -> None:
+        painter = QPainter(self.viewport())
+        painter.fillRect(self.viewport().rect(), QColor(t.BG))
+        if self._plan is None:
+            self._paint_message(painter)
+            return
+        painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        for index in self._visible():
+            self._paint_sheet(painter, index)
+
+    def _paint_message(self, painter: QPainter) -> None:
+        text = self._message or (tr("Reading the file…") if self._project is not None else "")
+        painter.setPen(QColor(t.DESTRUCTIVE if self._message else t.FG_MUTED))
+        painter.setFont(_font(t.TEXT_MD))
+        area = self.viewport().rect().adjusted(80, 0, -80, 0)
+        painter.drawText(
+            area, Qt.AlignmentFlag.AlignCenter | Qt.TextFlag.TextWordWrap, text)
+
+    def _paint_sheet(self, painter: QPainter, index: int) -> None:
+        rect = self._sheet_rect(index)
+        painter.setPen(Qt.PenStyle.NoPen)
+        for spread, alpha in ((6, 18), (3, 34), (1, 60)):
+            painter.setBrush(QColor(0, 0, 0, alpha))
+            painter.drawRoundedRect(rect.adjusted(-spread, -spread + 1, spread, spread + 1),
+                                    spread, spread)
+        painter.fillRect(rect, _PAPER)
+
+        painter.save()
+        painter.setClipRect(rect)
+        for picture in (self._pictures.get(index), self._details.get(index)):
+            if picture is not None:
+                self._paint_picture(painter, rect, picture)
+        broken = self._broken.get(index)
+        if broken:
+            painter.setPen(QColor(t.DESTRUCTIVE))
+            painter.setFont(_font(t.TEXT_SM))
+            painter.drawText(rect, Qt.AlignmentFlag.AlignCenter, broken)
+        for page in self._placed.get(index, ()):
+            self._paint_overlays(painter, rect, page)
+        painter.restore()
+
+        number, side = self._plan.labels[index]
+        label = tr("Sheet {number}", number=number) + (
+            f"  ·  {tr(side, 'side of the sheet')}" if side else "")
+        painter.setPen(QColor(t.FG_FAINT))
+        painter.setFont(_font(t.TEXT_2XS))
+        painter.drawText(QRectF(rect.x(), rect.bottom(), rect.width(), _LABEL_H),
+                         Qt.AlignmentFlag.AlignCenter, label)
+
+    def _paint_picture(self, painter: QPainter, rect: QRectF, picture: _Picture) -> None:
+        pixmap, exact = picture.pixmap, self._wanted_scale()
+        x, y = (picture.clip[0], picture.clip[1]) if picture.clip else (0.0, 0.0)
+        at = QPointF(rect.x() + x * self._zoom, rect.y() + y * self._zoom)
+        if abs(picture.scale - exact) <= exact * 0.002:
+            # One picture pixel per screen pixel: no resampling, no softness.
+            dpr = self.devicePixelRatioF()
+            pixmap.setDevicePixelRatio(dpr)
+            painter.drawPixmap(QPointF(round(at.x() * dpr) / dpr, round(at.y() * dpr) / dpr),
+                               pixmap)
+            return
+        pixmap.setDevicePixelRatio(1.0)
+        size = self._zoom / picture.scale
+        painter.drawPixmap(
+            QRectF(at.x(), at.y(), pixmap.width() * size, pixmap.height() * size),
+            pixmap, QRectF(pixmap.rect()))
+
+    def _paint_overlays(self, painter: QPainter, sheet: QRectF, page: PlacedPage) -> None:
+        z = self._zoom
+        trim = QRectF(sheet.x() + page.trim.x0 * z, sheet.y() + page.trim.y0 * z,
+                      page.trim.width * z, page.trim.height * z)
+        if not self._show_previews:
+            painter.fillRect(trim, QColor("#F1F1F1"))
+        if self._show_frames:
+            painter.setBrush(Qt.BrushStyle.NoBrush)
+            painter.setPen(QPen(_MAGENTA, 1.0))
+            painter.drawRect(trim)
+        if self._show_tops:
+            self._paint_top(painter, trim, page.rotate)
+        if self._show_numbers:
+            self._paint_number(painter, trim, str(page.page_number))
+
+    @staticmethod
+    def _paint_top(painter: QPainter, trim: QRectF, rotate: int) -> None:
+        """A bar along the page's own top edge and an arrow pointing at it."""
+        corners = {0: (trim.topLeft(), trim.topRight(), QPointF(0, 1)),
+                   90: (trim.bottomLeft(), trim.topLeft(), QPointF(1, 0)),
+                   180: (trim.bottomRight(), trim.bottomLeft(), QPointF(0, -1)),
+                   270: (trim.topRight(), trim.bottomRight(), QPointF(-1, 0))}
+        a, b, inward = corners.get(rotate % 360, corners[0])
+        middle = (a + b) / 2
+        size = max(5.0, min(14.0, min(trim.width(), trim.height()) * 0.06))
+        along = (b - a) / max(1.0, math.hypot(b.x() - a.x(), b.y() - a.y()))
+        painter.setPen(QPen(_MAGENTA, 3.0, Qt.PenStyle.SolidLine, Qt.PenCapStyle.FlatCap))
+        painter.drawLine(a + inward * 1.5, b + inward * 1.5)
+        arrow = QPainterPath(middle + inward * 5)
+        arrow.lineTo(middle + inward * (5 + size) + along * size * 0.7)
+        arrow.lineTo(middle + inward * (5 + size) - along * size * 0.7)
+        arrow.closeSubpath()
+        painter.fillPath(arrow, _MAGENTA)
+
+    @staticmethod
+    def _paint_number(painter: QPainter, trim: QRectF, text: str) -> None:
+        """
+        The source page's number on a badge in the middle of the page.
+
+        Centred by the ink of the digits, not by the font's line box, which sits them
+        visibly high; and small enough to leave the page readable.
+        """
+        size = max(9.0, min(26.0, min(trim.width(), trim.height()) * 0.12))
+        if min(trim.width(), trim.height()) < 16:
+            return
+        font = _font(size, QFont.Weight.DemiBold)
+        ink = QPainterPath()
+        ink.addText(0, 0, font, text)
+        bounds = ink.boundingRect()
+        height = size * 1.75
+        width = max(height, bounds.width() + size * 1.1)
+        centre = trim.center()
+        badge = QRectF(centre.x() - width / 2, centre.y() - height / 2, width, height)
+        painter.setPen(QPen(QColor(255, 255, 255, 215), 1.5))
+        painter.setBrush(_MAGENTA)
+        painter.drawRoundedRect(badge, height / 2, height / 2)
+        painter.fillPath(ink.translated(centre - bounds.center()), QColor("#FFFFFF"))
+
+    # ── input ────────────────────────────────────
+
+    def scrollContentsBy(self, _dx: int, _dy: int) -> None:
+        self.viewport().update()
+        self.view_changed.emit()
+        if self._plan is not None and not self._ask.isActive():
+            self._ask.start(12)
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        side = self.current_side() if self._fit else None
+        self._relayout()
+        if side:
+            self.go_to_side(side)
+
+    def event(self, event) -> bool:
+        if event.type() == QEvent.Type.DevicePixelRatioChange:
+            self._relayout()  # moved to a screen with another scale: draw again for it
+        return super().event(event)
+
+    def viewportEvent(self, event) -> bool:
+        if event.type() == QEvent.Type.ToolTip:
+            text = self._describe(QPointF(event.pos()))
+            if text:
+                QToolTip.showText(event.globalPos(), text, self.viewport())
+            else:
+                QToolTip.hideText()
+            return True
+        return super().viewportEvent(event)
+
+    def page_at(self, point: QPointF) -> Optional[PlacedPage]:
+        for index in self._visible():
+            rect = self._sheet_rect(index)
+            if rect.contains(point):
+                x, y = ((point.x() - rect.x()) / self._zoom, (point.y() - rect.y()) / self._zoom)
+                for page in self._placed.get(index, ()):
+                    if page.trim.x0 <= x <= page.trim.x1 and page.trim.y0 <= y <= page.trim.y1:
+                        return page
+        return None
+
+    def _describe(self, point: QPointF) -> str:
+        page = self.page_at(point)
+        if page is None:
+            return ""
+        w, h = page.trim.width, page.trim.height
+        if page.rotate % 180:
+            w, h = h, w
+        size = " × ".join(
+            written(self.unit.from_mm(pt_to_mm(v)), max(0, self.unit.decimals - 1))
+            for v in (w, h))
+        lines = [tr("Page {number}", number=page.page_number),
+                 tr("{size}, {percent}% of original size",
+                    size=f"{size} {self.unit.value}", percent=written(page.scale * 100))]
+        if page.rotate:
+            lines.append(tr("Upside down") if page.rotate == 180 else tr("On its side"))
+        return "\n".join(lines)
+
+    def wheelEvent(self, event) -> None:
+        modifiers = event.modifiers()
+        delta = event.angleDelta()
+        if modifiers & Qt.KeyboardModifier.ControlModifier:
+            steps = (delta.y() or delta.x()) / 120
+            self._zoom_to(self._zoom * _ZOOM_STEP ** steps, event.position())
+        elif modifiers & Qt.KeyboardModifier.ShiftModifier:
+            self._scroll_by(-(delta.y() or delta.x()), 0)
+        elif not event.pixelDelta().isNull():
+            self._scroll_by(-event.pixelDelta().x(), -event.pixelDelta().y())
         else:
-            self._rebuild_display()
+            self._scroll_by(-delta.x(), -delta.y())
+        event.accept()
 
-    def _on_error(self, msg: str, generation: int):
-        if generation != self._generation:
+    def mousePressEvent(self, event) -> None:
+        middle = event.button() == Qt.MouseButton.MiddleButton
+        if self._plan is not None and (middle or event.button() == Qt.MouseButton.LeftButton):
+            self._drag = (event.globalPosition().toPoint(), self.horizontalScrollBar().value(),
+                          self.verticalScrollBar().value())
+            self.viewport().setCursor(Qt.CursorShape.ClosedHandCursor)
+
+    def mouseMoveEvent(self, event) -> None:
+        if self._drag is not None:
+            start, h, v = self._drag
+            moved = event.globalPosition().toPoint() - start
+            self.horizontalScrollBar().setValue(h - moved.x())
+            self.verticalScrollBar().setValue(v - moved.y())
+
+    def mouseReleaseEvent(self, _event) -> None:
+        self._drag = None
+        self.viewport().unsetCursor()
+
+    def mouseDoubleClickEvent(self, event) -> None:
+        if self._plan is None:
+            self.open_requested.emit()
             return
-        self._clear_grid()
-        lbl = QLabel(f"Render error:\n{msg}")
-        lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        lbl.setStyleSheet(f"color: {t.DESTRUCTIVE}; font-size: {t.TEXT_SM}px; padding: 40px;")
-        self._grid.addWidget(lbl, 0, 0)
+        # In to the page under the pointer; again to see the whole sheet.
+        if self._fit is None and self._zoom > self._actual_zoom() * 1.4:
+            self.fit_page()
+        else:
+            self._zoom_to(max(self._zoom * 2, self._actual_zoom() * 1.5), event.position())
 
-    # ── display ──────────────────────────────────
-
-    def _rebuild_display(self):
-        self._clear_grid()
-        if not self._pixmaps:
-            self._show_placeholder()
+    def keyPressEvent(self, event) -> None:
+        page = self.viewport().height() * 0.9
+        moves = {
+            Qt.Key.Key_PageDown: (0, page), Qt.Key.Key_Space: (0, page),
+            Qt.Key.Key_PageUp: (0, -page), Qt.Key.Key_Down: (0, 60), Qt.Key.Key_Up: (0, -60),
+            Qt.Key.Key_Left: (-60, 0), Qt.Key.Key_Right: (60, 0),
+            Qt.Key.Key_Home: (0, -1e9), Qt.Key.Key_End: (0, 1e9),
+        }
+        move = moves.get(event.key())
+        if move is None or event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+            super().keyPressEvent(event)
             return
+        limit = self.verticalScrollBar().maximum()
+        self._scroll_by(move[0], max(-limit, min(limit, move[1])))
 
-        zoom = max(0.1, self._zoom) if self._zoom > 0 else 1.0
-        cols = self._columns
 
-        for i, pm in enumerate(self._pixmaps):
-            row = i // cols
-            col = i % cols
-
-            container = QWidget()
-            container.setStyleSheet("background: transparent;")
-            vbox = QVBoxLayout(container)
-            vbox.setContentsMargins(4, 4, 4, 6)
-            vbox.setSpacing(4)
-
-            lbl = QLabel()
-            # zoom is against the sheet's own points, so convert out of render DPI.
-            display_scale = zoom * self._base_dpi / self._render_dpi
-            target_w = max(60, int(pm.width() * display_scale))
-            # Keep the screen's extra pixels: the render already asked MuPDF for them
-            # (_target_dpi multiplies by the device pixel ratio), so scaling down to
-            # logical width and letting Qt stretch it back up blurred the preview on
-            # 150-200% displays. Scale to physical pixels and tag the pixmap instead.
-            dpr = max(1.0, self.devicePixelRatioF())
-            scaled = pm.scaledToWidth(max(1, round(target_w * dpr)),
-                                      Qt.TransformationMode.SmoothTransformation)
-            scaled.setDevicePixelRatio(dpr)
-            lbl.setPixmap(scaled)
-            lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            lbl.setStyleSheet(f"border: 1px solid {t.BORDER};")
-            vbox.addWidget(lbl)
-
-            num = QLabel(str(i + 1))
-            num.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            num.setStyleSheet(f"color: {t.FG_FAINT}; font-size: {t.TEXT_2XS}px; background: transparent;")
-            vbox.addWidget(num)
-
-            self._grid.addWidget(container, row, col,
-                                 Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignHCenter)
-            self._sheet_widgets.append(container)
-
-    # ── cleanup ──────────────────────────────────
-
-    def cleanup(self):
-        self._stop_workers()
+def _font(pixels: float, weight=QFont.Weight.Normal) -> QFont:
+    font = QFont()
+    font.setFamilies(families())
+    font.setPixelSize(max(1, round(pixels)))
+    font.setWeight(weight)
+    return font

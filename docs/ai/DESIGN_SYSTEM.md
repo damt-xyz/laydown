@@ -22,7 +22,13 @@ equal there, which is the whole point. `theme.oklch()` and `theme.mix()` do the 
 | `OVERLAY` `#FF0090` | Preview overlays only. **Never printed** — deliberately outside the palette |
 
 Metrics: radius 2/4/6/8/12 · text 11/12/13/14/16 · spacing 4/6/8/12/16/24 ·
-`SECTION_HEADER_H` 36 · `PANEL_W` 320 · 4px scrollbars, 44px min thumb.
+`SECTION_HEADER_H` 36 · `PANEL_W` 340 · `HEADER_H` 56 (toolbar and tab strip end on one line) ·
+`FIELD_H` 32 (every field, dropdown and segmented control) · 4px scrollbars, 44px min thumb.
+
+**One axis.** Everything in the panel starts at `PANEL_PAD` (16) and ends at the same distance from the
+other side; scroll bars lie over the margin (`QuietScrollArea`) instead of pushing content aside. Two
+short related values share a row as equal halves (`Control.half`). `tests/test_window.py::TestAlignment`
+measures all of this on the real window.
 
 ## Rules
 - **One accent.** Everything interactive highlights with `ACCENT`. Magenta is reserved for
@@ -34,9 +40,13 @@ Metrics: radius 2/4/6/8/12 · text 11/12/13/14/16 · spacing 4/6/8/12/16/24 ·
 - **Sections name what they edit** (`Booklet`, `Bleed`, `Margins`) — never `Settings`,
   `Options`, `General`. Enforced by `tests/test_capabilities.py`.
 - Switch labels never start with "Enable" — the switch already says on/off. Also enforced.
-- Segmented controls: full-width, ≤4 options, ≤14 chars each. Enforced.
-- Icons are **drawn in code with QPainter** (`_ico_*` in `main_window.py`) — no icon files at
-  runtime except the app icon in `assets/icons/`. 1.0–1.5px pens, `_STROKE`/`_FILL`.
+- Segmented controls: full-width, ≤4 options, ≤14 chars each. Enforced. The main choice of a tab uses
+  `Tiles` instead: two by two, icon beside label.
+- **Reset only shows when there is something to reset**, so it also marks a section that isn't at its defaults.
+- **Focus rings are for the keyboard** (`components.KeyboardFocus` sets the `keyboardFocus` property).
+- Page numbers in the preview sit on a small badge, centred by the ink of the digits, not the font's line box.
+- Icons are **Lucide**, verbatim geometry in `ui/icons.py`, drawn at runtime. No icon files except the
+  app icon in `assets/icons/`. Never use a character as an icon (see GOTCHAS on missing glyphs).
 - Font: Segoe UI (`theme.FONT_FAMILY`) — the platform stand-in for Toolcraft's Inter.
 - The in-app help restates the palette inline but **reads it from `theme`** (`ui/help.py`),
   so tokens only change in one place.

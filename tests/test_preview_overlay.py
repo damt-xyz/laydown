@@ -19,7 +19,7 @@ from laydown.engine.data_model import (
     SourceSettings, SourceBox,
 )
 from laydown.engine.impose import impose_to_temp
-from laydown.ui.preview_panel import cells_from_result
+from laydown.ui.preview_panel import overlay_cells
 
 from tests.helpers import page_token, word_centers
 
@@ -46,13 +46,13 @@ class TestOverlayMatchesOutput:
             doc = fitz.open(path)
             for sheet_idx in range(result.sheets):
                 found = word_centers(doc[sheet_idx])
-                for cell in cells_from_result(result, sheet_idx):
-                    centre = found[page_token(cell.page_num)]
-                    assert cell.x0 <= centre.x <= cell.x1, (
-                        f"page {cell.page_num} sits outside its overlay horizontally"
+                for cell in overlay_cells(result, sheet_idx):
+                    centre = found[page_token(cell.page_number)]
+                    assert cell.trim.x0 <= centre.x <= cell.trim.x1, (
+                        f"page {cell.page_number} sits outside its overlay horizontally"
                     )
-                    assert cell.y0 <= centre.y <= cell.y1, (
-                        f"page {cell.page_num} sits outside its overlay vertically"
+                    assert cell.trim.y0 <= centre.y <= cell.trim.y1, (
+                        f"page {cell.page_number} sits outside its overlay vertically"
                     )
             doc.close()
         finally:
@@ -63,8 +63,8 @@ class TestOverlayMatchesOutput:
         path, result = _impose(a_project(src))
         try:
             assert result.sheets == 2
-            assert len(cells_from_result(result, 0)) == 2
-            assert len(cells_from_result(result, 1)) == 1, (
+            assert len(overlay_cells(result, 0)) == 2
+            assert len(overlay_cells(result, 1)) == 1, (
                 "the empty half of the last sheet must not be outlined"
             )
         finally:
@@ -77,9 +77,9 @@ class TestOverlayMatchesOutput:
         trim_path, trim_result = _impose(a_project(src, box=SourceBox.TRIM))
         media_path, media_result = _impose(a_project(src, box=SourceBox.MEDIA))
         try:
-            t = cells_from_result(trim_result, 0)[0]
-            m = cells_from_result(media_result, 0)[0]
-            assert (t.x0, t.y0, t.x1, t.y1) != (m.x0, m.y0, m.x1, m.y1)
+            t = overlay_cells(trim_result, 0)[0]
+            m = overlay_cells(media_result, 0)[0]
+            assert t.trim != m.trim
         finally:
             os.unlink(trim_path)
             os.unlink(media_path)
@@ -89,10 +89,10 @@ class TestOverlayMatchesOutput:
         path, result = _impose(a_project(src, layout=LayoutType.BOOKLET))
         try:
             assert result.sheets == 4
-            first = cells_from_result(result, 0)
+            first = overlay_cells(result, 0)
             # Outer side carries the last page on the left, the first on the right.
-            assert [c.page_num for c in first] == [8, 1]
-            assert first[0].x0 < first[1].x0
+            assert [c.page_number for c in first] == [8, 1]
+            assert first[0].trim.x0 < first[1].trim.x0
         finally:
             os.unlink(path)
 
@@ -100,6 +100,6 @@ class TestOverlayMatchesOutput:
         src = source_pdf(n_pages=2)
         path, result = _impose(a_project(src))
         try:
-            assert cells_from_result(result, 99) == []
+            assert overlay_cells(result, 99) == []
         finally:
             os.unlink(path)

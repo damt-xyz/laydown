@@ -1,0 +1,2021 @@
+# Laydown, Indonesian
+# Copyright 2026 damt.xyz and contributors. AGPL-3.0-only.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: laydown/ui/main_window.py
+msgid "&About Laydown"
+msgstr "Te&ntang Laydown"
+
+#: laydown/ui/main_window.py
+msgid "&Actual Size"
+msgstr "Ukuran &Asli"
+
+#: laydown/ui/main_window.py
+msgid "&Add Files…"
+msgstr "&Tambah Berkas…"
+
+#: laydown/ui/main_window.py
+msgid "&Close File"
+msgstr "T&utup Berkas"
+
+#. a button or the menu of a text field
+msgid "&Copy"
+msgstr "&Salin"
+
+#: laydown/ui/main_window.py
+msgid "&Edit"
+msgstr "&Edit"
+
+#: laydown/ui/main_window.py
+msgid "&File"
+msgstr "&Berkas"
+
+#: laydown/ui/main_window.py
+msgid "&Generate PDF…"
+msgstr "Buat &PDF…"
+
+#: laydown/ui/main_window.py
+msgid "&Help"
+msgstr "Ba&ntuan"
+
+#. a button or the menu of a text field
+msgid "&No"
+msgstr "&Tidak"
+
+#: laydown/ui/main_window.py
+msgid "&Open…"
+msgstr "&Buka…"
+
+#. a button or the menu of a text field
+msgid "&Paste"
+msgstr "&Tempel"
+
+#: laydown/ui/main_window.py
+msgid "&Preflight…"
+msgstr "Pe&riksa…"
+
+#: laydown/ui/main_window.py
+msgid "&Presets"
+msgstr "&Preset"
+
+#: laydown/ui/main_window.py
+msgid "&Print…"
+msgstr "&Cetak…"
+
+#: laydown/ui/main_window.py
+msgid "&Quit"
+msgstr "&Keluar"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "&Redo"
+msgstr "&Ulangi"
+
+#: laydown/ui/main_window.py
+msgid "&Save These Settings…"
+msgstr "&Simpan Pengaturan Ini…"
+
+#. a button or the menu of a text field
+msgid "&Step up"
+msgstr "&Naikkan"
+
+#: laydown/ui/main_window.py
+msgid "&Tour of the App"
+msgstr "&Tur Aplikasi"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "&Undo"
+msgstr "&Urungkan"
+
+#: laydown/ui/main_window.py
+msgid "&Units"
+msgstr "&Satuan"
+
+#: laydown/ui/main_window.py
+msgid "&View"
+msgstr "&Tampilan"
+
+#. a button or the menu of a text field
+msgid "&Yes"
+msgstr "&Ya"
+
+#: laydown/engine/preflight.py
+msgid "'Fit to cell' makes small pages larger. 'Actual size' (Layout) keeps them at 100%, which matters if the job has to hold its dimensions."
+msgstr "\"Pas ke sel\" memperbesar halaman kecil. \"Ukuran asli\" (Tata letak) menjaganya tetap 100%, penting bila ukuran hasil harus tepat."
+
+#. what 'Reorder' does
+msgid "'reverse', or every page number in the new order."
+msgstr "\"reverse\", atau semua nomor halaman dalam urutan baru."
+
+#: laydown/engine/preflight.py
+msgid "'Turn pages to fit' may also help."
+msgstr "\"Putar agar muat\" juga bisa membantu."
+
+#: laydown/engine/service.py
+msgid "'{name}' could not be written. It may be open in another program — close it there, or choose another name."
+msgstr "\"{name}\" tidak bisa ditulis. Mungkin sedang terbuka di program lain: tutup dulu, atau pilih nama lain."
+
+#: laydown/engine/source.py
+msgid "'{name}' is password-protected and cannot be imposed without its password"
+msgstr "\"{name}\" dilindungi kata sandi dan tidak bisa dipakai tanpa kata sandinya"
+
+#: laydown/i18n.py
+msgctxt "list"
+msgid ", "
+msgstr ", "
+
+#. page step 'Insert blank pages', After pages: grey hint in the empty field
+msgid "1, 8  (0 = before the first)"
+msgstr "1, 8  (0 = sebelum yang pertama)"
+
+#. what the mark 'Collating Marks' is for
+msgid "A block that steps down sheet by sheet, so a missing or misplaced one shows."
+msgstr "Blok yang turun lembar demi lembar, sehingga terlihat bila ada yang hilang atau salah tempat."
+
+#. Layout > Booklet, Blanks in the middle: explanation
+msgid "A booklet pads out to a multiple of four. Put the blanks at the centre spread instead of the end, to keep a printed back cover. An odd blank goes just inside the back cover, so every page stays on its own side of the spread."
+msgstr "Buklet dilengkapi sampai kelipatan empat. Taruh halaman kosong di tengah, bukan di akhir, agar sampul belakang tetap tercetak. Bila tersisa satu, letaknya tepat sebelum sampul belakang, sehingga setiap halaman tetap di sisinya."
+
+#. what the mark 'Perforation Marks' is for
+msgid "A dotted line along the fold of a booklet."
+msgstr "Garis titik-titik di sepanjang lipatan buklet."
+
+#: laydown/engine/preflight.py
+msgid "A folded sheet always carries four pages. Use 'Blanks in the middle' to keep a printed back cover."
+msgstr "Lembar yang dilipat selalu berisi empat halaman. Pakai \"Kosong di tengah\" agar sampul belakang tetap tercetak."
+
+#: laydown/engine/preflight.py
+msgid "A mark PDF that is not readable as a PDF with pages is silently skipped at export time."
+msgstr "PDF tanda yang tidak terbaca atau tanpa halaman dilewati saat ekspor."
+
+#: laydown/engine/preflight.py
+msgid "A page without a trim box falls back to its crop box, which is the right behaviour for an ordinary PDF."
+msgstr "Halaman tanpa ukuran potong memakai kotak crop-nya. Untuk PDF biasa, itu sudah benar."
+
+#. mark 'Custom Mark (PDF)', Artwork: grey hint in the empty field
+msgid "A PDF on this computer"
+msgstr "PDF di komputer ini"
+
+#: laydown/engine/preflight.py
+msgid "A preprocessor cannot be applied: {problem}"
+msgstr "Satu langkah tidak bisa diterapkan: {problem}"
+
+#. what the mark 'Trim Line' is for
+msgid "A thin grey outline around every page."
+msgstr "Garis abu-abu tipis di sekeliling setiap halaman."
+
+#: laydown/ui/dialogs.py
+msgid "About Laydown"
+msgstr "Tentang Laydown"
+
+#: laydown/engine/preflight.py
+msgid "About {percent}% of each cell is empty"
+msgstr "Sekitar {percent}% dari setiap sel kosong"
+
+#: laydown/ui/main_window.py
+msgid "actual size"
+msgstr "ukuran asli"
+
+#: laydown/ui/main_window.py
+#. Layout > Arrangement, Page size: one of the choices
+msgid "Actual size"
+msgstr "Ukuran asli"
+
+#. Layout > Arrangement, Page size: explanation
+msgid "Actual size prints each page at 100%, shrinking it only when it doesn't fit the cell. Fit to cell scales to fill the cell, which enlarges pages smaller than it."
+msgstr "\"Ukuran asli\" mencetak halaman pada 100% dan mengecilkannya hanya bila tidak muat di sel. \"Pas ke sel\" memenuhi sel, sehingga halaman yang lebih kecil diperbesar."
+
+#: laydown/ui/item_list.py
+msgid "Add a mark"
+msgstr "Tambah tanda"
+
+#: laydown/ui/item_list.py
+msgid "Add a step"
+msgstr "Tambah langkah"
+
+#: laydown/__main__.py
+#: laydown/ui/files_panel.py
+#: laydown/ui/main_window.py
+msgid "Add files"
+msgstr "Tambah berkas"
+
+#: laydown/ui/help.py
+msgid "Add files after the open ones, or hold Shift while dropping"
+msgstr "Tambah berkas setelah yang terbuka, atau tahan Shift saat melepas"
+
+#. page step 'Insert blank pages': the name of a setting
+msgid "After pages"
+msgstr "Setelah halaman"
+
+#: laydown/ui/main_window.py
+msgid "All files"
+msgstr "Semua berkas"
+
+#. Layout > Page Range, Pages: grey hint in the empty field
+msgid "All pages, or 1-4, 7, 10-12"
+msgstr "Semua, atau 1-4, 7, 10-12"
+
+#: laydown/ui/help.py
+msgid "All settings"
+msgstr "Semua pengaturan"
+
+#. tour, 'Ready-made jobs': shown once it is done
+msgid "All settings changed at once. Ctrl+Z brings the previous ones back."
+msgstr "Semua pengaturan berubah sekaligus. Ctrl+Z mengembalikan yang sebelumnya."
+
+#. Layout: a heading
+msgid "Arrangement"
+msgstr "Susunan"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "Artwork"
+msgstr "Gambar"
+
+#. Layout > Arrangement, Pages per sheet: one of the choices
+msgid "As many as fit"
+msgstr "Sebanyak muat"
+
+#. explains the ready-made job 'Labels, edge to edge'
+msgid "As many as fit on SRA3 with no gaps, one cut between two labels."
+msgstr "Sebanyak yang muat di SRA3 tanpa celah, satu potongan di antara dua label."
+
+#. explains the ready-made job 'Cards and postcards, both sides'
+msgid "As many as fit on SRA3. Page 1 is the front, page 2 the back. Missing bleed is made."
+msgstr "Sebanyak yang muat di SRA3. Halaman 1 bagian depan, halaman 2 belakang. Bleed yang kurang dibuatkan."
+
+#. Layout > Arrangement, Pages per sheet: explanation
+msgid "As many as fit works the grid out from the page size and packs the pages tightly, separated by the gutters — the way to gang cards and labels."
+msgstr "\"Sebanyak muat\" menghitung kisi dari ukuran halaman dan merapatkan halaman, dipisahkan jarak. Cocok untuk kartu nama dan label."
+
+#: laydown/engine/preflight.py
+msgid "Asked for {bleed} mm of bleed but the tightest page only carries {available} mm"
+msgstr "Diminta bleed {bleed} mm, tetapi halaman yang paling sempit hanya punya {available} mm"
+
+#: laydown/ui/unlimited.py
+msgid "Asking the Microsoft Store for the prices…"
+msgstr "Menanyakan harga ke Microsoft Store…"
+
+#: laydown/ui/unlimited.py
+msgid "Asks the Microsoft Store again. Use the Microsoft account you bought Laydown with."
+msgstr "Menanyakan lagi ke Microsoft Store. Gunakan akun Microsoft yang dipakai membeli Laydown."
+
+#: laydown/ui/tour.py
+msgid "Back"
+msgstr "Kembali"
+
+#. which side of a printed sheet
+msgctxt "side of the sheet"
+msgid "Back"
+msgstr "Belakang"
+
+#. Layout > Gutters: the name of a setting
+msgid "Between columns"
+msgstr "Antar kolom"
+
+#. Layout > Gutters: the name of a setting
+msgid "Between rows"
+msgstr "Antar baris"
+
+#. Layout > Booklet: the name of a setting
+msgid "Binding"
+msgstr "Penjilidan"
+
+#: laydown/engine/preprocessors.py
+msgid "Blank pages need page numbers separated by commas (e.g. '0,1,8'), got '{given}'"
+msgstr "Halaman kosong perlu nomor halaman yang dipisah koma (mis. \"0,1,8\"), bukan \"{given}\""
+
+#. Layout > Booklet: the name of a setting
+msgid "Blanks in the middle"
+msgstr "Kosong di tengah"
+
+#: laydown/ui/help.py
+#. Source > Page Box: the name of a setting
+#. tour: heading of a step
+msgid "Bleed"
+msgstr "Bleed"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Bleed Box"
+msgstr "Kotak bleed"
+
+#: laydown/ui/help.py
+#. tour, 'Bleed'
+msgid "Bleed is colour that runs past the edge of the page. If a cut is a little off, there is still colour and no white line."
+msgstr "Bleed adalah warna yang melewati tepi halaman. Bila potongan sedikit meleset, tetap ada warna dan bukan garis putih."
+
+#: laydown/engine/preflight.py
+msgid "Bleed stops at the fold"
+msgstr "Bleed berhenti di lipatan"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+#. Layout: a heading
+msgid "Booklet"
+msgstr "Buklet"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "booklet"
+msgstr "buklet"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on A3"
+msgstr "Buklet di A3"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on A4"
+msgstr "Buklet di A4"
+
+#. a ready-made job in the Presets menu
+msgid "Booklet on SRA3, for cutting"
+msgstr "Buklet di SRA3, untuk dipotong"
+
+#: laydown/ui/help.py
+msgid "Booklets always use both sides. For other layouts, switch on 'Print both sides'. 'Sheet turns over' has to match your printer. Print one sheet and hold it up to the light. If the back is not exactly behind the front, choose the other setting."
+msgstr "Buklet selalu memakai dua sisi. Untuk tata letak lain, nyalakan \"Cetak dua sisi\". \"Lembar dibalik\" harus cocok dengan printer Anda. Cetak satu lembar dan terawang ke cahaya. Bila bagian belakang tidak tepat di balik bagian depan, pilih setelan yang lain."
+
+#. tour, 'Ready-made jobs'
+msgid "Booklets, cards, labels, tickets and handouts are already set up in this menu. You can save your own settings here too."
+msgstr "Buklet, kartu, label, tiket, dan handout sudah disiapkan di menu ini. Pengaturan Anda sendiri juga bisa disimpan di sini."
+
+#. Sheet > Margins: the name of a setting
+msgid "Bottom"
+msgstr "Bawah"
+
+#: laydown/ui/unlimited.py
+msgid "Buy"
+msgstr "Beli"
+
+#: laydown/ui/main_window.py
+#. a button or the menu of a text field
+msgid "Cancel"
+msgstr "Batal"
+
+#: laydown/ui/main_window.py
+msgid "Cancelled. Nothing was written."
+msgstr "Dibatalkan. Tidak ada yang ditulis."
+
+#: laydown/engine/preprocessors.py
+msgid "Cannot add a blank after page {number}: this document has {all} pages"
+msgstr "Tidak bisa menambah halaman kosong setelah halaman {number}: dokumen ini punya {all} halaman"
+
+#: laydown/engine/impose.py
+#: laydown/ui/main_window.py
+msgid "Cannot overwrite the source PDF — choose a different output file"
+msgstr "PDF sumber tidak bisa ditimpa: pilih berkas lain"
+
+#. tour: heading of a step
+msgid "Cards and labels"
+msgstr "Kartu dan label"
+
+#. a ready-made job in the Presets menu
+msgid "Cards and postcards, both sides"
+msgstr "Kartu dan kartu pos, dua sisi"
+
+#: laydown/ui/main_window.py
+msgid "Centimetres"
+msgstr "Sentimeter"
+
+#. tour, 'How many on one sheet'
+msgid "Choose a number, or let Laydown work out how many pages have room on the paper."
+msgstr "Pilih jumlahnya, atau biarkan Laydown menghitung berapa halaman yang muat di kertas."
+
+#: laydown/ui/panel.py
+msgid "Choose artwork"
+msgstr "Pilih gambar"
+
+#. tour, 'How many on one sheet': what to do now
+msgid "Choose As many as fit."
+msgstr "Pilih \"Sebanyak muat\"."
+
+#. tour, 'The paper': what to do now
+msgid "Choose SRA3."
+msgstr "Pilih SRA3."
+
+#. tour, 'The paper'
+msgid "Choose the paper you print on. The preview always shows it in the right proportions."
+msgstr "Pilih kertas yang Anda pakai. Pratinjau selalu menampilkannya dengan proporsi yang benar."
+
+#: laydown/ui/panel.py
+msgid "Choose…"
+msgstr "Pilih…"
+
+#: laydown/ui/main_window.py
+msgid "Clear This List"
+msgstr "Kosongkan Daftar Ini"
+
+#. tour, 'Lines for cutting': what to do now
+msgid "Click Add a mark and choose Crop Marks."
+msgstr "Klik \"Tambah tanda\" lalu pilih \"Tanda potong\"."
+
+#. tour, 'Make a booklet': what to do now
+msgid "Click Booklet."
+msgstr "Klik \"Buklet\"."
+
+#. tour, 'Cards and labels': what to do now
+msgid "Click Step & Repeat."
+msgstr "Klik \"Ulang halaman\"."
+
+#. page step 'Rotate': the name of a setting
+msgid "Clockwise"
+msgstr "Searah jarum jam"
+
+#. a button or the menu of a text field
+msgid "Close"
+msgstr "Tutup"
+
+#: laydown/ui/help.py
+msgid "Close the file"
+msgstr "Tutup berkas"
+
+#. a kind of printer's mark
+msgid "Collating Marks"
+msgstr "Tanda urut lembar"
+
+#. a kind of printer's mark
+msgid "Colour Bar"
+msgstr "Bilah warna"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Columns"
+msgstr "Kolom"
+
+#. Layout > Arrangement, Pages per sheet: one of the choices
+msgid "Columns and rows…"
+msgstr "Kolom dan baris…"
+
+#. Layout > Creep: the name of a setting
+msgid "Compensate"
+msgstr "Kompensasi"
+
+#: laydown/engine/preprocessors.py
+msgid "Copies must be at least 1, got {given}"
+msgstr "Salinan minimal 1, bukan {given}"
+
+#. page step 'Repeat pages': the name of a setting
+msgid "Copies of each page"
+msgstr "Salinan tiap halaman"
+
+#. a button or the menu of a text field
+msgid "Copy &Link Location"
+msgstr "Salin A&lamat Tautan"
+
+#: laydown/ui/main_window.py
+msgid "Could not load the last settings"
+msgstr "Pengaturan terakhir tidak bisa dimuat"
+
+#: laydown/ui/main_window.py
+msgid "Could not load the preset"
+msgstr "Preset tidak bisa dimuat"
+
+#: laydown/ui/main_window.py
+msgid "Could not make the sample"
+msgstr "Contoh tidak bisa dibuat"
+
+#: laydown/ui/main_window.py
+msgid "Could not save the preset"
+msgstr "Preset tidak bisa disimpan"
+
+#. Layout: a heading
+msgid "Creep"
+msgstr "Creep"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Crop Box"
+msgstr "Kotak crop"
+
+#. a kind of printer's mark
+msgid "Crop Marks"
+msgstr "Tanda potong"
+
+#. a button or the menu of a text field
+msgid "Cu&t"
+msgstr "Po&tong"
+
+#. Sheet > Press Sheet, Size: one of the choices
+msgid "Custom"
+msgstr "Khusus"
+
+#. a kind of printer's mark
+msgid "Custom Mark (PDF)"
+msgstr "Tanda sendiri (PDF)"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF '{name}' cannot be opened, so the mark will not be drawn"
+msgstr "PDF tanda \"{name}\" tidak bisa dibuka, jadi tandanya tidak dicetak"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF '{name}' does not exist, so the mark will not be drawn"
+msgstr "PDF tanda \"{name}\" tidak ada, jadi tandanya tidak dicetak"
+
+#: laydown/engine/preflight.py
+msgid "Custom mark PDF is on a network location, so it is not used — copy it to this computer"
+msgstr "PDF tanda ada di jaringan, jadi tidak dipakai: salin ke komputer ini"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "Cut & Stack"
+msgstr "Potong & tumpuk"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "cut and stack"
+msgstr "potong dan tumpuk"
+
+#. what 'Split spreads' does
+msgid "Cut each page down the middle into two. For PDFs exported or scanned as spreads."
+msgstr "Membelah setiap halaman menjadi dua. Untuk PDF yang diekspor atau dipindai sebagai halaman ganda."
+
+#. what the mark 'Folding Marks' is for
+msgid "Dashes at the fold of a booklet."
+msgstr "Garis putus di lipatan buklet."
+
+#. a button or the menu of a text field
+msgid "Delete"
+msgstr "Hapus"
+
+#: laydown/ui/main_window.py
+msgid "Details"
+msgstr "Rincian"
+
+#: laydown/engine/impose.py
+msgid "Directory does not exist: {folder}"
+msgstr "Folder tidak ada: {folder}"
+
+#: laydown/ui/dialogs.py
+msgid "Dismiss"
+msgstr "Tutup"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Gap Crop Marks': the name of a setting
+msgid "Distance"
+msgstr "Jarak"
+
+#: laydown/ui/item_list.py
+msgid "Do this earlier"
+msgstr "Lakukan lebih awal"
+
+#: laydown/ui/item_list.py
+msgid "Do this later"
+msgstr "Lakukan belakangan"
+
+#. tour, 'Look closer': what to do now
+msgid "Double-click a page."
+msgstr "Klik dua kali sebuah halaman."
+
+#. tour, 'Look closer': shown once it is done
+msgid "Double-click again to see the whole sheet."
+msgstr "Klik dua kali lagi untuk melihat seluruh lembar."
+
+#: laydown/engine/preflight.py
+msgid "Double-sided pages come in pairs: page 1 with page 2 behind it, and so on."
+msgstr "Halaman dua sisi selalu berpasangan: halaman 1 dengan halaman 2 di baliknya, dan seterusnya."
+
+#: laydown/ui/welcome.py
+msgid "Drop it anywhere in this window, or choose it below. Several files and images work too."
+msgstr "Lepaskan di mana saja di jendela ini, atau pilih di bawah. Beberapa berkas dan gambar juga bisa."
+
+#: laydown/ui/main_window.py
+msgid "Drop to open. Hold Shift to add to the open file."
+msgstr "Lepaskan untuk membuka. Tahan Shift untuk menambahkan ke berkas yang terbuka."
+
+#: laydown/engine/preflight.py
+msgid "Each page is fitted to its cell individually, so they will not line up."
+msgstr "Setiap halaman dipaskan ke selnya sendiri-sendiri, jadi tidak akan sejajar."
+
+#. what 'Insert blank pages' does
+msgid "Empty pages after the page numbers you list."
+msgstr "Halaman kosong setelah nomor halaman yang Anda tulis."
+
+#: laydown/ui/tour.py
+msgid "End the tour"
+msgstr "Akhiri tur"
+
+#: laydown/engine/preflight.py
+msgid "Every layout needs at least one page."
+msgstr "Setiap tata letak perlu minimal satu halaman."
+
+#. what 'Repeat pages' does
+msgid "Every page several times in a row: 1, 1, 2, 2."
+msgstr "Setiap halaman beberapa kali berturut-turut: 1, 1, 2, 2."
+
+#. tour, 'Cards and labels': shown once it is done
+msgid "Every sheet now carries one page, many times."
+msgstr "Sekarang setiap lembar berisi satu halaman, berkali-kali."
+
+#. Source > Page Box, Bleed: explanation
+msgid "Extra artwork pulled beyond the box and allowed to spill outside the cell, so a slightly off cut still lands on ink."
+msgstr "Gambar di luar kotak yang boleh keluar dari sel, sehingga potongan yang sedikit meleset tetap kena tinta."
+
+#. mark 'Text Label', Text: grey hint in the empty field
+msgid "File name and layout"
+msgstr "Nama berkas dan tata letak"
+
+#. what the mark 'Text Label' is for
+msgid "File name and sheet number. Needs a bottom margin of 6 mm or more."
+msgstr "Nama berkas dan nomor lembar. Perlu margin bawah minimal 6 mm."
+
+#: laydown/engine/source.py
+#: laydown/ui/main_window.py
+msgid "File not found: {path}"
+msgstr "Berkas tidak ditemukan: {path}"
+
+#: laydown/__main__.py
+#: laydown/ui/files_panel.py
+msgid "Files"
+msgstr "Berkas"
+
+#: laydown/ui/tour.py
+#. a part of the tour
+msgid "Finish"
+msgstr "Selesai"
+
+#: laydown/ui/main_window.py
+msgid "Fit &Width"
+msgstr "Pas &Lebar"
+
+#: laydown/ui/main_window.py
+msgid "Fit the whole sheet"
+msgstr "Tampilkan seluruh lembar"
+
+#: laydown/ui/main_window.py
+msgid "Fit the width"
+msgstr "Pas lebar"
+
+#. Layout > Arrangement, Page size: one of the choices
+msgid "Fit to cell"
+msgstr "Pas ke sel"
+
+#: laydown/ui/main_window.py
+msgid "Fit Whole &Sheet"
+msgstr "Tampilkan &Seluruh Lembar"
+
+#. a kind of printer's mark
+msgid "Folding Marks"
+msgstr "Tanda lipat"
+
+#: laydown/engine/preflight.py
+msgid "Fonts are not embedded ({fonts}) on {pages}"
+msgstr "Font tidak disematkan ({fonts}) di {pages}"
+
+#: laydown/ui/help.py
+msgid "For books and brochures that are folded and stapled or glued."
+msgstr "Untuk buku dan brosur yang dilipat lalu distaples atau dilem."
+
+#: laydown/ui/help.py
+msgid "For business cards, postcards and labels."
+msgstr "Untuk kartu nama, kartu pos, dan label."
+
+#: laydown/ui/help.py
+msgid "For handouts with several pages on each sheet."
+msgstr "Untuk handout dengan beberapa halaman per lembar."
+
+#. explains the ready-made job 'Handout, 4 slides per page'
+msgid "For presentations and notes, on A4."
+msgstr "Untuk presentasi dan catatan, di A4."
+
+#: laydown/ui/help.py
+msgid "For tickets, pads and numbered forms."
+msgstr "Untuk tiket, bloknot, dan formulir bernomor."
+
+#: laydown/ui/main_window.py
+msgid "Four sheets per row"
+msgstr "Empat lembar per baris"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "From the left"
+msgstr "Dari kiri"
+
+#. mark 'Custom Mark (PDF)': the name of a setting
+msgid "From the top"
+msgstr "Dari atas"
+
+#. which side of a printed sheet
+msgctxt "side of the sheet"
+msgid "Front"
+msgstr "Depan"
+
+#. a kind of printer's mark
+msgid "Gap Crop Marks"
+msgstr "Tanda potong di tepi"
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Generate PDF"
+msgstr "Buat PDF"
+
+#. Layout: a heading
+msgid "Gutters"
+msgstr "Jarak antar halaman"
+
+#. a ready-made job in the Presets menu
+msgid "Handout, 4 slides per page"
+msgstr "Handout, 4 slide per halaman"
+
+#. Sheet > Press Sheet: the name of a setting
+#. page step 'Resize to one size': the name of a setting
+msgid "Height"
+msgstr "Tinggi"
+
+#. tour: heading of a step
+msgid "How many on one sheet"
+msgstr "Berapa per lembar"
+
+#. Layout > Second Side, Sheet turns over: explanation
+msgid "How your press or printer turns the sheet for its second side. Left to right is a page turn; top to bottom rolls it over. In a printer dialog, a landscape sheet that turns left to right is 'flip on short edge'. The finished piece is the same either way."
+msgstr "Cara mesin atau printer membalik lembar untuk sisi kedua. \"Kiri ke kanan\" seperti membuka halaman; \"Atas ke bawah\" menggulingkannya. Di jendela printer, lembar mendatar yang dibalik kiri ke kanan adalah \"balik di sisi pendek\". Hasil akhirnya sama saja."
+
+#: laydown/ui/unlimited.py
+msgid "I have already paid"
+msgstr "Saya sudah bayar"
+
+#: laydown/ui/help.py
+msgid "If your file has none, 'Make missing bleed' mirrors the edge of the page outwards."
+msgstr "Bila berkas Anda tidak punya, \"Buat bleed yang kurang\" mencerminkan tepi halaman ke luar."
+
+#: laydown/engine/preflight.py
+msgid "Images print soft below about {dpi} dpi; 300 is the usual target. Ask for the original pictures, or place them smaller."
+msgstr "Di bawah sekitar {dpi} dpi gambar tercetak buram; biasanya dipakai 300. Minta gambar aslinya, atau tempatkan lebih kecil."
+
+#. Source > Page Box: the name of a setting
+msgid "Impose"
+msgstr "Kotak yang dipakai"
+
+#: laydown/engine/preflight.py
+msgid "Imposition reads the same page range, so the export will fail the same way."
+msgstr "Penyusunan membaca rentang halaman yang sama, jadi ekspornya juga akan gagal."
+
+#: laydown/engine/preflight.py
+msgid "Imposition runs the same steps on the same pages, so the export will fail the same way."
+msgstr "Penyusunan menjalankan langkah yang sama pada halaman yang sama, jadi ekspornya juga akan gagal."
+
+#: laydown/ui/main_window.py
+msgid "Inches"
+msgstr "Inci"
+
+#. what the mark 'Colour Bar' is for
+msgid "Ink patches for checking density. Needs a top margin 2 mm larger than a patch."
+msgstr "Petak tinta untuk memeriksa kepekatan. Margin atas harus 2 mm lebih besar dari petaknya."
+
+#. Layout > Creep: the name of a setting
+msgid "Inner sheet"
+msgstr "Lembar dalam"
+
+#. a change made to the pages before they are laid out
+msgid "Insert blank pages"
+msgstr "Sisipkan halaman kosong"
+
+#. page step 'Split spreads': the name of a setting
+msgid "Into"
+msgstr "Menjadi"
+
+#: laydown/engine/utils.py
+msgid "Invalid page number: '{given}'"
+msgstr "Nomor halaman salah: \"{given}\""
+
+#: laydown/engine/utils.py
+msgid "Invalid page numbers in range: '{given}'"
+msgstr "Nomor halaman salah dalam rentang: \"{given}\""
+
+#: laydown/engine/utils.py
+msgid "Invalid range: '{given}'"
+msgstr "Rentang salah: \"{given}\""
+
+#: laydown/ui/tour.py
+msgid "Keep the sample"
+msgstr "Tetap pakai contoh"
+
+#: laydown/ui/help.py
+msgid "Keyboard"
+msgstr "Papan ketik"
+
+#. a ready-made job in the Presets menu
+msgid "Labels, edge to edge"
+msgstr "Label, rapat tanpa celah"
+
+#. Sheet > Press Sheet, Orientation: one of the choices
+msgid "Landscape"
+msgstr "Mendatar"
+
+#: laydown/ui/main_window.py
+#: laydown/ui/tour.py
+msgid "Language"
+msgstr "Bahasa"
+
+#: laydown/ui/main_window.py
+msgid "Last job"
+msgstr "Pekerjaan terakhir"
+
+#: laydown/ui/main_window.py
+msgid "Laydown &Unlimited…"
+msgstr "Laydown &Unlimited…"
+
+#: laydown/ui/dialogs.py
+msgid "Laydown is open source: anyone can read its code. License: {license}"
+msgstr "Laydown bersumber terbuka: siapa pun bisa membaca kodenya. Lisensi: {license}"
+
+#: laydown/ui/main_window.py
+msgid "Laydown preset"
+msgstr "Preset Laydown"
+
+#: laydown/ui/tour.py
+msgid "Laydown puts the pages of a PDF on printing sheets: booklets, cards, labels and handouts. Try it with a small sample. It takes about two minutes."
+msgstr "Laydown menata halaman PDF di lembar cetak: buklet, kartu, label, dan handout. Coba dengan contoh kecil. Hanya sekitar dua menit."
+
+#: laydown/ui/unlimited.py
+msgid "Laydown Unlimited"
+msgstr "Laydown Unlimited"
+
+#: laydown/ui/unlimited.py
+msgid "Laydown Unlimited has no daily limit."
+msgstr "Laydown Unlimited tanpa batas harian."
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Layout"
+msgstr "Tata letak"
+
+#. Sheet > Margins: the name of a setting
+msgid "Left"
+msgstr "Kiri"
+
+#. page step 'Split spreads', Into: one of the choices
+msgid "Left and right halves"
+msgstr "Paruh kiri dan kanan"
+
+#. Layout > Second Side, Sheet turns over: one of the choices
+msgid "Left to right"
+msgstr "Kiri ke kanan"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Folding Marks': the name of a setting
+msgid "Length"
+msgstr "Panjang"
+
+#: laydown/ui/unlimited.py
+msgid "Lifetime"
+msgstr "Selamanya"
+
+#. mark 'Crop Marks': the name of a setting
+#. mark 'Gap Crop Marks': the name of a setting
+msgid "Line weight"
+msgstr "Tebal garis"
+
+#. tour: heading of a step
+msgid "Lines for cutting"
+msgstr "Garis untuk memotong"
+
+#. tour, 'Bleed': shown once it is done
+msgid "Look at the pink line in the preview: that is the cut. The colour now runs 3 mm past it. The pink line is not printed."
+msgstr "Lihat garis merah muda di pratinjau: di situlah potongannya. Warnanya kini melewati garis itu 3 mm. Garis merah muda tidak dicetak."
+
+#. tour: heading of a step
+msgid "Look closer"
+msgstr "Lihat lebih dekat"
+
+#: laydown/engine/preflight.py
+msgid "Low-resolution images on {pages}: down to {dpi} dpi"
+msgstr "Gambar beresolusi rendah di {pages}: sampai {dpi} dpi"
+
+#: laydown/ui/main_window.py
+msgid "Made {name}, {n} page."
+msgid_plural "Made {name}, {n} pages."
+msgstr[0] "{name} dibuat, {n} halaman."
+
+#. tour: heading of a step
+msgid "Make a booklet"
+msgstr "Buat buklet"
+
+#. Source > Page Box: the name of a setting
+msgid "Make missing bleed"
+msgstr "Buat bleed yang kurang"
+
+#. what 'Scale' does
+msgid "Make pages and everything on them larger or smaller."
+msgstr "Memperbesar atau memperkecil halaman beserta isinya."
+
+#. tour: heading of a step
+msgid "Make the PDF"
+msgstr "Buat PDF-nya"
+
+#: laydown/ui/unlimited.py
+msgid "Making the same file again does not count."
+msgstr "Membuat berkas yang sama lagi tidak dihitung."
+
+#. Sheet: a heading
+msgid "Margins"
+msgstr "Margin"
+
+#: laydown/engine/geometry.py
+msgid "Margins/gutters too large for sheet size"
+msgstr "Margin atau jarak terlalu besar untuk lembar ini"
+
+#. a tab of the settings (very short)
+#. Marks > Printer Marks: the name of a setting
+#. a part of the tour
+msgid "Marks"
+msgstr "Tanda"
+
+#. tour, 'Lines for cutting'
+msgid "Marks are printed around the pages. They show where to cut and where to fold."
+msgstr "Tanda dicetak di sekeliling halaman. Tanda ini menunjukkan tempat memotong dan melipat."
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Media Box"
+msgstr "Kotak media"
+
+#: laydown/ui/main_window.py
+msgid "Millimetres"
+msgstr "Milimeter"
+
+#: laydown/ui/unlimited.py
+msgid "Monthly"
+msgstr "Bulanan"
+
+#: laydown/ui/files_panel.py
+msgid "Move this file down"
+msgstr "Turunkan berkas ini"
+
+#: laydown/ui/files_panel.py
+msgid "Move this file up"
+msgstr "Naikkan berkas ini"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "N-Up"
+msgstr "Banyak per lembar"
+
+#. Layout > Arrangement, the choice: explanation
+msgid "N-Up puts several pages on a sheet in reading order. Booklet orders them so the folded sheets read as a book. Step & Repeat fills each sheet with copies of one page. Cut & Stack deals pages through the pile, so the cut stacks go on top of each other in page order."
+msgstr "\"Banyak per lembar\" menaruh beberapa halaman per lembar menurut urutan baca. \"Buklet\" menyusunnya agar lembar yang dilipat terbaca seperti buku. \"Ulang halaman\" mengisi lembar dengan salinan satu halaman. \"Potong & tumpuk\" membagi halaman ke dalam tumpukan, sehingga hasil potongan tinggal ditumpuk berurutan."
+
+#: laydown/ui/main_window.py
+msgid "Name for the preset:"
+msgstr "Nama preset:"
+
+#: laydown/engine/preflight.py
+msgid "Neighbouring pages share the gutter between them, and one page's bleed must not print on the next. Widen the gutters to at least twice the bleed, or cut neighbours apart with a single cut and leave the bleed at 0."
+msgstr "Halaman yang bersebelahan berbagi jarak di antaranya, dan bleed yang satu tidak boleh tercetak di yang lain. Lebarkan jaraknya minimal dua kali bleed, atau pisahkan dengan satu potongan dan biarkan bleed 0."
+
+#. Layout > Creep, Compensate: explanation
+msgid "Nested sheets push out at the fore-edge, and trimming the folded stack flush takes more off the inner leaves. This walks each sheet's pages towards the spine to even the margins out."
+msgstr "Lembar yang saling diselipkan menonjol di tepi luar, dan pemotongan mengambil lebih banyak dari lembar dalam. Ini menggeser halaman sedikit demi sedikit ke punggung agar marginnya tetap sama."
+
+#: laydown/ui/tour.py
+msgid "Next"
+msgstr "Lanjut"
+
+#: laydown/ui/files_panel.py
+msgid "No file open."
+msgstr "Belum ada berkas terbuka."
+
+#: laydown/ui/item_list.py
+msgid "No marks: sheets print clean."
+msgstr "Tanpa tanda: lembar tercetak bersih."
+
+#: laydown/ui/item_list.py
+msgid "No steps: pages are used as they are in the file."
+msgstr "Tanpa langkah: halaman dipakai apa adanya."
+
+#: laydown/engine/utils.py
+msgid "No valid pages in expression"
+msgstr "Tidak ada halaman yang sah"
+
+#: laydown/ui/tour.py
+#: laydown/ui/unlimited.py
+msgid "Not now"
+msgstr "Nanti saja"
+
+#: laydown/ui/dialogs.py
+msgid "Nothing to report"
+msgstr "Tidak ada masalah"
+
+#. tour, 'Make a booklet': shown once it is done
+msgid "Now page 8 is next to page 1. That is right: print the sheets, fold them in the middle, and all pages are in order. Look how the halves of the sun meet."
+msgstr "Sekarang halaman 8 ada di samping halaman 1. Memang begitu: cetak lembarnya, lipat di tengah, dan semua halaman berurutan. Lihat bagaimana kedua belahan matahari bertemu."
+
+#. explains the ready-made job 'Tickets, cut and stack'
+msgid "Numbered pages run through the pile: cut it, stack the piles, and they are in order."
+msgstr "Halaman bernomor menembus tumpukan: potong, tumpuk hasilnya, dan semuanya berurutan."
+
+#. a button or the menu of a text field
+msgid "OK"
+msgstr "OK"
+
+#: laydown/ui/preview_panel.py
+msgid "On its side"
+msgstr "Miring ke samping"
+
+#: laydown/ui/main_window.py
+msgid "One sheet per row"
+msgstr "Satu lembar per baris"
+
+#: laydown/ui/main_window.py
+msgid "Open"
+msgstr "Buka"
+
+#: laydown/ui/main_window.py
+msgid "Open &Recent"
+msgstr "Buka &Terbaru"
+
+#. tour, 'Your files'
+msgid "Open a PDF or pictures here, or drop them on the window. This sample has 8 pages. If you add more files, their pages follow in order."
+msgstr "Buka PDF atau gambar di sini, atau lepaskan di jendela. Contoh ini punya 8 halaman. Bila Anda menambah berkas, halamannya menyusul berurutan."
+
+#: laydown/ui/welcome.py
+msgid "Open a PDF to start"
+msgstr "Buka PDF untuk mulai"
+
+#: laydown/ui/main_window.py
+msgid "Open a preset"
+msgstr "Buka preset"
+
+#: laydown/ui/main_window.py
+msgid "Open a Preset &File…"
+msgstr "Buka Ber&kas Preset…"
+
+#: laydown/ui/files_panel.py
+#: laydown/ui/help.py
+msgid "Open files"
+msgstr "Buka berkas"
+
+#: laydown/ui/welcome.py
+msgid "Open files…"
+msgstr "Buka berkas…"
+
+#: laydown/engine/preflight.py
+msgid "Open it in Laydown and type its password, or save a copy without one (print-to-PDF or qpdf --decrypt) and load that."
+msgstr "Buka di Laydown dan ketik kata sandinya, atau simpan salinan tanpa kata sandi (cetak ke PDF atau qpdf --decrypt) lalu muat salinan itu."
+
+#: laydown/ui/tour.py
+msgid "Open my own file"
+msgstr "Buka berkas saya"
+
+#. tour, 'Ready-made jobs': what to do now
+msgid "Open Presets and choose a job."
+msgstr "Buka \"Preset\" dan pilih satu pekerjaan."
+
+#: laydown/ui/main_window.py
+msgid "Open Program &Folder"
+msgstr "Buka &Folder Program"
+
+#: laydown/ui/main_window.py
+msgid "Open the &Sample"
+msgstr "Buka &Contoh"
+
+#. page step 'Reorder': the name of a setting
+msgid "Order"
+msgstr "Urutan"
+
+#. Layout > Page Range, Pages: explanation
+msgid "Order matters: 5,2 imposes page 5 first."
+msgstr "Urutan berpengaruh: 5,2 menaruh halaman 5 lebih dulu."
+
+#. Sheet > Press Sheet: the name of a setting
+msgid "Orientation"
+msgstr "Orientasi"
+
+#. Layout > Creep: the name of a setting
+msgid "Outer sheet"
+msgstr "Lembar luar"
+
+#. Layout > Second Side, Print both sides: explanation
+msgid "Page 2 goes on the back of page 1, page 4 on the back of page 3. Each back is placed exactly behind its front."
+msgstr "Halaman 2 di balik halaman 1, halaman 4 di balik halaman 3. Setiap sisi belakang tepat di balik sisi depannya."
+
+#. Source: a heading
+msgid "Page Box"
+msgstr "Kotak halaman"
+
+#: laydown/engine/utils.py
+msgid "Page number must be >= 1, got {given}"
+msgstr "Nomor halaman minimal 1, bukan {given}"
+
+#: laydown/engine/preprocessors.py
+msgid "Page order must be 'reverse' or comma-separated page numbers (e.g. '4,3,2,1'), got '{given}'"
+msgstr "Urutan harus \"reverse\" atau nomor halaman dipisah koma (mis. \"4,3,2,1\"), bukan \"{given}\""
+
+#: laydown/engine/preprocessors.py
+msgid "Page order must list every one of the {all} pages exactly once (got {given}). To impose only some pages, use the page range."
+msgstr "Urutan harus memuat ke-{all} halaman tepat satu kali (ada {given}). Untuk memakai sebagian saja, pakai rentang halaman."
+
+#: laydown/engine/preprocessors.py
+msgid "Page order refers to page(s) {numbers}, outside this document (1-{last})"
+msgstr "Urutan menyebut halaman ({numbers}) yang tidak ada di dokumen (1-{last})"
+
+#. Layout: a heading
+msgid "Page Range"
+msgstr "Rentang halaman"
+
+#: laydown/engine/utils.py
+msgid "Page range expression cannot be empty"
+msgstr "Rentang halaman tidak boleh kosong"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Page size"
+msgstr "Ukuran halaman"
+
+#: laydown/engine/preprocessors.py
+msgid "Page size must be greater than 0, got {width} x {height} mm"
+msgstr "Ukuran halaman harus lebih dari 0, bukan {width} x {height} mm"
+
+#: laydown/ui/help.py
+#. Source: a heading
+msgid "Page Steps"
+msgstr "Langkah halaman"
+
+#. tour: heading of a step
+msgid "Page steps"
+msgstr "Langkah halaman"
+
+#: laydown/engine/preflight.py
+msgid "page {number}"
+msgstr "halaman {number}"
+
+#: laydown/ui/preview_panel.py
+msgid "Page {number}"
+msgstr "Halaman {number}"
+
+#: laydown/engine/utils.py
+msgid "Page {number} exceeds document ({all} pages)"
+msgstr "Halaman {number} melebihi dokumen ({all} halaman)"
+
+#. Layout > Page Range: the name of a setting
+msgid "Pages"
+msgstr "Halaman"
+
+#: laydown/engine/preflight.py
+msgid "Pages are being enlarged to {percent}% to fill their cell"
+msgstr "Halaman diperbesar ke {percent}% agar memenuhi sel"
+
+#: laydown/engine/preflight.py
+msgid "Pages are being scaled to {percent}% to fit their cell"
+msgstr "Halaman diperkecil ke {percent}% agar muat di sel"
+
+#: laydown/ui/dialogs.py
+msgid "Pages are placed as they are, never turned into pictures, so they print as sharp as the file you opened."
+msgstr "Halaman ditaruh apa adanya, tidak pernah diubah menjadi gambar, jadi hasil cetaknya setajam berkas yang Anda buka."
+
+#: laydown/engine/preflight.py
+msgid "Pages are placed with their printed contents only; annotations and form field values are dropped. Flatten them into the page contents first (e.g. print-to-PDF) if they must print."
+msgstr "Hanya isi cetak halaman yang dipakai; anotasi dan isian formulir hilang. Bila harus ikut tercetak, gabungkan dulu ke halaman (mis. cetak ke PDF)."
+
+#: laydown/ui/files_panel.py
+msgid "Pages of the added files follow the ones already here"
+msgstr "Halaman berkas tambahan menyusul setelah yang sudah ada"
+
+#. Layout > Arrangement: the name of a setting
+msgid "Pages per sheet"
+msgstr "Halaman per lembar"
+
+#: laydown/engine/preflight.py
+msgid "pages {numbers}"
+msgstr "halaman {numbers}"
+
+#: laydown/ui/dialogs.py
+msgid "Password needed"
+msgstr "Perlu kata sandi"
+
+#. mark 'Colour Bar': the name of a setting
+msgid "Patch size"
+msgstr "Ukuran petak"
+
+#: laydown/ui/unlimited.py
+msgid "Pay once. No subscription."
+msgstr "Bayar sekali. Tanpa langganan."
+
+#: laydown/ui/main_window.py
+#: laydown/ui/panel.py
+msgid "PDF files"
+msgstr "Berkas PDF"
+
+#: laydown/ui/main_window.py
+msgid "PDFs and images"
+msgstr "PDF dan gambar"
+
+#. Layout > Booklet, Binding: one of the choices
+msgid "Perfect Bound"
+msgstr "Jilid lem"
+
+#. a ready-made job in the Presets menu
+msgid "Perfect-bound book on SRA3"
+msgstr "Buku jilid lem di SRA3"
+
+#. a kind of printer's mark
+msgid "Perforation Marks"
+msgstr "Tanda perforasi"
+
+#: laydown/ui/tour.py
+msgid "Point at any label in the settings to read what it does. You can start this tour again from the Help menu."
+msgstr "Arahkan tetikus ke nama pengaturan mana pun untuk membaca fungsinya. Tur ini bisa dibuka lagi dari menu Bantuan."
+
+#: laydown/ui/main_window.py
+msgid "Points"
+msgstr "Poin"
+
+#. Sheet > Press Sheet, Orientation: one of the choices
+msgid "Portrait"
+msgstr "Tegak"
+
+#: laydown/ui/dialogs.py
+#: laydown/ui/help.py
+msgid "Preflight"
+msgstr "Pemeriksaan"
+
+#: laydown/engine/preflight.py
+msgid "Preflight could not inspect this PDF: {problem}"
+msgstr "PDF ini tidak bisa diperiksa: {problem}"
+
+#: laydown/ui/main_window.py
+msgid "Preflight could not run: {problem}"
+msgstr "Pemeriksaan tidak bisa dijalankan: {problem}"
+
+#. Sheet: a heading
+msgid "Press Sheet"
+msgstr "Lembar cetak"
+
+#: laydown/ui/main_window.py
+msgid "Print"
+msgstr "Cetak"
+
+#. Layout > Second Side: the name of a setting
+msgid "Print both sides"
+msgstr "Cetak dua sisi"
+
+#. tour, 'The paper': shown once it is done
+msgid "Print shops often use SRA3. It is a little larger than A3, so there is room around the pages for cutting."
+msgstr "Percetakan sering memakai SRA3. Sedikit lebih besar dari A3, jadi ada ruang di sekeliling halaman untuk memotong."
+
+#: laydown/ui/main_window.py
+msgid "Print the backs"
+msgstr "Cetak sisi belakang"
+
+#: laydown/ui/main_window.py
+msgid "Print the fronts"
+msgstr "Cetak sisi depan"
+
+#: laydown/ui/main_window.py
+msgid "Print the fronts first. Then put the sheets back into the printer, with the empty side to be printed next, choose Print again and print the backs. Try it with one sheet first."
+msgstr "Cetak dulu sisi depan. Lalu masukkan lagi lembarnya ke printer dengan sisi kosong siap dicetak, pilih \"Cetak\" lagi, dan cetak sisi belakang. Coba dulu dengan satu lembar."
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Print the sheets"
+msgstr "Cetak lembarnya"
+
+#: laydown/engine/preflight.py
+msgid "Printable annotations and filled form fields are flattened into the page content; screen-only ones are left out."
+msgstr "Anotasi yang bisa dicetak dan formulir yang sudah diisi digabung ke halaman; yang khusus layar dilewati."
+
+#. mark 'Text Label', Text: explanation
+msgid "Printed at the bottom left. The sheet number is always added."
+msgstr "Dicetak di kiri bawah. Nomor lembar selalu ditambahkan."
+
+#: laydown/ui/help.py
+#. Marks: a heading
+msgid "Printer Marks"
+msgstr "Tanda cetak"
+
+#: laydown/ui/help.py
+msgid "Printing on both sides"
+msgstr "Mencetak dua sisi"
+
+#: laydown/ui/main_window.py
+msgid "Printing was cancelled."
+msgstr "Pencetakan dibatalkan."
+
+#: laydown/ui/main_window.py
+msgid "Printing…"
+msgstr "Mencetak…"
+
+#: laydown/ui/components.py
+msgid "Put this section back to its defaults"
+msgstr "Kembalikan bagian ini ke nilai awal"
+
+#: laydown/ui/dialogs.py
+msgid "Puts PDF pages on printing sheets"
+msgstr "Menata halaman PDF di lembar cetak"
+
+#: laydown/ui/main_window.py
+msgid "Re&load"
+msgstr "&Muat Ulang"
+
+#: laydown/ui/help.py
+msgid "Read the file again"
+msgstr "Baca ulang berkas"
+
+#: laydown/ui/preview_panel.py
+msgid "Reading the file…"
+msgstr "Membaca berkas…"
+
+#: laydown/ui/help.py
+#. tour: heading of a step
+msgid "Ready-made jobs"
+msgstr "Pekerjaan siap pakai"
+
+#: laydown/ui/welcome.py
+msgid "Recent"
+msgstr "Terbaru"
+
+#: laydown/engine/preflight.py
+msgid "Reduce the margins or gutters, or use a larger sheet."
+msgstr "Kecilkan margin atau jarak, atau pakai lembar yang lebih besar."
+
+#. a kind of printer's mark
+msgid "Registration Marks"
+msgstr "Tanda register"
+
+#: laydown/ui/files_panel.py
+#: laydown/ui/item_list.py
+msgid "Remove {name}"
+msgstr "Hapus {name}"
+
+#: laydown/ui/unlimited.py
+msgid "Renews every month until you cancel it in your Microsoft account."
+msgstr "Diperpanjang setiap bulan sampai Anda membatalkannya di akun Microsoft."
+
+#. a change made to the pages before they are laid out
+msgid "Reorder"
+msgstr "Ubah urutan"
+
+#. a change made to the pages before they are laid out
+msgid "Repeat pages"
+msgstr "Ulangi halaman"
+
+#: laydown/ui/main_window.py
+msgid "Replace the preset?"
+msgstr "Ganti preset ini?"
+
+#: laydown/ui/components.py
+msgid "Reset"
+msgstr "Reset"
+
+#: laydown/ui/main_window.py
+msgid "Reset &All Settings"
+msgstr "&Reset Semua Pengaturan"
+
+#. a change made to the pages before they are laid out
+msgid "Resize to one size"
+msgstr "Samakan ukuran"
+
+#. page step 'Reorder', Order: grey hint in the empty field
+msgid "reverse, or 4, 3, 2, 1"
+msgstr "reverse, atau 4, 3, 2, 1"
+
+#: laydown/engine/preflight.py
+msgid "RGB images on {pages}"
+msgstr "Gambar RGB di {pages}"
+
+#. Sheet > Margins: the name of a setting
+msgid "Right"
+msgstr "Kanan"
+
+#. Layout > Booklet: the name of a setting
+msgid "Right-to-left binding"
+msgstr "Jilid di kanan"
+
+#. a change made to the pages before they are laid out
+msgid "Rotate"
+msgstr "Putar"
+
+#. Layout > Arrangement, Turn pages to fit: explanation
+msgid "Rotate a page a quarter turn when that fills its cell better — landscape artwork on a portrait sheet."
+msgstr "Memutar halaman seperempat putaran bila selnya jadi lebih terisi: gambar mendatar di lembar tegak."
+
+#. Layout > Arrangement: the name of a setting
+msgid "Rows"
+msgstr "Baris"
+
+#. Layout > Booklet, Binding: one of the choices
+msgid "Saddle Stitch"
+msgstr "Jilid staples"
+
+#. Layout > Booklet, Binding: explanation
+msgid "Saddle stitch nests every sheet into one signature and staples the fold. Perfect binding folds fixed-size signatures separately and glues them, which changes the page order."
+msgstr "\"Jilid staples\" menyelipkan semua lembar menjadi satu dan menstaplesnya di lipatan. \"Jilid lem\" melipat beberapa kelompok lembar terpisah lalu mengelemnya, sehingga urutan halamannya berbeda."
+
+#: laydown/ui/main_window.py
+msgid "Same as the system"
+msgstr "Sama dengan sistem"
+
+#: laydown/ui/main_window.py
+msgid "Save the preset to a file"
+msgstr "Simpan preset ke berkas"
+
+#: laydown/ui/help.py
+#: laydown/ui/main_window.py
+msgid "Save these settings"
+msgstr "Simpan pengaturan ini"
+
+#: laydown/ui/main_window.py
+msgid "Save to a File…"
+msgstr "Simpan ke Berkas…"
+
+#: laydown/ui/main_window.py
+msgid "Saved '{name}'. Find it in the Presets menu."
+msgstr "\"{name}\" disimpan. Ada di menu \"Preset\"."
+
+#: laydown/ui/main_window.py
+msgid "Saving…"
+msgstr "Menyimpan…"
+
+#. a change made to the pages before they are laid out
+#. page step 'Scale': the name of a setting
+msgid "Scale"
+msgstr "Skala"
+
+#. what 'Resize to one size' does
+msgid "Scale every page to fit the same finished size, centred. For files that mix page sizes."
+msgstr "Membuat semua halaman berukuran jadi yang sama, di tengah. Untuk berkas dengan ukuran campuran."
+
+#: laydown/engine/preprocessors.py
+msgid "Scale factor must be greater than 0, got {given}"
+msgstr "Skala harus lebih dari 0, bukan {given}"
+
+#. Layout: a heading
+msgid "Second Side"
+msgstr "Sisi kedua"
+
+#. a button or the menu of a text field
+msgid "Select All"
+msgstr "Pilih Semua"
+
+#: laydown/ui/main_window.py
+msgid "Sent {n} side to the printer."
+msgid_plural "Sent {n} sides to the printer."
+msgstr[0] "{n} sisi dikirim ke printer."
+
+#. tour, 'Bleed': what to do now
+msgid "Set Bleed to 3 mm."
+msgstr "Atur \"Bleed\" ke 3 mm."
+
+#: laydown/ui/main_window.py
+msgid "Settings of the Last PDF Made"
+msgstr "Pengaturan PDF Terakhir"
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Sheet"
+msgstr "Lembar"
+
+#. Layout > Second Side: the name of a setting
+msgid "Sheet turns over"
+msgstr "Lembar dibalik"
+
+#: laydown/ui/preview_panel.py
+msgid "Sheet {number}"
+msgstr "Lembar {number}"
+
+#: laydown/ui/main_window.py
+msgid "Sheet {number} of {all}"
+msgstr "Lembar {number} dari {all}"
+
+#. Layout > Booklet: the name of a setting
+msgid "Sheets per signature"
+msgstr "Lembar per kelompok"
+
+#: laydown/ui/main_window.py
+msgid "Show Cut &Lines"
+msgstr "Tampilkan &Garis Potong"
+
+#: laydown/ui/main_window.py
+msgid "Show in folder"
+msgstr "Tampilkan di folder"
+
+#: laydown/ui/tour.py
+msgid "Show me"
+msgstr "Tunjukkan"
+
+#: laydown/ui/help.py
+msgid "Show or hide page numbers, cut lines, page tops and the pages themselves"
+msgstr "Tampilkan atau sembunyikan nomor, garis potong, sisi atas, dan halamannya"
+
+#: laydown/ui/main_window.py
+msgid "Show Page &Numbers"
+msgstr "Tampilkan &Nomor Halaman"
+
+#: laydown/ui/main_window.py
+msgid "Show Page &Tops"
+msgstr "Tampilkan Sisi &Atas"
+
+#: laydown/ui/main_window.py
+msgid "Show Page Con&tent"
+msgstr "Tampilkan &Isi Halaman"
+
+#: laydown/ui/main_window.py
+msgid "Show Saved Presets"
+msgstr "Tampilkan Preset Tersimpan"
+
+#: laydown/ui/main_window.py
+msgid "Side {number} of {all}"
+msgstr "Sisi {number} dari {all}"
+
+#. explains the ready-made job 'Perfect-bound book on SRA3'
+msgid "Signatures of 16 pages, gathered and glued."
+msgstr "Kelompok 16 halaman, dikumpulkan dan dilem."
+
+#. Sheet > Press Sheet: the name of a setting
+#. mark 'Text Label': the name of a setting
+msgid "Size"
+msgstr "Ukuran"
+
+#: laydown/ui/main_window.py
+msgid "Size on screen, compared with the printed sheet"
+msgstr "Ukuran di layar dibanding lembar cetak"
+
+#: laydown/ui/tour.py
+msgid "Skip"
+msgstr "Lewati"
+
+#. a tab of the settings (very short)
+#. a part of the tour
+msgid "Source"
+msgstr "Sumber"
+
+#: laydown/engine/source.py
+msgid "Source PDF has no pages"
+msgstr "PDF ini tidak punya halaman"
+
+#. a change made to the pages before they are laid out
+msgid "Split spreads"
+msgstr "Belah halaman ganda"
+
+#. explains the ready-made job 'Booklet on SRA3, for cutting'
+msgid "Stapled A4 booklet with 3 mm bleed, crop and fold marks."
+msgstr "Buklet A4 distaples dengan bleed 3 mm, tanda potong, dan tanda lipat."
+
+#. explains the ready-made job 'Booklet on A3'
+msgid "Stapled booklet from an office printer. Folds to A4."
+msgstr "Buklet staples dari printer kantor. Dilipat menjadi A4."
+
+#. explains the ready-made job 'Booklet on A4'
+msgid "Stapled booklet from an office printer. Folds to A5."
+msgstr "Buklet staples dari printer kantor. Dilipat menjadi A5."
+
+#: laydown/ui/tour.py
+msgid "Start the tour"
+msgstr "Mulai tur"
+
+#: laydown/ui/help.py
+#. Layout > Arrangement, the choice: one of the choices
+msgid "Step & Repeat"
+msgstr "Ulang halaman"
+
+#. tour, 'Cards and labels'
+msgid "Step & Repeat fills the whole sheet with copies of one page. Use it for business cards, postcards and labels."
+msgstr "\"Ulang halaman\" mengisi seluruh lembar dengan salinan satu halaman. Untuk kartu nama, kartu pos, dan label."
+
+#. a button or the menu of a text field
+msgid "Step &down"
+msgstr "&Turunkan"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "step and repeat"
+msgstr "ulang halaman"
+
+#. Source > Page Steps: the name of a setting
+msgid "Steps"
+msgstr "Langkah"
+
+#: laydown/ui/unlimited.py
+msgid "Subscribe"
+msgstr "Berlangganan"
+
+#. what the mark 'Registration Marks' is for
+msgid "Targets for lining the plates up. Needs margins of 8 mm or more."
+msgstr "Sasaran untuk menepatkan pelat. Perlu margin minimal 8 mm."
+
+#. mark 'Text Label': the name of a setting
+msgid "Text"
+msgstr "Teks"
+
+#. a kind of printer's mark
+msgid "Text Label"
+msgstr "Label teks"
+
+#: laydown/ui/main_window.py
+msgid "Thank you! Laydown is unlimited now."
+msgstr "Terima kasih! Laydown kini tanpa batas."
+
+#: laydown/ui/unlimited.py
+msgid "That did not work, and nothing was charged. Try again later."
+msgstr "Tidak berhasil, dan tidak ada biaya yang ditarik. Coba lagi nanti."
+
+#: laydown/engine/preflight.py
+msgid "That is the right behaviour for an ordinary PDF. If it was exported for print and should carry a trim box, check the export settings."
+msgstr "Itu benar untuk PDF biasa. Bila diekspor untuk percetakan dan seharusnya punya ukuran potong, periksa pengaturan ekspornya."
+
+#: laydown/engine/source.py
+msgid "That password does not open '{name}'"
+msgstr "Kata sandi itu tidak membuka \"{name}\""
+
+#: laydown/ui/dialogs.py
+msgid "That password does not open {name}. Try again:"
+msgstr "Kata sandi itu tidak membuka {name}. Coba lagi:"
+
+#: laydown/ui/tour.py
+msgid "That's all you need"
+msgstr "Itu saja yang perlu Anda tahu"
+
+#: laydown/engine/preflight.py
+msgid "The bleed is clamped to the artwork that exists, so the cut edge may run out of ink. 'Make missing bleed' (Source) mirrors the edge of the page outwards to fill it."
+msgstr "Bleed hanya sejauh gambar yang ada, jadi tepi potongan bisa kekurangan tinta. \"Buat bleed yang kurang\" (Sumber) mencerminkan tepi halaman untuk mengisinya."
+
+#: laydown/engine/preflight.py
+msgid "The document could not be read the way the imposition will read it, so nothing else about it could be checked."
+msgstr "Dokumen tidak bisa dibaca seperti yang diperlukan, jadi tidak ada lagi yang bisa diperiksa."
+
+#: laydown/engine/preflight.py
+msgid "The facing page starts right at the fold, so bleed on the spine side is left out. A gutter gives the binder room to mill the spine."
+msgstr "Halaman di sebelahnya mulai tepat di lipatan, jadi bleed di sisi punggung dilewati. Jarak memberi ruang untuk mengasarkan punggung buku."
+
+#: laydown/ui/main_window.py
+msgid "The file changed on disk. Preview updated."
+msgstr "Berkas berubah. Pratinjau diperbarui."
+
+#. mark 'Crop Marks', Distance: explanation
+#. mark 'Gap Crop Marks', Distance: explanation
+msgid "The gap between the page and the mark."
+msgstr "Jarak antara halaman dan tandanya."
+
+#. Layout > Creep, Inner sheet: explanation
+msgid "The innermost sheet creeps most; the rest interpolate."
+msgstr "Lembar paling dalam bergeser paling jauh; yang lain mengikuti."
+
+#: laydown/engine/preflight.py
+msgid "The mark is configured to use {path}, but there is no file there, so it is silently skipped at export time."
+msgstr "Tanda ini memakai {path}, tetapi tidak ada berkas di sana, jadi dilewati saat ekspor."
+
+#: laydown/engine/preflight.py
+msgid "The mark points at {path}. Laydown does not open files on other computers for marks, so it is skipped at export time."
+msgstr "Tanda ini menunjuk ke {path}. Laydown tidak membuka berkas tanda di komputer lain, jadi dilewati saat ekspor."
+
+#: laydown/ui/unlimited.py
+msgid "The Microsoft Store cannot be reached. Check your internet connection and open this window again."
+msgstr "Microsoft Store tidak bisa dihubungi. Periksa internet Anda dan buka lagi jendela ini."
+
+#: laydown/ui/unlimited.py
+msgid "The Microsoft Store has no purchase for this account."
+msgstr "Microsoft Store tidak menemukan pembelian untuk akun ini."
+
+#: laydown/engine/preflight.py
+msgid "The page is smaller than its cell or shaped differently. 'As many as fit' (Layout) packs pages of this size as tightly as the sheet allows."
+msgstr "Halaman lebih kecil dari selnya atau bentuknya berbeda. \"Sebanyak muat\" (Tata letak) merapatkan halaman ukuran ini sejauh lembarnya memungkinkan."
+
+#: laydown/engine/preflight.py
+msgid "The page range cannot be used: {problem}"
+msgstr "Rentang halaman tidak bisa dipakai: {problem}"
+
+#. tour, 'How many on one sheet': shown once it is done
+msgid "The pages are packed close together. At the bottom you can see how much of the paper is used."
+msgstr "Halaman-halaman dirapatkan. Di bawah terlihat berapa bagian kertas yang terpakai."
+
+#: laydown/engine/preflight.py
+msgid "The pages would also fit on a smaller sheet."
+msgstr "Halaman ini juga muat di lembar yang lebih kecil."
+
+#. tour: heading of a step
+msgid "The paper"
+msgstr "Kertasnya"
+
+#: laydown/ui/main_window.py
+msgid "The paper in the printer is smaller than the sheet. Print everything smaller, so that it fits?"
+msgstr "Kertas di printer lebih kecil dari lembarnya. Cetak semuanya lebih kecil agar muat?"
+
+#. tour, 'Look closer'
+msgid "The preview is exactly what gets printed. Hold Ctrl and turn the mouse wheel to zoom, and drag to move around."
+msgstr "Pratinjau persis seperti hasil cetaknya. Tahan Ctrl dan putar roda tetikus untuk memperbesar, seret untuk bergeser."
+
+#: laydown/ui/main_window.py
+msgid "The printer did not accept the job."
+msgstr "Printer tidak menerima pekerjaan ini."
+
+#: laydown/engine/preflight.py
+msgid "The printer's system will substitute its own version, which can change letter shapes and line breaks. Export the PDF again with fonts embedded."
+msgstr "Sistem percetakan akan memakai versinya sendiri; bentuk huruf dan pemenggalan baris bisa berubah. Ekspor lagi PDF-nya dengan font disematkan."
+
+#. tour, 'Lines for cutting': shown once it is done
+msgid "The small lines at the corners show where to cut. They are outside the page, so they are gone after cutting."
+msgstr "Garis kecil di sudut menunjukkan tempat memotong. Letaknya di luar halaman, jadi hilang setelah dipotong."
+
+#: laydown/engine/preflight.py
+msgid "The source carries {things} that will be flattened into the output (screen-only ones are left out)"
+msgstr "Berkas ini berisi {things} yang akan digabung ke hasilnya (yang khusus layar dilewati)"
+
+#: laydown/engine/preflight.py
+msgid "The source carries {things} that will not appear in the output"
+msgstr "Berkas ini berisi {things} yang tidak akan muncul di hasilnya"
+
+#: laydown/engine/preflight.py
+msgid "The source mixes {count} different page sizes"
+msgstr "Berkas ini memuat {count} ukuran halaman yang berbeda"
+
+#: laydown/engine/preflight.py
+msgid "The source PDF has no pages"
+msgstr "PDF ini tidak punya halaman"
+
+#: laydown/engine/preflight.py
+msgid "The source PDF is password-protected and cannot be imposed"
+msgstr "PDF ini dilindungi kata sandi dan tidak bisa dipakai"
+
+#: laydown/ui/main_window.py
+msgid "There already is a preset called '{name}'. Replace it?"
+msgstr "Sudah ada preset bernama \"{name}\". Ganti?"
+
+#. tour, 'Page steps'
+msgid "These change the pages before they go on the sheet: turn them, split spreads, repeat them, add blank pages or change the order. You don't need them for most jobs."
+msgstr "Ini mengubah halaman sebelum ditaruh di lembar: memutar, membelah halaman ganda, mengulang, menambah halaman kosong, atau mengubah urutan. Kebanyakan pekerjaan tidak memerlukannya."
+
+#: laydown/engine/preflight.py
+msgid "They are too large for their cell at 100%. A larger sheet, smaller margins, or fewer pages per sheet would leave them as they are, which matters if the job has to hold its dimensions."
+msgstr "Pada 100% halamannya terlalu besar untuk selnya. Lembar lebih besar, margin lebih kecil, atau lebih sedikit halaman per lembar membuatnya tetap apa adanya. Ini penting bila ukuran hasil harus tepat."
+
+#: laydown/engine/preflight.py
+msgid "They will be converted to CMYK by whoever prints the job, and bright colours can shift. Laydown passes them through unchanged."
+msgstr "Percetakan akan mengubahnya ke CMYK dan warna cerah bisa bergeser. Laydown membiarkannya apa adanya."
+
+#. tour, 'Make the PDF'
+msgid "This button writes a new PDF for the printer. Your own file is not changed. The button next to it prints right away. If something will go wrong in print, a line above the preview tells you first."
+msgstr "Tombol ini membuat PDF baru untuk dicetak. Berkas Anda tidak berubah. Tombol di sebelahnya langsung mencetak. Bila ada yang akan salah, sebaris pesan di atas pratinjau memberi tahu lebih dulu."
+
+#. tour, 'Make a booklet'
+msgid "This is the most important choice: how the pages go on the sheet. Right now they are in reading order, two on each sheet."
+msgstr "Ini pilihan terpenting: bagaimana halaman ditaruh di lembar. Sekarang menurut urutan baca, dua per lembar."
+
+#: laydown/ui/dialogs.py
+msgid "This job looks fine."
+msgstr "Pekerjaan ini baik-baik saja."
+
+#: laydown/ui/render_client.py
+msgid "This PDF cannot be read. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
+msgstr "PDF ini tidak bisa dibaca. Mungkin rusak: buka di pembaca PDF dan cetak ke PDF baru."
+
+#: laydown/engine/preflight.py
+msgid "This PDF has no trim box, so the whole page is being imposed"
+msgstr "PDF ini tidak punya ukuran potong, jadi seluruh halaman dipakai"
+
+#: laydown/ui/render_client.py
+msgid "This PDF stopped the export unexpectedly. It is probably damaged: try opening it in a PDF reader and printing it to a new PDF."
+msgstr "PDF ini menghentikan ekspor. Mungkin rusak: buka di pembaca PDF dan cetak ke PDF baru."
+
+#: laydown/ui/main_window.py
+msgid "This printer prints on one side at a time."
+msgstr "Printer ini mencetak satu sisi setiap kali."
+
+#: laydown/ui/render_client.py
+msgid "This sheet could not be drawn"
+msgstr "Lembar ini tidak bisa digambar"
+
+#: laydown/ui/item_list.py
+msgid "This version cannot use it."
+msgstr "Versi ini tidak bisa memakainya."
+
+#. a ready-made job in the Presets menu
+msgid "Tickets, cut and stack"
+msgstr "Tiket, potong dan tumpuk"
+
+#. what the mark 'Crop Marks' is for
+msgid "Ticks at the corners of every page, where to cut."
+msgstr "Garis kecil di sudut setiap halaman, tempat memotong."
+
+#. what the mark 'Gap Crop Marks' is for
+msgid "Ticks at the sheet's edge, for cuts that run right across."
+msgstr "Garis kecil di tepi lembar, untuk potongan dari ujung ke ujung."
+
+#: laydown/ui/unlimited.py
+msgid "Today's free PDFs are used up"
+msgstr "PDF gratis hari ini sudah habis"
+
+#: laydown/ui/unlimited.py
+msgid "Tomorrow you can go on for free."
+msgstr "Besok Anda bisa lanjut gratis."
+
+#. Sheet > Margins: the name of a setting
+msgid "Top"
+msgstr "Atas"
+
+#. page step 'Split spreads', Into: one of the choices
+msgid "Top and bottom halves"
+msgstr "Paruh atas dan bawah"
+
+#. Layout > Second Side, Sheet turns over: one of the choices
+msgid "Top to bottom"
+msgstr "Atas ke bawah"
+
+#: laydown/ui/tour.py
+msgid "Tour of the app"
+msgstr "Tur aplikasi"
+
+#. Source > Page Box, Impose: one of the choices
+msgid "Trim Box"
+msgstr "Kotak trim"
+
+#. a kind of printer's mark
+msgid "Trim Line"
+msgstr "Garis potong"
+
+#: laydown/ui/welcome.py
+msgid "Try the sample"
+msgstr "Coba contohnya"
+
+#. what 'Rotate' does
+msgid "Turn every page."
+msgstr "Memutar semua halaman."
+
+#. Layout > Arrangement: the name of a setting
+msgid "Turn pages to fit"
+msgstr "Putar agar muat"
+
+#: laydown/ui/main_window.py
+msgid "Tutorials and &Reference"
+msgstr "Panduan dan &Referensi"
+
+#: laydown/ui/dialogs.py
+msgid "Tutorials and reference"
+msgstr "Panduan dan referensi"
+
+#: laydown/ui/main_window.py
+msgid "Two sheets per row"
+msgstr "Dua lembar per baris"
+
+#: laydown/ui/help.py
+msgid "Undo and redo"
+msgstr "Urungkan dan ulangi"
+
+#: laydown/ui/unlimited.py
+msgid "Unlimited"
+msgstr "Tanpa batas"
+
+#: laydown/ui/preview_panel.py
+msgid "Upside down"
+msgstr "Terbalik"
+
+#: laydown/ui/item_list.py
+msgid "Use this one, or keep it for later"
+msgstr "Pakai, atau simpan untuk nanti"
+
+#: laydown/ui/tour.py
+msgid "Welcome to Laydown"
+msgstr "Selamat datang di Laydown"
+
+#. Source > Page Box, Make missing bleed: explanation
+msgid "Where a page has no artwork past its edge, mirror the edge outwards to make some. It stays vector. Best for backgrounds and photos; check pages with text close to the edge."
+msgstr "Bila halaman tidak punya gambar melewati tepinya, tepi itu dicerminkan ke luar. Tetap vektor. Paling cocok untuk latar dan foto; periksa halaman yang teksnya dekat tepi."
+
+#. Source > Page Box, Impose: explanation
+msgid "Which box of the source page is fitted to each cell. Trim is the finished page a press-ready PDF describes; it falls back to the full page when the file carries no boxes."
+msgstr "Kotak halaman mana yang dipaskan ke setiap sel. Trim adalah halaman jadi pada PDF siap cetak; bila berkas tidak punya kotak, seluruh halaman dipakai."
+
+#: laydown/ui/help.py
+msgid "Which layout?"
+msgstr "Tata letak yang mana?"
+
+#. Sheet > Press Sheet: the name of a setting
+#. mark 'Custom Mark (PDF)': the name of a setting
+#. page step 'Resize to one size': the name of a setting
+msgid "Width"
+msgstr "Lebar"
+
+#: laydown/ui/main_window.py
+msgid "Writing the PDF…"
+msgstr "Menulis PDF…"
+
+#: laydown/ui/unlimited.py
+msgid "You can make {n} PDF a day for free, with every feature."
+msgid_plural "You can make {n} PDFs a day for free, with every feature."
+msgstr[0] "Anda bisa membuat {n} PDF per hari gratis, dengan semua fitur."
+
+#. tour: heading of a step
+msgid "Your files"
+msgstr "Berkas Anda"
+
+#. what the mark 'Custom Mark (PDF)' is for
+msgid "Your own artwork, printed on every sheet."
+msgstr "Gambar Anda sendiri, dicetak di setiap lembar."
+
+#: laydown/ui/dialogs.py
+msgid "Your PC does all the work. Your files are not uploaded to a server, and there is no account."
+msgstr "PC Anda yang mengerjakan semuanya. Berkas tidak diunggah ke server, dan tidak perlu akun."
+
+#: laydown/ui/main_window.py
+msgid "Yours"
+msgstr "Milik Anda"
+
+#: laydown/ui/main_window.py
+msgid "Zoom &In"
+msgstr "Per&besar"
+
+#: laydown/ui/main_window.py
+msgid "Zoom &Out"
+msgstr "Per&kecil"
+
+#: laydown/ui/main_window.py
+msgid "Zoom in (Ctrl++, or Ctrl and the mouse wheel)"
+msgstr "Perbesar (Ctrl++, atau Ctrl dan roda tetikus)"
+
+#: laydown/ui/help.py
+msgid "Zoom in and out"
+msgstr "Perbesar dan perkecil"
+
+#: laydown/ui/main_window.py
+msgid "Zoom out"
+msgstr "Perkecil"
+
+#: laydown/engine/preflight.py
+msgid "{bleed} mm of bleed is wider than half the gutter, so only {room} mm of it prints where pages meet"
+msgstr "Bleed {bleed} mm lebih lebar dari setengah jarak, jadi di antara halaman hanya {room} mm yang tercetak"
+
+#: laydown/engine/preflight.py
+msgid "{count} more"
+msgstr "{count} lagi"
+
+#: laydown/engine/preflight.py
+msgid "{count} pages is an odd number, so the last back is blank"
+msgstr "{count} halaman itu ganjil, jadi sisi belakang terakhir kosong"
+
+#: laydown/ui/main_window.py
+msgctxt "in a file name"
+msgid "{count}-up"
+msgstr "{count} per lembar"
+
+#: laydown/i18n.py
+msgid "{first} and {last}"
+msgstr "{first} dan {last}"
+
+#: laydown/ui/main_window.py
+msgid "{name} and {count} more"
+msgstr "{name} dan {count} lagi"
+
+#: laydown/ui/dialogs.py
+msgid "{name} is locked. Password:"
+msgstr "{name} terkunci. Kata sandi:"
+
+#: laydown/ui/main_window.py
+msgid "{name}. Ctrl+Z brings the previous settings back."
+msgstr "{name}. Ctrl+Z mengembalikan pengaturan sebelumnya."
+
+#: laydown/engine/preflight.py
+msgid "{n} annotation"
+msgid_plural "{n} annotations"
+msgstr[0] "{n} anotasi"
+
+#: laydown/engine/preflight.py
+msgid "{n} form field"
+msgid_plural "{n} form fields"
+msgstr[0] "{n} isian formulir"
+
+#: laydown/ui/unlimited.py
+msgid "{n} free PDF left today"
+msgid_plural "{n} free PDFs left today"
+msgstr[0] "Sisa {n} PDF gratis hari ini"
+
+#: laydown/ui/main_window.py
+msgid "{n} page per side at {size}, {percent}% of the paper used"
+msgid_plural "{n} pages per side at {size}, {percent}% of the paper used"
+msgstr[0] "{n} halaman per sisi ({size}), {percent}% kertas terpakai"
+
+#: laydown/engine/preflight.py
+msgid "{n} page will be padded to {total} with blanks"
+msgid_plural "{n} pages will be padded to {total} with blanks"
+msgstr[0] "{n} halaman dilengkapi menjadi {total} dengan halaman kosong"
+
+#: laydown/ui/main_window.py
+msgid "{n} preflight note"
+msgid_plural "{n} preflight notes"
+msgstr[0] "{n} catatan pemeriksaan"
+
+#: laydown/ui/main_window.py
+msgid "{n} sheet"
+msgid_plural "{n} sheets"
+msgstr[0] "{n} lembar"
+
+#: laydown/ui/main_window.py
+msgid "{n} {paper} sheet"
+msgid_plural "{n} {paper} sheets"
+msgstr[0] "{n} lembar {paper}"
+
+#: laydown/ui/main_window.py
+msgid "{percent}% size"
+msgstr "ukuran {percent}%"
+
+#: laydown/ui/unlimited.py
+msgid "{price} a month"
+msgstr "{price} per bulan"
+
+#: laydown/ui/main_window.py
+msgid "{sheets}, both sides"
+msgstr "{sheets}, dua sisi"
+
+#: laydown/ui/preview_panel.py
+msgid "{size}, {percent}% of original size"
+msgstr "{size}, {percent}% dari ukuran asli"
+
+#: laydown/engine/preflight.py
+msgid "{some} of {all} pages have no trim box, so those pages are imposed whole"
+msgstr "{some} dari {all} halaman tidak punya ukuran potong, jadi dipakai utuh"

@@ -61,4 +61,6 @@ copy. What changed is in the [changelog](../../CHANGELOG.md).
 - **macOS:** drag Laydown from Applications to the Trash.
 
 Laydown remembers its window settings with Qt's standard settings store (on Windows, the registry key
-`HKEY_CURRENT_USER\Software\Laydown\Laydown`). Saved presets are ordinary files wherever you put them.
+`HKEY_CURRENT_USER\Software\Laydown\Laydown`). Presets saved from the Presets menu, and the sample booklet, are in
+`%LOCALAPPDATA%\Laydown` on Windows, `~/Library/Application Support/Laydown` on macOS and `~/.local/share/Laydown` on
+Linux.

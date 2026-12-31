@@ -7,6 +7,27 @@ starts (`_refs/ai-full-build-recipe.md` §4). Sizes: **S** ≈ a session, **M** 
 Laydown stays in **0.4.x while it is in beta** — every release is the next 0.4 patch; anything
 bigger is "later 0.4.x", not a new minor version.
 
+## 0.4.8 — released 2026-12-31
+On GitHub. What is in it: `CHANGELOG.md`. The owner's requirements are done: a tour at the real controls, one window only,
+29 languages (Serbian in Latin letters only, no separate Bosnian; made by AI, checked by machine), and in the Microsoft Store
+3 PDFs a day free, $3.99 a month or $29.99 once.
+
+**Left:** the upload to the Store with its tests, then the texts about the price, the website's feature list, a native
+speaker for the translations, and a booklet from a printer that prints both sides. The steps: `HANDOFF.md`, section 3.
+
+## Ideas, not started
+- **How many sheets for a quantity**: "500 cards" → 24 sheets, next to the job summary.
+- **Numbering** for tickets: 0001, 0002 … placed as a mark, for jobs without a numbered PDF.
+- **Booklets two-up**: several small booklets on one large sheet.
+- **A light look**, like Eqho and Vecto have.
+
+## Distribution — next (owner 2026-10-17)
+- **winget listing** like Eqho's `damt.Eqho`: new-package PR to microsoft/winget-pkgs as `damt.Laydown`
+  (case-insensitive: `winget install damt.laydown` works). The MSIX is signed with Laydown's own certificate, which
+  Windows doesn't trust, so winget can't install it → list the portable ZIP (`zip` + nested `portable`) or sign the
+  MSIX with a trusted certificate first. Validate with `winget validate`, test-install, submit; later versions =
+  small update PRs (can be automated in CI).
+
 ## 0.4.7 — released 2026-10-15
 - **Sharp preview on HiDPI displays** — full resolution at 150–200 % Windows scaling (done on `dev`).
 - **Booklet "Blanks in the middle" keeps every page on its side** — with an odd number of blanks
@@ -173,15 +194,11 @@ Each item lands with a bench test, and only then does its schema control come ba
 ---
 
 ## Backlog
-- **Step & Repeat** and **Cut Stack** — of IW's six layout modes these two carry real label/card
-  work; Dutch Cut is niche and Shuffle is deprecated even in IW.
-- **CLI / batch / hot folders** — the headless CLI landed 2026-10-12 (`laydown impose` and
-  `laydown preflight`); batch / hot folders still open.
+- Dutch Cut is niche and Shuffle is deprecated even in IW. (Step & Repeat, Cut & Stack, batch and hot folders
+  are in 0.4.8.)
 - Barcode marks — one or two symbologies (Code128, DataMatrix), not IW's thirty.
 - **Work-and-turn / work-and-tumble** — needs a pressman to validate the plate semantics (see
   "Not done from the original plan" above).
-- **Preview scale** — memory is now bounded (2026-10-12) but viewport-only rendering / reusing
-  the imposed document is still open.
 
 ## Not doing (and why)
 - **Rewriting as a Toolcraft web app.** Toolcraft is React/Vite; Laydown is a shipped desktop
