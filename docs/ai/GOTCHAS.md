@@ -148,6 +148,10 @@
 - The site lives in `site/` (Astro) and deploys **from `main`**, not `dev`.
 
 ## Qt traps
+- **One QApplication for the whole test run** (`qapp_` in `tests/conftest.py`). Under a second one PyQt no longer hears that
+  Qt has destroyed something and hands out dead objects: a segmentation fault now and then, in a test far away.
+- **A script that opens the window needs `if __name__ == "__main__":`** The preview is a second process that loads the
+  script again; without the guard the window stays at "Reading the file…".
 - **Destroy the window before the QApplication** (`__main__._take_down`). Left to Python the order is
   random, and a widget that outlives the application crashes the process on the way out.
 - **`&` in a button's text is a mnemonic.** "Step & Repeat" needs `&&`.

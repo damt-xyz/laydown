@@ -4,7 +4,7 @@ All notable changes to Laydown (formerly PressReady) are documented here.
 
 ---
 
-## [Unreleased] — planned as 0.4.8
+## [0.4.8] — 2026-12-31
 
 A much faster preview, layouts for cards, labels and tickets, 29 languages, a tour that runs in the app itself, and
 printing without a detour.
@@ -86,7 +86,7 @@ printing without a detour.
 - After an export you can open the file or its folder. Suggested file names say what was made.
 - The window remembers its size, the unit and the view. Job settings start fresh every time on purpose.
 
-### Microsoft Store
+### Microsoft Store (from the day 0.4.8 is there)
 
 - **Free for three PDFs a day**, with every feature; making the same file again does not count, and neither does the
   sample. **Laydown Unlimited** has no limit: once for good, or by the month. Whoever has bought Laydown before has it

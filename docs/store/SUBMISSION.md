@@ -42,8 +42,8 @@ selling point.
 > minutes.
 
 ## 3. Age ratings (IARC questionnaire)
-Answer **No** to everything — no violence, no user-to-user content, no data collection, no
-controlled-substance/gambling references. Result: **rated for everyone (3+/E)** in all regions.
+Answer **No** to everything except one: **digital purchases inside the app: Yes** (the subscription, since 0.4.8). No
+violence, no user-to-user content, no data collection, no controlled-substance/gambling references. Result: **rated for everyone (3+/E)** in all regions.
 
 ## 4. Pricing and availability
 | Field | Value |
@@ -179,10 +179,7 @@ required. Fill in as many as you like; people see the one in their language, or 
 
 ---
 
-## What I still need from you
-Three values from **Partner Center → your product → Product management → Product identity**:
-1. `LAYDOWN_STORE_IDENTITY_NAME` — e.g. `12345Publisher.Laydown`
-2. `LAYDOWN_STORE_PUBLISHER` — e.g. `CN=A1B2C3D4-1234-...`
-3. `LAYDOWN_STORE_PUBLISHER_DISPLAY` — your publisher display name
-
-Paste those three and I build the Store `.msix` you upload on the Packages tab.
+## Building the package
+The command with the four identity values is in `HANDOFF.md`, section 5. The package's DisplayName must be the reserved name
+**Laydown - Print Layouts**, or Partner Center refuses it. Upload it once and wait: a second upload of the same version while
+the first is still being checked blocks the page.

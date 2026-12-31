@@ -7,17 +7,13 @@ starts (`_refs/ai-full-build-recipe.md` §4). Sizes: **S** ≈ a session, **M** 
 Laydown stays in **0.4.x while it is in beta** — every release is the next 0.4 patch; anything
 bigger is "later 0.4.x", not a new minor version.
 
-## 0.4.8 — in `dev` and in review
-The rebuild is merged into `dev`. Languages, the tour, direct printing, the Store's free version and the new Store listing
-are on `feature/languages-tour-store`. What is in it: `CHANGELOG.md` [Unreleased]. The owner's requirements are done:
-- **Interactive onboarding** (2026-10-17 and 2026-12-30): `ui/tour.py`, pointing at the real controls one by one.
-- **One window only.**
-- **Many languages** (2026-10-16): the owner's first wave plus Arabic, Hindi, Bengali, Urdu and Indonesian. Serbian in Latin
-  letters only, and no separate Bosnian. Made by AI, checked by machine; native speakers welcome.
-- **3 PDFs a day free, $3.99 a month or $29.99 once** in the Microsoft Store: `docs/store/SUBMISSION.md`, section 4.
+## 0.4.8 — released 2026-12-31
+On GitHub. What is in it: `CHANGELOG.md`. The owner's requirements are done: a tour at the real controls, one window only,
+29 languages (Serbian in Latin letters only, no separate Bosnian; made by AI, checked by machine), and in the Microsoft Store
+3 PDFs a day free, $3.99 a month or $29.99 once.
 
-Left for the release itself: version bump, changelog heading, README screenshots, the website's feature list and price, and
-the Store's own tests with a real account. **Not tried on paper yet:** a booklet from a printer that prints both sides.
+**Left:** the upload to the Store with its tests, then the texts about the price, the website's feature list, a native
+speaker for the translations, and a booklet from a printer that prints both sides. The steps: `HANDOFF.md`, section 3.
 
 ## Ideas, not started
 - **How many sheets for a quantity**: "500 cards" → 24 sheets, next to the job summary.
@@ -25,7 +21,7 @@ the Store's own tests with a real account. **Not tried on paper yet:** a booklet
 - **Booklets two-up**: several small booklets on one large sheet.
 - **A light look**, like Eqho and Vecto have.
 
-## Distribution — after 0.4.8 (owner 2026-10-17)
+## Distribution — next (owner 2026-10-17)
 - **winget listing** like Eqho's `damt.Eqho`: new-package PR to microsoft/winget-pkgs as `damt.Laydown`
   (case-insensitive: `winget install damt.laydown` works). The MSIX is signed with Laydown's own certificate, which
   Windows doesn't trust, so winget can't install it → list the portable ZIP (`zip` + nested `portable`) or sign the
