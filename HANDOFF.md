@@ -5,6 +5,21 @@ finished, what to do next, and the rules. Last updated: 2026-12-31, version 0.4.
 
 ---
 
+## 0. Where things stand right now
+
+The first box without a tick is where to continue. The owner said **yes** to all of these on 2026-12-31.
+
+- [x] Languages, tour, printing and the Store version merged into `dev` (pull request #2)
+- [x] Store upload folder with texts, pictures and steps: `C:\Vibe Coding\laydown\store-upload-0.4.8`
+- [ ] Pull request #3 (`release/0.4.8` into `dev`): tests green, then merge
+- [ ] Pull request from `dev` into `main`, merge (this also publishes the website)
+- [ ] Tag `v0.4.8` on `main`; the release appears by itself after about 10 minutes (section 5)
+- [ ] Release notes: what is new, and the two bugs of 0.4.7 (section 7)
+- [ ] Store package built from `main` (section 5) and put into folder 1 of the upload folder
+- [ ] **Owner:** upload to the Microsoft Store (section 3, step 1)
+
+---
+
 ## 1. In one minute
 
 - **Laydown** is a desktop program that lays the pages of a PDF out on printing sheets: booklets, business cards, labels,
