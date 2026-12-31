@@ -15,7 +15,7 @@ The first box without a tick is where to continue. The owner said **yes** to all
 - [x] Pull request from `dev` into `main`, merge (this also publishes the website)
 - [ ] Tag `v0.4.8` is set on `main`; the release appears by itself once all four builds are done (section 5)
 - [ ] Release notes: what is new, and the two bugs of 0.4.7 (section 7)
-- [ ] Store package built from `main` (section 5) and put into folder 1 of the upload folder
+- [x] Store package built from `v0.4.8`, checked, and in folder 1 of the upload folder
 - [ ] **Owner:** upload to the Microsoft Store (section 3, step 1)
 
 ---
@@ -140,6 +140,9 @@ gh workflow run store.yml -R damt-xyz/laydown --ref main \
   -f display_name="Laydown - Print Layouts"
 gh run download <run id> -R damt-xyz/laydown -n laydown-store-msix
 ```
+
+`publisher_display` must be exactly the publisher display name of the account. The store page still showed "Mevit" on
+2026-12-31; if Partner Center refuses "damt.xyz", build again with "Mevit".
 
 Upload it **once** in Partner Center and wait. 0.4.7 got stuck because it was uploaded again while the first was still
 being checked.
