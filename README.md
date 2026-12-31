@@ -49,7 +49,7 @@ sheet of labels. It runs on your own computer and uploads nothing.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/app.png" />
-    <img src="assets/readme/app-light.png" width="100%" alt="The Laydown app showing a 16-page booklet imposed on press sheets, with the layout, booklet, creep and gutter settings" />
+    <img src="assets/readme/app-light.png" width="100%" alt="The Laydown app showing an 8-page booklet on two press sheets, with the layout and booklet settings" />
   </picture>
 </p>
 

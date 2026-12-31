@@ -154,7 +154,7 @@ into the Store together with it. How to draw them again: [`screenshots/README.md
 ---
 
 ## Age rating (IARC questionnaire)
-No violence, no content from other users, no data collection: rated for everyone (3+).
+No violence, no content from other users, no data collection: rated for everyone (3+). Purchases inside the app: **yes**.
 
 ## Pricing and availability
 The app: **$29.99** base price (lifetime) · **free trial: Unlimited** · all markets · public. Plus one add-on, the monthly

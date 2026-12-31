@@ -3,15 +3,15 @@
 ## What this is
 Laydown — a desktop app for **PDF imposition** (laying out source pages on press sheets
 for commercial printing). Python 3.10+, PyQt6 UI, PyMuPDF (fitz) engine. Runs on Windows,
-macOS and Linux. Released version **0.4.7**; 0.4.8 is in `dev`. Licence: AGPL-3.0 source
+macOS and Linux. Released version **0.4.8**. Licence: AGPL-3.0 source
 (bundles include PyMuPDF and PyQt6, see `NOTICE`).
 
 ## Operational state → `HANDOFF.md`
-For what's shipped and what's pending — GitHub releases (0.4.7, all platforms) and the
+For what's shipped and what's pending — GitHub releases (0.4.8, all platforms) and the
 **Microsoft Store submission** — read `HANDOFF.md` at the repo root. It has the Store identity, the release/signing procedure, and the next steps.
 
 ## Current priority
-**0.4.8** (`CHANGELOG.md` [Unreleased]): what is left before its release is at the top of `ROADMAP.md`.
+Getting 0.4.8 into the **Microsoft Store**, then correcting the texts about the price: `HANDOFF.md`, section 3.
 
 **Renamed from PressReady to Laydown at 0.4.0** (Fujifilm ships "Revoria XMF PressReady" in
 this exact industry). Releases 0.2.0/0.3.0 on the release page carry the old name — history,

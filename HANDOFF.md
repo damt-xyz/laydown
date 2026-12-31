@@ -1,182 +1,183 @@
-# Laydown — Handoff
+# Laydown: handoff
 
-Everything a person (or agent) needs to pick this project up. For *why* the code is built the
-way it is, read `AGENTS.md` then `docs/ai/START_HERE.md`; this file is the operational state —
-what's shipped, what's pending, and how to move each piece forward.
-
-_Last updated: 2026-12-30, at version 0.4.7. **0.4.8 is in `dev` (pull request #1); languages, tour, printing and
-the Store edition are on `feature/languages-tour-store`.** The
-workspace moved from `D:\Vibe Coding\laydown` to `C:\Vibe Coding\laydown` that day._
+**For whoever continues, person or AI. You need nothing but this file to start.** It says what Laydown is, what is
+finished, what to do next, and the rules. Last updated: 2026-12-31, version 0.4.8.
 
 ---
 
-## 1. Status at a glance
+## 0. Where things stand right now
 
-| Thing | State |
-|-------|-------|
-| **What it is** | Laydown — a desktop app for **PDF imposition** (laying source pages onto press sheets). Python + PyQt6 UI + PyMuPDF engine. |
-| **Current version** | **0.4.7** (`laydown/__init__.py` is the single source of truth) |
-| **Repo** | <https://github.com/damt-xyz/laydown> (default branch `main`; work on `dev`, merge to `main` on release) |
-| **Website** | <https://laydown.damt.xyz/> — Astro, in `site/`, deploys from `main` |
-| **GitHub releases** | **0.4.7**, all platforms — Windows (MSIX + portable), macOS (arm64 + Intel), Linux x86_64 |
-| **Microsoft Store** | **Submitted 2026-07-18, outcome UNVERIFIED as of 2026-10-12 (no public listing found).** Package version 0.4.1. See §3. |
-| **Tests** | the full suite, run headless anywhere (`pytest`). CI gates every release on them. |
-| **License** | AGPL-3.0-only source; prebuilt bundles include PyMuPDF (AGPL-3.0) and PyQt6 (GPL-3.0), see `NOTICE` and `LICENSING.md` |
+The first box without a tick is where to continue. The owner said **yes** to all of these on 2026-12-31.
 
-The name was **PressReady** through 0.3.0; renamed to **Laydown** at 0.4.0 to avoid Fujifilm's
-"Revoria XMF PressReady" (same field). Releases 0.2.0/0.3.0 keep their PressReady-named files —
-that's history, don't rewrite it.
+- [x] Languages, tour, printing and the Store version merged into `dev` (pull request #2)
+- [x] Store upload folder with texts, pictures and steps: `C:\Vibe Coding\laydown\store-upload-0.4.8`
+- [ ] Pull request #3 (`release/0.4.8` into `dev`): tests green, then merge
+- [ ] Pull request from `dev` into `main`, merge (this also publishes the website)
+- [ ] Tag `v0.4.8` on `main`; the release appears by itself after about 10 minutes (section 5)
+- [ ] Release notes: what is new, and the two bugs of 0.4.7 (section 7)
+- [ ] Store package built from `main` (section 5) and put into folder 1 of the upload folder
+- [ ] **Owner:** upload to the Microsoft Store (section 3, step 1)
 
 ---
 
-## 2. Distribution channel A — GitHub Releases (primary, all platforms)
+## 1. In one minute
 
-This is the live, current channel. Every OS gets a direct download.
+- **Laydown** is a desktop program that lays the pages of a PDF out on printing sheets: booklets, business cards, labels,
+  tickets, handouts. Python, PyQt6 for the window, PyMuPDF for the PDFs. Windows, macOS, Linux.
+- **Two channels.** GitHub releases: free, no limit, nothing to buy. Microsoft Store: paid.
+- **Finished:** 0.4.8 is released on GitHub. The Store package, texts and pictures for 0.4.8 are ready in a folder.
+- **Not finished:** the Store still has the old version, with the old price. The owner has to upload it (section 3).
 
-**To cut a release:** bump `laydown/__init__.py`, add a `CHANGELOG.md` entry, commit, then:
+| Thing | Where |
+|---|---|
+| Code | <https://github.com/damt-xyz/laydown>, on the owner's PC in `C:\Vibe Coding\laydown\repo` |
+| Python environment | `C:\Vibe Coding\laydown\venv` |
+| **Store upload folder** | `C:\Vibe Coding\laydown\store-upload-0.4.8` (package, 8 pictures, texts, steps) |
+| Releases | <https://github.com/damt-xyz/laydown/releases> |
+| Store page | <https://apps.microsoft.com/detail/9NK737K3435N> |
+| Website | <https://laydown.damt.xyz/>, made from `site/` (Astro), published by itself when `main` changes |
+| What changed, per version | `CHANGELOG.md` |
+| Plans and ideas | `ROADMAP.md` |
 
-```bash
-git tag -a vX.Y.Z -m "Laydown X.Y.Z ..."
-git push origin vX.Y.Z        # from WSL: cmd.exe /c "git push origin vX.Y.Z"
+---
+
+## 2. Rules of the owner
+
+1. **Never merge, release, or push to `main` without a clear yes from the owner.** "Maybe" is not a yes.
+2. Work on a branch, then a pull request into `dev`. `main` only gets `dev`, for a release.
+3. Commit as `damt.xyz and contributors <dev@damt.xyz>`. No personal names or e-mail addresses in the code or commits.
+4. Never post the CLA sign-off comment for the owner.
+5. `certs/` holds the private signing keys. It is not in git, and must never get there or anywhere else.
+6. Store texts: no links to the code, no names of other programs, no invented discounts.
+7. Layout must be exact: one axis, equal gaps, equal heights. Measure it, then show before and after pictures.
+8. Talk to the owner in short, plain sentences. Say honestly what was not tested.
+
+---
+
+## 3. What to do next, in this order
+
+### Step 1 (owner): put 0.4.8 into the Microsoft Store
+Open `C:\Vibe Coding\laydown\store-upload-0.4.8\START HERE.txt` and follow it. It has every field with the text to paste.
+The steps are: create the monthly add-on, then one update with package, price, texts and pictures. An AI cannot do
+this: it needs the owner's Partner Center login.
+
+What changes in the Store:
+
+| | Today (0.4.7) | With 0.4.8 |
+|---|---|---|
+| Free | trial, 15 days | 3 PDFs a day, for ever (Partner Center: free trial **Unlimited**) |
+| Lifetime | $9.99 | $29.99 |
+| Monthly | none | $3.99, a subscription add-on |
+
+Everyone who already bought Laydown stays unlimited; nothing has to be moved. How the program decides that:
+`docs/store/SUBMISSION.md`, section 4, and `laydown/ui/shop.py`.
+
+### Step 2 (owner): look at it before everyone gets it
+A real purchase was **never tested**, because Windows has no pretend Store. Best is a package flight for the owner's own
+account first. Five cases to look at: bought before (no counter), free (counter and two prices), subscribing, a
+subscription that ended, and **an account whose 15-day trial ran out**. Microsoft does not say whether that last one
+gets the new free version by itself.
+
+### Step 3 (AI): once the new Store version is live, correct the texts about the price
+These still say "15-day trial, buy once, no subscription", which is right only until then:
+- `README.md`, section Install
+- `docs/user/faq.md` (first answer) and `docs/user/install.md` (first section)
+- `site/src/i18n/en.json`: `meta.description`, `hero.trial`, `start.title`, `start.body`, `faq.a1`
+
+The privacy page is already right for both versions.
+
+### Step 4 (AI): smaller things
+- The website's feature list does not show what is new in 0.4.8 (cards and labels, tickets, printing, 29 languages, the
+  tour) and still has pictures of the old window.
+- **Translations:** 28 languages made by AI and checked by machine only. A native speaker should read them, first of all
+  the Balkan languages, Czech and Slovak. How to correct one: `docs/development/translations.md`.
+- **A booklet on a real printer that prints both sides** was never tried. Printing was checked with "Microsoft Print to PDF".
+- The Store listing exists in English only. Partner Center takes one per language.
+- winget, and the ideas in `ROADMAP.md`.
+
+---
+
+## 4. How to run and test
+
+In PowerShell, in `C:\Vibe Coding\laydown\repo`:
+
+```powershell
+..\venv\Scripts\python.exe -m laydown            # start the app
+..\venv\Scripts\python.exe -m pytest -q -n 4     # all tests, about 45 seconds
+..\venv\Scripts\python.exe -m laydown --smoke    # self-check, end to end
+$env:LAYDOWN_SHOP = "pretend"                    # then start the app: the Store version with a make-believe shop
+..\venv\Scripts\python.exe tools\translations.py check
 ```
 
-The tag fires `.github/workflows/release.yml`:
-- Four build jobs — Windows x64, macOS arm64 (`macos-15`), macOS Intel (`macos-15-intel`),
-  Linux x86_64 — each runs the tests **and** `--smoke` before packaging.
-- A single `release` job needs all four, then publishes once. **A partial release is
-  impossible**: if any platform fails, nothing publishes and you re-run the job.
-- The Windows MSIX is signed with the stable certificate (see §4), so updates need no re-trust.
-- Build toolchain is pinned in `packaging/constraints.txt` (every CI build installs with `-c`).
-  PyMuPDF floor is 1.28.0. A tag build without the `LAYDOWN_CERT_PFX_B64` secret now fails instead
-  of minting a throwaway certificate. The Windows job fails if no MSIX was produced.
-- **Before the next tag, dry-run the pipeline** (the pins and action majors changed on 2026-10-12):
-  `gh workflow run release.yml --repo damt-xyz/laydown --ref dev -f windows_only=true`, then a
-  full dispatch, and check every platform built before tagging.
+More than 4 test workers can use up the memory of the owner's PC. GitHub runs all tests on Windows, macOS and Linux for
+every pull request (`.github/workflows/test.yml`).
 
-**Watch a run:** `gh run list --repo damt-xyz/laydown` / `gh run view <id>`.
-
-**Known:** there is no 32-bit Windows build — PyQt6 ships no `win32` wheel (see `docs/ai/GOTCHAS.md`).
+On another computer: Python 3.11, then `pip install -e ".[dev]"`.
 
 ---
 
-## 3. Distribution channel B — Microsoft Store (Windows) — **STATUS UNVERIFIED (owner: check Partner Center)**
+## 5. How to release (after the owner's yes)
 
-Submitted **2026-07-18**. As of 2026-10-12 the outcome is **UNVERIFIED** (no public listing
-found). The owner must check Partner Center. Certification for a full-trust app can take longer
-than the usual 1–3 days because a human reviews the `runFullTrust` justification.
+1. On a branch: the version in `laydown/__init__.py` (the only place), the heading in `CHANGELOG.md`, section 1 here.
+2. Pull request into `dev`, tests green, merge. Then a pull request from `dev` into `main`, merge.
+3. Dry run, publishes nothing: `gh workflow run release.yml -R damt-xyz/laydown --ref main`. All four builds must be green.
+4. Tag it on `main`:
+   ```bash
+   git tag -a vX.Y.Z -m "Laydown X.Y.Z" && git push origin vX.Y.Z
+   ```
+   `release.yml` builds Windows, macOS (two) and Linux and publishes only if all four worked.
+5. Add what is new to the release notes: `gh release edit vX.Y.Z -R damt-xyz/laydown --notes-file notes.md`.
 
-### The submission, as filed
-- **Product name:** Laydown (reserved as an **MSIX or PWA app**)
-- **Package identity** (from Partner Center → Product management → Product identity):
-  - `Package/Identity/Name` = **`Mevit.Laydown`**
-  - `Package/Identity/Publisher` = **`CN=FC84DC20-8F99-4304-B4A8-3C0DA3D25EF4`**
-  - `PublisherDisplayName` = **`damt.xyz`** (the Partner Center account name since November 2026)
-  - Package Family Name = `Mevit.Laydown_mgh9atdt90ne4` (a *derived* value; the suffix is the
-    hash of the Publisher — verified it matches the package we built)
-- **Package uploaded:** `Laydown-0.4.1-store.msix` — **unsigned** (the Store signs it), version
-  0.4.1.0, x64, min Windows 10 1809. This passed acceptance validation.
-- **runFullTrust:** a restricted-capability **warning** (not an error). The justification was
-  provided on the Submission Options page; the text is in `docs/store/SUBMISSION.md` §8a.
-- **Listing / Properties / Privacy / Age rating:** all filled from `docs/store/LISTING.md` and
-  `docs/store/SUBMISSION.md`. Privacy policy URL: <https://laydown.damt.xyz/privacy/>
-  (live). Age rating: everyone. Price: free, all markets.
-
-### What to do when the review comes back
-- **If approved:** it goes live; `winget install Laydown` then works automatically via the Store
-  source, and Windows users get one-click install with **no certificate step**.
-- **If it asks a question** (most likely about runFullTrust): the justification in
-  `docs/store/SUBMISSION.md` §8a is the standard, accepted answer — reply with that.
-- **The Store is behind GitHub** (Store = 0.4.6 "Laydown - Print Layouts" submitted 2026-10-14, GitHub = 0.4.7). This is fine — they're
-  independent channels. **After the 0.4.1 review clears, submit a Store update to catch up:**
-  build the current version's Store package (§below) and upload it as a new submission. Don't
-  update the package *while* the current one is in review, or review restarts.
-
-### Building the Store package (unsigned, stamped with the Store identity)
-Run the on-demand workflow with the three identity values (they're public, passed as inputs):
+**Store package.** Unsigned, because Microsoft signs it. All four values matter: without `display_name` Partner Center
+refuses the package (that happened with 0.4.6).
 
 ```bash
-gh workflow run "Store package" --repo damt-xyz/laydown --ref main \
+gh workflow run store.yml -R damt-xyz/laydown --ref main \
   -f identity_name="Mevit.Laydown" \
   -f publisher="CN=FC84DC20-8F99-4304-B4A8-3C0DA3D25EF4" \
-  -f publisher_display="damt.xyz"
+  -f publisher_display="damt.xyz" \
+  -f display_name="Laydown - Print Layouts"
+gh run download <run id> -R damt-xyz/laydown -n laydown-store-msix
 ```
 
-It builds `Laydown-<version>-store.msix` as a workflow artifact. Download it, verify identity +
-that it's unsigned (see the checks in the commit history around the first Store build), and upload
-on the Partner Center Packages tab. `.github/workflows/store.yml` and `packaging/windows/build.ps1
--Store` are the machinery.
+Upload it **once** in Partner Center and wait. 0.4.7 got stuck because it was uploaded again while the first was still
+being checked.
+
+**Signing.** The MSIX on GitHub is signed with the project's own certificate (`CN=LaydownTeam`, valid until 2031), from the
+repository secrets `LAYDOWN_CERT_PFX_B64` and `LAYDOWN_CERT_PASSWORD`; the backup is in `certs/`. It must stay the same
+certificate, or everybody has to trust a new one.
 
 ---
 
-## 4. Code signing — the certificate (read before touching releases)
+## 6. How the code is built
 
-The GitHub-release MSIX is self-signed. **It must use the same certificate every release**, or
-users have to re-trust on each update.
+| Part | What it does |
+|---|---|
+| `laydown/engine/` | All PDF work. **Never imports Qt** (a test checks it) |
+| `laydown/engine/service.py` | Draws the preview and exports in a process of its own, so a broken PDF cannot take the window down |
+| `laydown/ui/schema.py` | Every setting is declared here; the panel builds itself from it. Never build controls by hand |
+| `laydown/engine/capabilities.py` | Says what the engine can do. A setting the engine ignores fails the tests |
+| `laydown/ui/main_window.py`, `preview_panel.py` | The window and the preview |
+| `laydown/ui/tour.py` | The tour; its steps are the list `STEPS` |
+| `laydown/ui/shop.py`, `unlimited.py` | Only in the Store version: the 3 a day, the prices, the purchase |
+| `laydown/i18n.py`, `laydown/locale/` | Languages. Every text goes through `tr("English text")` |
+| `packaging/`, `site/` | Installers, website |
 
-- The stable cert lives in **repo secrets** `LAYDOWN_CERT_PFX_B64` / `LAYDOWN_CERT_PASSWORD`
-  (created 2026-07-16, `CN=LaydownTeam`, thumbprint **`2D87584C...`**, expires 2031). A private
-  copy is in local `certs/` (gitignored — treat it as the backup of the key).
-- `release.yml` restores it before building; `build.ps1` signs with it and ships the public half
-  as `Laydown-msix-signing.cer` beside the installer.
-- **A user installs the MSIX once with:** trust `Laydown-msix-signing.cer` into
-  `LocalMachine\TrustedPeople` (elevated PowerShell), then `Add-AppxPackage`. One-time; future
-  releases share the cert. The exact commands are in the release notes and `README.md`.
-- **History / lesson:** the *first* 0.4.x MSIX (and 0.3.0) failed with `0x800B010A` because CI
-  minted a throwaway cert per run — the public cert users needed died with the runner. That's why
-  the cert is now a stable secret. Don't go back to per-run certs.
-- **The subject must equal the manifest `Publisher`.** The rename forced a new cert (the old
-  PressReady one signs nothing now). If you rebrand again, mint a new cert to match.
+New text in the window: write it in English inside `tr()`, run `tools\translations.py update`, fill in the new lines. A
+missing translation fails the tests.
 
-The **Store** package is different: it's *unsigned* (Microsoft signs it) and carries the Store
-identity, not `CN=LaydownTeam`. Don't sign the Store package.
+**Read next:** `AGENTS.md` (working rules), `docs/ai/START_HERE.md` (orientation), `docs/ai/GOTCHAS.md` (**traps that already
+cost time, read it before you debug**), `docs/ai/DECISIONS.md` (why things are the way they are).
 
 ---
 
-## 5. Local development
+## 7. Good to know
 
-```bash
-pip install -e ".[dev]"        # PyQt6 + PyMuPDF + pytest
-python -m laydown              # run the app (needs a desktop session)
-python -m laydown --smoke      # headless end-to-end self-check, exits 0/1
-python -m laydown impose SRC.pdf -o OUT.pdf [--preset P.json] [--set TARGET=VALUE ...] [--force]  # headless CLI
-python -m laydown preflight SRC.pdf [--preset ...] [--set ...] [--json]  # headless preflight, exit 0/1/2
-pytest                         # the full suite, no display needed
-```
-
-- **Windows:** the venv is `C:\Vibe Coding\laydown\venv`; run the suite with `pytest -n 12` (about 20 s).
-- **WSL note:** the venv is `~/.venvs/laydown`. The GUI *shows* only on a real
-  desktop, but the window can be *constructed* headless (`QT_QPA_PLATFORM=offscreen`), which is how
-  `--smoke` and the UI tests run. Screenshots for review are grabbed offscreen the same way.
-- **Pushing from WSL:** credentials live on the Windows side — `cmd.exe /c "git push origin dev"`.
-- **CodeGraph:** run `codegraph sync` after edits (no auto-watch on `/mnt`).
-
----
-
-## 6. The map (where deeper docs live)
-
-| File | What it holds |
-|------|---------------|
-| `AGENTS.md` | The operating rules + doc map. Read first. |
-| `docs/ai/START_HERE.md` | Orientation, current priority, how to run |
-| `docs/ai/DECISIONS.md` | *Why* choices were made (rename, no-32-bit, engine/UI contract…) |
-| `docs/ai/GOTCHAS.md` | Every trap that cost time — PowerShell ASCII, runner-label retirement, the cert, `setParent(None)`, Qt palette, … |
-| `docs/ai/REFERENCE_STUDY.md` | What Imposition Wizard 3 and Toolcraft taught the design |
-| `docs/store/LISTING.md` | Paste-ready Store listing text |
-| `docs/store/SUBMISSION.md` | Every Store field with the exact value + the runFullTrust justification |
-| `ROADMAP.md` | Done / backlog / not-doing |
-| `CHANGELOG.md` | What shipped, per version |
-
-**Two rules the tests enforce, so you can't break them by accident:**
-1. A control the engine doesn't honour can't exist in the UI (`engine/capabilities.py` + tests).
-2. Settings UI is declared in `ui/schema.py`, never hand-built.
-
----
-
-## 7. Open items / what's next
-
-- **Microsoft Store review** — waiting (§3). When it lands, react per §3.
-- **Store version catch-up** — after 0.4.1 approves, submit a 0.4.6+ Store update.
-- **0.4.8** — see `ROADMAP.md`. The Store change-over (new price, trial, add-on) has its own order: `docs/store/SUBMISSION.md`, section 4.
-- **ROADMAP backlog** — Work-and-turn/tumble stays out until a pressman validates it.
-- **Signing** — the self-signed model means a one-time trust step per user on the GitHub MSIX. A
-  paid code-signing cert (or the Store, once live) removes it. Not urgent.
+- **Two bugs of 0.4.7 and earlier gave wrong prints:** pages cropped in another program lost artwork, and small booklet
+  pages left a white strip at the fold. Both are fixed in 0.4.8.
+- "3 a day" counts different jobs. The same file again and the built-in sample do not count. If Windows cannot say
+  whether somebody paid, there is no limit: nobody who paid may be held up.
+- The program was called PressReady up to 0.3.0. Old releases keep that name.
+- There is no 32-bit Windows version, because PyQt6 has none.
+- **Pictures:** the Store pictures are drawn by `docs/store/screenshots/` (see its README). The README pictures are
+  the window at 1200 x 735 on a plain background.
