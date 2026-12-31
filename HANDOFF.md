@@ -13,8 +13,8 @@ The first box without a tick is where to continue. The owner said **yes** to all
 - [x] Store upload folder with texts, pictures and steps: `C:\Vibe Coding\laydown\store-upload-0.4.8`
 - [x] Pull request #3 (`release/0.4.8` into `dev`): tests green, then merge
 - [x] Pull request from `dev` into `main`, merge (this also publishes the website)
-- [ ] Tag `v0.4.8` is set on `main`; the release appears by itself once all four builds are done (section 5)
-- [ ] Release notes: what is new, and the two bugs of 0.4.7 (section 7)
+- [x] Tag `v0.4.8` on `main`, released with files for Windows, macOS and Linux
+- [x] Release notes, with the two bugs of 0.4.7
 - [x] Store package built from `v0.4.8`, checked, and in folder 1 of the upload folder
 - [ ] **Owner:** upload to the Microsoft Store (section 3, step 1)
 
