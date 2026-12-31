@@ -11,9 +11,9 @@ The first box without a tick is where to continue. The owner said **yes** to all
 
 - [x] Languages, tour, printing and the Store version merged into `dev` (pull request #2)
 - [x] Store upload folder with texts, pictures and steps: `C:\Vibe Coding\laydown\store-upload-0.4.8`
-- [ ] Pull request #3 (`release/0.4.8` into `dev`): tests green, then merge
-- [ ] Pull request from `dev` into `main`, merge (this also publishes the website)
-- [ ] Tag `v0.4.8` on `main`; the release appears by itself after about 10 minutes (section 5)
+- [x] Pull request #3 (`release/0.4.8` into `dev`): tests green, then merge
+- [x] Pull request from `dev` into `main`, merge (this also publishes the website)
+- [ ] Tag `v0.4.8` is set on `main`; the release appears by itself once all four builds are done (section 5)
 - [ ] Release notes: what is new, and the two bugs of 0.4.7 (section 7)
 - [ ] Store package built from `main` (section 5) and put into folder 1 of the upload folder
 - [ ] **Owner:** upload to the Microsoft Store (section 3, step 1)
@@ -119,9 +119,10 @@ On another computer: Python 3.11, then `pip install -e ".[dev]"`.
 ## 5. How to release (after the owner's yes)
 
 1. On a branch: the version in `laydown/__init__.py` (the only place), the heading in `CHANGELOG.md`, section 1 here.
-2. Pull request into `dev`, tests green, merge. Then a pull request from `dev` into `main`, merge.
+2. Pull request into `dev`, tests green, merge. Then a pull request from `dev` into `main`, merge. `main` is protected: the
+   merge is refused until the check "CLAAssistant" is done, about 10 seconds. Look that it really says *merged*.
 3. Dry run, publishes nothing: `gh workflow run release.yml -R damt-xyz/laydown --ref main`. All four builds must be green.
-4. Tag it on `main`:
+4. Check that `main` has the new version (`git show origin/main:laydown/__init__.py`), then tag it:
    ```bash
    git tag -a vX.Y.Z -m "Laydown X.Y.Z" && git push origin vX.Y.Z
    ```
