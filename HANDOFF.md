@@ -67,9 +67,9 @@ gets the new free version by itself.
 These still say "15-day trial, buy once, no subscription", which is right only until then:
 - `README.md`, section Install
 - `docs/user/faq.md` (first answer) and `docs/user/install.md` (first section)
-- `site/src/i18n/en.json`: `meta.description`, `hero.trial`, `start.title`, `start.body`, `faq.a1`; and `faq.a2` says
-  "no network code", but the Store version asks Windows for prices and the licence
-- `site/src/pages/privacy.astro`: the same point about the Store
+- `site/src/i18n/en.json`: `meta.description`, `hero.trial`, `start.title`, `start.body`, `faq.a1`
+
+The privacy page is already right for both versions.
 
 ### Step 4 (AI): smaller things
 - The website's feature list does not show what is new in 0.4.8 (cards and labels, tickets, printing, 29 languages, the
